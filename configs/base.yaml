@@ -1,0 +1,27 @@
+# Crucible base model pins. Train from HF safetensors, score via GGUF in ModelDuck.
+# GGUF is inference-only: after training, quantize to GGUF and re-hash both.
+smoke:
+  hf_repo: "HuggingFaceTB/SmolLM2-135M-Instruct"
+  hf_revision: "PIN_BEFORE_RUN"
+  gguf_catalog_id: "smollm2-135m-instruct-q4"
+  gguf_file: "SmolLM2-135M-Instruct-Q4_K_M.gguf"
+  gguf_sha256: "2e8040ceae7815abe0dcb3540b9995eaa1fa0d2ca9e797d0a635ae4433c68c2d"
+  params: "135M"
+  license: "Apache-2.0"
+primary:
+  hf_repo: "Qwen/Qwen2.5-Coder-1.5B-Instruct"
+  hf_revision: "PIN_BEFORE_RUN"
+  gguf_catalog_id: "qwen2.5-coder-1.5b-instruct-q4"
+  gguf_file: "qwen2.5-coder-1.5b-instruct-q4_k_m.gguf"
+  gguf_sha256: "cc324af070c2ecbfd324a30884d2f951a7ff756aba85cb811a6ec436933bb046"
+  params: "1.5B"
+  license: "Apache-2.0"
+analyst_local:
+  gguf_catalog_id: "qwen2.5-0.5b-instruct-q4"
+  gguf_file: "qwen2.5-0.5b-instruct-q4_k_m.gguf"
+  gguf_sha256: "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db"
+suite:
+  version: 17
+  system_prompt: "You are a precise assistant. Follow the requested output format exactly. Do not explain unless the user asks for an explanation."
+  eval_seeds: [42, 7, 1234]
+  train_seed_base: 20261102

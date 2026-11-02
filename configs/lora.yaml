@@ -1,0 +1,22 @@
+# LoRA training config. Full fine-tune rejected: ~18-24 GB + activations does not fit.
+method: "lora"
+lora:
+  r: 16
+  alpha: 32
+  dropout: 0.05
+  targets: ["q_proj", "k_proj", "v_proj", "o_proj"]
+  # gate_proj/up_proj/down_proj only on smoke underfit evidence
+trainer: "trl.SFTTrainer"
+precision: "bf16-then-fp16-then-qlora4bit"
+optimizer: "adamw-8bit"
+lr: 0.0002
+schedule: "cosine"
+warmup: 0.03
+grad_accum_steps: 16
+per_device_batch: 1
+max_seq: 2048
+grad_checkpointing: true
+smoke_steps: 50
+smoke_seeds: [20261102]
+full_steps: 500
+full_seeds: [20261102, 20261103, 20261104]

@@ -1,0 +1,9 @@
+# Training stack (CPU default on this box; CUDA wheels only where NVIDIA exists).
+# Inference/scoring needs no torch: it uses ModelDuck's GGUF cache via node.
+torch>=2.4
+transformers>=4.44
+peft>=0.12
+trl>=0.9
+numpy>=1.26
+pyyaml>=6.0
+safetensors>=0.4

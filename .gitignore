@@ -1,0 +1,24 @@
+# models, datasets, checkpoints and sealed holdout live outside the repo
+models/
+datasets/
+checkpoints/
+.sealed/
+*.gguf
+*.gguf.part
+*.safetensors
+*.bin
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+credentials*
+secrets.*
+__pycache__/
+*.py[cod]
+node_modules/
+runs/
+payload_log.jsonl

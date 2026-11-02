@@ -1,0 +1,29 @@
+"""Payload audit: external calls carry derivatives only (diffs, train transcripts,
+probe deltas, metrics). Weights, gradients, and training rows are disqualifying."""
+import json, sys
+from pathlib import Path
+
+ALLOW = {"metrics", "proposal", "diffs", "transcripts-train-only", "probe-deltas", "denied"}
+FORBID = ("weights", "gradient", "training-row", "holdout")
+
+def main(since=0):
+    log = Path(__file__).resolve().parent.parent / "payload_log.jsonl"
+    if not log.exists():
+        print("payload_log: none yet (ok before first external call)");
+        return 0
+    bad = 0
+    for i, line in enumerate(log.read_text().splitlines()):
+        if i < since: continue
+        try: e = json.loads(line)
+        except Exception: print(f"unparsable line {i}"); bad += 1; continue
+        blob = json.dumps(e).lower()
+        if e.get("kind") not in ALLOW:
+            print(f"line {i}: kind not allowlisted: {e.get('kind')}"); bad += 1
+        if any(f in blob for f in FORBID):
+            print(f"line {i}: forbidden payload marker"); bad += 1
+    print(f"audited payload_log lines, violations={bad}")
+    return 1 if bad else 0
+
+if __name__ == "__main__":
+    since = int(sys.argv[sys.argv.index("--since") + 1]) if "--since" in sys.argv else 0
+    raise SystemExit(main(since))

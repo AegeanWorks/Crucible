@@ -1,0 +1,19 @@
+# Crucible decisions (append-only). Design goes here as ADRs; never rewrite history.
+
+## ADR-001: Smoke on SmolLM2-135M, promote to Qwen2.5-Coder-1.5B only on green smoke
+- Status: accepted
+- Context: This box is CPU-bound (i5-14400F, 16 GB RAM, AMD RX 9060 XT via Vulkan inference only, no torch installed, ~20 GB free). Stage 2 verification showed the 8-GPU-hour plan does not fit.
+- Decision: SmolLM2-135M LoRA smoke first (<=30 min / 50 steps / 1 seed). Promote to Qwen2.5-Coder-1.5B-Instruct (HF safetensors, GGUF only for ModelDuck scoring) after smoke proves loss moves, checkpoint round-trips, and analyst jobs report.
+- Consequences: Full 1.5B run capped at 4 CPU-hours / 500 steps / 3 train seeds with kill conditions; device choice recorded per checkpoint.
+
+## ADR-002: Train from HF safetensors, score via GGUF, hash both
+- Status: accepted
+- Context: ModelDuck GGUF files are inference-only; they cannot be trained. Training must start from HF revisions.
+- Decision: Pin HF repo revision SHA before each run; after training quantize the checkpoint to GGUF for ModelDuck scoring; record HF SHA plus GGUF SHA256 plus chat-template hash. No hash, no claim.
+- Consequences: Conversion step is mandatory in the reproduce path; a scorer seeing different weights is a different run.
+
+## ADR-003: Full LoRA run pending on the training stack; smoke + baselines carry Stage 3
+- Status: accepted
+- Context: `train/sft.py` env gate exits 2 (no torch on this box). Smoke (numpy, loss 8.39→4.37, roundtrip ok), SmolLM2 train-subset baseline (3/18, 16.7%), and single full-holdout base reference (5/67, 7.5%) are recorded. The first holdout attempt failed at load (402 MB needed, 348 MB free) with zero answers — no peek occurred; retry with load-once succeeded.
+- Decision: No full 1.5B run until `pip install -r requirements.txt` + HF revision pin land. Holdout stays sealed: no further holdout access until a winning checkpoint exists. Train-subset baseline used limit 6/task for speed; full-train (195 IDs) rescoring is Stage 4 work.
+- Consequences: Stage 3 proves the pipeline, not the gain. Quality claim waits for the full run.

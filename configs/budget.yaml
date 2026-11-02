@@ -1,0 +1,22 @@
+# Budget caps with kill conditions. A run that exceeds them stops, it does not drift.
+smoke:
+  wall_min: 30
+  steps: 50
+  seeds: 1
+  disk_gb: 2
+full:
+  wall_hours: 4
+  steps: 500
+  seeds: 3
+  external_usd: 20
+  disk_gb: 15
+kills:
+  - "loss NaN twice"
+  - "0 train-item gain after 500 steps"
+  - "VRAM/RAM OOM twice"
+  - "external spend over cap"
+  - "wall clock over cap"
+  - "any holdout access outside score_holdout.sh"
+env_gate:
+  torch_required_for_train: true
+  inference_only_without_torch: true
