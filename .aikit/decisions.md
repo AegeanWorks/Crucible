@@ -17,3 +17,9 @@
 - Context: `train/sft.py` env gate exits 2 (no torch on this box). Smoke (numpy, loss 8.39→4.37, roundtrip ok), SmolLM2 train-subset baseline (3/18, 16.7%), and single full-holdout base reference (5/67, 7.5%) are recorded. The first holdout attempt failed at load (402 MB needed, 348 MB free) with zero answers — no peek occurred; retry with load-once succeeded.
 - Decision: No full 1.5B run until `pip install -r requirements.txt` + HF revision pin land. Holdout stays sealed: no further holdout access until a winning checkpoint exists. Train-subset baseline used limit 6/task for speed; full-train (195 IDs) rescoring is Stage 4 work.
 - Consequences: Stage 3 proves the pipeline, not the gain. Quality claim waits for the full run.
+
+## ADR-004: Smoke corpus is synthetic; train corpus needs teacher completions verified by jsTests
+- Status: accepted
+- Context: SFT needs prompt→completion pairs. The suite ships checks, not reference answers. Real LoRA smoke (20 steps, CPU, loss 2.6653→1.0983, seed-pinned deterministic) trained on 3 built-in synthetic JS functions that are not ModelDuck items — leakage impossible by construction.
+- Decision: `--train` stays refused until teacher completions for train-manifest IDs exist and each passes the suite's own jsTests checks when run through `runJavaScriptTests`. Probe frozen embeddings and merge-to-GGUF + ablate-rescore are pending the same conversion path (ADR-002).
+- Consequences: No quality claim from smoke. The evidence triple runs green on tooling (diff: 240 real matrices ranked; probe/ablate: base-sanity ok, adapter attribution pending conversion).
