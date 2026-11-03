@@ -1,21 +1,26 @@
 # crucible
 
+[![AIKit Integrated](https://img.shields.io/badge/AIKit-integrated-6f42c1)](https://github.com/AegeanWorks/AIKit)
+
 Weight-tuning with AI analysts in the loop. **ModelDuck is the exam, crucible is the fire.**
 Training happens here; the coding tests come from ModelDuck. This project never
 grades its own homework.
 
-## Cold start (read this first)
+## Cold-Start Quick Reference (read this first)
 
-1. Prereqs: Node >= 20, Python >= 3.10. Training needs torch + transformers + peft + trl
-   (see `requirements.txt`); inference/scoring uses the ModelDuck GGUF cache at
-   `~/.modelduck/models` (SmolLM2-135M and Qwen2.5-Coder-1.5B already cached on this box).
-2. Freeze the split before anything else: `node scripts/freeze_split.mjs`
+- **Runtime Prerequisites**: Node >= 20, Python >= 3.10; training needs torch + transformers + peft + trl (see `requirements.txt`); scoring uses the ModelDuck GGUF cache at `~/.modelduck/models`
+- **Canonical Regression Shield Gate**:
+  ```sh
+  node --test tests/
+  ```
+
+1. Freeze the split before anything else: `node scripts/freeze_split.mjs`
    (imports ModelDuck `tasks.mjs`/`suite.mjs`; overlap 0 or it exits 1).
-3. Analyst API is train-only: every `/evals/train` ID outside
+2. Analyst API is train-only: every `/evals/train` ID outside
    `data/train.manifest.json` is 403 + audit. No holdout route exists for agents;
    holdout scoring is `eval/score_holdout.sh` (human CLI, once per checkpoint).
-4. Verify: `node --test tests/` then `python analysts/payload_audit.py --since 0`.
-5. Full pipeline order: freeze → analyst API → baseline → smoke → full → holdout once.
+3. Verify: `node --test tests/` then `python analysts/payload_audit.py --since 0`.
+4. Full pipeline order: freeze → analyst API → baseline → smoke → full → holdout once.
 
 ## WSP track (weight-space programming, no gradients)
 
@@ -43,17 +48,28 @@ judges against random-patch control. See `docs/wsp-stage1-plan.md` (plan),
 Rules: holdout locked before first edit; analysts never see holdout; equal-size
 random control on every run; sanity drop ≤2pp or the win is damage.
 
-## Tree
+## What's Inside
 
-- `configs/` base/lora/budget/wsp pins (hashes, not weights)
-- `data/` train/probe/teacher/wsp-probe manifests + holdout hashes (never raw holdout IDs)
-- `.sealed/` holdout IDs, gitignored, outside commits
-- `scripts/` freeze_split + freeze_wsp_split locks; verify.sh + verify_wsp.sh gates
-- `analysts/` server.mjs train-only API (400 on bad JSON/IDs, 403 + audit on holdout); diff/probe/ablate/build_probe/probe_delta + wsp_diff/wsp_probe/wsp_patch; payload_audit.py
-- `train/` build/extend/ref corpus + smoke (stdlib) + sft.py (torch-gated) + gen_hf.py
-- `eval/` score_train (train-only by default; holdout needs HOLDOUT_APPROVER=human) + eval_gens; wsp_gen_gguf/wsp_edit/wsp_score + human-gated wsp_score_holdout.sh
-- `tests/` server + wsp gates (`npm test`, `npm run verify:wsp`); `runs/` + `checkpoints/` local evidence (gitignored)
-- npm: `freeze`/`freeze:wsp`, `test`, `verify`/`verify:wsp`, `smoke`, `audit:payload`, `baseline:train`
+```text
+crucible/
+├── .aikit/
+├── .gitignore
+├── README.md
+├── analysts/
+├── checkpoints/
+├── configs/
+├── data/
+├── docs/
+├── eval/
+├── package.json
+├── requirements.txt
+├── runs/
+├── scripts/
+├── tests/
+└── train/
+```
+
+npm: `freeze`/`freeze:wsp`, `test`, `verify`/`verify:wsp`, `smoke`, `audit:payload`, `baseline:train`
 
 ## Rules
 

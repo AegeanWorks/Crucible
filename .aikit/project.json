@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "name": "crucible",
+  "test_command": "node --test tests/",
+  "topics": [
+    "aikit"
+  ],
+  "gates": {},
+  "ui_required": false,
+  "mechanics_required": false,
+  "created": "2026-11-04",
+  "has_ui": false,
+  "ui_kind": "cli",
+  "ui_evidence": [
+    "analysts/build_probe.py",
+    "analysts/probe_delta.py",
+    "analysts/wsp_diff.py",
+    "analysts/wsp_patch.py",
+    "analysts/wsp_probe.py",
+    "eval/wsp_edit.py",
+    "eval/wsp_gen_holdout_hf.py",
+    "eval/wsp_score.py",
+    "eval/wsp_score_holdout.py",
+    "train/gen_hf.py",
+    "train/sft.py"
+  ],
+  "ui_checked_at": "2026-11-04",
+  "ui_source": "detected"
+}

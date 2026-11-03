@@ -27,3 +27,9 @@ node_modules/
 runs/
 payload_log.jsonl
 *.bak
+# AIKit transient state
+.aikit/*.lock
+.aikit/*.bak
+.aikit/*.tmp_*
+.aikit/*.corrupt_*
+.aikit/*.log

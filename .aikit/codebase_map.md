@@ -1,0 +1,192 @@
+# Codebase Map & Symbol Catalog 🗺️
+
+> **AUTO-GENERATED & VERIFIED BY `scripts/update_knowledge_base.py`**
+> This document provides an automated, up-to-date registry of all modules, classes, and exported functions across this repository.
+
+---
+
+## 📊 Codebase Metrics
+- **Total Python Modules**: `16`
+- **Total Classes**: `0`
+- **Total Top-Level Functions**: `31`
+- **Total Class Methods**: `0`
+- **Total Source Lines**: `1127`
+
+---
+
+## 📦 Modules & Exported Symbols
+
+### [`analysts/ablate.py`](analysts/ablate.py)
+> *Zero-out-and-rescore on the train split only. Attributes gain to layer groups.*
+
+**Size**: `20` lines (`746` bytes)
+
+**Functions:**
+- `def attribute(deltas, scores)`
+
+---
+
+### [`analysts/build_probe.py`](analysts/build_probe.py)
+> *Frozen probe embeddings for the probe job (train comprehension IDs only).*
+
+**Size**: `60` lines (`3199` bytes)
+
+**Functions:**
+- `def main()`
+
+---
+
+### [`analysts/diff.py`](analysts/diff.py)
+> *Per-layer deltas vs base. Movement alone is not learning: pair with probe+ablate.*
+
+**Size**: `23` lines (`826` bytes)
+
+**Functions:**
+- `def layer_deltas(base, cand)`
+
+---
+
+### [`analysts/payload_audit.py`](analysts/payload_audit.py)
+> *Payload audit: external calls carry derivatives only (diffs, train transcripts,*
+
+**Size**: `33` lines (`1463` bytes)
+
+**Functions:**
+- `def main(since)`
+
+---
+
+### [`analysts/probe.py`](analysts/probe.py)
+> *Frozen linear-probe deltas on code-comprehension embeddings (precomputed once).*
+
+**Size**: `10` lines (`427` bytes)
+
+**Functions:**
+- `def probe_delta(base_acc, cand_acc)`
+
+---
+
+### [`analysts/probe_delta.py`](analysts/probe_delta.py)
+> *Probe delta: 1 - cosine(base, candidate) over the frozen probe embeddings.*
+
+**Size**: `58` lines (`2938` bytes)
+
+**Functions:**
+- `def main()`
+
+---
+
+### [`analysts/wsp_diff.py`](analysts/wsp_diff.py)
+> *WSP diffs: failing-minus-passing per-unit means from HF forward passes (no generation).*
+
+**Size**: `97` lines (`5243` bytes)
+
+**Functions:**
+- `def loop_of(text, max_tokens_hit)`
+- `def main()`
+
+---
+
+### [`analysts/wsp_patch.py`](analysts/wsp_patch.py)
+> *WSP patch: likelihood-proxy causal gate via true HF column cuts (no generation).*
+
+**Size**: `108` lines (`5558` bytes)
+
+**Functions:**
+- `def loop_of(text, max_tokens_hit)`
+- `def nll_of(model, tok, text)`
+- `def main()`
+
+---
+
+### [`analysts/wsp_probe.py`](analysts/wsp_probe.py)
+> *WSP probe: univariate AUC per top-100 unit + shuffle control (no multivariate overfit).*
+
+**Size**: `95` lines (`4742` bytes)
+
+**Functions:**
+- `def loop_of(text, max_tokens_hit)`
+- `def auc(labels, scores)`
+- `def main()`
+
+---
+
+### [`eval/wsp_edit.py`](eval/wsp_edit.py)
+> *WSP direct edit: zero (primary) k columns in the modal MLP down_proj layer.*
+
+**Size**: `53` lines (`2666` bytes)
+
+**Functions:**
+- `def main()`
+
+---
+
+### [`eval/wsp_gen_holdout_hf.py`](eval/wsp_gen_holdout_hf.py)
+> *WSP holdout generation via HF directly (all variants, same precision, no converter on box).*
+
+**Size**: `43` lines (`2376` bytes)
+
+**Functions:**
+- `def main()`
+
+---
+
+### [`eval/wsp_score.py`](eval/wsp_score.py)
+> *WSP loop detector + math exact-match (frozen thresholds from configs/wsp.yaml).*
+
+**Size**: `82` lines (`4208` bytes)
+
+**Functions:**
+- `def loop_flags(text, max_tokens_hit)`
+- `def norm_num(s)`
+- `def exact_match(expected, text)`
+- `def main()`
+
+---
+
+### [`eval/wsp_score_holdout.py`](eval/wsp_score_holdout.py)
+> *WSP holdout scoring (sealed IDs only; human-gated wrapper enforces single run).*
+
+**Size**: `69` lines (`3479` bytes)
+
+**Functions:**
+- `def loop_flags(text, hit)`
+- `def norm_num(s)`
+- `def main()`
+
+---
+
+### [`train/gen_hf.py`](train/gen_hf.py)
+> *Generate answers with an HF model (base id or merged checkpoint dir) for scoring*
+
+**Size**: `123` lines (`6433` bytes)
+
+**Functions:**
+- `def suite_prompts(root, ids)`
+- `def main()`
+
+---
+
+### [`train/sft.py`](train/sft.py)
+> *Real LoRA smoke/train runs (torch-gated).*
+
+**Size**: `218` lines (`10726` bytes)
+
+**Functions:**
+- `def need()`
+- `def suite_prompts(root)`
+- `def base_revision(model_id)`
+- `def main()`
+- `def _run()`
+
+---
+
+### [`train/smoke.py`](train/smoke.py)
+> *Pipeline smoke without torch: proves loss moves and checkpoint save/load round-trips.*
+
+**Size**: `35` lines (`1861` bytes)
+
+**Functions:**
+- `def main(steps, seed)`
+
+---
