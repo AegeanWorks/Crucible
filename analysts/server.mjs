@@ -47,8 +47,8 @@ const authed = (req) => {
 };
 
 export function checkTrainOnly(ids) {
-  const bad = (ids ?? []).filter((id) => !TRAIN.has(id));
-  return bad;
+  if (!Array.isArray(ids)) return [ids];
+  return ids.filter((id) => !TRAIN.has(id));
 }
 
 export const server = http.createServer(async (req, res) => {
@@ -65,22 +65,39 @@ export const server = http.createServer(async (req, res) => {
   if (req.method === "POST" && url.pathname === "/evals/train") {
     let body = "";
     for await (const c of req) body += c;
-    const { checkpointId, taskIds } = JSON.parse(body || "{}");
+    let parsed;
+    try {
+      parsed = JSON.parse(body || "{}");
+    } catch {
+      return send(res, 400, { error: "invalid JSON" });
+    }
+    const { checkpointId, taskIds } = parsed;
+    if (!Array.isArray(taskIds)) {
+      return send(res, 400, { error: "taskIds must be an array" });
+    }
     const bad = checkTrainOnly(taskIds ?? []);
     if (bad.length) {
       await audit({ route: "evals/train", kind: "denied", checkpointId, bad });
       return send(res, 403, { error: "holdout or unknown IDs rejected", bad });
     }
+    if (taskIds.length === 0) {
+      return send(res, 400, { error: "taskIds must be non-empty" });
+    }
     evalCount += 1;
     if (evalCount > EVAL_CAP) return send(res, 429, { error: "eval budget exhausted" });
-    await audit({ route: "evals/train", kind: "transcripts-train-only", checkpointId, n: (taskIds ?? []).length });
-    return send(res, 200, { queued: true, checkpointId, n: (taskIds ?? []).length });
+    await audit({ route: "evals/train", kind: "transcripts-train-only", checkpointId, n: taskIds.length });
+    return send(res, 200, { queued: true, checkpointId, n: taskIds.length });
   }
   if (req.method === "GET" && url.pathname === "/proposals") return send(res, 200, { proposals });
   if (req.method === "POST" && url.pathname === "/proposals") {
     let body = "";
     for await (const c of req) body += c;
-    const p = JSON.parse(body || "{}");
+    let p;
+    try {
+      p = JSON.parse(body || "{}");
+    } catch {
+      return send(res, 400, { error: "invalid JSON" });
+    }
     if (p.type === "train-launch") {
       if (req.headers["x-approver"] !== (process.env.CRUCIBLE_APPROVER ?? "HUMAN")) {
         await audit({ route: "proposals", kind: "denied", type: "train-launch" });

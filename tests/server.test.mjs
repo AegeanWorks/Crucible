@@ -14,6 +14,11 @@ test("train-only gate rejects unknown ids", () => {
   assert.equal(bad.length, 1);
 });
 
+test("train-only gate handles non-array input without throwing", () => {
+  assert.deepEqual(checkTrainOnly("abc"), ["abc"]);
+  assert.deepEqual(checkTrainOnly([]), []);
+});
+
 test("train manifest has zero overlap with sealed holdout and hashes match", async () => {
   const root = path.resolve(HERE, "..");
   const train = JSON.parse(await readFile(path.join(root, "data", "train.manifest.json"), "utf8"));

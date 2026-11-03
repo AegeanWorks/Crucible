@@ -52,8 +52,8 @@ def main():
     if tok.pad_token is None:
         tok.pad_token = tok.eos_token
     base_id = "HuggingFaceTB/SmolLM2-135M-Instruct"
-    cand_dir = a.model if os.path.isdir(os.path.join(a.model, "adapter_config.json")) else os.path.join(root, a.model)
-    if os.path.isfile(os.path.join(cand_dir, "adapter_model.safetensors")):
+    cand_dir = a.model if (os.path.isdir(a.model) and os.path.isfile(os.path.join(a.model, "adapter_config.json"))) else os.path.join(root, a.model)
+    if os.path.isfile(os.path.join(cand_dir, "adapter_model.safetensors")) or os.path.isfile(os.path.join(cand_dir, "adapter_model.bin")):
         mdir = cand_dir
         model = AutoModelForCausalLM.from_pretrained(base_id, trust_remote_code=True,
                                                      torch_dtype=torch.float32)
