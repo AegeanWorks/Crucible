@@ -53,9 +53,16 @@ def main():
     import tempfile
     lock = os.path.join(tempfile.gettempdir(), "crucible-sft.lock")
     if os.path.exists(lock):
-        print(f"Why: another sft run holds {lock} (one trainer at a time on 16 GB).")
-        print("Fix: wait for it to exit; stale lock after a crash can be deleted once no python trains.")
-        raise SystemExit(3)
+        try:
+            import psutil
+            alive = psutil.pid_exists(int(open(lock).read().strip()))
+        except Exception:
+            alive = True  # fail closed: never run two trainers
+        if alive:
+            print(f"Why: another sft run holds {lock} (one trainer at a time on 16 GB).")
+            print("Fix: wait for it to exit; delete the lock only when no python trains.")
+            raise SystemExit(3)
+        print(f"[sft] removing stale lock from dead PID {open(lock).read().strip()}", flush=True)
     open(lock, "w").write(str(os.getpid()))
     try:
         _run()
