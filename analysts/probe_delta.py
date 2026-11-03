@@ -17,7 +17,8 @@ def main():
         raise SystemExit(2)
     root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     frozen = json.load(open(os.path.join(root, "runs", "probe", "base-embeddings.json")))
-    prompts = json.load(open(os.path.join(root, "runs", "probe", "base-embeddings.json")))["ids"]
+    prompts = frozen["ids"]
+    by_vec = {pid: vec for pid, vec in zip(frozen["ids"], frozen["vectors"])}
     import subprocess
     suite = os.path.join(os.path.dirname(root), "modelduck", "benchmarks", "suite.mjs")
     url = "file:///" + suite.replace("\\", "/")
@@ -46,7 +47,7 @@ def main():
             h = model(**b, output_hidden_states=True).hidden_states[-1][0]
             mask = b["attention_mask"][0].unsqueeze(-1)
             v = (h * mask).sum(0) / mask.sum()
-            u = torch.tensor(frozen["vectors"][frozen["ids"].index(pid)])
+            u = torch.tensor(by_vec[pid])
             shifts.append(1 - torch.nn.functional.cosine_similarity(v, u, dim=0).item())
     mean_shift = sum(shifts) / len(shifts)
     print(json.dumps({"items": len(shifts), "mean_cosine_shift": round(mean_shift, 5),

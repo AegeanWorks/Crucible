@@ -15,17 +15,28 @@ const DUCK = path.resolve(ROOT, "..", "modelduck");
 const duck = (f) => pathToFileURL(path.join(DUCK, f)).href;
 
 const args = Object.fromEntries(
-  process.argv.slice(2).map((a, i, l) => (a.startsWith("--") ? [a.slice(2), l[i + 1]] : [])).filter((x) => x.length),
+  process.argv.slice(2).map((a, i, l) => (a.startsWith("--") ? [a.slice(2), l[i + 1]?.startsWith("--") ? true : l[i + 1]] : [])).filter((x) => x.length),
 );
 const teacherId = args.teacher ?? "qwen2.5-coder-1.5b-instruct-q4";
+for (const k of ["teacher", "limit"]) {
+  if (process.argv.includes(`--${k}`) && (args[k] === undefined || args[k] === true)) {
+    console.error(`Why: --${k} needs a value. Fix: node train/extend_corpus.mjs --teacher <id> --limit 5`);
+    process.exit(2);
+  }
+}
+if (args.limit === true || (args.limit !== undefined && (!Number.isFinite(Number(args.limit)) || Number(args.limit) < 1))) {
+  console.error("Why: --limit must be an integer >= 1. Fix: node train/extend_corpus.mjs --teacher <id> --limit 5");
+  process.exit(2);
+}
 const limit = args.limit ? Number(args.limit) : Infinity;
 const LADDER = [[0.4, 1], [0.4, 2], [0.7, 3], [0.7, 4]];
 
 const tman = JSON.parse(await readFile(path.join(ROOT, "data", "teacher.manifest.json"), "utf8"));
 const kept = JSON.parse(await readFile(path.join(ROOT, "runs", "corpus", "teacher.completions.json"), "utf8"));
 const trainSet = new Set(Object.values(JSON.parse(await readFile(path.join(ROOT, "data", "train.manifest.json"), "utf8")).trainIds).flat());
+const nonTrainExcluded = tman.excluded.filter((id) => !trainSet.has(id));
+if (nonTrainExcluded.length) throw new Error(`refusing non-train excluded IDs: ${nonTrainExcluded.slice(0, 5).join(",")}`);
 const ids = tman.excluded.filter((id) => trainSet.has(id)).slice(0, limit);
-if (ids.some((id) => !trainSet.has(id))) throw new Error("refusing non-train ID");
 
 const { resolvePaths } = await import(duck("src/config.js"));
 const { createModelRegistry } = await import(duck("src/model-registry.js"));
@@ -71,8 +82,8 @@ for (const id of ids) {
   process.stdout.write(`[${added} added] ${id} ${done ? `temp ${done.temp} seed ${done.seed}` : "still excluded"}\n`);
 }
 await engine.dispose().catch(() => {});
-const outDir = kept;
-await writeFile(path.join(ROOT, "runs", "corpus", "teacher.completions.json"), `${JSON.stringify(outDir, null, 2)}\n`, "utf8");
+const out = kept;
+await writeFile(path.join(ROOT, "runs", "corpus", "teacher.completions.json"), `${JSON.stringify(out, null, 2)}\n`, "utf8");
 const sha = createHash("sha256").update(JSON.stringify(kept.map((k) => [k.id, k.text]))).digest("hex");
 const stillExcluded = tman.excluded.filter((id) => !kept.some((k) => k.id === id));
 await writeFile(path.join(ROOT, "data", "teacher.manifest.json"), `${JSON.stringify({

@@ -109,6 +109,7 @@ export const server = http.createServer(async (req, res) => {
     }
     if (autoApprovedToday >= AUTO_CAP) {
       proposals.push({ ...p, status: "queued" });
+      await audit({ route: "proposals", kind: "proposal", type: p.type ?? "analysis", status: "queued" });
       return send(res, 200, { status: "queued" });
     }
     autoApprovedToday += 1;

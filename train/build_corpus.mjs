@@ -22,6 +22,16 @@ const args = Object.fromEntries(
 );
 const teacherId = args.teacher ?? "qwen2.5-coder-1.5b-instruct-q4";
 const onlyTask = args.task ?? "code";
+for (const k of ["teacher", "task", "limit"]) {
+  if (process.argv.includes(`--${k}`) && (args[k] === undefined || args[k] === true)) {
+    console.error(`Why: --${k} needs a value. Fix: node train/build_corpus.mjs --teacher <id> --task code --limit 5`);
+    process.exit(2);
+  }
+}
+if (args.limit === true || (args.limit !== undefined && (!Number.isFinite(Number(args.limit)) || Number(args.limit) < 1))) {
+  console.error("Why: --limit must be an integer >= 1. Fix: node train/build_corpus.mjs --teacher <id> --task code --limit 5");
+  process.exit(2);
+}
 const limit = args.limit ? Number(args.limit) : Infinity;
 const seeds = [42, 7, 1234];
 

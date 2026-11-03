@@ -64,7 +64,10 @@ def main():
             print("Fix: wait for it to exit; delete the lock only when no python trains.")
             raise SystemExit(3)
         print(f"[sft] removing stale lock from dead PID {raw}", flush=True)
-    open(lock, "w").write(str(os.getpid()))
+    with open(lock, "w") as _lf:
+        _lf.write(str(os.getpid()))
+        _lf.flush()
+        os.fsync(_lf.fileno())
     try:
         _run()
     finally:
