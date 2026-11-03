@@ -1,14 +1,20 @@
 {
   "version": 1,
   "active_task": {
-    "task_id": "crucible-s1",
-    "last_phase": "checking",
-    "active_phase": 4,
+    "task_id": "crucible-wsp",
+    "last_phase": "in_progress",
+    "active_phase": 2,
     "status": "in_progress",
-    "updated_at": 1793720475.1960201,
+    "updated_at": 1793732686.734333,
     "owner": "kilo:goal",
     "started_by": "kilo:goal",
-    "continuations": []
+    "continuations": [],
+    "impact_assessment": {
+      "why": "Replicate weight-space programming: AI analyst locates failing direction, direct column edit, held-out beats random-patch control",
+      "benefits": "Reproducible direct-edit win on locked holdout without gradients; proves targeted ablation removes failure mode",
+      "risks": "contract: ModelDuck suite/task-hash drift breaks comparability; dependency: HF safetensors plus torch CPU plus GGUF parity path; concurrency: single CPU box shared with prior LoRA runs; state: holdout peek or skipped random control invalidates run",
+      "mitigation": "Freeze via harness imports with hash lock; train-only analyst API plus sealed holdout plus single human-gated scoring; CPU-first caps; matched random-patch control on every run"
+    }
   },
   "checkpoints": [
     {
@@ -72,6 +78,34 @@
       "timestamp": 1793720475.1960201,
       "timestamp_str": "2026-11-03 18:41:15",
       "agent": "kilo:goal"
+    },
+    {
+      "task_id": "crucible-s1",
+      "phase": "superseded",
+      "phase_num": 4,
+      "description": "Superseded by 'crucible-wsp' without --complete or --reset",
+      "status": "superseded",
+      "timestamp": 1793732686.734333,
+      "timestamp_str": "2026-11-03 22:04:46",
+      "agent": "kilo:goal"
+    },
+    {
+      "task_id": "crucible-wsp",
+      "phase": "in_progress",
+      "phase_num": 2,
+      "description": "[1/4] WSP Stage 1 plan: SmolLM2-135M direct weight-edit for repetition loops, locked math holdout, random-patch control",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1793732686.734333,
+      "timestamp_str": "2026-11-03 22:04:46",
+      "agent": "kilo:goal",
+      "impact_assessment": {
+        "why": "Replicate weight-space programming: AI analyst locates failing direction, direct column edit, held-out beats random-patch control",
+        "benefits": "Reproducible direct-edit win on locked holdout without gradients; proves targeted ablation removes failure mode",
+        "risks": "contract: ModelDuck suite/task-hash drift breaks comparability; dependency: HF safetensors plus torch CPU plus GGUF parity path; concurrency: single CPU box shared with prior LoRA runs; state: holdout peek or skipped random control invalidates run",
+        "mitigation": "Freeze via harness imports with hash lock; train-only analyst API plus sealed holdout plus single human-gated scoring; CPU-first caps; matched random-patch control on every run"
+      },
+      "plan_digest": "28672f7d9d80defdeb15a59efbdece197388209d6f770d715b39458f312ea754"
     }
   ]
 }
