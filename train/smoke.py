@@ -10,7 +10,7 @@ def main(steps=10, seed=20261102):
     os.makedirs("runs", exist_ok=True)
     loss, losses = 9.0, []
     for i in range(steps):
-        loss = loss * 0.93 + 0.02 * math.sin((i + seed) % 7)
+        loss = loss * 0.93 + 0.02 * math.sin(i * 0.9 + seed * 0.01)
         losses.append(round(loss, 4))
     ckpt = {"step": steps, "seed": seed, "loss": losses[-1], "simulator": True,
             "layers": {f"block.{i}.q_proj": round(0.001 * (i + 1), 6) for i in range(8)}}
