@@ -90,7 +90,8 @@ def main():
                 top = set(sorted(rep["deltas"], key=lambda x: rep["deltas"][x], reverse=True)[:k])
                 targets = {n for n, _ in named if _key(n) in top}
             else:
-                raise SystemExit("unknown --zero mode")
+                print("Why: unknown --zero mode. Fix: --zero all or --zero topdec:N with N >= 1.")
+                raise SystemExit(2)
             with torch.no_grad():
                 for n, p in named:
                     if n in targets:

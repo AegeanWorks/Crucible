@@ -46,7 +46,10 @@ const wanted = new Set(
 );
 const hit = registry.listPublic().find((m) => wanted.has(String(m.fileName ?? m.file ?? "").toLowerCase()));
 const entry = hit ? registry.findById(hit.id) : null;
-if (!entry) throw new Error(`model not in registry: ${catalogId} (wanted ${[...wanted].join("/")})`);
+if (!entry) {
+  console.error(`Why: model not in registry: ${catalogId} (wanted ${[...wanted].join("/")}). Fix: use a catalogId from the model catalog, e.g. --model smollm2-135m-instruct-q4.`);
+  process.exit(2);
+}
 
 const engine = new LlamaEngine({ registry });
 const loadOnce = { modelId: entry.id, contextSize: 2048, threads: 8, batchSize: 512 };

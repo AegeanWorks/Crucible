@@ -125,6 +125,7 @@ def _run():
     else:
         tag, ckpt_dir, report_path = "sft-smoke", os.path.join(root, "checkpoints", "sft-smoke"), os.path.join(root, "runs", "sft-smoke.json")
         corpus_sha, extra = None, {"simulator": True}
+        pair_texts = list(SYNTHETIC)
 
     print(f"[sft] loading {a.model} (CPU)...", flush=True)
     tok = AutoTokenizer.from_pretrained(a.model, trust_remote_code=True)

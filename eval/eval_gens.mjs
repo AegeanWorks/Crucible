@@ -19,7 +19,13 @@ if (!tag || tag === true) {
   console.error("Why: missing --tag. Fix: node eval/eval_gens.mjs --tag <gens-tag>");
   process.exit(2);
 }
-const gens = JSON.parse(await readFile(path.join(ROOT, "runs", "gens", `${tag}.json`), "utf8"));
+let gens;
+try {
+  gens = JSON.parse(await readFile(path.join(ROOT, "runs", "gens", `${tag}.json`), "utf8"));
+} catch (e) {
+  console.error(`Why: gens file missing/unreadable for tag ${tag}. Fix: run the generator for --tag ${tag} first (see train/gen_hf.py).`);
+  process.exit(2);
+}
 const suite = await import(duck("benchmarks/suite.mjs"));
 const byId = new Map(suite.PROMPTS.map((p) => [p.id, p]));
 const { evaluateResponse } = suite;

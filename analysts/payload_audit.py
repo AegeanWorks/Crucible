@@ -26,8 +26,16 @@ def main(since=0):
 
 if __name__ == "__main__":
     try:
-        since = int(sys.argv[sys.argv.index("--since") + 1]) if "--since" in sys.argv else 0
+        if any(a.startswith("--since=") for a in sys.argv):
+            raw = next(a.split("=", 1)[1] for a in sys.argv if a.startswith("--since="))
+        elif "--since" in sys.argv:
+            raw = sys.argv[sys.argv.index("--since") + 1]
+        else:
+            raw = "0"
+        since = int(raw)
+        if since < 0:
+            raise ValueError("negative")
     except (IndexError, ValueError):
-        print("Why: --since needs an integer value. Fix: python analysts/payload_audit.py --since 0")
+        print("Why: --since needs a non-negative integer value. Fix: python analysts/payload_audit.py --since 0")
         raise SystemExit(2)
     raise SystemExit(main(since))

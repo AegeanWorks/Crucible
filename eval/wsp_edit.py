@@ -4,7 +4,7 @@ No gradients, no training loop. Saves edited safetensors OUTSIDE the repo
 Usage: python eval/wsp_edit.py --cols 201,77 --layer 14 --value zero --tag edited
   --cols: comma-separated down_proj column indices (intermediate dim, max 1536)
   --layer: 0-29 (modal layer from wsp_patch.py)
-  --value: zero | mean | scaled_0.1 (mean/scaled need --stats runs/wsp/diffs.json proxy; zero needs nothing)
+  --value: zero | mean | scaled_0.1 (mean/scaled use row-average fallback; zero needs nothing)
 Writes runs/wsp/edited/<tag>/model.safetensors + edit.json (spec, old norms, hashes).
 """
 import argparse, json, os, hashlib
@@ -17,10 +17,16 @@ def main():
     ap.add_argument("--tag", required=True)
     ap.add_argument("--model", default="HuggingFaceTB/SmolLM2-135M-Instruct")
     a = ap.parse_args()
+    try:
+        cols = sorted(set(int(x) for x in a.cols.split(",") if x.strip() != ""))
+    except ValueError:
+        print("Why: --cols must be comma-separated integers. Fix: --cols 201,77 --layer 14 --tag edited")
+        raise SystemExit(2)
+    if not (0 <= a.layer <= 29 and cols and all(0 <= c < 1536 for c in cols) and len(cols) <= 16):
+        print("Why: invalid edit spec (need 0<=layer<=29, 1-16 cols, each 0<=col<1536). Fix: --cols 201,77 --layer 14 --tag edited")
+        raise SystemExit(2)
     import torch
     from transformers import AutoTokenizer, AutoModelForCausalLM
-    cols = sorted(set(int(x) for x in a.cols.split(",") if x.strip() != ""))
-    assert 0 <= a.layer <= 29 and cols and max(cols) < 1536 and len(cols) <= 16
     root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     outdir = os.path.join(root, "runs", "wsp", "edited", a.tag)
     os.makedirs(outdir, exist_ok=True)

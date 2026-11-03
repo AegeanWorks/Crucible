@@ -1,0 +1,93 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { spawnSync } from "node:child_process";
+import { readFile } from "node:fs/promises";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const HERE = path.dirname(fileURLToPath(import.meta.url));
+const ROOT = path.resolve(HERE, "..");
+const py = (args, opts = {}) => spawnSync("python", args, { cwd: ROOT, encoding: "utf8", ...opts });
+const node = (args, opts = {}) => spawnSync("node", args, { cwd: ROOT, encoding: "utf8", ...opts });
+
+test("freeze_split has no dead taskHoldout import", async () => {
+  const src = await readFile(path.join(ROOT, "scripts", "freeze_split.mjs"), "utf8");
+  assert.ok(!src.includes("taskHoldout"), "taskHoldout must not be imported");
+});
+
+test("payload_audit accepts --since=N and rejects negative/missing", () => {
+  const eq = py(["analysts/payload_audit.py", "--since=0"]);
+  assert.equal(eq.status, 0, eq.stderr + eq.stdout);
+  const neg = py(["analysts/payload_audit.py", "--since", "-5"]);
+  assert.equal(neg.status, 2, neg.stdout + neg.stderr);
+  assert.match(neg.stdout + neg.stderr, /Why:/);
+  const miss = py(["analysts/payload_audit.py", "--since"]);
+  assert.equal(miss.status, 2);
+});
+
+test("probe rejects non-numeric and out-of-range accuracies", () => {
+  const bad = py(["analysts/probe.py", "abc", "def"]);
+  assert.equal(bad.status, 2, bad.stdout + bad.stderr);
+  assert.match(bad.stdout + bad.stderr, /Why:/);
+  const oor = py(["analysts/probe.py", "2.5", "-1"]);
+  assert.equal(oor.status, 2);
+  const ok = py(["analysts/probe.py", "0.8", "0.85"]);
+  assert.equal(ok.status, 0);
+  assert.match(ok.stdout, /"delta": 0.05/);
+});
+
+test("diff and ablate fail closed on --help and missing files", () => {
+  const h = py(["analysts/diff.py", "--help"]);
+  assert.equal(h.status, 2, h.stdout + h.stderr);
+  const m = py(["analysts/diff.py", "no-such-a.json", "no-such-b.json"]);
+  assert.equal(m.status, 2, m.stdout + m.stderr);
+  assert.match(m.stdout + m.stderr, /Why:/);
+  const ah = py(["analysts/ablate.py", "--help"]);
+  assert.equal(ah.status, 2);
+});
+
+test("eval_gens missing tag exits 2 with Why", () => {
+  const r = node(["eval/eval_gens.mjs", "--tag", "no-such-tag-xyz"]);
+  assert.equal(r.status, 2, r.stdout + r.stderr);
+  assert.match(r.stderr + r.stdout, /Why:/);
+});
+
+test("score_train unknown model exits 2 with Why", () => {
+  const r = node(["eval/score_train.mjs", "--model", "bad-id-xyz"]);
+  assert.equal(r.status, 2, r.stdout + r.stderr);
+  assert.match(r.stderr + r.stdout, /Why:/);
+});
+
+test("gen_hf unknown --zero is fail-closed exit 2", async () => {
+  const src = await readFile(path.join(ROOT, "train", "gen_hf.py"), "utf8");
+  assert.ok(src.includes("unknown --zero mode"), "guard message present");
+  assert.ok(src.includes('raise SystemExit(2)'), "exit 2 enforced");
+  assert.ok(!src.match(/raise SystemExit\("unknown --zero mode"\)/), "string-exit removed");
+});
+
+test("sft smoke defines pair_texts from SYNTHETIC", async () => {
+  const src = await readFile(path.join(ROOT, "train", "sft.py"), "utf8");
+  assert.ok(src.includes("pair_texts = list(SYNTHETIC)"), "smoke branch sets pair_texts");
+});
+
+test("wsp_edit validation rejects bad specs before torch", () => {
+  const bad = py(["eval/wsp_edit.py", "--cols", "-1", "--layer", "14", "--value", "zero", "--tag", "t"]);
+  assert.equal(bad.status, 2, bad.stdout + bad.stderr);
+  assert.match(bad.stdout + bad.stderr, /Why:/);
+  const layer = py(["eval/wsp_edit.py", "--cols", "1", "--layer", "30", "--value", "zero", "--tag", "t"]);
+  assert.equal(layer.status, 2);
+  const empty = py(["eval/wsp_edit.py", "--cols", "", "--layer", "14", "--value", "zero", "--tag", "t"]);
+  assert.equal(empty.status, 2);
+});
+
+test("package description has no leading space", async () => {
+  const pkg = JSON.parse(await readFile(path.join(ROOT, "package.json"), "utf8"));
+  assert.ok(!pkg.description.startsWith(" "), "leading space removed");
+});
+
+test("gitignore dedupes .aikit bak rule but still ignores", async () => {
+  const gi = await readFile(path.join(ROOT, ".gitignore"), "utf8");
+  assert.ok(!gi.split(/\r?\n/).includes(".aikit/*.bak"), ".aikit/*.bak removed as redundant");
+  const r = spawnSync("git", ["check-ignore", "-q", ".aikit/project.json.bak"], { cwd: ROOT });
+  assert.equal(r.status, 0, ".bak still ignored via *.bak");
+});

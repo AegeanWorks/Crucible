@@ -5,7 +5,7 @@
     "last_phase": "in_progress",
     "active_phase": 3,
     "status": "in_progress",
-    "updated_at": 1793734790.5536606,
+    "updated_at": 1793745950.8492498,
     "owner": "kilo:goal",
     "started_by": "kilo:goal",
     "continuations": []
@@ -121,6 +121,17 @@
       "status": "in_progress",
       "timestamp": 1793734790.5536606,
       "timestamp_str": "2026-11-03 22:39:50",
+      "agent": "kilo:goal"
+    },
+    {
+      "task_id": "crucible-wsp",
+      "phase": "in_progress",
+      "phase_num": 3,
+      "description": "[3/4] Swarm batch-2 fail-closed guards landed, 17/17 tests + aikit 4/4 green, checklists: passed",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1793745950.8492498,
+      "timestamp_str": "2026-11-04 01:45:50",
       "agent": "kilo:goal"
     }
   ]

@@ -1,5 +1,5 @@
 // Freeze the train/holdout split from ModelDuck's harness. No reimplementation:
-// imports tuneRungs/taskHoldout/taskSubsetHash/suiteSummary plus SUITE_VERSION,
+// imports tuneRungs/taskSubsetHash/suiteSummary plus SUITE_VERSION,
 // PROMPTS and benchmarkTestHash, then writes the train manifest (committed),
 // the sealed holdout IDs (gitignored) and the holdout hash (committed).
 // Why: train on train only; decoding holdout early or training on it invalidates the run.
@@ -13,7 +13,7 @@ const ROOT = path.resolve(HERE, "..");
 const DUCK = path.resolve(ROOT, "..", "modelduck", "benchmarks");
 const duckUrl = (f) => pathToFileURL(path.resolve(DUCK, f)).href;
 
-const { tuneRungs, taskHoldout, taskSubsetHash, suiteSummary } = await import(
+const { tuneRungs, taskSubsetHash, suiteSummary } = await import(
   duckUrl("tasks.mjs")
 );
 const { PROMPTS, SUITE_VERSION } = await import(duckUrl("suite.mjs"));

@@ -10,7 +10,7 @@
 - **Total Classes**: `0`
 - **Total Top-Level Functions**: `31`
 - **Total Class Methods**: `0`
-- **Total Source Lines**: `1127`
+- **Total Source Lines**: `1177`
 
 ---
 
@@ -19,7 +19,7 @@
 ### [`analysts/ablate.py`](analysts/ablate.py)
 > *Zero-out-and-rescore on the train split only. Attributes gain to layer groups.*
 
-**Size**: `20` lines (`746` bytes)
+**Size**: `33` lines (`1419` bytes)
 
 **Functions:**
 - `def attribute(deltas, scores)`
@@ -39,7 +39,7 @@
 ### [`analysts/diff.py`](analysts/diff.py)
 > *Per-layer deltas vs base. Movement alone is not learning: pair with probe+ablate.*
 
-**Size**: `23` lines (`826` bytes)
+**Size**: `36` lines (`1504` bytes)
 
 **Functions:**
 - `def layer_deltas(base, cand)`
@@ -49,7 +49,7 @@
 ### [`analysts/payload_audit.py`](analysts/payload_audit.py)
 > *Payload audit: external calls carry derivatives only (diffs, train transcripts,*
 
-**Size**: `33` lines (`1463` bytes)
+**Size**: `41` lines (`1749` bytes)
 
 **Functions:**
 - `def main(since)`
@@ -59,7 +59,7 @@
 ### [`analysts/probe.py`](analysts/probe.py)
 > *Frozen linear-probe deltas on code-comprehension embeddings (precomputed once).*
 
-**Size**: `10` lines (`427` bytes)
+**Size**: `18` lines (`823` bytes)
 
 **Functions:**
 - `def probe_delta(base_acc, cand_acc)`
@@ -114,7 +114,7 @@
 ### [`eval/wsp_edit.py`](eval/wsp_edit.py)
 > *WSP direct edit: zero (primary) k columns in the modal MLP down_proj layer.*
 
-**Size**: `53` lines (`2666` bytes)
+**Size**: `59` lines (`3002` bytes)
 
 **Functions:**
 - `def main()`
@@ -159,7 +159,7 @@
 ### [`train/gen_hf.py`](train/gen_hf.py)
 > *Generate answers with an HF model (base id or merged checkpoint dir) for scoring*
 
-**Size**: `123` lines (`6433` bytes)
+**Size**: `124` lines (`6512` bytes)
 
 **Functions:**
 - `def suite_prompts(root, ids)`
@@ -170,7 +170,7 @@
 ### [`train/sft.py`](train/sft.py)
 > *Real LoRA smoke/train runs (torch-gated).*
 
-**Size**: `218` lines (`10726` bytes)
+**Size**: `219` lines (`10763` bytes)
 
 **Functions:**
 - `def need()`
