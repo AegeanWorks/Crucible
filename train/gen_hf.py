@@ -60,7 +60,8 @@ def main():
         model = PeftModel.from_pretrained(model, mdir)
         if a.zero:
             import re
-            rep = json.load(open(os.path.join(root, "runs", "train-run1.json")))
+            rep_name = os.path.basename(os.path.normpath(mdir)) + ".json"
+            rep = json.load(open(os.path.join(root, "runs", rep_name)))
             named = [(n, p) for n, p in model.named_parameters() if "lora_" in n]
             # NOTE: recent PEFT loads adapters frozen (is_trainable=False), so do
             # not filter on requires_grad here; zeroing is a scoring op, not training.
