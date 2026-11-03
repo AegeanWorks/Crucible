@@ -69,7 +69,7 @@ def main():
                 sums_f = T.zeros_like(vec); sums_p = T.zeros_like(vec)
                 sq_f = T.zeros_like(vec); sq_p = T.zeros_like(vec)
             if is_fail: sums_f += vec; sq_f += vec*vec; cf += 1
-            else: sums_p += vec; sq_p += vec; cp += 1
+            else: sums_p += vec; sq_p += vec*vec; cp += 1
     mf, mp = sums_f/cf, sums_p/cp
     vf, vp = sq_f/cf - mf*mf, sq_p/cp - mp*mp
     vf.clamp_(min=1e-12); vp.clamp_(min=1e-12)

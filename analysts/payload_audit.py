@@ -25,5 +25,9 @@ def main(since=0):
     return 1 if bad else 0
 
 if __name__ == "__main__":
-    since = int(sys.argv[sys.argv.index("--since") + 1]) if "--since" in sys.argv else 0
+    try:
+        since = int(sys.argv[sys.argv.index("--since") + 1]) if "--since" in sys.argv else 0
+    except (IndexError, ValueError):
+        print("Why: --since needs an integer value. Fix: python analysts/payload_audit.py --since 0")
+        raise SystemExit(2)
     raise SystemExit(main(since))

@@ -4,10 +4,13 @@ runs/smoke.json is labeled simulator, never a quality claim."""
 import json, math, os, sys, hashlib
 
 def main(steps=10, seed=20261102):
+    if steps < 2:
+        print("Why: smoke needs steps>=2 to show loss movement. Fix: python train/smoke.py --steps 10 --seed 20261102")
+        raise SystemExit(2)
     os.makedirs("runs", exist_ok=True)
     loss, losses = 9.0, []
     for i in range(steps):
-        loss = loss * 0.93 + 0.02 * math.sin(i + seed % 7)
+        loss = loss * 0.93 + 0.02 * math.sin((i + seed) % 7)
         losses.append(round(loss, 4))
     ckpt = {"step": steps, "seed": seed, "loss": losses[-1], "simulator": True,
             "layers": {f"block.{i}.q_proj": round(0.001 * (i + 1), 6) for i in range(8)}}
@@ -22,6 +25,10 @@ def main(steps=10, seed=20261102):
                       "roundtrip": "ok", "sha256": ckpt["sha256"][:16]}, indent=2))
 
 if __name__ == "__main__":
-    steps = int(sys.argv[sys.argv.index("--steps") + 1]) if "--steps" in sys.argv else 10
-    seed = int(sys.argv[sys.argv.index("--seed") + 1]) if "--seed" in sys.argv else 20261102
+    try:
+        steps = int(sys.argv[sys.argv.index("--steps") + 1]) if "--steps" in sys.argv else 10
+        seed = int(sys.argv[sys.argv.index("--seed") + 1]) if "--seed" in sys.argv else 20261102
+    except (IndexError, ValueError):
+        print("Why: --steps/--seed need integer values. Fix: python train/smoke.py --steps 10 --seed 20261102")
+        raise SystemExit(2)
     main(steps, seed)

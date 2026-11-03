@@ -19,6 +19,10 @@ const args = Object.fromEntries(
 const catalogId = args.model ?? "smollm2-135m-instruct-q4";
 const limit = Number(args.limit ?? 6);
 const split = args.split ?? "train";
+if (split === "holdout" && process.env.HOLDOUT_APPROVER !== "human") {
+  console.error("Why: holdout scoring needs a human approver. Fix: HOLDOUT_APPROVER=human node eval/score_train.mjs --split holdout ...");
+  process.exit(2);
+}
 
 const manifest = JSON.parse(await readFile(path.join(ROOT, "data", "train.manifest.json"), "utf8"));
 const idSource = split === "holdout"

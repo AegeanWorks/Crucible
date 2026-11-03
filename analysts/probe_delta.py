@@ -31,7 +31,7 @@ def main():
         tok.pad_token = tok.eos_token
     model = AutoModelForCausalLM.from_pretrained(base_id, trust_remote_code=True,
                                                  torch_dtype=torch.float32)
-    if os.path.isdir(os.path.join(a.candidate, "adapter_model.safetensors")):
+    if os.path.isfile(os.path.join(a.candidate, "adapter_model.safetensors")):
         model = PeftModel.from_pretrained(model, a.candidate)
         model = model.merge_and_unload()
     elif a.candidate != base_id:
