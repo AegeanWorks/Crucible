@@ -16,9 +16,10 @@ def main(steps=10, seed=20261102):
             "layers": {f"block.{i}.q_proj": round(0.001 * (i + 1), 6) for i in range(8)}}
     raw = json.dumps(ckpt, sort_keys=True).encode()
     ckpt["sha256"] = hashlib.sha256(raw).hexdigest()
-    with open("runs/smoke.json", "w") as f:
+    with open("runs/smoke.json", "w", encoding="utf-8") as f:
         json.dump(ckpt, f, indent=2)
-    back = json.load(open("runs/smoke.json"))
+    with open("runs/smoke.json", encoding="utf-8") as f:
+        back = json.load(f)
     assert back["sha256"] == ckpt["sha256"], "checkpoint round-trip failed"
     assert back["loss"] < losses[0], "loss did not move"
     print(json.dumps({"steps": steps, "first_loss": losses[0], "last_loss": losses[-1],

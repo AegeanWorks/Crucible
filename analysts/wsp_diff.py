@@ -33,8 +33,10 @@ def main():
         raise SystemExit(2)
     root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     def rp(p): return p if os.path.isabs(p) else os.path.join(root, p)
-    gens = json.load(open(rp(a.gens)))
-    probe = json.load(open(rp(a.probe)))
+    with open(rp(a.gens), encoding="utf-8") as _f:
+        gens = json.load(_f)
+    with open(rp(a.probe), encoding="utf-8") as _f:
+        probe = json.load(_f)
     allowed = set([m["id"] for m in probe.get("math", [])] + [c["id"] for c in probe.get("calibration", [])])
     duck_allowed = set([c.get("duckId") for c in probe.get("calibration", []) if c.get("duckId")])
     bad = [g.get("id") for g in gens.get("gens", []) if g.get("id") not in allowed and g.get("id") not in duck_allowed]
@@ -87,7 +89,8 @@ def main():
     out = {"model": a.model, "n": len(labels), "n_fail": n_fail, "n_pass": n_pass,
            "units": L*H, "layers": L, "hidden": H, "top100": top}
     os.makedirs(os.path.dirname(rp(a.out)), exist_ok=True)
-    json.dump(out, open(rp(a.out), "w"), indent=2)
+    with open(rp(a.out), "w", encoding="utf-8") as _f:
+        json.dump(out, _f, indent=2)
     print(f"[diff] top unit L{top[0]['layer']} U{top[0]['unit']} d={top[0]['d']} n_fail={n_fail} n_pass={n_pass}")
 
 if __name__ == "__main__":

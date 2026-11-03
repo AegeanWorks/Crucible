@@ -16,7 +16,8 @@ def main():
         print(f"Why: training stack missing ({e}).")
         raise SystemExit(2)
     root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-    frozen = json.load(open(os.path.join(root, "runs", "probe", "base-embeddings.json")))
+    with open(os.path.join(root, "runs", "probe", "base-embeddings.json"), encoding="utf-8") as _f:
+        frozen = json.load(_f)
     prompts = frozen["ids"]
     by_vec = {pid: vec for pid, vec in zip(frozen["ids"], frozen["vectors"])}
     import subprocess
@@ -25,7 +26,7 @@ def main():
     js = ("const IDS=" + json.dumps(prompts) + ";import('" + url + "').then(m=>console.log(JSON.stringify("
           "m.PROMPTS.filter(p=>IDS.includes(p.id)).map(p=>[p.id,p.prompt]))))")
     rows = dict(json.loads(subprocess.run(["node", "-e", js], capture_output=True,
-                                          text=True, check=True).stdout))
+                                          text=True, check=True, timeout=120).stdout))
     base_id = "HuggingFaceTB/SmolLM2-135M-Instruct"
     tok = AutoTokenizer.from_pretrained(base_id, trust_remote_code=True)
     if tok.pad_token is None:

@@ -32,8 +32,10 @@ def main():
     a = ap.parse_args()
     root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     def rp(p): return p if os.path.isabs(p) else os.path.join(root, p)
-    gens = json.load(open(rp(a.gens)))
-    sealed = json.load(open(rp(".sealed/wsp-holdout.ids.json")))
+    with open(rp(a.gens), encoding="utf-8") as _f:
+        gens = json.load(_f)
+    with open(rp(".sealed/wsp-holdout.ids.json"), encoding="utf-8") as _f:
+        sealed = json.load(_f)
     ans = {r["id"]: r.get("answer") for r in sealed.get("ids", [])}
     allowed = set(ans.keys())
     bad = [g.get("id") for g in gens.get("gens", []) if g.get("id") not in allowed]
@@ -59,7 +61,8 @@ def main():
            "loop_rate": round(loops/max(1, n)*100, 1), "exact": exacts,
            "exact_rate": round(exacts/max(1, n)*100, 1) if n else None, "items": items}
     os.makedirs(os.path.dirname(rp(a.out)), exist_ok=True)
-    json.dump(out, open(rp(a.out), "w"), indent=2)
+    with open(rp(a.out), "w", encoding="utf-8") as _f:
+        json.dump(out, _f, indent=2)
     print(json.dumps({k: out[k] for k in ("n", "loops", "loop_rate", "exact", "exact_rate")}))
 
 if __name__ == "__main__":

@@ -15,7 +15,8 @@ def main():
     from transformers import AutoTokenizer, AutoModelForCausalLM
     torch.set_num_threads(8)
     root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-    sealed = json.load(open(os.path.join(root, ".sealed", "wsp-holdout.ids.json")))
+    with open(os.path.join(root, ".sealed", "wsp-holdout.ids.json"), encoding="utf-8") as _f:
+        sealed = json.load(_f)
     tok = AutoTokenizer.from_pretrained(a.model, trust_remote_code=True)
     if tok.pad_token is None: tok.pad_token = tok.eos_token
     model = AutoModelForCausalLM.from_pretrained(a.model, trust_remote_code=True, torch_dtype=torch.float32)
@@ -34,8 +35,8 @@ def main():
             gens.append({"id": row["id"], "text": text, "hit_max": bool(new.shape[0] >= a.max_tokens)})
             print(f"[gen:{a.tag}] {row['id']} len={new.shape[0]}", flush=True)
     os.makedirs(os.path.join(root, "runs", "wsp"), exist_ok=True)
-    json.dump({"model": a.model, "tag": a.tag, "gens": gens},
-              open(os.path.join(root, "runs", "wsp", f"holdout-{a.tag}.json"), "w"), indent=2)
+    with open(os.path.join(root, "runs", "wsp", f"holdout-{a.tag}.json"), "w", encoding="utf-8") as _f:
+        json.dump({"model": a.model, "tag": a.tag, "gens": gens}, _f, indent=2)
     print(f"[gen:{a.tag}] wrote {len(gens)}")
 
 if __name__ == "__main__":

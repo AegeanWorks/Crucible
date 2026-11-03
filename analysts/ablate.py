@@ -7,6 +7,14 @@ def attribute(deltas, scores):
     return {"ranking": ranked, "detail": {g: {"drop": scores[g], "delta": deltas.get(g, 0)} for g in ranked}}
 
 if __name__ == "__main__":
-    d = json.load(open(sys.argv[1])) if len(sys.argv) > 1 else {}
-    s = json.load(open(sys.argv[2])) if len(sys.argv) > 2 else {}
+    if len(sys.argv) > 1:
+        with open(sys.argv[1], encoding="utf-8") as _f:
+            d = json.load(_f)
+    else:
+        d = {}
+    if len(sys.argv) > 2:
+        with open(sys.argv[2], encoding="utf-8") as _f:
+            s = json.load(_f)
+    else:
+        s = {}
     print(json.dumps(attribute(d, s), indent=2))

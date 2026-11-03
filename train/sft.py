@@ -37,7 +37,7 @@ def suite_prompts(root):
     url = "file:///" + suite.replace("\\", "/")
     js = "import('" + url + "').then(m=>console.log(JSON.stringify(m.PROMPTS.map(p=>[p.id,p.prompt]))))"
     return dict(json.loads(subprocess.run(["node", "-e", js], capture_output=True,
-                                          text=True, check=True).stdout))
+                                          text=True, check=True, timeout=120).stdout))
 
 
 def base_revision(model_id):
@@ -54,7 +54,8 @@ def main():
     lock = os.path.join(tempfile.gettempdir(), "crucible-sft.lock")
     if os.path.exists(lock):
         try:
-            raw = open(lock).read().strip()
+            with open(lock, encoding="utf-8") as _lf:
+                raw = _lf.read().strip()
             import psutil
             alive = psutil.pid_exists(int(raw))
         except Exception:
@@ -64,7 +65,7 @@ def main():
             print("Fix: wait for it to exit; delete the lock only when no python trains.")
             raise SystemExit(3)
         print(f"[sft] removing stale lock from dead PID {raw}", flush=True)
-    with open(lock, "w") as _lf:
+    with open(lock, "w", encoding="utf-8") as _lf:
         _lf.write(str(os.getpid()))
         _lf.flush()
         os.fsync(_lf.fileno())
@@ -73,8 +74,8 @@ def main():
     finally:
         try:
             os.remove(lock)
-        except OSError:
-            pass
+        except OSError as e:
+            print(f"[sft] lock release failed ({e}); continuing")
 
 
 def _run():
@@ -102,9 +103,12 @@ def _run():
     root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     if a.train:
         corpus_path = a.corpus_file or os.path.join(root, "runs", "corpus", "teacher.completions.json")
-        corpus = json.load(open(corpus_path))
-        tman = json.load(open(os.path.join(root, "data", "teacher.manifest.json")))
-        train_ids = set(sum(json.load(open(os.path.join(root, "data", "train.manifest.json")))["trainIds"].values(), []))
+        with open(corpus_path, encoding="utf-8") as _f:
+            corpus = json.load(_f)
+        with open(os.path.join(root, "data", "teacher.manifest.json"), encoding="utf-8") as _f:
+            tman = json.load(_f)
+        with open(os.path.join(root, "data", "train.manifest.json"), encoding="utf-8") as _f:
+            train_ids = set(sum(json.load(_f)["trainIds"].values(), []))
         assert all(c["id"] in train_ids for c in corpus), "non-train ID in corpus"
         prompts = suite_prompts(root)
         pair_texts = [(prompts[c["id"]], c["text"]) for c in corpus]
@@ -200,9 +204,10 @@ def _run():
               "deltas": deltas,
               "sha256": hashlib.sha256(json.dumps(deltas, sort_keys=True).encode()).hexdigest(),
               **extra}
-    with open(os.path.join(root, report_path), "w") as f:
+    with open(os.path.join(root, report_path), "w", encoding="utf-8") as f:
         json.dump(report, f, indent=2)
-    back = json.load(open(os.path.join(root, report_path)))
+    with open(os.path.join(root, report_path), encoding="utf-8") as f:
+        back = json.load(f)
     assert back["sha256"] == report["sha256"], "report round-trip failed"
     assert back["moved"], "loss did not move"
     print(json.dumps({k: back[k] for k in ("run", "steps", "first_loss", "last_loss", "moved",

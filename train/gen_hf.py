@@ -16,7 +16,7 @@ def suite_prompts(root, ids):
     js = ("const IDS=" + json.dumps(ids) + ";import('" + url + "').then(m=>console.log(JSON.stringify("
           "m.PROMPTS.filter(p=>IDS.includes(p.id)).map(p=>[p.id,p.prompt,p.maxTokens]))))")
     return json.loads(subprocess.run(["node", "-e", js], capture_output=True,
-                                     text=True, check=True).stdout)
+                                     text=True, check=True, timeout=120).stdout)
 
 
 def main():
@@ -38,9 +38,11 @@ def main():
         print(f"Why: training stack missing ({e}).")
         raise SystemExit(2)
     root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-    man = json.load(open(os.path.join(root, "data", "train.manifest.json")))
+    with open(os.path.join(root, "data", "train.manifest.json"), encoding="utf-8") as _f:
+        man = json.load(_f)
     if a.split == "holdout":
-        idmap = json.load(open(os.path.join(root, ".sealed", "holdout.ids.json")))["holdoutIds"]
+        with open(os.path.join(root, ".sealed", "holdout.ids.json"), encoding="utf-8") as _f:
+            idmap = json.load(_f)["holdoutIds"]
     else:
         idmap = man["trainIds"]
     if a.task is not None and a.task not in idmap:
@@ -67,7 +69,8 @@ def main():
         if a.zero:
             import re
             rep_name = os.path.basename(os.path.normpath(mdir)) + ".json"
-            rep = json.load(open(os.path.join(root, "runs", rep_name)))
+            with open(os.path.join(root, "runs", rep_name), encoding="utf-8") as _f:
+                rep = json.load(_f)
             named = [(n, p) for n, p in model.named_parameters() if "lora_" in n]
             # NOTE: recent PEFT loads adapters frozen (is_trainable=False), so do
             # not filter on requires_grad here; zeroing is a scoring op, not training.
@@ -111,8 +114,8 @@ def main():
             if (i + 1) % 6 == 0:
                 print(f"[gen] {i + 1}/{len(ids)}", flush=True)
     os.makedirs(os.path.join(root, "runs", "gens"), exist_ok=True)
-    json.dump({"model": a.model, "split": a.split, "seed": a.seed, "gens": gens},
-              open(os.path.join(root, "runs", "gens", f"{a.tag}.json"), "w"))
+    with open(os.path.join(root, "runs", "gens", f"{a.tag}.json"), "w", encoding="utf-8") as _f:
+        json.dump({"model": a.model, "split": a.split, "seed": a.seed, "gens": gens}, _f)
     print(f"[gen] wrote {len(gens)} generations")
 
 

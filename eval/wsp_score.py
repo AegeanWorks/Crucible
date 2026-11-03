@@ -48,8 +48,10 @@ def main():
     a = ap.parse_args()
     root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     def rp(p): return p if os.path.isabs(p) else os.path.join(root, p)
-    gens = json.load(open(rp(a.gens)))
-    probe = json.load(open(rp(a.probe)))
+    with open(rp(a.gens), encoding="utf-8") as _f:
+        gens = json.load(_f)
+    with open(rp(a.probe), encoding="utf-8") as _f:
+        probe = json.load(_f)
     allowed = set([m["id"] for m in probe.get("math", [])] + [c["id"] for c in probe.get("calibration", [])])
     # calibration gens use duck IDs; allow those too when probe maps them
     duck_allowed = set([c.get("duckId") for c in probe.get("calibration", []) if c.get("duckId")])
@@ -73,7 +75,7 @@ def main():
            "exact": exacts, "exact_n": exact_n,
            "exact_rate": round(exacts/max(1, exact_n)*100, 1) if exact_n else None,
            "items": items}
-    with open(rp(a.gens) + ".score.json", "w") as f: json.dump(out, f, indent=2)
+    with open(rp(a.gens) + ".score.json", "w", encoding="utf-8") as f: json.dump(out, f, indent=2)
     print(json.dumps({k: out[k] for k in ("n", "loops", "loop_rate", "exact", "exact_n", "exact_rate")}))
 
 if __name__ == "__main__":

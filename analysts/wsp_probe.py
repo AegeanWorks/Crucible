@@ -39,9 +39,12 @@ def main():
     from transformers import AutoTokenizer, AutoModelForCausalLM
     root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     def rp(p): return p if os.path.isabs(p) else os.path.join(root, p)
-    diffs = json.load(open(rp(a.diffs)))
-    gens = json.load(open(rp(a.gens)))
-    probe = json.load(open(rp(a.probe)))
+    with open(rp(a.diffs), encoding="utf-8") as _f:
+        diffs = json.load(_f)
+    with open(rp(a.gens), encoding="utf-8") as _f:
+        gens = json.load(_f)
+    with open(rp(a.probe), encoding="utf-8") as _f:
+        probe = json.load(_f)
     allowed = set([m["id"] for m in probe.get("math", [])] + [c["id"] for c in probe.get("calibration", [])])
     duck_allowed = set([c.get("duckId") for c in probe.get("calibration", []) if c.get("duckId")])
     bad = [g.get("id") for g in gens.get("gens", []) if g.get("id") not in allowed and g.get("id") not in duck_allowed]
@@ -83,7 +86,8 @@ def main():
     out = {"n": len(labels), "n_fail": sum(labels), "units_tested": len(rows),
            "pass": n_pass, "rows": rows[:50]}
     os.makedirs(os.path.dirname(rp(a.out)), exist_ok=True)
-    json.dump(out, open(rp(a.out), "w"), indent=2)
+    with open(rp(a.out), "w", encoding="utf-8") as _f:
+        json.dump(out, _f, indent=2)
     print(json.dumps({"units_tested": len(rows), "pass": n_pass,
                       "top": rows[0] if rows else None}))
 

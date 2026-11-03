@@ -45,7 +45,8 @@ def main():
             for ch in iter(lambda: fh.read(1 << 20), b""): h.update(ch)
     spec = {"model": a.model, "layer": a.layer, "matrix": "mlp.down_proj", "cols": cols,
             "value": a.value, "old_col_norms": old_norms, "sha256": h.hexdigest()}
-    json.dump(spec, open(os.path.join(outdir, "edit.json"), "w"), indent=2)
+    with open(os.path.join(outdir, "edit.json"), "w", encoding="utf-8") as _f:
+        json.dump(spec, _f, indent=2)
     print(json.dumps(spec, indent=2))
 
 if __name__ == "__main__":

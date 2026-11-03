@@ -21,7 +21,8 @@ def main():
         raise SystemExit(2)
     import urllib.request
     root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-    train_ids = json.load(open(os.path.join(root, "data", "train.manifest.json")))["trainIds"]["comprehension"]
+    with open(os.path.join(root, "data", "train.manifest.json"), encoding="utf-8") as _f:
+        train_ids = json.load(_f)["trainIds"]["comprehension"]
     suite_path = os.path.join(os.path.dirname(root), "modelduck", "benchmarks", "suite.mjs")
     suite_url = "file:///" + suite_path.replace("\\", "/")
     import subprocess
@@ -29,7 +30,7 @@ def main():
           "m.PROMPTS.filter(p=>IDS.includes(p.id)).map(p=>[p.id,p.prompt]))))")
     js = "const IDS=" + json.dumps(train_ids) + ";" + js
     prompts = json.loads(subprocess.run(["node", "-e", js], capture_output=True, text=True,
-                                        check=True).stdout)
+                                        check=True, timeout=120).stdout)
     print(f"[probe] embedding {len(prompts)} train comprehension prompts with {a.model}", flush=True)
     tok = AutoTokenizer.from_pretrained(a.model, trust_remote_code=True)
     if tok.pad_token is None:
@@ -48,10 +49,11 @@ def main():
             ids.append(pid)
     os.makedirs(os.path.join(root, "runs", "probe"), exist_ok=True)
     raw = json.dumps({"ids": ids, "vectors": vecs})
-    open(os.path.join(root, "runs", "probe", "base-embeddings.json"), "w").write(raw)
+    with open(os.path.join(root, "runs", "probe", "base-embeddings.json"), "w", encoding="utf-8") as _f:
+        _f.write(raw)
     sha = hashlib.sha256(raw.encode()).hexdigest()
-    json.dump({"schema": 1, "model": a.model, "items": len(ids), "ids": ids, "sha256": sha},
-              open(os.path.join(root, "data", "probe.manifest.json"), "w"), indent=2)
+    with open(os.path.join(root, "data", "probe.manifest.json"), "w", encoding="utf-8") as _f:
+        json.dump({"schema": 1, "model": a.model, "items": len(ids), "ids": ids, "sha256": sha}, _f, indent=2)
     print(f"[probe] {len(ids)} embeddings sha {sha[:16]}")
 
 if __name__ == "__main__":
