@@ -13,11 +13,15 @@ const DUCK = path.resolve(ROOT, "..", "modelduck");
 const duck = (f) => pathToFileURL(path.join(DUCK, f)).href;
 
 const args = Object.fromEntries(
-  process.argv.slice(2).map((a, i, l) => (a.startsWith("--") ? [a.slice(2), l[i + 1]] : [])).filter((x) => x.length),
+  process.argv.slice(2).map((a, i, l) => (a.startsWith("--") ? [a.slice(2), l[i + 1]?.startsWith("--") ? true : l[i + 1]] : [])).filter((x) => x.length),
 );
 const manifestPath = args.manifest ?? "data/wsp-probe.manifest.json";
 const outPath = args.out ?? "runs/wsp/probe-base.json";
-const limit = args.limit ? Number(args.limit) : null;
+const limit = args.limit !== undefined && args.limit !== true ? Number(args.limit) : null;
+if (limit !== null && (!Number.isFinite(limit) || limit < 0)) {
+  console.error("Why: --limit must be a non-negative integer. Fix: node eval/wsp_gen_gguf.mjs --manifest <m> --out <o> --limit 5");
+  process.exit(2);
+}
 const catalogId = "smollm2-135m-instruct-q4";
 
 const manifest = JSON.parse(await readFile(path.join(ROOT, manifestPath), "utf8"));
@@ -46,7 +50,7 @@ for (const c of manifest.calibration ?? []) {
   const p = byId.get(c.duckId);
   if (p) jobs.push({ id: c.id, prompt: p.prompt, duckId: c.duckId });
 }
-const slice = limit ? jobs.slice(0, limit) : jobs;
+const slice = limit !== null ? jobs.slice(0, limit) : jobs;
 const gens = [];
 for (const j of slice) {
   const r = await engine.chat({

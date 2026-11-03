@@ -53,11 +53,11 @@ def main():
         em = (abs(got-exp) < max(1e-6, abs(exp)*1e-6)) if (got is not None and exp is not None) else False
         if em and not f["loop"]: exacts += 1
         loops += 1 if f["loop"] else 0
-        items.append({"id": gid, "loop": f["loop"], "rep8": f["rep8"], "d2": f["d2"], "exact": bool(em)})
+        items.append({"id": gid, "loop": f["loop"], "rep8": f["rep8"], "d2": f["d2"], "sentrep": f["sentrep"], "exact": bool(em)})
     n = len(items)
     out = {"gens": a.gens, "model": gens.get("model"), "n": n, "loops": loops,
            "loop_rate": round(loops/max(1, n)*100, 1), "exact": exacts,
-           "exact_rate": round(exacts/max(1, n)*100, 1), "items": items}
+           "exact_rate": round(exacts/max(1, n)*100, 1) if n else None, "items": items}
     os.makedirs(os.path.dirname(rp(a.out)), exist_ok=True)
     json.dump(out, open(rp(a.out), "w"), indent=2)
     print(json.dumps({k: out[k] for k in ("n", "loops", "loop_rate", "exact", "exact_rate")}))

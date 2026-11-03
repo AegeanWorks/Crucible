@@ -27,6 +27,9 @@ const seeds = [42, 7, 1234];
 
 const manifest = JSON.parse(await readFile(path.join(ROOT, "data", "train.manifest.json"), "utf8"));
 const trainSet = new Set(Object.values(manifest.trainIds).flat());
+if (!(onlyTask in manifest.trainIds)) {
+  throw new Error(`unknown task ${onlyTask} (train tasks: ${Object.keys(manifest.trainIds).join(",")})`);
+}
 const ids = (manifest.trainIds[onlyTask] ?? []).slice(0, limit);
 
 const { resolvePaths } = await import(duck("src/config.js"));
