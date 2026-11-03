@@ -45,14 +45,15 @@ random control on every run; sanity drop ≤2pp or the win is damage.
 
 ## Tree
 
-- `configs/` base/lora/budget pins (hashes, not weights)
-- `data/` train manifest + holdout hash (never raw holdout IDs)
+- `configs/` base/lora/budget/wsp pins (hashes, not weights)
+- `data/` train/probe/teacher/wsp-probe manifests + holdout hashes (never raw holdout IDs)
 - `.sealed/` holdout IDs, gitignored, outside commits
-- `scripts/freeze_split.mjs` harness-owned split lock
-- `analysts/server.mjs` auth + train-only + budget caps; `diff/probe/ablate.py`; `payload_audit.py`
-- `train/smoke.py` pipeline smoke (numpy, no torch); `train/sft.py` real LoRA (torch-gated)
-- `eval/score_train.mjs` base/train scoring; `eval/score_holdout.sh` human-only single scoring
-- `tests/` pipeline gates; `runs/` local evidence (gitignored)
+- `scripts/` freeze_split + freeze_wsp_split locks; verify.sh + verify_wsp.sh gates
+- `analysts/` server.mjs train-only API (400 on bad JSON/IDs, 403 + audit on holdout); diff/probe/ablate/build_probe/probe_delta + wsp_diff/wsp_probe/wsp_patch; payload_audit.py
+- `train/` build/extend/ref corpus + smoke (stdlib) + sft.py (torch-gated) + gen_hf.py
+- `eval/` score_train (train-only by default; holdout needs HOLDOUT_APPROVER=human) + eval_gens; wsp_gen_gguf/wsp_edit/wsp_score + human-gated wsp_score_holdout.sh
+- `tests/` server + wsp gates (`npm test`, `npm run verify:wsp`); `runs/` + `checkpoints/` local evidence (gitignored)
+- npm: `freeze`/`freeze:wsp`, `test`, `verify`/`verify:wsp`, `smoke`, `audit:payload`, `baseline:train`
 
 ## Rules
 
