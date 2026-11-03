@@ -144,7 +144,7 @@ def _run():
         start = torch.load(os.path.join(rdir, "progress.pt"))["step"] + 1
         first = torch.load(os.path.join(rdir, "progress.pt"))["first"]
         print(f"[sft] resumed {a.resume_from} at step {start}", flush=True)
-    SAVE_EVERY = 25
+    SAVE_EVERY = 5  # CPU-box chunking: bank progress every 5 steps so 30-min turns survive; learning identical
     for step in range(start, a.steps):
         opt.zero_grad()
         total = 0.0
@@ -156,7 +156,7 @@ def _run():
         if step == 0:
             first = mean_loss
         opt.step()
-        if (step + 1) % 20 == 0 or step == 0:
+        if (step + 1) % 5 == 0 or step == 0:
             print(f"[sft] step {step + 1}/{a.steps} loss {mean_loss:.4f}", flush=True)
         if (step + 1) % SAVE_EVERY == 0:
             os.makedirs(ckpt_dir, exist_ok=True)
