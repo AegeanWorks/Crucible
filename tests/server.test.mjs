@@ -10,6 +10,8 @@ const HERE = path.dirname(fileURLToPath(import.meta.url));
 test("train-only gate rejects unknown ids", () => {
   const bad = checkTrainOnly(["no-such-item", "code-palindrome"]);
   assert.ok(bad.includes("no-such-item"));
+  assert.ok(!bad.includes("code-palindrome"), "valid train ID must not be flagged");
+  assert.equal(bad.length, 1);
 });
 
 test("train manifest has zero overlap with sealed holdout and hashes match", async () => {

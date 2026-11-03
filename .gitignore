@@ -7,6 +7,10 @@ checkpoints/
 *.gguf.part
 *.safetensors
 *.bin
+*.pt
+*.pth
+*.ckpt
+*.onnx
 .env
 .env.*
 *.pem
@@ -23,4 +27,3 @@ node_modules/
 runs/
 payload_log.jsonl
 *.bak
-.aikit/*.bak

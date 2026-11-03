@@ -17,12 +17,11 @@ test("wsp freeze: probe manifest counted, holdout hash matches sealed, overlap 0
   assert.equal(createHash("sha256").update(sealed).digest("hex"), hashLine.trim());
   const hold = JSON.parse(sealed);
   assert.equal(hold.ids.length, 40);
-  const pIds = new Set(probe.math.map((m) => m.id));
+  const pIds = new Set([...probe.math.map((m) => m.id), ...probe.calibration.map((c) => c.id)]);
   for (const h of hold.ids) assert.ok(!pIds.has(h.id), `probe-holdout overlap ${h.id}`);
 });
 
 test("wsp detector: textbook repeat flagged, clean math not flagged", async () => {
-  const text = await import("node:fs/promises").then(() => null);
   const rep = Array(10).fill("The code is correct.").join(" ");
   const toks = rep.split(" ");
   const grams = new Map();
@@ -30,7 +29,7 @@ test("wsp detector: textbook repeat flagged, clean math not flagged", async () =
     const k = toks.slice(i, i + 8).join(" ");
     grams.set(k, (grams.get(k) ?? 0) + 1);
   }
-  assert.ok(Math.max(...grams.values()) >= 3);
+  assert.ok(Math.max(...grams.values(), 0) >= 3);
   const clean = "Compute 37 * 48 step by step. Partial products 30*48=1440 and 7*48=336 sum 1776.";
   const ct = clean.split(" ");
   const cg = new Map();
