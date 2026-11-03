@@ -9,328 +9,434 @@
     {
       "id": "javascript",
       "seed": 42,
+      "temp": 0,
       "checks": "3/3"
     },
     {
       "id": "bug-sum-to",
       "seed": 42,
+      "temp": 0,
       "checks": "3/3"
     },
     {
       "id": "bug-long-binary-search",
       "seed": 42,
+      "temp": 0,
       "checks": "5/5"
     },
     {
       "id": "pub-humaneval-13",
       "seed": 42,
+      "temp": 0,
       "checks": "4/4"
     },
     {
       "id": "pub-mbpp-80",
       "seed": 42,
+      "temp": 0,
       "checks": "3/3"
     },
     {
       "id": "bug-long-merge-intervals",
       "seed": 42,
+      "temp": 0,
       "checks": "4/4"
     },
     {
       "id": "repo-receipt",
       "seed": 42,
+      "temp": 0,
       "checks": "2/2"
     },
     {
       "id": "pub-mbpp-86",
       "seed": 42,
+      "temp": 0,
       "checks": "3/3"
     },
     {
       "id": "code-palindrome",
       "seed": 42,
+      "temp": 0,
       "checks": "4/4"
     },
     {
       "id": "bug-average",
       "seed": 42,
+      "temp": 0,
       "checks": "3/3"
     },
     {
       "id": "code-fizzbuzz",
       "seed": 42,
+      "temp": 0,
       "checks": "4/4"
     },
     {
       "id": "bug-is-even",
       "seed": 42,
+      "temp": 0,
       "checks": "3/3"
     },
     {
       "id": "pub-humaneval-31",
       "seed": 42,
+      "temp": 0,
       "checks": "7/7"
     },
     {
       "id": "pub-mbpp-65",
       "seed": 42,
+      "temp": 0,
       "checks": "3/3"
     },
     {
       "id": "code-reverse-words",
       "seed": 42,
+      "temp": 0,
       "checks": "3/3"
     },
     {
       "id": "bug-reverse-string",
       "seed": 42,
+      "temp": 0,
       "checks": "3/3"
     },
     {
       "id": "code-long-matrix-multiply",
       "seed": 42,
+      "temp": 0,
       "checks": "3/3"
     },
     {
       "id": "bug-long-cart-total",
       "seed": 42,
+      "temp": 0,
       "checks": "4/4"
     },
     {
       "id": "pub-humaneval-57",
       "seed": 42,
+      "temp": 0,
       "checks": "5/5"
     },
     {
       "id": "pub-humaneval-16",
       "seed": 42,
+      "temp": 0,
       "checks": "5/5"
     },
     {
       "id": "pub-mbpp-12",
       "seed": 42,
+      "temp": 0,
       "checks": "3/3"
     },
     {
       "id": "code-fibonacci",
       "seed": 42,
+      "temp": 0,
       "checks": "4/4"
     },
     {
       "id": "code-unique-sorted",
       "seed": 42,
+      "temp": 0,
       "checks": "4/4"
     },
     {
       "id": "bug-fahrenheit",
       "seed": 42,
+      "temp": 0,
       "checks": "3/3"
     },
     {
       "id": "pub-humaneval-49",
       "seed": 42,
+      "temp": 0,
       "checks": "7/7"
     },
     {
       "id": "code-title-case",
       "seed": 42,
+      "temp": 0,
       "checks": "3/3"
     },
     {
       "id": "bug-is-positive",
       "seed": 42,
+      "temp": 0,
       "checks": "3/3"
     },
     {
       "id": "repo-find-midnight",
       "seed": 42,
+      "temp": 0,
       "checks": "1/1"
     },
     {
       "id": "pub-humaneval-0",
       "seed": 42,
+      "temp": 0,
       "checks": "5/5"
     },
     {
       "id": "bug-long-duration",
       "seed": 42,
+      "temp": 0,
       "checks": "4/4"
     },
     {
       "id": "repo-run-transfers",
       "seed": 42,
+      "temp": 0,
       "checks": "3/3"
     },
     {
       "id": "pub-humaneval-2",
       "seed": 42,
+      "temp": 0,
       "checks": "3/3"
     },
     {
       "id": "code-factorial",
       "seed": 42,
+      "temp": 0,
       "checks": "3/3"
     },
     {
       "id": "bug-range",
       "seed": 42,
+      "temp": 0,
       "checks": "3/3"
     },
     {
       "id": "code-chunk",
       "seed": 42,
+      "temp": 0,
       "checks": "3/3"
     },
     {
       "id": "bug-capitalize",
       "seed": 42,
+      "temp": 0,
       "checks": "3/3"
     },
     {
       "id": "code-long-sudoku",
       "seed": 42,
+      "temp": 0,
       "checks": "5/5"
     },
     {
       "id": "repo-find-history",
       "seed": 42,
+      "temp": 0,
       "checks": "1/1"
     },
     {
       "id": "pub-humaneval-23",
       "seed": 42,
+      "temp": 0,
       "checks": "3/3"
     },
     {
       "id": "code-sum-evens",
       "seed": 42,
+      "temp": 0,
       "checks": "4/4"
     },
     {
       "id": "bug-count-of",
       "seed": 42,
+      "temp": 0,
       "checks": "3/3"
     },
     {
       "id": "repo-heaviest-line",
       "seed": 42,
+      "temp": 0,
       "checks": "3/3"
     },
     {
       "id": "code-run-length",
       "seed": 42,
+      "temp": 0,
       "checks": "4/4"
     },
     {
       "id": "bug-sum-digits",
       "seed": 42,
+      "temp": 0,
       "checks": "3/3"
     },
     {
       "id": "code-balanced",
       "seed": 42,
+      "temp": 0,
       "checks": "5/5"
     },
     {
       "id": "bug-is-sorted",
       "seed": 42,
+      "temp": 0,
       "checks": "4/4"
     },
     {
       "id": "code-binary-search",
       "seed": 42,
+      "temp": 0,
       "checks": "4/4"
     },
     {
       "id": "bug-truncate",
       "seed": 42,
+      "temp": 0,
       "checks": "4/4"
     },
     {
       "id": "repo-find-list-end",
       "seed": 42,
+      "temp": 0,
       "checks": "1/1"
     },
     {
       "id": "code-flatten-deep",
       "seed": 42,
+      "temp": 0,
       "checks": "3/3"
     },
     {
       "id": "code-snake-case",
       "seed": 42,
+      "temp": 0,
       "checks": "3/3"
     },
     {
       "id": "code-from-roman",
       "seed": 42,
+      "temp": 0,
       "checks": "4/4"
     },
     {
       "id": "bug-pad-left",
       "seed": 42,
+      "temp": 0,
       "checks": "3/3"
     },
     {
       "id": "repo-ledger-fee",
       "seed": 42,
+      "temp": 0,
       "checks": "2/2"
     },
     {
       "id": "bug-ends-with",
       "seed": 42,
+      "temp": 0,
       "checks": "4/4"
     },
     {
       "id": "code-transpose",
       "seed": 42,
+      "temp": 0,
       "checks": "3/3"
     },
     {
       "id": "bug-safe-divide",
       "seed": 42,
+      "temp": 0,
       "checks": "3/3"
     },
     {
       "id": "code-gcd",
       "seed": 42,
+      "temp": 0,
       "checks": "4/4"
     },
     {
       "id": "code-prime-factors",
       "seed": 42,
+      "temp": 0,
       "checks": "4/4"
     },
     {
       "id": "code-group-by-length",
       "seed": 42,
+      "temp": 0,
       "checks": "2/2"
+    },
+    {
+      "id": "repo-cart-total",
+      "seed": 3,
+      "temp": 0.7,
+      "checks": "3/3"
+    },
+    {
+      "id": "repo-tokenize-digits",
+      "seed": 3,
+      "temp": 0.7,
+      "checks": "3/3"
+    },
+    {
+      "id": "repo-whole-balance",
+      "seed": 1,
+      "temp": 0.4,
+      "checks": "4/4"
+    },
+    {
+      "id": "repo-exact-kilo",
+      "seed": 1,
+      "temp": 0.4,
+      "checks": "5/5"
+    },
+    {
+      "id": "pub-mbpp-11",
+      "seed": 3,
+      "temp": 0.7,
+      "checks": "3/3"
+    },
+    {
+      "id": "bug-long-rotate",
+      "seed": 2,
+      "temp": 0.4,
+      "checks": "4/4"
+    },
+    {
+      "id": "repo-end-times",
+      "seed": 1,
+      "temp": 0.4,
+      "checks": "2/2"
+    },
+    {
+      "id": "pub-mbpp-16",
+      "seed": 1,
+      "temp": 0.4,
+      "checks": "3/3"
+    },
+    {
+      "id": "code-top-words",
+      "seed": 3,
+      "temp": 0.7,
+      "checks": "3/3"
     }
   ],
   "excluded": [
     "code-long-calculator",
-    "repo-cart-total",
     "repo-format-cents",
     "code-long-csv",
-    "repo-tokenize-digits",
     "pub-humaneval-26",
     "code-long-checkout",
     "bug-long-to-roman",
     "repo-search",
-    "repo-whole-balance",
     "repo-slugify",
-    "repo-exact-kilo",
-    "pub-mbpp-11",
     "code-long-ini",
     "bug-long-csv",
     "repo-find-accents",
     "repo-escape-order",
     "bug-count-words",
     "code-long-query",
-    "bug-long-rotate",
-    "repo-end-times",
     "repo-trace-tag-case",
-    "pub-mbpp-16",
     "code-long-topo-sort",
     "bug-long-camel-case",
     "repo-trace-account-key",
@@ -345,10 +451,9 @@
     "bug-unique-words",
     "repo-planner-done-day",
     "repo-planner-tag-hours",
-    "code-top-words",
     "repo-markdown-ordered",
     "bug-flatten-one",
     "code-format-duration"
   ],
-  "sha256": "bb069a722cdf831fa49d104e62ef1659619aed3b967248c9eb2a401cfce0c0ab"
+  "sha256": "1d90e2ca1c50059c6d65da2d3bc3c39378de2c43aeab61b3aeaa0eabef9c4192"
 }
