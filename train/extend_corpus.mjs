@@ -76,7 +76,7 @@ await writeFile(path.join(ROOT, "runs", "corpus", "teacher.completions.json"), `
 const sha = createHash("sha256").update(JSON.stringify(kept.map((k) => [k.id, k.text]))).digest("hex");
 const stillExcluded = tman.excluded.filter((id) => !kept.some((k) => k.id === id));
 await writeFile(path.join(ROOT, "data", "teacher.manifest.json"), `${JSON.stringify({
-  ...tman, kept: kept.map(({ id, seed, temp, checks }) => ({ id, seed, temp: temp ?? 0, checks })),
+  ...tman, kept: kept.map(({ id, seed, temp, source, checks }) => ({ id, seed, temp: temp ?? 0, source: source ?? "teacher", checks })),
   excluded: stillExcluded, sha256: sha,
 }, null, 2)}\n`, "utf8");
 process.stdout.write(`[extend] added ${added} kept ${kept.length} excluded ${stillExcluded.length} sha ${sha.slice(0, 16)}\n`);

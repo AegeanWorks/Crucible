@@ -22,3 +22,5 @@ __pycache__/
 node_modules/
 runs/
 payload_log.jsonl
+*.bak
+.aikit/*.bak
