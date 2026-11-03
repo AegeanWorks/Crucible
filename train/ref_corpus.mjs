@@ -32,7 +32,8 @@ for (const f of REF_FILES) {
 }
 
 function extractFunction(src, name) {
-  const m = new RegExp(`function\\s+${name}\\s*\\(`).exec(src);
+  const esc = name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const m = new RegExp(`function\\s+${esc}\\s*\\(`).exec(src);
   if (!m) return null;
   let depth = 0, i = src.indexOf("{", m.index);
   if (i < 0) return null;
@@ -63,7 +64,10 @@ function wantedFunctions(prompt) {
 let added = 0;
 for (const id of tman.excluded.filter((x) => trainSet.has(x))) {
   const prompt = byId.get(id);
-  if (!prompt) continue;
+  if (!prompt) {
+    process.stdout.write(`[skip] ${id} no suite prompt\n`);
+    continue;
+  }
   let admitted = null;
   for (const fn of wantedFunctions(prompt)) {
     for (const f of REF_FILES) {

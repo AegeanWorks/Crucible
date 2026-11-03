@@ -105,15 +105,18 @@ def _run():
         assert all(c["id"] in train_ids for c in corpus), "non-train ID in corpus"
         prompts = suite_prompts(root)
         pair_texts = [(prompts[c["id"]], c["text"]) for c in corpus]
-        tag, ckpt_dir, report_path = a.run, f"checkpoints/{a.run}", f"runs/{a.run}.json"
+        tag, ckpt_dir, report_path = a.run, os.path.join(root, "checkpoints", a.run), os.path.join(root, "runs", f"{a.run}.json")
         actual_sha = hashlib.sha256(json.dumps([[c["id"], c["text"]] for c in corpus]).encode()).hexdigest()
+        if actual_sha != tman["sha256"] and not a.corpus_file:
+            print(f"Why: corpus file drifted from teacher manifest ({actual_sha[:16]} != {tman['sha256'][:16]}).")
+            print("Fix: re-run train/build_corpus.mjs (or extend/ref) to re-freeze, or pass --corpus-file for a filtered subset.")
+            raise SystemExit(2)
         corpus_sha, extra = tman["sha256"], {"corpus": tman["sha256"], "corpus_items": len(corpus),
                                              "corpus_excluded": len(tman["excluded"]),
                                              "corpus_file": os.path.basename(corpus_path),
                                              "corpus_actual": actual_sha}
     else:
-        pair_texts = list(SYNTHETIC)
-        tag, ckpt_dir, report_path = "sft-smoke", "checkpoints/sft-smoke", "runs/sft-smoke.json"
+        tag, ckpt_dir, report_path = "sft-smoke", os.path.join(root, "checkpoints", "sft-smoke"), os.path.join(root, "runs", "sft-smoke.json")
         corpus_sha, extra = None, {"simulator": True}
 
     print(f"[sft] loading {a.model} (CPU)...", flush=True)
@@ -145,10 +148,15 @@ def _run():
     prog = os.path.join(ckpt_dir, "progress.pt")
     if a.resume_from:
         rdir = os.path.join(root, "checkpoints", a.resume_from)
+        rprog = os.path.join(rdir, "progress.pt")
+        if not os.path.isfile(rprog):
+            print(f"Why: resume checkpoint missing {rprog}. Fix: check --resume-from name or run without resume.")
+            raise SystemExit(2)
         model = PeftModel.from_pretrained(model, rdir)
-        opt.load_state_dict(torch.load(os.path.join(rdir, "progress.pt"))["opt"])
-        start = torch.load(os.path.join(rdir, "progress.pt"))["step"] + 1
-        first = torch.load(os.path.join(rdir, "progress.pt"))["first"]
+        state = torch.load(rprog, weights_only=True)
+        opt.load_state_dict(state["opt"])
+        start = state["step"] + 1
+        first = state["first"]
         print(f"[sft] resumed {a.resume_from} at step {start}", flush=True)
     SAVE_EVERY = 5  # CPU-box chunking: bank progress every 5 steps so 30-min turns survive; learning identical
     for step in range(start, a.steps):

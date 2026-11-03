@@ -43,6 +43,12 @@ def main():
         idmap = json.load(open(os.path.join(root, ".sealed", "holdout.ids.json")))["holdoutIds"]
     else:
         idmap = man["trainIds"]
+    if a.task is not None and a.task not in idmap:
+        print(f"Why: unknown task {a.task} (train tasks: {', '.join(sorted(idmap))}).")
+        raise SystemExit(2)
+    if a.limit is not None and a.limit < 1:
+        print("Why: --limit must be >= 1. Fix: python train/gen_hf.py --model <id> --limit 6 --tag <t>.")
+        raise SystemExit(2)
     tasks = [a.task] if a.task else sorted(idmap)
     ids = [i for t in tasks for i in (idmap[t] if a.split == "holdout" else idmap[t][:a.limit])]
     rows = suite_prompts(root, ids)
@@ -71,7 +77,13 @@ def main():
             if a.zero == "all":
                 targets = {n for n, _ in named}
             elif a.zero.startswith("topdec:"):
-                k = int(a.zero.split(":")[1])
+                try:
+                    k = int(a.zero.split(":")[1])
+                except ValueError:
+                    k = 0
+                if k < 1:
+                    print("Why: --zero topdec:N needs N >= 1. Fix: --zero topdec:2.")
+                    raise SystemExit(2)
                 top = set(sorted(rep["deltas"], key=lambda x: rep["deltas"][x], reverse=True)[:k])
                 targets = {n for n, _ in named if _key(n) in top}
             else:
