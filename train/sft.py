@@ -50,6 +50,23 @@ def base_revision(model_id):
 
 
 def main():
+    import tempfile
+    lock = os.path.join(tempfile.gettempdir(), "crucible-sft.lock")
+    if os.path.exists(lock):
+        print(f"Why: another sft run holds {lock} (one trainer at a time on 16 GB).")
+        print("Fix: wait for it to exit; stale lock after a crash can be deleted once no python trains.")
+        raise SystemExit(3)
+    open(lock, "w").write(str(os.getpid()))
+    try:
+        _run()
+    finally:
+        try:
+            os.remove(lock)
+        except OSError:
+            pass
+
+
+def _run():
     ap = argparse.ArgumentParser()
     ap.add_argument("--smoke", action="store_true")
     ap.add_argument("--train", action="store_true")
@@ -57,6 +74,7 @@ def main():
     ap.add_argument("--seed", type=int, default=20261102)
     ap.add_argument("--model", default="HuggingFaceTB/SmolLM2-135M-Instruct")
     ap.add_argument("--run", default="train-run1")
+    ap.add_argument("--resume-from", default=None)
     a = ap.parse_args()
     if not a.smoke and not a.train:
         print("Need --smoke or --train.")
@@ -65,7 +83,7 @@ def main():
         raise SystemExit(2)
     import torch
     from transformers import AutoModelForCausalLM, AutoTokenizer
-    from peft import LoraConfig, get_peft_model
+    from peft import LoraConfig, PeftModel, get_peft_model
 
     torch.manual_seed(a.seed)
     root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -96,18 +114,30 @@ def main():
     model = get_peft_model(model, cfg)
     model.train()
     opt = torch.optim.AdamW(model.parameters(), lr=2e-4)
-    texts = [f"### Instruction:\n{i}\n\n### Response:\n{o}{tok.eos_token}" for i, o in pair_texts]
-    enc = tok(texts, return_tensors="pt", padding=True, truncation=True, max_length=512)
-    # Micro-batch with full accumulation: same gradient as the full batch,
-    # bounded memory (full 60x512 does not fit 16 GB RAM).
+    # Micro-batch with full accumulation: same gradient as the full batch.
+    # MICRO=4 / len 512 is the run1 recipe (100 steps fit one quiet turn);
+    # one trainer at a time (see lock guard). Truncation noted in the report.
     MICRO = 4
+    MAXLEN = 512
+    texts = [f"### Instruction:\n{i}\n\n### Response:\n{o}{tok.eos_token}" for i, o in pair_texts]
+    enc = tok(texts, return_tensors="pt", padding=True, truncation=True, max_length=MAXLEN)
     chunks = []
     for s in range(0, len(texts), MICRO):
         e = min(s + MICRO, len(texts))
         chunks.append({k: v[s:e] for k, v in enc.items()})
     labels = [c["input_ids"].clone() for c in chunks]
     first = None
-    for step in range(a.steps):
+    start = 0
+    prog = os.path.join(ckpt_dir, "progress.pt")
+    if a.resume_from:
+        rdir = os.path.join(root, "checkpoints", a.resume_from)
+        model = PeftModel.from_pretrained(model, rdir)
+        opt.load_state_dict(torch.load(os.path.join(rdir, "progress.pt"))["opt"])
+        start = torch.load(os.path.join(rdir, "progress.pt"))["step"] + 1
+        first = torch.load(os.path.join(rdir, "progress.pt"))["first"]
+        print(f"[sft] resumed {a.resume_from} at step {start}", flush=True)
+    SAVE_EVERY = 25
+    for step in range(start, a.steps):
         opt.zero_grad()
         total = 0.0
         for c, lab in zip(chunks, labels):
@@ -120,13 +150,18 @@ def main():
         opt.step()
         if (step + 1) % 20 == 0 or step == 0:
             print(f"[sft] step {step + 1}/{a.steps} loss {mean_loss:.4f}", flush=True)
+        if (step + 1) % SAVE_EVERY == 0:
+            os.makedirs(ckpt_dir, exist_ok=True)
+            model.save_pretrained(ckpt_dir)
+            torch.save({"opt": opt.state_dict(), "step": step, "first": first}, prog)
+            print(f"[sft] progress saved at step {step + 1}", flush=True)
     last = mean_loss
     os.makedirs(ckpt_dir, exist_ok=True)
     model.save_pretrained(ckpt_dir)
     tok.save_pretrained(ckpt_dir)
     deltas = {}
     for n, p in model.named_parameters():
-        if "lora_" in n and p.requires_grad:
+        if "lora_" in n:  # no requires_grad filter: resumed adapters load frozen
             m = re.search(r"layers\.(\d+)\..*?([qkvo]_proj)\.(lora_[AB])", n)
             key = f"layers.{m.group(1)}.{m.group(2)}.{m.group(3)}" if m else n
             deltas[key] = round(float(p.detach().norm().item()), 6)
