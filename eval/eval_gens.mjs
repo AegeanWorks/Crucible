@@ -1,0 +1,40 @@
+// Grade HF generations with the suite's own checks (ModelDuck is the exam).
+// Usage: node eval/eval_gens.mjs --tag <gens-tag>
+// Reads runs/gens/<tag>.json, evaluates each text with evaluateResponse,
+// prints item rate + per-task rates. Writes runs/gens/<tag>.score.json.
+import { readFile, writeFile } from "node:fs/promises";
+import path from "node:path";
+import { fileURLToPath, pathToFileURL } from "node:url";
+
+const HERE = path.dirname(fileURLToPath(import.meta.url));
+const ROOT = path.resolve(HERE, "..");
+const DUCK = path.resolve(ROOT, "..", "modelduck");
+const duck = (f) => pathToFileURL(path.join(DUCK, f)).href;
+
+const args = Object.fromEntries(
+  process.argv.slice(2).map((a, i, l) => (a.startsWith("--") ? [a.slice(2), l[i + 1]] : [])).filter((x) => x.length),
+);
+const tag = args.tag;
+const gens = JSON.parse(await readFile(path.join(ROOT, "runs", "gens", `${tag}.json`), "utf8"));
+const suite = await import(duck("benchmarks/suite.mjs"));
+const byId = new Map(suite.PROMPTS.map((p) => [p.id, p]));
+const { evaluateResponse } = suite;
+
+const perTask = {};
+let passed = 0;
+for (const g of gens.gens) {
+  const prompt = byId.get(g.id);
+  if (!prompt) throw new Error(`unknown prompt ${g.id}`);
+  const ev = await evaluateResponse(prompt, g.text);
+  const ok = ev.passed === ev.total;
+  passed += ok ? 1 : 0;
+  const t = prompt.category;
+  perTask[t] ??= { passed: 0, total: 0 };
+  perTask[t].passed += ok ? 1 : 0;
+  perTask[t].total += 1;
+}
+const total = gens.gens.length;
+const out = { tag, model: gens.model, split: gens.split, seed: gens.seed,
+  passed, total, rate: total ? Number(((passed / total) * 100).toFixed(1)) : 0, perTask };
+await writeFile(path.join(ROOT, "runs", "gens", `${tag}.score.json`), `${JSON.stringify(out, null, 2)}\n`, "utf8");
+process.stdout.write(`${JSON.stringify(out)}\n`);

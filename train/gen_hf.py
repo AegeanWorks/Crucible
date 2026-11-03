@@ -1,0 +1,107 @@
+"""Generate answers with an HF model (base id or merged checkpoint dir) for scoring
+with the suite's own checks (eval/eval_gens.mjs). ModelDuck's engine cannot
+load LoRA adapters, so generation happens here; grading stays ModelDuck's.
+Usage: python train/gen_hf.py --model <hf-id-or-dir> --split train --limit 6 --tag base-hf
+Writes runs/gens/<tag>.json (gitignored). Train split only unless --split holdout
+is passed explicitly by the human single-peek step (score_holdout path).
+"""
+import argparse, json, os, subprocess, sys
+
+PROMPT = "### Instruction:\n{inst}\n\n### Response:\n"
+
+
+def suite_prompts(root, ids):
+    suite = os.path.join(os.path.dirname(root), "modelduck", "benchmarks", "suite.mjs")
+    url = "file:///" + suite.replace("\\", "/")
+    js = ("const IDS=" + json.dumps(ids) + ";import('" + url + "').then(m=>console.log(JSON.stringify("
+          "m.PROMPTS.filter(p=>IDS.includes(p.id)).map(p=>[p.id,p.prompt,p.maxTokens]))))")
+    return json.loads(subprocess.run(["node", "-e", js], capture_output=True,
+                                     text=True, check=True).stdout)
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--model", required=True)
+    ap.add_argument("--split", default="train", choices=["train", "holdout"])
+    ap.add_argument("--task", default=None)
+    ap.add_argument("--limit", type=int, default=6)
+    ap.add_argument("--tag", required=True)
+    ap.add_argument("--seed", type=int, default=42)
+    ap.add_argument("--zero", default=None,
+                    help="'all' zeroes every LoRA weight; 'topdec:N' zeroes the N largest-delta matrices")
+    a = ap.parse_args()
+    try:
+        import torch
+        from transformers import AutoModelForCausalLM, AutoTokenizer
+        from peft import PeftModel
+    except Exception as e:
+        print(f"Why: training stack missing ({e}).")
+        raise SystemExit(2)
+    root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    man = json.load(open(os.path.join(root, "data", "train.manifest.json")))
+    if a.split == "holdout":
+        idmap = json.load(open(os.path.join(root, ".sealed", "holdout.ids.json")))["holdoutIds"]
+    else:
+        idmap = man["trainIds"]
+    tasks = [a.task] if a.task else sorted(idmap)
+    ids = [i for t in tasks for i in (idmap[t] if a.split == "holdout" else idmap[t][:a.limit])]
+    rows = suite_prompts(root, ids)
+    by_id = {r[0]: (r[1], r[2]) for r in rows}
+    print(f"[gen] {a.model} split={a.split} items={len(ids)}", flush=True)
+    tok = AutoTokenizer.from_pretrained(a.model, trust_remote_code=True)
+    if tok.pad_token is None:
+        tok.pad_token = tok.eos_token
+    base_id = "HuggingFaceTB/SmolLM2-135M-Instruct"
+    cand_dir = a.model if os.path.isdir(os.path.join(a.model, "adapter_config.json")) else os.path.join(root, a.model)
+    if os.path.isfile(os.path.join(cand_dir, "adapter_model.safetensors")):
+        mdir = cand_dir
+        model = AutoModelForCausalLM.from_pretrained(base_id, trust_remote_code=True,
+                                                     torch_dtype=torch.float32)
+        model = PeftModel.from_pretrained(model, mdir)
+        if a.zero:
+            import re
+            rep = json.load(open(os.path.join(root, "runs", "train-run1.json")))
+            named = [(n, p) for n, p in model.named_parameters() if "lora_" in n]
+            # NOTE: recent PEFT loads adapters frozen (is_trainable=False), so do
+            # not filter on requires_grad here; zeroing is a scoring op, not training.
+            def _key(n):
+                m = re.search(r"layers\.(\d+)\..*?([qkvo]_proj)\.(lora_[AB])", n)
+                return f"layers.{m.group(1)}.{m.group(2)}.{m.group(3)}" if m else n
+            if a.zero == "all":
+                targets = {n for n, _ in named}
+            elif a.zero.startswith("topdec:"):
+                k = int(a.zero.split(":")[1])
+                top = set(sorted(rep["deltas"], key=lambda x: rep["deltas"][x], reverse=True)[:k])
+                targets = {n for n, _ in named if _key(n) in top}
+            else:
+                raise SystemExit("unknown --zero mode")
+            with torch.no_grad():
+                for n, p in named:
+                    if n in targets:
+                        p.zero_()
+            print(f"[gen] zeroed {len(targets)} LoRA matrices ({a.zero})", flush=True)
+        model = model.merge_and_unload()
+    else:
+        model = AutoModelForCausalLM.from_pretrained(a.model, trust_remote_code=True,
+                                                      torch_dtype=torch.float32)
+    model.eval()
+    torch.manual_seed(a.seed)
+    gens = []
+    with torch.no_grad():
+        for i, pid in enumerate(ids):
+            inst, maxt = by_id[pid]
+            b = tok(PROMPT.format(inst=inst), return_tensors="pt", truncation=True, max_length=1024)
+            out = model.generate(**b, max_new_tokens=min(maxt, 256), do_sample=False,
+                                 pad_token_id=tok.eos_token_id)
+            text = tok.decode(out[0][b["input_ids"].shape[1]:], skip_special_tokens=True)
+            gens.append({"id": pid, "text": text})
+            if (i + 1) % 6 == 0:
+                print(f"[gen] {i + 1}/{len(ids)}", flush=True)
+    os.makedirs(os.path.join(root, "runs", "gens"), exist_ok=True)
+    json.dump({"model": a.model, "split": a.split, "seed": a.seed, "gens": gens},
+              open(os.path.join(root, "runs", "gens", f"{a.tag}.json"), "w"))
+    print(f"[gen] wrote {len(gens)} generations")
+
+
+if __name__ == "__main__":
+    main()

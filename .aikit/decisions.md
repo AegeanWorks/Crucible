@@ -23,3 +23,9 @@
 - Context: SFT needs prompt→completion pairs. The suite ships checks, not reference answers. Real LoRA smoke (20 steps, CPU, loss 2.6653→1.0983, seed-pinned deterministic) trained on 3 built-in synthetic JS functions that are not ModelDuck items — leakage impossible by construction.
 - Decision: `--train` stays refused until teacher completions for train-manifest IDs exist and each passes the suite's own jsTests checks when run through `runJavaScriptTests`. Probe frozen embeddings and merge-to-GGUF + ablate-rescore are pending the same conversion path (ADR-002).
 - Consequences: No quality claim from smoke. The evidence triple runs green on tooling (diff: 240 real matrices ranked; probe/ablate: base-sanity ok, adapter attribution pending conversion).
+
+## ADR-005: Verdict on train-run1 — adapter-caused memorization, no transfer
+- Status: accepted
+- Context: train-run1 (SmolLM2-135M LoRA R16, 100 steps, seed 20261102, base rev 12fd25f7, corpus sha bb069a72, 60 teacher-verified code items). Same-harness scores: train subset base 0/18 → run1 4/18; holdout base 1/67 (1.5%) → run1 1/67 (1.5%), identical item. Genuine ablations (fixed isdir/is_trainable targeting bugs): zero-all 4→0/18, zero top-decile 4→2/18 with code passes gone. Probe shift +0.0056 mean cosine (uniform, small).
+- Decision: Per the verdict rule (movement + probe change = real; movement alone = memorization), run1 is memorization: gain fully adapter-caused and concentrated, but zero holdout transfer; 3 of 4 train passes were in-corpus items. No promotion, no further holdout peeks for run1. Next loop (run2): longer schedule and/or broader teacher corpus; corpus exclusion bias (41/101 hard items dropped) is the prime suspect for non-transfer.
+- Consequences: The goal's winning checkpoint does not exist yet. All Stage 4 seal and examiner gates held.
