@@ -1,0 +1,94 @@
+"""WSP diffs: failing-minus-passing per-unit means from HF forward passes (no generation).
+Input: probe gens traces + probe manifest. Labels from frozen loop detector
+(same thresholds as eval/wsp_score.py). Captures mean-pooled hidden states for
+ALL layers via forward passes only (fast), computes Cohen d per unit, ranks,
+writes top-100 prefilter for the probe stage.
+Usage: python analysts/wsp_diff.py --gens runs/wsp/probe-base.json --probe data/wsp-probe.manifest.json --out runs/wsp/diffs.json
+Guards: asserts every gens id in probe manifest (math or calibration duck IDs); exit 2 otherwise.
+"""
+import argparse, json, os, re, sys, collections, math
+
+def loop_of(text):
+    toks = text.split()
+    grams = collections.Counter(tuple(toks[i:i+8]) for i in range(max(0, len(toks)-7)))
+    rep8 = max(grams.values()) if grams else 0
+    bigrams = [tuple(toks[i:i+2]) for i in range(max(0, len(toks)-1))]
+    d2 = len(set(bigrams))/max(1, len(bigrams))
+    sents = [s.strip() for s in re.split(r'[.\n]+', text) if len(s.strip().split()) >= 6]
+    sentrep = max(collections.Counter(sents).values()) if sents else 0
+    return (rep8 >= 3) or (d2 < 0.15 and len(toks) > 40) or (sentrep >= 3)
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--gens", required=True)
+    ap.add_argument("--probe", required=True)
+    ap.add_argument("--out", required=True)
+    ap.add_argument("--model", default="HuggingFaceTB/SmolLM2-135M-Instruct")
+    a = ap.parse_args()
+    try:
+        import torch
+        from transformers import AutoTokenizer, AutoModelForCausalLM
+    except Exception as e:
+        print(f"Why: training stack missing ({e}). Fix: pip install -r requirements.txt");
+        raise SystemExit(2)
+    root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    def rp(p): return p if os.path.isabs(p) else os.path.join(root, p)
+    gens = json.load(open(rp(a.gens)))
+    probe = json.load(open(rp(a.probe)))
+    allowed = set([m["id"] for m in probe.get("math", [])] + [c["id"] for c in probe.get("calibration", [])])
+    duck_allowed = set([c.get("duckId") for c in probe.get("calibration", []) if c.get("duckId")])
+    bad = [g.get("id") for g in gens.get("gens", []) if g.get("id") not in allowed and g.get("id") not in duck_allowed]
+    if bad:
+        print(f"Why: non-probe IDs {bad[:5]}. Analysts never see holdout.");
+        raise SystemExit(2)
+    labels = [(g["id"], g.get("text", ""), loop_of(g.get("text", ""))) for g in gens.get("gens", [])]
+    n_fail = sum(1 for _, _, l in labels if l); n_pass = len(labels) - n_fail
+    print(f"[diff] {len(labels)} traces fail={n_fail} pass={n_pass}", flush=True)
+    if n_fail == 0 or n_pass == 0:
+        print("Why: no contrast (need both loop and non-loop traces). Revise prompts before editing.");
+        raise SystemExit(3)
+    tok = AutoTokenizer.from_pretrained(a.model, trust_remote_code=True)
+    if tok.pad_token is None: tok.pad_token = tok.eos_token
+    model = AutoModelForCausalLM.from_pretrained(a.model, trust_remote_code=True, torch_dtype=torch.float32)
+    model.eval()
+    import torch as T
+    sums_f, sums_p, sq_f, sq_p = None, None, None, None
+    cf = cp = 0
+    with T.no_grad():
+        for gid, text, is_fail in labels:
+            b = tok(text, return_tensors="pt", truncation=True, max_length=512)
+            h = model(**b, output_hidden_states=True).hidden_states  # 1 + 30 layers
+            layers = []
+            for li in range(1, len(h)):
+                last = h[li][0]
+                mask = b["attention_mask"][0].unsqueeze(-1)
+                v = (last * mask).sum(0) / mask.sum()
+                layers.append(v)
+            vec = T.cat(layers).float()  # 30*576 = 17280
+            if sums_f is None:
+                sums_f = T.zeros_like(vec); sums_p = T.zeros_like(vec)
+                sq_f = T.zeros_like(vec); sq_p = T.zeros_like(vec)
+            if is_fail: sums_f += vec; sq_f += vec*vec; cf += 1
+            else: sums_p += vec; sq_p += vec; cp += 1
+    mf, mp = sums_f/cf, sums_p/cp
+    vf, vp = sq_f/cf - mf*mf, sq_p/cp - mp*mp
+    vf.clamp_(min=1e-12); vp.clamp_(min=1e-12)
+    pooled = (((cf-1)*vf + (cp-1)*vp)/max(1, cf+cp-2)).sqrt()
+    d = (mf - mp)/pooled
+    # rank by |d|
+    order = sorted(range(d.numel()), key=lambda i: abs(d[i].item()), reverse=True)
+    top = []
+    L, H = 30, 576
+    for rank, idx in enumerate(order[:100]):
+        li, ui = divmod(idx, H)
+        top.append({"rank": rank+1, "layer": li, "unit": ui, "idx": idx,
+                    "d": round(d[idx].item(), 4),
+                    "mean_fail": round(mf[idx].item(), 6), "mean_pass": round(mp[idx].item(), 6)})
+    out = {"model": a.model, "n": len(labels), "n_fail": n_fail, "n_pass": n_pass,
+           "units": L*H, "layers": L, "hidden": H, "top100": top}
+    os.makedirs(os.path.dirname(rp(a.out)), exist_ok=True)
+    json.dump(out, open(rp(a.out), "w"), indent=2)
+    print(f"[diff] top unit L{top[0]['layer']} U{top[0]['unit']} d={top[0]['d']} n_fail={n_fail} n_pass={n_pass}")
+
+if __name__ == "__main__":
+    main()

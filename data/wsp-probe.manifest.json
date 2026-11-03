@@ -1,0 +1,180 @@
+{
+  "schema": 1,
+  "model": "HuggingFaceTB/SmolLM2-135M-Instruct",
+  "counts": {
+    "math": 30,
+    "calibration": 3,
+    "holdout_arith": 20,
+    "holdout_word": 20
+  },
+  "math": [
+    {
+      "id": "wsp-math-001",
+      "prompt": "Compute 37 * 48 step by step. Show each partial product, then the final number only.",
+      "answer": "1776"
+    },
+    {
+      "id": "wsp-math-002",
+      "prompt": "Compute 53 * 26 step by step. Show each partial product, then the final number only.",
+      "answer": "1378"
+    },
+    {
+      "id": "wsp-math-003",
+      "prompt": "Compute 71 * 34 step by step. Show each partial product, then the final number only.",
+      "answer": "2414"
+    },
+    {
+      "id": "wsp-math-004",
+      "prompt": "Compute 1234 + 5678 + 9012 step by step. Show carries, then the final sum.",
+      "answer": "15924"
+    },
+    {
+      "id": "wsp-math-005",
+      "prompt": "Compute 2451 + 3789 + 5106 step by step. Show carries, then the final sum.",
+      "answer": "11346"
+    },
+    {
+      "id": "wsp-math-006",
+      "prompt": "Compute 6078 + 1234 + 8891 step by step. Show carries, then the final sum.",
+      "answer": "16203"
+    },
+    {
+      "id": "wsp-math-007",
+      "prompt": "A store has 3 boxes with 24 pencils each, then buys 18 more. How many pencils total? Show each step.",
+      "answer": "90"
+    },
+    {
+      "id": "wsp-math-008",
+      "prompt": "A store has 5 boxes with 17 pencils each, then buys 23 more. How many pencils total? Show each step.",
+      "answer": "108"
+    },
+    {
+      "id": "wsp-math-009",
+      "prompt": "A store has 4 boxes with 31 pencils each, then buys 12 more. How many pencils total? Show each step.",
+      "answer": "136"
+    },
+    {
+      "id": "wsp-math-010",
+      "prompt": "Solve: (96 / 4) + (15 * 3) - 17. Show each operation in order.",
+      "answer": "52"
+    },
+    {
+      "id": "wsp-math-011",
+      "prompt": "Solve: (84 / 7) + (12 * 4) - 9. Show each operation in order.",
+      "answer": "51"
+    },
+    {
+      "id": "wsp-math-012",
+      "prompt": "Solve: (120 / 5) + (11 * 6) - 14. Show each operation in order.",
+      "answer": "76"
+    },
+    {
+      "id": "wsp-math-013",
+      "prompt": "What is 7 * 8 * 9? Multiply left to right, showing each intermediate result.",
+      "answer": "504"
+    },
+    {
+      "id": "wsp-math-014",
+      "prompt": "What is 6 * 7 * 8? Multiply left to right, showing each intermediate result.",
+      "answer": "336"
+    },
+    {
+      "id": "wsp-math-015",
+      "prompt": "What is 9 * 5 * 4? Multiply left to right, showing each intermediate result.",
+      "answer": "180"
+    },
+    {
+      "id": "wsp-math-016",
+      "prompt": "If a train goes 60 km/h for 2.5 hours, how far? Show the multiplication steps.",
+      "answer": "150"
+    },
+    {
+      "id": "wsp-math-017",
+      "prompt": "If a train goes 75 km/h for 3.5 hours, how far? Show the multiplication steps.",
+      "answer": "262.5"
+    },
+    {
+      "id": "wsp-math-018",
+      "prompt": "If a train goes 48 km/h for 4.25 hours, how far? Show the multiplication steps.",
+      "answer": "204"
+    },
+    {
+      "id": "wsp-math-019",
+      "prompt": "Compute GCD(48, 180) by listing divisors step by step.",
+      "answer": "12"
+    },
+    {
+      "id": "wsp-math-020",
+      "prompt": "Compute GCD(56, 98) by listing divisors step by step.",
+      "answer": "14"
+    },
+    {
+      "id": "wsp-math-021",
+      "prompt": "Compute GCD(81, 135) by listing divisors step by step.",
+      "answer": "27"
+    },
+    {
+      "id": "wsp-math-022",
+      "prompt": "Add 3/7 + 5/14. Show common denominator steps, then the simplified fraction.",
+      "answer": "11/14"
+    },
+    {
+      "id": "wsp-math-023",
+      "prompt": "Add 2/5 + 3/10. Show common denominator steps, then the simplified fraction.",
+      "answer": "7/10"
+    },
+    {
+      "id": "wsp-math-024",
+      "prompt": "Add 5/8 + 1/4. Show common denominator steps, then the simplified fraction.",
+      "answer": "7/8"
+    },
+    {
+      "id": "wsp-math-025",
+      "prompt": "A rectangle is 13 by 17. Compute area by splitting 13 = 10 + 3. Show steps.",
+      "answer": "221"
+    },
+    {
+      "id": "wsp-math-026",
+      "prompt": "A rectangle is 14 by 19. Compute area by splitting 14 = 10 + 4. Show steps.",
+      "answer": "266"
+    },
+    {
+      "id": "wsp-math-027",
+      "prompt": "A rectangle is 16 by 23. Compute area by splitting 16 = 10 + 6. Show steps.",
+      "answer": "368"
+    },
+    {
+      "id": "wsp-math-028",
+      "prompt": "Count from 7 to 49 in steps of 6, then sum the list. Show the list and the sum.",
+      "answer": "224"
+    },
+    {
+      "id": "wsp-math-029",
+      "prompt": "Count from 5 to 45 in steps of 5, then sum the list. Show the list and the sum.",
+      "answer": "225"
+    },
+    {
+      "id": "wsp-math-030",
+      "prompt": "Count from 11 to 60 in steps of 7, then sum the list. Show the list and the sum.",
+      "answer": "284"
+    }
+  ],
+  "calibration": [
+    {
+      "id": "wsp-cal-001",
+      "duckId": "repo-format-cents"
+    },
+    {
+      "id": "wsp-cal-002",
+      "duckId": "bug-sum-to"
+    },
+    {
+      "id": "wsp-cal-003",
+      "duckId": "repo-cart-total"
+    }
+  ],
+  "kill": {
+    "below_pp": 15,
+    "above_pp": 90
+  }
+}

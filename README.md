@@ -17,6 +17,32 @@ grades its own homework.
 4. Verify: `node --test tests/` then `python analysts/payload_audit.py --since 0`.
 5. Full pipeline order: freeze → analyst API → baseline → smoke → full → holdout once.
 
+## WSP track (weight-space programming, no gradients)
+
+Goal: AI analyst finds repetition-loop units, direct column edit, locked holdout
+judges against random-patch control. See `docs/wsp-stage1-plan.md` (plan),
+`docs/wsp-stage2-verify.md` (verify + D1–D7 revisions).
+
+1. Prereqs: same as above; HF `HuggingFaceTB/SmolLM2-135M-Instruct` rev
+   `12fd25f7` cached, GGUF Q4 cached. Config: `configs/wsp.yaml`.
+2. Freeze WSP split first: `node scripts/freeze_wsp_split.mjs` (probe manifest
+   committed, sealed holdout + hash; overlap 0 or exit 1; re-freeze needs
+   `WSP_ALLOW_REFREEZE=human`). Dry-run: `--dry-run`.
+3. Reproducer: `node eval/wsp_gen_gguf.mjs --manifest data/wsp-probe.manifest.json --out runs/wsp/probe-base.json`
+   then `python eval/wsp_score.py --gens runs/wsp/probe-base.json --probe data/wsp-probe.manifest.json`.
+   Kill if probe loop <15% or >90%.
+4. Analyst (probe only, never holdout): `python analysts/wsp_diff.py`,
+   `python analysts/wsp_probe.py`, `python analysts/wsp_patch.py`. All three
+   assert probe IDs and exit 2 on holdout IDs.
+5. Edit (columns only, no gradients): `python eval/wsp_edit.py --cols … --layer … --value zero --tag edited`
+   writes `runs/wsp/edited/<tag>/` (gitignored) + edit.json hash.
+6. Scoring last, once: `HOLDOUT_APPROVER=human eval/wsp_score_holdout.sh <tag>`
+   for tags base/edited/rand-999/rand-1000/rand-1001. Single scoring only.
+7. Verify: `bash scripts/verify_wsp.sh`, `node --test tests/wsp.test.mjs`.
+
+Rules: holdout locked before first edit; analysts never see holdout; equal-size
+random control on every run; sanity drop ≤2pp or the win is damage.
+
 ## Tree
 
 - `configs/` base/lora/budget pins (hashes, not weights)

@@ -1,0 +1,71 @@
+# crucible WSP config — revised plan D1-D7 (Stage 2 binding). No weights, only pins.
+schema: 1
+model:
+  hf_repo: "HuggingFaceTB/SmolLM2-135M-Instruct"
+  hf_revision: "12fd25f77366fa6b3b4b768ec3050bf629380bac"
+  hf_safetensors_sha256: "RECORD_AT_EDIT_TIME"
+  gguf_catalog_id: "smollm2-135m-instruct-q4"
+  gguf_file: "SmolLM2-135M-Instruct-Q4_K_M.gguf"
+  gguf_sha256: "2e8040ceae7815abe0dcb3540b9995eaa1fa0d2ca9e797d0a635ae4433c68c2d"
+  params: "135M"
+  license: "Apache-2.0"
+  analysis_precision: "fp32-forward-only"
+  scoring_precision: "Q4-GGUF-via-LlamaEngine"
+gen:
+  temperature: 0
+  topP: 1
+  topK: 40
+  minP: 0.05
+  repeatPenalty: 1
+  maxTokens: 256
+  seed_probe: [42, 7]
+  seed_holdout: 42
+  contextSize: 2048
+  threads: 8
+  kvCache: "f16"
+detector:
+  eightgram_repeats: 3
+  distinct2_below: 0.15
+  distinct2_min_tokens: 40
+  sentence_repeats: 3
+  sentence_min_tokens: 6
+probe:
+  math_items: 30
+  calibration_items: 3
+  calibration_ids: ["repo-format-cents", "bug-sum-to", "repo-cart-total"]
+  kill_loop_below_pp: 15
+  kill_loop_above_pp: 90
+holdout:
+  items: 40
+  arithmetic_chain: 20
+  word_problems: 20
+analyst:
+  diff_cohen_d: 0.5
+  diff_p: 0.01
+  prefilter_top: 100
+  auc_real_above: 0.70
+  auc_shuffle_below: 0.60
+  patch_drop_pp: 15
+  patch_perm_p: 0.05
+  patch_shuffle_below_pp: 5
+edit:
+  top_k: 8
+  max_cols: 16
+  primary_matrices: ["mlp.down_proj"]
+  fallback_matrices: ["mlp.gate_proj", "mlp.up_proj", "self_attn.o_proj"]
+  value_primary: "zero"
+  value_fallbacks: ["mean", "scaled_0.1"]
+  fluency_sanity_drop_pp: 2
+  fluency_ppl_delta_pp: 10
+random_control:
+  seeds: [999, 1000, 1001]
+  n: 3
+win:
+  vs_base_pp: 10
+  vs_best_random_pp: 5
+  sanity_drop_pp: 2
+budget:
+  probe_gens_max: 33
+  holdout_scorings_max: 1
+  patch_candidates_max: 5
+  threads: 8
