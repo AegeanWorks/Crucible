@@ -83,6 +83,8 @@ def _run():
     ap.add_argument("--model", default="HuggingFaceTB/SmolLM2-135M-Instruct")
     ap.add_argument("--run", default="train-run1")
     ap.add_argument("--resume-from", default=None)
+    ap.add_argument("--corpus-file", default=None,
+                    help="Train on a filtered subset file (IDs asserted against train manifest). Default: runs/corpus/teacher.completions.json")
     a = ap.parse_args()
     if not a.smoke and not a.train:
         print("Need --smoke or --train.")
@@ -96,15 +98,19 @@ def _run():
     torch.manual_seed(a.seed)
     root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     if a.train:
-        corpus = json.load(open(os.path.join(root, "runs", "corpus", "teacher.completions.json")))
+        corpus_path = a.corpus_file or os.path.join(root, "runs", "corpus", "teacher.completions.json")
+        corpus = json.load(open(corpus_path))
         tman = json.load(open(os.path.join(root, "data", "teacher.manifest.json")))
         train_ids = set(sum(json.load(open(os.path.join(root, "data", "train.manifest.json")))["trainIds"].values(), []))
         assert all(c["id"] in train_ids for c in corpus), "non-train ID in corpus"
         prompts = suite_prompts(root)
         pair_texts = [(prompts[c["id"]], c["text"]) for c in corpus]
         tag, ckpt_dir, report_path = a.run, f"checkpoints/{a.run}", f"runs/{a.run}.json"
+        actual_sha = hashlib.sha256(json.dumps([[c["id"], c["text"]] for c in corpus]).encode()).hexdigest()
         corpus_sha, extra = tman["sha256"], {"corpus": tman["sha256"], "corpus_items": len(corpus),
-                                             "corpus_excluded": len(tman["excluded"])}
+                                             "corpus_excluded": len(tman["excluded"]),
+                                             "corpus_file": os.path.basename(corpus_path),
+                                             "corpus_actual": actual_sha}
     else:
         pair_texts = list(SYNTHETIC)
         tag, ckpt_dir, report_path = "sft-smoke", "checkpoints/sft-smoke", "runs/sft-smoke.json"
