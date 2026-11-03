@@ -6,7 +6,7 @@ Usage: python analysts/wsp_probe.py --diffs runs/wsp/diffs.json --gens runs/wsp/
 """
 import argparse, json, os, re, collections, random
 
-def loop_of(text):
+def loop_of(text, max_tokens_hit=False):
     toks = text.split()
     grams = collections.Counter(tuple(toks[i:i+8]) for i in range(max(0, len(toks)-7)))
     rep8 = max(grams.values()) if grams else 0
@@ -14,7 +14,7 @@ def loop_of(text):
     d2 = len(set(bigrams))/max(1, len(bigrams))
     sents = [s.strip() for s in re.split(r'[.\n]+', text) if len(s.strip().split()) >= 6]
     sentrep = max(collections.Counter(sents).values()) if sents else 0
-    return (rep8 >= 3) or (d2 < 0.15 and len(toks) > 40) or (sentrep >= 3)
+    return (rep8 >= 3) or max_tokens_hit or (d2 < 0.15 and len(toks) > 40) or (sentrep >= 3)
 
 def auc(labels, scores):
     # Mann-Whitney pairwise: P(score_fail > score_pass) + 0.5 P(tie)
@@ -48,7 +48,7 @@ def main():
     if bad:
         print(f"Why: non-probe IDs {bad[:5]}. Analysts never see holdout.");
         raise SystemExit(2)
-    labels = [loop_of(g.get("text", "")) for g in gens.get("gens", [])]
+    labels = [loop_of(g.get("text", ""), bool(g.get("hit_max", False))) for g in gens.get("gens", [])]
     texts = [g.get("text", "") for g in gens.get("gens", [])]
     tok = AutoTokenizer.from_pretrained(a.model, trust_remote_code=True)
     if tok.pad_token is None: tok.pad_token = tok.eos_token
@@ -82,6 +82,7 @@ def main():
     n_pass = sum(1 for r in rows if r["pass"])
     out = {"n": len(labels), "n_fail": sum(labels), "units_tested": len(rows),
            "pass": n_pass, "rows": rows[:50]}
+    os.makedirs(os.path.dirname(rp(a.out)), exist_ok=True)
     json.dump(out, open(rp(a.out), "w"), indent=2)
     print(json.dumps({"units_tested": len(rows), "pass": n_pass,
                       "top": rows[0] if rows else None}))

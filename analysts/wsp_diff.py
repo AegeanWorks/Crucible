@@ -8,7 +8,7 @@ Guards: asserts every gens id in probe manifest (math or calibration duck IDs); 
 """
 import argparse, json, os, re, sys, collections, math
 
-def loop_of(text):
+def loop_of(text, max_tokens_hit=False):
     toks = text.split()
     grams = collections.Counter(tuple(toks[i:i+8]) for i in range(max(0, len(toks)-7)))
     rep8 = max(grams.values()) if grams else 0
@@ -16,7 +16,7 @@ def loop_of(text):
     d2 = len(set(bigrams))/max(1, len(bigrams))
     sents = [s.strip() for s in re.split(r'[.\n]+', text) if len(s.strip().split()) >= 6]
     sentrep = max(collections.Counter(sents).values()) if sents else 0
-    return (rep8 >= 3) or (d2 < 0.15 and len(toks) > 40) or (sentrep >= 3)
+    return (rep8 >= 3) or max_tokens_hit or (d2 < 0.15 and len(toks) > 40) or (sentrep >= 3)
 
 def main():
     ap = argparse.ArgumentParser()
@@ -41,7 +41,7 @@ def main():
     if bad:
         print(f"Why: non-probe IDs {bad[:5]}. Analysts never see holdout.");
         raise SystemExit(2)
-    labels = [(g["id"], g.get("text", ""), loop_of(g.get("text", ""))) for g in gens.get("gens", [])]
+    labels = [(g["id"], g.get("text", ""), loop_of(g.get("text", ""), bool(g.get("hit_max", False)))) for g in gens.get("gens", [])]
     n_fail = sum(1 for _, _, l in labels if l); n_pass = len(labels) - n_fail
     print(f"[diff] {len(labels)} traces fail={n_fail} pass={n_pass}", flush=True)
     if n_fail == 0 or n_pass == 0:
