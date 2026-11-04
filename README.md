@@ -56,6 +56,9 @@ random control on every run; sanity drop ≤2pp or the win is damage.
 crucible/
 ├── .aikit/
 ├── .gitignore
+├── .npmrc
+├── .python-version
+├── LICENSE
 ├── README.md
 ├── analysts/
 ├── checkpoints/

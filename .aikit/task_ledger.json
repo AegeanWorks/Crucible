@@ -5,7 +5,7 @@
     "last_phase": "in_progress",
     "active_phase": 4,
     "status": "in_progress",
-    "updated_at": 1793791286.8661895,
+    "updated_at": 1793791375.4543734,
     "owner": "kilo:goal",
     "started_by": "kilo:goal",
     "continuations": []
@@ -255,6 +255,17 @@
       "status": "in_progress",
       "timestamp": 1793791286.8661895,
       "timestamp_str": "2026-11-04 14:21:26",
+      "agent": "kilo:goal"
+    },
+    {
+      "task_id": "crucible-deferred",
+      "phase": "in_progress",
+      "phase_num": 4,
+      "description": "[4/4] README tree fix landed, aikit 4/4 green, checklists: passed",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1793791375.4543734,
+      "timestamp_str": "2026-11-04 14:22:55",
       "agent": "kilo:goal"
     }
   ]
