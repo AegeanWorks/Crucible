@@ -6,11 +6,11 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Python Modules**: `16`
+- **Total Python Modules**: `17`
 - **Total Classes**: `0`
-- **Total Top-Level Functions**: `34`
+- **Total Top-Level Functions**: `40`
 - **Total Class Methods**: `0`
-- **Total Source Lines**: `1247`
+- **Total Source Lines**: `1340`
 
 ---
 
@@ -46,6 +46,19 @@
 
 ---
 
+### [`analysts/gauge.py`](analysts/gauge.py)
+> *Gauge-invariance rescale audit for analyst rankings (IDEA-1391 + IDEA-1364).*
+
+**Size**: `69` lines (`2784` bytes)
+
+**Functions:**
+- `def rank(values)`
+- `def displacement(base_order, new_order)`
+- `def rescale_audit(deltas, target, c)`
+- `def main(argv)`
+
+---
+
 ### [`analysts/payload_audit.py`](analysts/payload_audit.py)
 > *Payload audit: external calls carry derivatives only (diffs, train transcripts,*
 
@@ -59,10 +72,12 @@
 ### [`analysts/probe.py`](analysts/probe.py)
 > *Frozen linear-probe deltas on code-comprehension embeddings (precomputed once).*
 
-**Size**: `18` lines (`823` bytes)
+**Size**: `42` lines (`1885` bytes)
 
 **Functions:**
 - `def probe_delta(base_acc, cand_acc)`
+- `def swap_audit(base_acc, swapped_acc, threshold)`
+- `def _num(x, name)`
 
 ---
 

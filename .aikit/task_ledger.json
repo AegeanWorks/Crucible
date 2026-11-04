@@ -5,41 +5,12 @@
     "last_phase": "phase 3",
     "active_phase": 3,
     "status": "in_progress",
-    "updated_at": 1793813819.6144578,
+    "updated_at": 1793813927.4287562,
     "owner": "kilo:goal",
     "started_by": "kilo:goal",
     "continuations": []
   },
   "checkpoints": [
-    {
-      "task_id": "crucible-wsp",
-      "phase": "in_progress",
-      "phase_num": 2,
-      "description": "[1/4] WSP Stage 1 plan: SmolLM2-135M direct weight-edit for repetition loops, locked math holdout, random-patch control",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1793732686.734333,
-      "timestamp_str": "2026-11-03 22:04:46",
-      "agent": "kilo:goal",
-      "impact_assessment": {
-        "why": "Replicate weight-space programming: AI analyst locates failing direction, direct column edit, held-out beats random-patch control",
-        "benefits": "Reproducible direct-edit win on locked holdout without gradients; proves targeted ablation removes failure mode",
-        "risks": "contract: ModelDuck suite/task-hash drift breaks comparability; dependency: HF safetensors plus torch CPU plus GGUF parity path; concurrency: single CPU box shared with prior LoRA runs; state: holdout peek or skipped random control invalidates run",
-        "mitigation": "Freeze via harness imports with hash lock; train-only analyst API plus sealed holdout plus single human-gated scoring; CPU-first caps; matched random-patch control on every run"
-      },
-      "plan_digest": "28672f7d9d80defdeb15a59efbdece197388209d6f770d715b39458f312ea754"
-    },
-    {
-      "task_id": "crucible-wsp",
-      "phase": "in_progress",
-      "phase_num": 2,
-      "description": "[2/4] WSP Stage 2 verify: model loads, loops real at 16.7pct, HF-gen too slow, GGUF path required",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1793734503.9499793,
-      "timestamp_str": "2026-11-03 22:35:03",
-      "agent": "kilo:goal"
-    },
     {
       "task_id": "crucible-wsp",
       "phase": "in_progress",
@@ -279,6 +250,34 @@
       "status": "in_progress",
       "timestamp": 1793813819.6144578,
       "timestamp_str": "2026-11-04 20:36:59",
+      "agent": "kilo:goal"
+    },
+    {
+      "task_id": "crucible-approved-1",
+      "phase": "phase 2",
+      "phase_num": 2,
+      "description": "[4/6] M3 plan: gauge-invariance rescale audit for analyst diff plus name-swap evidence-absence audit in probe",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1793813833.3541703,
+      "timestamp_str": "2026-11-04 20:37:13",
+      "agent": "kilo:goal",
+      "impact_assessment": {
+        "why": "Diff and ablate rankings are raw and rescale-fragile; probe cannot tell memorized attributes from learned skill",
+        "benefits": "Rank-stability audit under c and 1-over-c rescale plus a swap-intervention memorization gap",
+        "risks": "contract: diff plus ablate CLIs and probe positional CLI must stay stable; dependency: stdlib only; concurrency: none; state: train-only fixtures, no sealed reads",
+        "mitigation": "New isolated gauge module plus additive probe flag; fixture-only tests; full suite plus aikit check after"
+      }
+    },
+    {
+      "task_id": "crucible-approved-1",
+      "phase": "phase 3",
+      "phase_num": 3,
+      "description": "[4/6] M3 analyst diff trust landed: gauge rescale audit module plus probe name-swap memorization audit, map refreshed, 52/52 tests plus aikit 4/4 green, checklists: passed",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1793813927.4287562,
+      "timestamp_str": "2026-11-04 20:38:47",
       "agent": "kilo:goal"
     }
   ]

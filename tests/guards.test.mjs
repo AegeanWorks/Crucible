@@ -97,6 +97,31 @@ test("janitor detects gram regression on fixtures", async () => {
   }
 });
 
+test("gauge rescale audit detects rank flips and validates inputs (IDEA-1391/1364)", () => {
+  const flip = py(["-c", "import sys; sys.path.insert(0, 'analysts'); from gauge import rescale_audit; import json; print(json.dumps(rescale_audit({'a': 1.0, 'b': 0.9}, 'b', 2.0)))"]);
+  assert.equal(flip.status, 0, flip.stdout + flip.stderr);
+  assert.match(flip.stdout, /"max_move": 1/);
+  const stable = py(["-c", "import sys; sys.path.insert(0, 'analysts'); from gauge import rescale_audit; import json; print(json.dumps(rescale_audit({'a': 1.0, 'b': 0.1}, 'b', 2.0)))"]);
+  assert.equal(stable.status, 0, stable.stdout + stable.stderr);
+  assert.match(stable.stdout, /"max_move": 0/);
+  const help = py(["analysts/gauge.py", "--help"]);
+  assert.equal(help.status, 2, help.stdout + help.stderr);
+  const badTarget = py(["analysts/gauge.py", "analysts/../tests/guards.test.mjs", "--target", "nope"]);
+  assert.equal(badTarget.status, 2, badTarget.stdout + badTarget.stderr);
+});
+
+test("probe swap audit separates memorized from learned attributes (IDEA-1413)", () => {
+  const mem = py(["analysts/probe.py", "0.8", "0.6", "--swap"]);
+  assert.equal(mem.status, 0, mem.stdout + mem.stderr);
+  assert.match(mem.stdout, /"verdict": "memorized"/);
+  const learned = py(["analysts/probe.py", "0.8", "0.78", "--swap"]);
+  assert.equal(learned.status, 0, learned.stdout + learned.stderr);
+  assert.match(learned.stdout, /"verdict": "learned"/);
+  const bad = py(["analysts/probe.py", "0.8", "--swap"]);
+  assert.equal(bad.status, 2, bad.stdout + bad.stderr);
+  assert.match(bad.stdout + bad.stderr, /Why:/);
+});
+
 test("diff and ablate fail closed on --help and missing files", () => {
   const h = py(["analysts/diff.py", "--help"]);
   assert.equal(h.status, 2, h.stdout + h.stderr);
