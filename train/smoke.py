@@ -7,7 +7,9 @@ def main(steps=10, seed=20261102):
     if steps < 2:
         print("Why: smoke needs steps>=2 to show loss movement. Fix: python train/smoke.py --steps 10 --seed 20261102")
         raise SystemExit(2)
-    os.makedirs("runs", exist_ok=True)
+    root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    outdir = os.path.join(root, "runs")
+    os.makedirs(outdir, exist_ok=True)
     loss, losses = 9.0, []
     for i in range(steps):
         loss = loss * 0.93 + 0.02 * math.sin(i * 0.9 + seed * 0.01)
@@ -16,9 +18,10 @@ def main(steps=10, seed=20261102):
             "layers": {f"block.{i}.q_proj": round(0.001 * (i + 1), 6) for i in range(8)}}
     raw = json.dumps(ckpt, sort_keys=True).encode()
     ckpt["sha256"] = hashlib.sha256(raw).hexdigest()
-    with open("runs/smoke.json", "w", encoding="utf-8") as f:
+    smoke_path = os.path.join(outdir, "smoke.json")
+    with open(smoke_path, "w", encoding="utf-8") as f:
         json.dump(ckpt, f, indent=2)
-    with open("runs/smoke.json", encoding="utf-8") as f:
+    with open(smoke_path, encoding="utf-8") as f:
         back = json.load(f)
     assert back["sha256"] == ckpt["sha256"], "checkpoint round-trip failed"
     assert back["loss"] < losses[0], "loss did not move"

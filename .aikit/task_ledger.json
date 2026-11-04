@@ -5,7 +5,7 @@
     "last_phase": "in_progress",
     "active_phase": 3,
     "status": "in_progress",
-    "updated_at": 1793790699.7982998,
+    "updated_at": 1793791072.044277,
     "owner": "kilo:goal",
     "started_by": "kilo:goal",
     "continuations": []
@@ -199,6 +199,34 @@
       "status": "in_progress",
       "timestamp": 1793790699.7982998,
       "timestamp_str": "2026-11-04 14:11:39",
+      "agent": "kilo:goal"
+    },
+    {
+      "task_id": "crucible-deferred",
+      "phase": "in_progress",
+      "phase_num": 2,
+      "description": "[3/4] Training-signal batch: pad masking, help-before-lock, atomic lock, seeding, guarded suite bridge, gen_hf limit/report guards, balanced topdec, true median, holdout audit log",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1793790804.408648,
+      "timestamp_str": "2026-11-04 14:13:24",
+      "agent": "kilo:goal",
+      "impact_assessment": {
+        "why": "Pads trained as labels corrupt the learning signal; lock blocks --help; silent limit/report gaps mislead ablations",
+        "benefits": "Trustworthy loss movement; comparable eval numbers; fail-fast generation controls",
+        "risks": "contract: train loss trajectory changes, score qualityPerSec changes on re-runs; dependency: none new; concurrency: atomic lock; state: holdout audit log appended",
+        "mitigation": "Extracted pure helpers with unit tests; live --help-under-lock test; historical artifacts untouched (gitignored evidence only on re-run)"
+      }
+    },
+    {
+      "task_id": "crucible-deferred",
+      "phase": "in_progress",
+      "phase_num": 3,
+      "description": "[3/4] Training-signal batch landed, 37/37 tests + aikit 4/4 green, checklists: passed",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1793791072.044277,
+      "timestamp_str": "2026-11-04 14:17:52",
       "agent": "kilo:goal"
     }
   ]

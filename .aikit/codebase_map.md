@@ -8,9 +8,9 @@
 ## 📊 Codebase Metrics
 - **Total Python Modules**: `16`
 - **Total Classes**: `0`
-- **Total Top-Level Functions**: `31`
+- **Total Top-Level Functions**: `34`
 - **Total Class Methods**: `0`
-- **Total Source Lines**: `1178`
+- **Total Source Lines**: `1247`
 
 ---
 
@@ -159,10 +159,11 @@
 ### [`train/gen_hf.py`](train/gen_hf.py)
 > *Generate answers with an HF model (base id or merged checkpoint dir) for scoring*
 
-**Size**: `124` lines (`6512` bytes)
+**Size**: `154` lines (`7752` bytes)
 
 **Functions:**
 - `def suite_prompts(root, ids)`
+- `def topdec_targets(deltas, k)`
 - `def main()`
 
 ---
@@ -170,12 +171,14 @@
 ### [`train/sft.py`](train/sft.py)
 > *Real LoRA smoke/train runs (torch-gated).*
 
-**Size**: `219` lines (`10763` bytes)
+**Size**: `255` lines (`11992` bytes)
 
 **Functions:**
 - `def need()`
+- `def masked_labels(chunks)`
 - `def suite_prompts(root)`
 - `def base_revision(model_id)`
+- `def build_parser()`
 - `def main()`
 - `def _run()`
 
@@ -184,7 +187,7 @@
 ### [`train/smoke.py`](train/smoke.py)
 > *Pipeline smoke without torch: proves loss moves and checkpoint save/load round-trips.*
 
-**Size**: `35` lines (`1861` bytes)
+**Size**: `38` lines (`2010` bytes)
 
 **Functions:**
 - `def main(steps, seed)`

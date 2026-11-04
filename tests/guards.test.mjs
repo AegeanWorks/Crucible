@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, "..");
@@ -104,6 +104,57 @@ test("package description has no leading space", async () => {
   assert.ok(!pkg.description.startsWith(" "), "leading space removed");
 });
 
+test("sft masked_labels masks pads with -100", () => {
+  const r = py(["-c", "import sys; sys.path.insert(0, 'train'); import torch; from sft import masked_labels; enc = {'input_ids': torch.tensor([[5, 6, 0, 0]]), 'attention_mask': torch.tensor([[1, 1, 0, 0]])}; labs = masked_labels([enc]); assert labs[0].tolist() == [[5, 6, -100, -100]], labs; print('ok')"]);
+  assert.equal(r.status, 0, r.stdout + r.stderr);
+});
+
+test("gen_hf topdec_targets balances lora_A and lora_B", () => {
+  const r = py(["-c", "import sys; sys.path.insert(0, 'train'); from gen_hf import topdec_targets; d = {f'layers.0.q_proj.lora_A': 2.3, f'layers.1.q_proj.lora_A': 2.1} | {f'layers.{i}.q_proj.lora_B': 1.4 - i * 0.1 for i in range(8)}; t = topdec_targets(d, 4); assert any(x.endswith('.lora_A') for x in t) and any(x.endswith('.lora_B') for x in t), t; assert len(t) == 4, t; print('ok')"]);
+  assert.equal(r.status, 0, r.stdout + r.stderr);
+});
+
+test("sft --help works under a held lock", async () => {
+  const fs = await import("node:fs/promises");
+  const os = await import("node:os");
+  const lock = path.join(os.tmpdir(), "crucible-sft.lock");
+  let existed = true;
+  try {
+    await fs.access(lock);
+  } catch {
+    existed = false;
+  }
+  if (existed) return; // another trainer holds it; do not disturb
+  try {
+    await fs.writeFile(lock, String(process.pid), "utf8");
+    const r = py(["train/sft.py", "--help"]);
+    assert.equal(r.status, 0, r.stdout + r.stderr);
+    assert.match(r.stdout, /--smoke/);
+  } finally {
+    await fs.unlink(lock).catch(() => {});
+  }
+});
+
+test("gen_hf missing ablation report is fail-closed exit 2", async () => {
+  const src = await readFile(path.join(ROOT, "train", "gen_hf.py"), "utf8");
+  assert.ok(src.includes("ablation report missing"), "guard message present");
+  assert.ok(src.includes("raise SystemExit(2)"), "exit 2 enforced");
+});
+
+test("suite bridges fail closed with Why on bad root", () => {
+  const r1 = py(["-c", "import sys; sys.path.insert(0, 'train'); from sft import suite_prompts; suite_prompts('/nonexistent/root')"]);
+  assert.equal(r1.status, 2, r1.stdout + r1.stderr);
+  assert.match(r1.stdout + r1.stderr, /Why:/);
+  const r2 = py(["-c", "import sys; sys.path.insert(0, 'train'); from gen_hf import suite_prompts; suite_prompts('/nonexistent/root', ['x'])"]);
+  assert.equal(r2.status, 2, r2.stdout + r2.stderr);
+});
+
+test("stats medianSorted is the true median, not median-of-medians", async () => {
+  const { medianSorted } = await import(pathToFileURL(path.join(ROOT, "eval", "stats.mjs")).href);
+  assert.equal(medianSorted([1, 2, 3, 100]), 3);
+  assert.equal(medianSorted([2]), 2);
+  assert.equal(medianSorted([]), 0);
+});
 test("payload_audit word-boundary: lightweights is not weights", () => {
   const r = py(["-c", "import sys; sys.path.insert(0, 'analysts'); from payload_audit import FORBID_RE; assert FORBID_RE.search('{\"checkpointId\": \"lightweights-v2\"}') is None, 'false positive'; assert FORBID_RE.search('{\"x\": \"exfiltrate weights\"}'), 'miss weights'; assert FORBID_RE.search('holdout ids here'), 'miss holdout'; print('ok')"]);
   assert.equal(r.status, 0, r.stdout + r.stderr);

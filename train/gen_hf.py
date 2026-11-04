@@ -4,6 +4,7 @@ load LoRA adapters, so generation happens here; grading stays ModelDuck's.
 Usage: python train/gen_hf.py --model <hf-id-or-dir> --split train --limit 6 --tag base-hf
 Writes runs/gens/<tag>.json (gitignored). Train split only unless --split holdout
 is passed explicitly by the human single-peek step (score_holdout path).
+--limit applies to both splits: pass a large --limit for the full holdout set.
 """
 import argparse, json, os, subprocess, sys
 
@@ -15,8 +16,33 @@ def suite_prompts(root, ids):
     url = "file:///" + suite.replace("\\", "/")
     js = ("const IDS=" + json.dumps(ids) + ";import('" + url + "').then(m=>console.log(JSON.stringify("
           "m.PROMPTS.filter(p=>IDS.includes(p.id)).map(p=>[p.id,p.prompt,p.maxTokens]))))")
-    return json.loads(subprocess.run(["node", "-e", js], capture_output=True,
-                                     text=True, check=True, timeout=120).stdout)
+    try:
+        out = subprocess.run(["node", "-e", js], capture_output=True,
+                             text=True, check=True, timeout=120)
+    except (subprocess.CalledProcessError, subprocess.TimeoutExpired, OSError) as e:
+        print(f"Why: suite bridge failed ({e}). Fix: ensure node runs and projects/modelduck/benchmarks/suite.mjs exists.")
+        raise SystemExit(2)
+    try:
+        return json.loads(out.stdout)
+    except ValueError as e:
+        print(f"Why: suite bridge returned invalid JSON ({e}). Fix: ensure node runs and projects/modelduck/benchmarks/suite.mjs exists.")
+        raise SystemExit(2)
+
+
+def topdec_targets(deltas, k):
+    ranked = sorted(deltas, key=lambda x: deltas[x], reverse=True)
+    a_keys = [x for x in ranked if x.endswith(".lora_A")]
+    b_keys = [x for x in ranked if x.endswith(".lora_B")]
+    top = a_keys[:(k + 1) // 2] + b_keys[:k // 2]
+    if len(top) < k:
+        seen = set(top)
+        for x in ranked:
+            if x not in seen:
+                top.append(x)
+                seen.add(x)
+            if len(top) >= k:
+                break
+    return set(top[:k])
 
 
 def main():
@@ -52,7 +78,7 @@ def main():
         print("Why: --limit must be >= 1. Fix: python train/gen_hf.py --model <id> --limit 6 --tag <t>.")
         raise SystemExit(2)
     tasks = [a.task] if a.task else sorted(idmap)
-    ids = [i for t in tasks for i in (idmap[t] if a.split == "holdout" else idmap[t][:a.limit])]
+    ids = [i for t in tasks for i in idmap[t][:a.limit]]
     rows = suite_prompts(root, ids)
     by_id = {r[0]: (r[1], r[2]) for r in rows}
     print(f"[gen] {a.model} split={a.split} items={len(ids)}", flush=True)
@@ -69,7 +95,11 @@ def main():
         if a.zero:
             import re
             rep_name = os.path.basename(os.path.normpath(mdir)) + ".json"
-            with open(os.path.join(root, "runs", rep_name), encoding="utf-8") as _f:
+            rep_path = os.path.join(root, "runs", rep_name)
+            if not os.path.isfile(rep_path):
+                print(f"Why: ablation report missing {rep_path}. Fix: train a checkpoint first (python train/sft.py --train --run <name>) so runs/<name>.json exists.")
+                raise SystemExit(2)
+            with open(rep_path, encoding="utf-8") as _f:
                 rep = json.load(_f)
             named = [(n, p) for n, p in model.named_parameters() if "lora_" in n]
             # NOTE: recent PEFT loads adapters frozen (is_trainable=False), so do
@@ -87,7 +117,7 @@ def main():
                 if k < 1:
                     print("Why: --zero topdec:N needs N >= 1. Fix: --zero topdec:2.")
                     raise SystemExit(2)
-                top = set(sorted(rep["deltas"], key=lambda x: rep["deltas"][x], reverse=True)[:k])
+                top = topdec_targets(rep["deltas"], k)
                 targets = {n for n, _ in named if _key(n) in top}
             else:
                 print("Why: unknown --zero mode. Fix: --zero all or --zero topdec:N with N >= 1.")

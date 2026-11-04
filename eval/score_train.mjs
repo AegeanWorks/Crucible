@@ -1,10 +1,13 @@
 // Base/train scoring via the real ModelDuck engine on the frozen train split.
-// Usage: node eval/score_train.mjs --model <catalogId> --rung <0|1|2> [--limit N]
-// Scores the first --limit train IDs of each task's rung (default 6/task for speed),
+// Usage: node eval/score_train.mjs --model <catalogId> [--limit N]
+// Scores the first --limit train IDs of each task (default 6/task for speed),
 // greedy settings, seed 42. Writes runs/score-<model>-train.json with item rate,
 // median tok/s, GB, and quality/sec + quality/GB. Train IDs only by construction:
 // IDs come from data/train.manifest.json, which never contains holdout.
-import { readFile, writeFile, mkdir } from "node:fs/promises";
+// Holdout (--split holdout, human-gated) always scores the FULL holdout set;
+// --limit does not apply there. Each holdout invocation is appended to
+// runs/holdout_audit.jsonl.
+import { readFile, writeFile, mkdir, appendFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
@@ -32,7 +35,7 @@ const { resolvePaths } = await import(duck("src/config.js"));
 const { createModelRegistry } = await import(duck("src/model-registry.js"));
 const { LlamaEngine } = await import(duck("src/engine.js"));
 const { SYSTEM_PROMPT, evaluateResponse, checkCount } = await import(duck("benchmarks/suite.mjs"));
-const { default: PROMPTS } = await import(duck("benchmarks/suite.mjs")).catch(() => ({ default: null }));
+const { medianSorted } = await import(pathToFileURL(path.join(HERE, "stats.mjs")).href);
 const suite = await import(duck("benchmarks/suite.mjs"));
 const byId = new Map(suite.PROMPTS.map((p) => [p.id, p]));
 
@@ -64,6 +67,7 @@ const ensure = async () => {
 };
 const t0 = Date.now();
 const perTask = {};
+const allTok = [];
 for (const [task, ids] of Object.entries(idSource)) {
   const slice = split === "holdout" ? ids : ids.slice(0, limit);
   let passed = 0, total = 0, tok = [];
@@ -83,15 +87,22 @@ for (const [task, ids] of Object.entries(idSource)) {
     passed += ev.passed === ev.total ? 1 : 0;
     total += 1;
     tok.push(r.stats?.tokensPerSecond ?? 0);
+    allTok.push(r.stats?.tokensPerSecond ?? 0);
   }
   tok.sort((a, b) => a - b);
-  perTask[task] = { passed, total, rate: total ? Number(((passed / total) * 100).toFixed(1)) : 0, medianTokS: tok.length ? tok[Math.floor(tok.length / 2)] : 0 };
+  perTask[task] = { passed, total, rate: total ? Number(((passed / total) * 100).toFixed(1)) : 0, medianTokS: medianSorted(tok) };
+}
+if (split === "holdout") {
+  process.stderr.write(`[score] holdout: scored all ${allTok.length} IDs; --limit applies to train only\n`);
+  await mkdir(path.join(ROOT, "runs"), { recursive: true });
+  await appendFile(path.join(ROOT, "runs", "holdout_audit.jsonl"), `${JSON.stringify({ ts: new Date().toISOString(), model: catalogId, items: allTok.length })}\n`, "utf8");
 }
 await engine.dispose().catch(() => {});
 const memGB = entry.size ? Number((entry.size / 1073741824).toFixed(2)) : null;
 const overall = { passed: Object.values(perTask).reduce((s, t) => s + t.passed, 0), total: Object.values(perTask).reduce((s, t) => s + t.total, 0) };
 overall.rate = overall.total ? Number(((overall.passed / overall.total) * 100).toFixed(1)) : 0;
-const medTok = Object.values(perTask).map((t) => t.medianTokS).sort((a, b) => a - b)[Math.floor(Object.keys(perTask).length / 2)] ?? 0;
+allTok.sort((a, b) => a - b);
+const medTok = medianSorted(allTok);
 const out = { schema: 1, model: catalogId, split, size: entry.size ?? null, memGB, perTask, overall, medianTokS: medTok, qualityPerSec: medTok ? Number((overall.rate / medTok).toFixed(3)) : null, qualityPerGB: memGB ? Number((overall.rate / memGB).toFixed(2)) : null, ms: Date.now() - t0, trainOnly: split === "train", suiteVersion: manifest.suiteVersion, taskHash: manifest.taskHash };
 await mkdir(path.join(ROOT, "runs"), { recursive: true });
 await writeFile(path.join(ROOT, "runs", `score-${catalogId}-${split}.json`), `${JSON.stringify(out, null, 2)}\n`, "utf8");

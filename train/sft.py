@@ -32,12 +32,28 @@ SYNTHETIC = [
 ]
 
 
+def masked_labels(chunks):
+    labs = [c["input_ids"].clone() for c in chunks]
+    for lab, c in zip(labs, chunks):
+        lab[c["attention_mask"] == 0] = -100
+    return labs
+
+
 def suite_prompts(root):
     suite = os.path.join(os.path.dirname(root), "modelduck", "benchmarks", "suite.mjs")
     url = "file:///" + suite.replace("\\", "/")
     js = "import('" + url + "').then(m=>console.log(JSON.stringify(m.PROMPTS.map(p=>[p.id,p.prompt]))))"
-    return dict(json.loads(subprocess.run(["node", "-e", js], capture_output=True,
-                                          text=True, check=True, timeout=120).stdout))
+    try:
+        out = subprocess.run(["node", "-e", js], capture_output=True,
+                             text=True, check=True, timeout=120)
+    except (subprocess.CalledProcessError, subprocess.TimeoutExpired, OSError) as e:
+        print(f"Why: suite bridge failed ({e}). Fix: ensure node runs and projects/modelduck/benchmarks/suite.mjs exists.")
+        raise SystemExit(2)
+    try:
+        return dict(json.loads(out.stdout))
+    except ValueError as e:
+        print(f"Why: suite bridge returned invalid JSON ({e}). Fix: ensure node runs and projects/modelduck/benchmarks/suite.mjs exists.")
+        raise SystemExit(2)
 
 
 def base_revision(model_id):
@@ -49,10 +65,29 @@ def base_revision(model_id):
         return None
 
 
+def build_parser():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--smoke", action="store_true")
+    ap.add_argument("--train", action="store_true")
+    ap.add_argument("--steps", type=int, default=20)
+    ap.add_argument("--seed", type=int, default=20261102)
+    ap.add_argument("--model", default="HuggingFaceTB/SmolLM2-135M-Instruct")
+    ap.add_argument("--run", default="train-run1")
+    ap.add_argument("--resume-from", default=None)
+    ap.add_argument("--corpus-file", default=None,
+                    help="Train on a filtered subset file (IDs asserted against train manifest). Default: runs/corpus/teacher.completions.json")
+    return ap
+
+
 def main():
     import tempfile
+    if "--help" in sys.argv or "-h" in sys.argv:
+        build_parser().print_help()
+        return 0
     lock = os.path.join(tempfile.gettempdir(), "crucible-sft.lock")
-    if os.path.exists(lock):
+    try:
+        fd = os.open(lock, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
+    except FileExistsError:
         try:
             with open(lock, encoding="utf-8") as _lf:
                 raw = _lf.read().strip()
@@ -65,7 +100,9 @@ def main():
             print("Fix: wait for it to exit; delete the lock only when no python trains.")
             raise SystemExit(3)
         print(f"[sft] removing stale lock from dead PID {raw}", flush=True)
-    with open(lock, "w", encoding="utf-8") as _lf:
+        os.remove(lock)
+        fd = os.open(lock, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
+    with os.fdopen(fd, "w", encoding="utf-8") as _lf:
         _lf.write(str(os.getpid()))
         _lf.flush()
         os.fsync(_lf.fileno())
@@ -79,17 +116,7 @@ def main():
 
 
 def _run():
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--smoke", action="store_true")
-    ap.add_argument("--train", action="store_true")
-    ap.add_argument("--steps", type=int, default=20)
-    ap.add_argument("--seed", type=int, default=20261102)
-    ap.add_argument("--model", default="HuggingFaceTB/SmolLM2-135M-Instruct")
-    ap.add_argument("--run", default="train-run1")
-    ap.add_argument("--resume-from", default=None)
-    ap.add_argument("--corpus-file", default=None,
-                    help="Train on a filtered subset file (IDs asserted against train manifest). Default: runs/corpus/teacher.completions.json")
-    a = ap.parse_args()
+    a = build_parser().parse_args()
     if not a.smoke and not a.train:
         print("Need --smoke or --train.")
         raise SystemExit(2)
@@ -100,6 +127,15 @@ def _run():
     from peft import LoraConfig, PeftModel, get_peft_model
 
     torch.manual_seed(a.seed)
+    import random
+    import numpy as np
+    random.seed(a.seed)
+    np.random.seed(a.seed)
+    try:
+        from transformers import set_seed
+        set_seed(a.seed)
+    except Exception as e:
+        print(f"[sft] transformers.set_seed unavailable ({e}); stdlib+numpy+torch seeds still set")
     root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     if a.train:
         corpus_path = a.corpus_file or os.path.join(root, "runs", "corpus", "teacher.completions.json")
@@ -150,7 +186,7 @@ def _run():
     for s in range(0, len(texts), MICRO):
         e = min(s + MICRO, len(texts))
         chunks.append({k: v[s:e] for k, v in enc.items()})
-    labels = [c["input_ids"].clone() for c in chunks]
+    labels = masked_labels(chunks)
     first = None
     start = 0
     prog = os.path.join(ckpt_dir, "progress.pt")
