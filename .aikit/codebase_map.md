@@ -6,11 +6,11 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Python Modules**: `17`
+- **Total Python Modules**: `20`
 - **Total Classes**: `0`
-- **Total Top-Level Functions**: `42`
+- **Total Top-Level Functions**: `52`
 - **Total Class Methods**: `0`
-- **Total Source Lines**: `1384`
+- **Total Source Lines**: `1628`
 
 ---
 
@@ -69,6 +69,18 @@
 
 ---
 
+### [`analysts/prefix_gate.py`](analysts/prefix_gate.py)
+> *Prefix-compilability gate for frozen-LoRA need (IDEA-1579).*
+
+**Size**: `65` lines (`2537` bytes)
+
+**Functions:**
+- `def prefix_compilable(text, window)`
+- `def gate(items)`
+- `def main(argv)`
+
+---
+
 ### [`analysts/probe.py`](analysts/probe.py)
 > *Frozen linear-probe deltas on code-comprehension embeddings (precomputed once).*
 
@@ -90,6 +102,28 @@
 
 **Functions:**
 - `def main()`
+
+---
+
+### [`analysts/reviewer_framing.py`](analysts/reviewer_framing.py)
+> *Reviewer-blindness framing-stability probe (IDEA-1348).*
+
+**Size**: `51` lines (`2196` bytes)
+
+**Functions:**
+- `def framing_stability(a, b)`
+- `def main(argv)`
+
+---
+
+### [`analysts/tuning_gap.py`](analysts/tuning_gap.py)
+> *Joint LR-WD tuning-gap guard (IDEA-1417).*
+
+**Size**: `60` lines (`2592` bytes)
+
+**Functions:**
+- `def tuning_gap(baseline, candidates, margin)`
+- `def main(argv)`
 
 ---
 
@@ -188,11 +222,14 @@
 ### [`train/sft.py`](train/sft.py)
 > *Real LoRA smoke/train runs (torch-gated).*
 
-**Size**: `255` lines (`11992` bytes)
+**Size**: `323` lines (`15203` bytes)
 
 **Functions:**
 - `def need()`
 - `def masked_labels(chunks)`
+- `def parse_lr_mults(spec)` - *Parse 'q_proj:1.0,k_proj:0.5' into {module: multiplier} (IDEA-1593).*
+- `def build_param_groups(model, base_lr, weight_decay, mults)` - *One AdamW group per target module with its multiplier; a single group*
+- `def apply_nora_init(model)` - *NoRA-style init (IDEA-1633): column-normalize LoRA A matrices and freeze*
 - `def suite_prompts(root)`
 - `def base_revision(model_id)`
 - `def build_parser()`

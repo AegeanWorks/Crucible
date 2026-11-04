@@ -15,6 +15,7 @@ const args = Object.fromEntries(
   process.argv.slice(2).map((a, i, l) => (a.startsWith("--") ? [a.slice(2), l[i + 1]?.startsWith("--") ? true : l[i + 1]] : [])).filter((x) => x.length),
 );
 const tag = args.tag;
+const blindAudit = Object.hasOwn(args, "blind-audit");
 if (!tag || tag === true) {
   console.error("Why: missing --tag. Fix: node eval/eval_gens.mjs --tag <gens-tag>");
   process.exit(2);
@@ -31,6 +32,8 @@ const byId = new Map(suite.PROMPTS.map((p) => [p.id, p]));
 const { evaluateResponse } = suite;
 
 const perTask = {};
+const rubric = {};
+const blind = [];
 let passed = 0;
 for (const g of gens.gens) {
   const prompt = byId.get(g.id);
@@ -42,9 +45,21 @@ for (const g of gens.gens) {
   perTask[t] ??= { passed: 0, total: 0 };
   perTask[t].passed += ok ? 1 : 0;
   perTask[t].total += 1;
+  // D&A rubric (IDEA-1481 criterion half): per-check-type pass rates.
+  for (const c of ev.checks ?? []) {
+    rubric[c.type] ??= { passed: 0, total: 0 };
+    rubric[c.type].passed += c.passed ? 1 : 0;
+    rubric[c.type].total += 1;
+  }
+  // Blind describer (IDEA-1481 split half): assessor sees structure, never text.
+  blind.push({ id: g.id, category: prompt.category,
+    checkTypes: (prompt.checks ?? []).map((c) => c.type), verdict: ok ? "pass" : "fail" });
 }
 const total = gens.gens.length;
 const out = { tag, model: gens.model, split: gens.split, seed: gens.seed,
-  passed, total, rate: total ? Number(((passed / total) * 100).toFixed(1)) : 0, perTask };
+  passed, total, rate: total ? Number(((passed / total) * 100).toFixed(1)) : 0, perTask, rubric };
 await writeFile(path.join(ROOT, "runs", "gens", `${tag}.score.json`), `${JSON.stringify(out, null, 2)}\n`, "utf8");
+if (blindAudit) {
+  await writeFile(path.join(ROOT, "runs", "gens", `${tag}.blind.json`), `${JSON.stringify({ tag, items: blind }, null, 2)}\n`, "utf8");
+}
 process.stdout.write(`${JSON.stringify(out)}\n`);

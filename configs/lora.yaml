@@ -8,6 +8,11 @@ lora:
   # gate_proj/up_proj/down_proj only on smoke underfit evidence
 trainer: "trl.SFTTrainer"
 precision: "bf16-then-fp16-then-qlora4bit"
+# Depth-fraction adaptive precision ladder (IDEA-1634): one CPU pass measures
+# per-depth reconstruction error, then the top rho fraction of depths runs fp16.
+# sft.py --dtype selects the compute dtype; the ladder below is the declared
+# schedule a QLoRA pass would follow (JSON string: stdlib has no YAML parser).
+ladder: "[{\"depth_fraction\": 0.2, \"precision\": \"fp16\", \"rho\": 0.2}]"
 optimizer: "adamw-8bit"
 lr: 0.0002
 schedule: "cosine"

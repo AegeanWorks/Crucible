@@ -5,40 +5,12 @@
     "last_phase": "phase 3",
     "active_phase": 3,
     "status": "in_progress",
-    "updated_at": 1793813998.6388845,
+    "updated_at": 1793814379.5877578,
     "owner": "kilo:goal",
     "started_by": "kilo:goal",
     "continuations": []
   },
   "checkpoints": [
-    {
-      "task_id": "crucible-deferred",
-      "phase": "in_progress",
-      "phase_num": 2,
-      "description": "[1/4] M1 safety batch: canonical testHash, sealed testHash, freeze --check/--dry-run, verify-by-hash",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1793774511.358044,
-      "timestamp_str": "2026-11-04 09:41:51",
-      "agent": "kilo:goal",
-      "impact_assessment": {
-        "why": "Silent sentinel testHash plus re-freezing verifier leave scoring-prompt drift undetectable",
-        "benefits": "Drift-detectable frozen wall; verify stops rewriting the seal it guards",
-        "risks": "contract: manifest bytes change, hash file rotates; dependency: ModelDuck suite import; concurrency: none; state: one migration re-freeze with human override",
-        "mitigation": "Overlap-0 gate plus sealed roundtrip plus extended tests before commit; no holdout content reads; no weights"
-      },
-      "plan_digest": "eb8b5ef22bfa588341c9eac0bd67767e32c44904beab7ff741f71b445fb9d0f4"
-    },
-    {
-      "task_id": "crucible-wsp",
-      "phase": "superseded",
-      "phase_num": 3,
-      "description": "Superseded by 'crucible-deferred' without --complete or --reset",
-      "status": "superseded",
-      "timestamp": 1793774511.358044,
-      "timestamp_str": "2026-11-04 09:41:51",
-      "agent": "kilo:goal"
-    },
     {
       "task_id": "crucible-deferred",
       "phase": "in_progress",
@@ -284,6 +256,34 @@
       "status": "in_progress",
       "timestamp": 1793813998.6388845,
       "timestamp_str": "2026-11-04 20:39:58",
+      "agent": "kilo:goal"
+    },
+    {
+      "task_id": "crucible-approved-1",
+      "phase": "phase 2",
+      "phase_num": 2,
+      "description": "[6/6] M5 plan: framing-stability probe plus blind describer rubric, then LR-WD grid flags, per-module LRs, NoRA init, prefix gate, precision ladder",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1793814029.857094,
+      "timestamp_str": "2026-11-04 20:40:29",
+      "agent": "kilo:goal",
+      "impact_assessment": {
+        "why": "Finish the 17 Approved: grader framing splits plus the tuning chain behind one gate each",
+        "benefits": "Framing-invariant grading plus optimizer hygiene with per-module control and init discipline",
+        "risks": "contract: sft smoke defaults plus eval_gens output schema must stay stable; dependency: torch CPU plus node suite only; concurrency: single trainer lock; state: holdout untouched, all flags default-off",
+        "mitigation": "Flag-gated additive changes with defaults preserving current behavior; fixture tests; full suite plus aikit check after"
+      }
+    },
+    {
+      "task_id": "crucible-approved-1",
+      "phase": "phase 3",
+      "phase_num": 3,
+      "description": "[6/6] M5 framing plus tuning landed: reviewer framing probe, eval_gens rubric plus blind audit, sft LR-WD plus per-module plus NoRA plus dtype flags, tuning-gap and prefix gates, ladder declared, 58/58 tests plus aikit 4/4 green, checklists: passed",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1793814379.5877578,
+      "timestamp_str": "2026-11-04 20:46:19",
       "agent": "kilo:goal"
     }
   ]

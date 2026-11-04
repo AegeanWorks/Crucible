@@ -39,6 +39,61 @@ def masked_labels(chunks):
     return labs
 
 
+def parse_lr_mults(spec):
+    """Parse 'q_proj:1.0,k_proj:0.5' into {module: multiplier} (IDEA-1593)."""
+    mults = {}
+    for item in (spec or "").split(","):
+        item = item.strip()
+        if not item:
+            continue
+        try:
+            mod, val = item.split(":")
+            mults[mod.strip()] = float(val)
+        except ValueError:
+            print(f"Why: bad --lr-mult entry {item!r}. Fix: --lr-mult q_proj:1.0,k_proj:0.5")
+            raise SystemExit(2)
+    return mults
+
+
+def build_param_groups(model, base_lr, weight_decay, mults):
+    """One AdamW group per target module with its multiplier; a single group
+    when no multipliers are given, preserving the pre-1593 update exactly."""
+    import torch
+    if not mults:
+        return [{"params": [p for p in model.parameters() if p.requires_grad],
+                 "lr": base_lr, "weight_decay": weight_decay}]
+    groups, rest = [], []
+    for name, param in model.named_parameters():
+        if not param.requires_grad:
+            continue
+        hit = next((m for m in mults if m in name), None)
+        if hit is None:
+            rest.append(param)
+        else:
+            groups.append({"params": [param], "lr": base_lr * mults[hit],
+                           "weight_decay": weight_decay})
+    if rest:
+        groups.append({"params": rest, "lr": base_lr, "weight_decay": weight_decay})
+    return groups
+
+
+def apply_nora_init(model):
+    """NoRA-style init (IDEA-1633): column-normalize LoRA A matrices and freeze
+    the B projectors so only the normalized encoders train."""
+    import torch
+    touched, frozen = [], []
+    for name, param in model.named_parameters():
+        if "lora_A" in name and param.dim() == 2:
+            with torch.no_grad():
+                col = param.data.norm(p=2, dim=0, keepdim=True).clamp_min(1e-12)
+                param.data.div_(col)
+            touched.append(name)
+        if "lora_B" in name:
+            param.requires_grad_(False)
+            frozen.append(name)
+    return {"normalized": touched, "frozen": frozen}
+
+
 def suite_prompts(root):
     suite = os.path.join(os.path.dirname(root), "modelduck", "benchmarks", "suite.mjs")
     url = "file:///" + suite.replace("\\", "/")
@@ -76,6 +131,11 @@ def build_parser():
     ap.add_argument("--resume-from", default=None)
     ap.add_argument("--corpus-file", default=None,
                     help="Train on a filtered subset file (IDs asserted against train manifest). Default: runs/corpus/teacher.completions.json")
+    ap.add_argument("--lr", type=float, default=2e-4, help="Base AdamW learning rate (IDEA-1417 joint LR-WD grid axis)")
+    ap.add_argument("--wd", type=float, default=0.01, help="AdamW weight decay (IDEA-1417 joint LR-WD grid axis)")
+    ap.add_argument("--lr-mult", default="", help="Per-module LR multipliers, e.g. q_proj:1.0,k_proj:0.5 (IDEA-1593)")
+    ap.add_argument("--init", default="default", choices=("default", "nora"), help="LoRA init: default peft or NoRA column-norm plus frozen B (IDEA-1633)")
+    ap.add_argument("--dtype", default="float32", choices=("float32", "fp16"), help="Compute dtype; ladder top-K runs fp16 (IDEA-1634)")
     return ap
 
 
@@ -167,14 +227,20 @@ def _run():
     tok = AutoTokenizer.from_pretrained(a.model, trust_remote_code=True)
     if tok.pad_token is None:
         tok.pad_token = tok.eos_token
+    torch_dtype = torch.float16 if a.dtype == "fp16" else torch.float32
     model = AutoModelForCausalLM.from_pretrained(a.model, trust_remote_code=True,
-                                                 torch_dtype=torch.float32)
+                                                 torch_dtype=torch_dtype)
     cfg = LoraConfig(r=16, lora_alpha=32, lora_dropout=0.05,
                      target_modules=["q_proj", "k_proj", "v_proj", "o_proj"],
                      task_type="CAUSAL_LM")
     model = get_peft_model(model, cfg)
+    nora = {"normalized": [], "frozen": []}
+    if a.init == "nora":
+        nora = apply_nora_init(model)
+        print(f"[sft] NoRA init: normalized {len(nora['normalized'])}, froze {len(nora['frozen'])} B projectors", flush=True)
     model.train()
-    opt = torch.optim.AdamW(model.parameters(), lr=2e-4)
+    mults = parse_lr_mults(a.lr_mult)
+    opt = torch.optim.AdamW(build_param_groups(model, a.lr, a.wd, mults))
     # Micro-batch with full accumulation: same gradient as the full batch.
     # MICRO=4 / len 512 is the run1 recipe (100 steps fit one quiet turn);
     # one trainer at a time (see lock guard). Truncation noted in the report.
@@ -236,6 +302,8 @@ def _run():
               "base_revision": base_revision(a.model),
               "lora": {"r": 16, "alpha": 32, "dropout": 0.05,
                        "targets": ["q_proj", "k_proj", "v_proj", "o_proj"]},
+              "optim": {"lr": a.lr, "wd": a.wd, "lr_mult": mults or None,
+                        "init": a.init, "dtype": a.dtype, "nora": nora},
               "first_loss": round(first, 4), "last_loss": round(last, 4),
               "moved": last < first, "simulator": False,
               "deltas": deltas,

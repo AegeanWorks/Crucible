@@ -140,6 +140,77 @@ test("probe swap audit separates memorized from learned attributes (IDEA-1413)",
   assert.match(bad.stdout + bad.stderr, /Why:/);
 });
 
+test("reviewer framing probe gates reviewer admission (IDEA-1348)", () => {
+  const stable = py(["-c", "import sys; sys.path.insert(0, 'analysts'); from reviewer_framing import framing_stability; import json; print(json.dumps(framing_stability({'a': True}, {'a': True})))"]);
+  assert.equal(stable.status, 0, stable.stdout + stable.stderr);
+  assert.match(stable.stdout, /"verdict": "stable"/);
+  const sens = py(["-c", "import sys; sys.path.insert(0, 'analysts'); from reviewer_framing import framing_stability; import json; print(json.dumps(framing_stability({'a': True}, {'a': False})))"]);
+  assert.equal(sens.status, 0, sens.stdout + sens.stderr);
+  assert.match(sens.stdout, /"framing-sensitive"/);
+  const help = py(["analysts/reviewer_framing.py", "--help"]);
+  assert.equal(help.status, 2, help.stdout + help.stderr);
+});
+
+test("eval_gens rubric and blind audit stay text-free (IDEA-1481)", async () => {
+  const fs = await import("node:fs/promises");
+  const tag = `zz-tmp-${process.pid}`;
+  const dir = path.join(ROOT, "runs", "gens");
+  await fs.mkdir(dir, { recursive: true });
+  const text = "function add(x) { return x + 1; }";
+  await fs.writeFile(path.join(dir, `${tag}.json`), JSON.stringify({ model: "zz", split: "train", seed: 1, gens: [{ id: "javascript", text }] }), "utf8");
+  try {
+    const r = node(["eval/eval_gens.mjs", "--tag", tag, "--blind-audit"]);
+    assert.equal(r.status, 0, r.stdout + r.stderr);
+    const score = JSON.parse(await readFile(path.join(dir, `${tag}.score.json`), "utf8"));
+    assert.ok(score.rubric && score.rubric.regex, "rubric carries per-check-type rates");
+    const blindRaw = await readFile(path.join(dir, `${tag}.blind.json`), "utf8");
+    assert.ok(!blindRaw.includes("takes two numbers"), "blind file carries no prompt text");
+    const blind = JSON.parse(blindRaw);
+    assert.equal(blind.items[0].verdict, score.passed === 1 ? "pass" : "fail");
+  } finally {
+    await fs.rm(path.join(dir, `${tag}.json`), { force: true });
+    await fs.rm(path.join(dir, `${tag}.score.json`), { force: true });
+    await fs.rm(path.join(dir, `${tag}.blind.json`), { force: true });
+  }
+});
+
+test("sft exposes tuning-chain flags with stable defaults (IDEA-1417/1593/1633/1634)", () => {
+  const r = py(["train/sft.py", "--help"]);
+  assert.equal(r.status, 0, r.stdout + r.stderr);
+  for (const f of ["--lr", "--wd", "--lr-mult", "--init", "--dtype"]) assert.match(r.stdout, new RegExp(f));
+  const groups = py(["-c", "import sys; sys.path.insert(0, 'train'); import torch; from sft import build_param_groups, parse_lr_mults; m = torch.nn.Sequential(torch.nn.Linear(4, 4)); g = build_param_groups(m, 2e-4, 0.01, parse_lr_mults('0:0.5')); assert len(g) == 2 and abs(g[0]['lr'] - 1e-4) < 1e-12, g; g1 = build_param_groups(m, 2e-4, 0.01, {}); assert len(g1) == 1 and g1[0]['lr'] == 2e-4, g1; print('ok')"]);
+  assert.equal(groups.status, 0, groups.stdout + groups.stderr);
+  const nora = py(["-c", "import sys; sys.path.insert(0, 'train'); import torch; from sft import apply_nora_init; mod = torch.nn.Module(); mod.add_module('lora_A', torch.nn.Linear(4, 4)); mod.add_module('lora_B', torch.nn.Linear(4, 4)); r = apply_nora_init(mod); n = mod.lora_A.weight.data.norm(p=2, dim=0); assert all(abs(float(x) - 1.0) < 1e-5 for x in n), n; assert not mod.lora_B.weight.requires_grad; print('ok')"]);
+  assert.equal(nora.status, 0, nora.stdout + nora.stderr);
+});
+
+test("tuning gap guard and prefix gate report verdicts on fixtures (IDEA-1417/1579)", async () => {
+  const fs = await import("node:fs/promises");
+  const os = await import("node:os");
+  const dir = await fs.mkdtemp(path.join(os.tmpdir(), "crucible-m5-"));
+  try {
+    await fs.writeFile(path.join(dir, "base.json"), JSON.stringify({ last_loss: 2.0, optim: { lr: 2e-4, wd: 0.01 } }), "utf8");
+    await fs.writeFile(path.join(dir, "cand.json"), JSON.stringify({ last_loss: 1.5, optim: { lr: 1e-4, wd: 0.01 } }), "utf8");
+    const gap = py(["analysts/tuning_gap.py", "--baseline", path.join(dir, "base.json"), "--candidate", path.join(dir, "cand.json"), "--margin", "0.1"]);
+    assert.equal(gap.status, 0, gap.stdout + gap.stderr);
+    assert.match(gap.stdout, /"verdict": "gap-survives"/);
+    await fs.writeFile(path.join(dir, "items.json"), JSON.stringify(["function f() { return 1; }", "function broken( { ..."]), "utf8");
+    const gate = py(["analysts/prefix_gate.py", path.join(dir, "items.json")]);
+    assert.equal(gate.status, 0, gate.stdout + gate.stderr);
+    assert.match(gate.stdout, /"verdict": "lora-needed"/);
+    const help = py(["analysts/prefix_gate.py", "--help"]);
+    assert.equal(help.status, 2, help.stdout + help.stderr);
+  } finally {
+    await fs.rm(dir, { recursive: true, force: true });
+  }
+});
+
+test("lora yaml declares the depth-fraction precision ladder (IDEA-1634)", async () => {
+  const src = await readFile(path.join(ROOT, "configs", "lora.yaml"), "utf8");
+  assert.ok(src.includes("ladder:"), "ladder schedule declared");
+  assert.ok(src.includes("depth_fraction"), "depth-fraction policy present");
+});
+
 test("diff and ablate fail closed on --help and missing files", () => {
   const h = py(["analysts/diff.py", "--help"]);
   assert.equal(h.status, 2, h.stdout + h.stderr);
