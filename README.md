@@ -9,7 +9,7 @@ grades its own homework.
 ## Cold-Start Quick Reference (read this first)
 
 - **Runtime Prerequisites**: Node >= 20, Python >= 3.10; training needs torch + transformers + peft + trl (see `requirements.txt`); scoring uses the ModelDuck GGUF cache at `~/.modelduck/models`
-- **Windows note**: run `bash scripts/verify*.sh` in Git Bash (no bash on stock PowerShell); in PowerShell set approvers via `$env:HOLDOUT_APPROVER='human'` instead of the `VAR=val` prefix.
+- **Windows note**: run `bash scripts/verify*.sh` in Git Bash (no bash on stock PowerShell); PowerShell-native alternative: `powershell -ExecutionPolicy Bypass -File scripts/verify.ps1`. In PowerShell set approvers via `$env:HOLDOUT_APPROVER='human'` instead of the `VAR=val` prefix.
 - **Canonical Regression Shield Gate**:
   ```sh
   node --test tests/

@@ -166,3 +166,59 @@ test("gitignore dedupes .aikit bak rule but still ignores", async () => {
   const r = spawnSync("git", ["check-ignore", "-q", ".aikit/project.json.bak"], { cwd: ROOT });
   assert.equal(r.status, 0, ".bak still ignored via *.bak");
 });
+
+test("runtime floors: node>=20, python>=3.10", () => {
+  assert.ok(Number(process.version.slice(1).split(".")[0]) >= 20, process.version);
+  const r = py(["-c", "import sys; assert sys.version_info >= (3, 10), sys.version"]);
+  assert.equal(r.status, 0, r.stdout + r.stderr);
+});
+
+test("aikit scaffold json is well-formed with schema keys", async () => {
+  for (const [f, key] of [[".aikit/project.json", "schema"], [".aikit/media.json", "schema"], [".aikit/task_ledger.json", "version"]]) {
+    const d = JSON.parse(await readFile(path.join(ROOT, f), "utf8"));
+    assert.ok(d[key] !== undefined, `${f} carries ${key}`);
+  }
+  const proj = JSON.parse(await readFile(path.join(ROOT, ".aikit/project.json"), "utf8"));
+  const pkg = JSON.parse(await readFile(path.join(ROOT, "package.json"), "utf8"));
+  assert.equal(proj.test_command, pkg.scripts.test);
+});
+
+test("sealed and transient paths stay git-ignored", () => {
+  for (const p of [".sealed/holdout.ids.json", ".sealed/wsp-holdout.ids.json", "payload_log.jsonl", ".aikit/x.bak"]) {
+    const r = spawnSync("git", ["check-ignore", "-q", p], { cwd: ROOT });
+    assert.equal(r.status, 0, `${p} must be ignored`);
+  }
+});
+
+test("README names every npm script", async () => {
+  const readme = await readFile(path.join(ROOT, "README.md"), "utf8");
+  const pkg = JSON.parse(await readFile(path.join(ROOT, "package.json"), "utf8"));
+  assert.deepEqual(Object.keys(pkg.scripts).filter((s) => !readme.includes(s)), []);
+});
+
+test("brand SVGs are well-formed XML", () => {
+  const r = py(["-c", "import xml.dom.minidom, glob; [xml.dom.minidom.parse(f) for f in sorted(glob.glob('assets/*.svg'))]; print('ok')"]);
+  assert.equal(r.status, 0, r.stdout + r.stderr);
+});
+
+test("npm script file targets exist", async () => {
+  const pkg = JSON.parse(await readFile(path.join(ROOT, "package.json"), "utf8"));
+  const fs = await import("node:fs/promises");
+  for (const [name, cmd] of Object.entries(pkg.scripts)) {
+    for (const m of cmd.matchAll(/(?:node|python) ([^\s;|&\-][^\s;|&]*)/g)) {
+      const st = await fs.stat(path.join(ROOT, m[1])).catch(() => null);
+      assert.ok(st && st.isFile(), `${name}: target ${m[1]} exists`);
+    }
+  }
+});
+
+test("base.yaml carries the machine-readable HF revision pin", async () => {
+  const base = await readFile(path.join(ROOT, "configs", "base.yaml"), "utf8");
+  assert.match(base, /hf_revision: "12fd25f77366fa6b3b4b768ec3050bf629380bac"/);
+});
+
+test("LICENSE resolves the package.json pointer", async () => {
+  const fs = await import("node:fs/promises");
+  const st = await fs.stat(path.join(ROOT, "LICENSE")).catch(() => null);
+  assert.ok(st && st.isFile(), "LICENSE must exist (package.json: SEE LICENSE IN LICENSE)");
+});
