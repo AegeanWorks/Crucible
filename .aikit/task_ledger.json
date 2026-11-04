@@ -1,11 +1,11 @@
 {
   "version": 1,
   "active_task": {
-    "task_id": "crucible-wsp",
+    "task_id": "crucible-deferred",
     "last_phase": "in_progress",
     "active_phase": 3,
     "status": "in_progress",
-    "updated_at": 1793745950.8492498,
+    "updated_at": 1793774658.9829717,
     "owner": "kilo:goal",
     "started_by": "kilo:goal",
     "continuations": []
@@ -132,6 +132,45 @@
       "status": "in_progress",
       "timestamp": 1793745950.8492498,
       "timestamp_str": "2026-11-04 01:45:50",
+      "agent": "kilo:goal"
+    },
+    {
+      "task_id": "crucible-wsp",
+      "phase": "superseded",
+      "phase_num": 3,
+      "description": "Superseded by 'crucible-deferred' without --complete or --reset",
+      "status": "superseded",
+      "timestamp": 1793774511.358044,
+      "timestamp_str": "2026-11-04 09:41:51",
+      "agent": "kilo:goal"
+    },
+    {
+      "task_id": "crucible-deferred",
+      "phase": "in_progress",
+      "phase_num": 2,
+      "description": "[1/4] M1 safety batch: canonical testHash, sealed testHash, freeze --check/--dry-run, verify-by-hash",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1793774511.358044,
+      "timestamp_str": "2026-11-04 09:41:51",
+      "agent": "kilo:goal",
+      "impact_assessment": {
+        "why": "Silent sentinel testHash plus re-freezing verifier leave scoring-prompt drift undetectable",
+        "benefits": "Drift-detectable frozen wall; verify stops rewriting the seal it guards",
+        "risks": "contract: manifest bytes change, hash file rotates; dependency: ModelDuck suite import; concurrency: none; state: one migration re-freeze with human override",
+        "mitigation": "Overlap-0 gate plus sealed roundtrip plus extended tests before commit; no holdout content reads; no weights"
+      },
+      "plan_digest": "eb8b5ef22bfa588341c9eac0bd67767e32c44904beab7ff741f71b445fb9d0f4"
+    },
+    {
+      "task_id": "crucible-deferred",
+      "phase": "in_progress",
+      "phase_num": 3,
+      "description": "[3/4] M1 batch landed, 19/19 tests + aikit 4/4 green, checklists: passed",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1793774658.9829717,
+      "timestamp_str": "2026-11-04 09:44:18",
       "agent": "kilo:goal"
     }
   ]

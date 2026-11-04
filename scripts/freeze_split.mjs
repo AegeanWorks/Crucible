@@ -1,8 +1,11 @@
 // Freeze the train/holdout split from ModelDuck's harness. No reimplementation:
 // imports tuneRungs/taskSubsetHash/suiteSummary plus SUITE_VERSION,
-// PROMPTS and benchmarkTestHash, then writes the train manifest (committed),
-// the sealed holdout IDs (gitignored) and the holdout hash (committed).
+// SYSTEM_PROMPT, PROMPTS and benchmarkTestHash, then writes the train manifest
+// (committed), the sealed holdout IDs (gitignored) and the holdout hash (committed).
 // Why: train on train only; decoding holdout early or training on it invalidates the run.
+// Modes: --dry-run previews without writes; --check verifies committed files match
+// the live harness without writes (exit 1 on drift); plain freeze refuses when a seal
+// exists unless CRUCIBLE_ALLOW_REFREEZE=human.
 import { createHash } from "node:crypto";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
@@ -16,11 +19,23 @@ const duckUrl = (f) => pathToFileURL(path.resolve(DUCK, f)).href;
 const { tuneRungs, taskSubsetHash, suiteSummary } = await import(
   duckUrl("tasks.mjs")
 );
-const { PROMPTS, SUITE_VERSION } = await import(duckUrl("suite.mjs"));
+const { PROMPTS, SUITE_VERSION, SYSTEM_PROMPT } = await import(duckUrl("suite.mjs"));
 const { benchmarkTestHash } = await import(duckUrl("test-hash.mjs"));
 
 const sha = (text) => createHash("sha256").update(text).digest("hex");
 const trainSeedBase = 20261102;
+
+const argv = process.argv.slice(2);
+if (argv.includes("--help") || argv.includes("-h")) {
+  process.stdout.write("Usage: node scripts/freeze_split.mjs [--dry-run|--check]\n");
+  process.exit(2);
+}
+const unknown = argv.find((a) => a.startsWith("--") && a !== "--dry-run" && a !== "--check");
+if (unknown) {
+  process.stderr.write(`Why: unknown flag ${unknown}. Fix: node scripts/freeze_split.mjs [--dry-run|--check]\n`);
+  process.exit(2);
+}
+const mode = argv.includes("--check") ? "check" : argv.includes("--dry-run") ? "dry-run" : "plain";
 
 const rungs = tuneRungs();
 const summary = suiteSummary();
@@ -30,7 +45,7 @@ const testHash = benchmarkTestHash({
   phase: "model",
   prompts: PROMPTS,
   matrix: [],
-  systemPrompt: "freeze",
+  systemPrompt: SYSTEM_PROMPT,
 });
 
 const trainIds = Object.fromEntries(
@@ -62,7 +77,52 @@ const trainManifest = {
   holdoutCounts: Object.fromEntries(Object.entries(holdoutIds).map(([k, v]) => [k, v.length])),
 };
 const trainText = `${JSON.stringify(trainManifest, null, 2)}\n`;
-const holdoutText = `${JSON.stringify({ schema: 1, suiteVersion: SUITE_VERSION, taskHash, holdoutIds }, null, 2)}\n`;
+const holdoutText = `${JSON.stringify({ schema: 1, suiteVersion: SUITE_VERSION, taskHash, testHash, holdoutIds }, null, 2)}\n`;
+
+if (mode === "dry-run") {
+  process.stdout.write(
+    `[freeze] dry-run suite v${SUITE_VERSION} taskHash ${taskHash} testHash ${testHash}\n` +
+      `[freeze] train ${Object.entries(trainManifest.trainCounts).map(([k, v]) => `${k}:${v}`).join(" ")} holdout ${Object.entries(trainManifest.holdoutCounts).map(([k, v]) => `${k}:${v}`).join(" ")}\n` +
+      `[freeze] overlap 0 (no writes)\n`,
+  );
+  process.exit(0);
+}
+
+if (mode === "check") {
+  const problems = [];
+  const readOpt = async (p) => {
+    try {
+      return await readFile(p, "utf8");
+    } catch {
+      return null;
+    }
+  };
+  const trainFile = await readOpt(path.join(ROOT, "data", "train.manifest.json"));
+  const holdFile = await readOpt(path.join(ROOT, ".sealed", "holdout.ids.json"));
+  const hashFile = await readOpt(path.join(ROOT, "data", "holdout.sha256"));
+  if (trainFile !== trainText) problems.push("data/train.manifest.json differs from live freeze");
+  if (holdFile !== holdoutText) problems.push(".sealed/holdout.ids.json differs from live freeze");
+  if (hashFile !== `${sha(holdoutText)}  holdout.ids.json\n`) problems.push("data/holdout.sha256 differs from sealed hash");
+  if (problems.length) {
+    for (const p of problems) process.stderr.write(`[freeze:check] DRIFT: ${p}\n`);
+    process.stderr.write("Why: committed freeze does not match the live ModelDuck harness.\nFix: re-freeze once with CRUCIBLE_ALLOW_REFREEZE=human, or pin the harness.\n");
+    process.exit(1);
+  }
+  process.stdout.write(`[freeze:check] ok suite v${SUITE_VERSION} overlap 0 sealed-roundtrip ok\n`);
+  process.exit(0);
+}
+
+let sealedExists = false;
+try {
+  await readFile(path.join(ROOT, ".sealed", "holdout.ids.json"), "utf8");
+  sealedExists = true;
+} catch {
+  sealedExists = false;
+}
+if (sealedExists && process.env.CRUCIBLE_ALLOW_REFREEZE !== "human") {
+  process.stderr.write("Why: seal exists; plain re-freeze would rewrite the frozen wall.\nFix: `node scripts/freeze_split.mjs --check` to verify, or CRUCIBLE_ALLOW_REFREEZE=human to re-freeze.\n");
+  process.exit(1);
+}
 
 await mkdir(path.join(ROOT, "data"), { recursive: true });
 await mkdir(path.join(ROOT, ".sealed"), { recursive: true });

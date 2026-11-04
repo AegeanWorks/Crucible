@@ -2,7 +2,7 @@
   "schema": 1,
   "suiteVersion": 17,
   "taskHash": "9e89fb9cc27ae435",
-  "testHash": "1e592e8d7ed0e564",
+  "testHash": "6f91233c4f2e0426",
   "trainSeedBase": 20261102,
   "evalSeeds": [
     42,

@@ -16,7 +16,8 @@ grades its own homework.
   ```
 
 1. Freeze the split before anything else: `node scripts/freeze_split.mjs`
-   (imports ModelDuck `tasks.mjs`/`suite.mjs`; overlap 0 or it exits 1).
+   (imports ModelDuck `tasks.mjs`/`suite.mjs`; overlap 0 or it exits 1; testHash pinned to the canonical suite system prompt).
+   Verify later runs with `node scripts/freeze_split.mjs --check` (no rewrites); plain re-freeze needs `CRUCIBLE_ALLOW_REFREEZE=human`.
 2. Analyst API is train-only: every `/evals/train` ID outside
    `data/train.manifest.json` is 403 + audit. No holdout route exists for agents;
    holdout scoring is `eval/score_holdout.sh` (human CLI, once per checkpoint).

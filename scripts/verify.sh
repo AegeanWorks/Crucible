@@ -3,7 +3,7 @@
 # tune:gate) runs in Stage 4; this script never touches ModelDuck baselines.
 set -euo pipefail
 cd "$(dirname "$0")/.."
-node scripts/freeze_split.mjs
+node scripts/freeze_split.mjs --check
 node --test tests/
 python analysts/payload_audit.py --since 0
 python train/smoke.py --steps 10 --seed 20261102
