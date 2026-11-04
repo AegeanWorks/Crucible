@@ -8,9 +8,9 @@
 ## 📊 Codebase Metrics
 - **Total Python Modules**: `17`
 - **Total Classes**: `0`
-- **Total Top-Level Functions**: `40`
+- **Total Top-Level Functions**: `42`
 - **Total Class Methods**: `0`
-- **Total Source Lines**: `1340`
+- **Total Source Lines**: `1384`
 
 ---
 
@@ -72,11 +72,13 @@
 ### [`analysts/probe.py`](analysts/probe.py)
 > *Frozen linear-probe deltas on code-comprehension embeddings (precomputed once).*
 
-**Size**: `42` lines (`1885` bytes)
+**Size**: `86` lines (`4260` bytes)
 
 **Functions:**
 - `def probe_delta(base_acc, cand_acc)`
 - `def swap_audit(base_acc, swapped_acc, threshold)`
+- `def cloze_audit(open_acc, cloze_acc, random_acc, margin)`
+- `def condition_audit(uncond_acc, cond_acc, tolerance)`
 - `def _num(x, name)`
 
 ---

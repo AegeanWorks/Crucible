@@ -110,6 +110,24 @@ test("gauge rescale audit detects rank flips and validates inputs (IDEA-1391/136
   assert.equal(badTarget.status, 2, badTarget.stdout + badTarget.stderr);
 });
 
+test("probe cloze and conditioning audits separate skill from memory (IDEA-1489/1465)", () => {
+  const usable = py(["analysts/probe.py", "0.9", "0.5", "0.3", "--cloze"]);
+  assert.equal(usable.status, 0, usable.stdout + usable.stderr);
+  assert.match(usable.stdout, /"verdict": "usable"/);
+  const dep = py(["analysts/probe.py", "0.9", "0.32", "0.3", "--cloze"]);
+  assert.equal(dep.status, 0, dep.stdout + dep.stderr);
+  assert.match(dep.stdout, /"verdict": "retrieval-dependent"/);
+  const sens = py(["analysts/probe.py", "0.8", "0.6", "--condition"]);
+  assert.equal(sens.status, 0, sens.stdout + sens.stderr);
+  assert.match(sens.stdout, /"verdict": "use-sensitive"/);
+  const stable = py(["analysts/probe.py", "0.8", "0.78", "--condition"]);
+  assert.equal(stable.status, 0, stable.stdout + stable.stderr);
+  assert.match(stable.stdout, /"verdict": "encoding-stable"/);
+  const bad = py(["analysts/probe.py", "0.9", "0.5", "--cloze"]);
+  assert.equal(bad.status, 2, bad.stdout + bad.stderr);
+  assert.match(bad.stdout + bad.stderr, /Why:/);
+});
+
 test("probe swap audit separates memorized from learned attributes (IDEA-1413)", () => {
   const mem = py(["analysts/probe.py", "0.8", "0.6", "--swap"]);
   assert.equal(mem.status, 0, mem.stdout + mem.stderr);
