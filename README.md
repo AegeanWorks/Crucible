@@ -61,6 +61,7 @@ crucible/
 ├── LICENSE
 ├── README.md
 ├── analysts/
+├── assets/
 ├── checkpoints/
 ├── configs/
 ├── data/
