@@ -1,6 +1,10 @@
 # crucible
 
-[![AIKit Integrated](https://img.shields.io/badge/AIKit-integrated-6f42c1)](https://github.com/AegeanWorks/AIKit)
+<!-- aegean:media:start -->
+<p align="center"><img src="assets/social-preview.svg" alt="Crucible social preview" width="100%"></p>
+<p align="center"><a href="LICENSE"><img src="https://img.shields.io/badge/license-AL--1.1-2f9e44" alt="License"></a> <a href="https://github.com/AegeanWorks/AIKit"><img src="https://img.shields.io/badge/AIKit-integrated-6f42c1" alt="AIKit Integrated"></a></p>
+<!-- aegean:media:end -->
+
 
 Weight-tuning with AI analysts in the loop. **ModelDuck is the exam, crucible is the fire.**
 Training happens here; the coding tests come from ModelDuck. This project never
@@ -82,3 +86,9 @@ npm: `freeze`/`freeze:wsp`, `janitor`, `test`, `verify`/`verify:wsp`, `smoke`, `
 Conventional commits, explicit staging, never force-push, push only on instruction.
 Never commit weights, datasets, checkpoints, tokens, or holdout IDs — hashes and
 manifests only. Training on holdout or repeated peeks invalidates the run.
+
+<!-- aegean:brand-assets:start -->
+## 🎨 Brand Assets
+
+> **AI-Generated Brand Artwork.** The banner and logo are **AI-generated brand assets**. They are illustrative and may not literally depict every feature or the full project scope.
+<!-- aegean:brand-assets:end -->

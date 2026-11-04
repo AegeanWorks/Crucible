@@ -15,17 +15,31 @@
   "assets": {
     "logo": {
       "path": "assets/logo.svg",
-      "status": "pending_review",
+      "status": "approved",
       "commit": "",
       "generated_at": "2026-11-04T01:12:53",
-      "review": null
+      "review": {
+        "status": "approved",
+        "reviewer": "agent:kilo:goal",
+        "method": "structural",
+        "notes": "Well-formed SVG: 512x512 rounded badge, media.json pulse palette (#07120d/#123030 bg, #66f5bc pulse path, #8eaaf5 node), CR monogram plus AEGEANWORKS wordmark, title/desc a11y present, no external refs",
+        "score": 85,
+        "reviewed_at": "2026-11-04T20:55:53"
+      }
     },
     "social_preview": {
       "path": "assets/social-preview.svg",
-      "status": "pending_review",
+      "status": "approved",
       "commit": "",
       "generated_at": "2026-11-04T01:12:53",
-      "review": null
+      "review": {
+        "status": "approved",
+        "reviewer": "agent:kilo:goal",
+        "method": "structural",
+        "notes": "Well-formed 1280x640 social card: same pulse identity, project tagline lines, repo URL, pill plus frame ornaments, title/desc present, text is card content not watermark, no external refs",
+        "score": 85,
+        "reviewed_at": "2026-11-04T20:55:54"
+      }
     }
   },
   "screenshots": []
