@@ -3,7 +3,16 @@
   "name": "crucible",
   "test_command": "node --test tests/",
   "topics": [
-    "aikit"
+    "aikit",
+    "aikit-integrated",
+    "aegeanworks",
+    "llm",
+    "machine-learning",
+    "python",
+    "cli",
+    "testing",
+    "quality-assurance",
+    "source-available"
   ],
   "gates": {},
   "ui_required": false,
@@ -25,5 +34,7 @@
     "train/sft.py"
   ],
   "ui_checked_at": "2026-11-04",
-  "ui_source": "detected"
+  "ui_source": "detected",
+  "topics_source": "ai",
+  "topics_reviewed_at": "2026-11-04"
 }
