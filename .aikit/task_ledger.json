@@ -3,25 +3,15 @@
   "active_task": {
     "task_id": "crucible-approved-1",
     "last_phase": "phase 3",
-    "active_phase": 3,
-    "status": "in_progress",
+    "active_phase": 5,
+    "status": "completed",
     "updated_at": 1793814379.5877578,
     "owner": "kilo:goal",
     "started_by": "kilo:goal",
-    "continuations": []
+    "continuations": [],
+    "completed_at": 1793814404.9765656
   },
   "checkpoints": [
-    {
-      "task_id": "crucible-deferred",
-      "phase": "in_progress",
-      "phase_num": 3,
-      "description": "[3/4] M1 batch landed, 19/19 tests + aikit 4/4 green, checklists: passed",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1793774658.9829717,
-      "timestamp_str": "2026-11-04 09:44:18",
-      "agent": "kilo:goal"
-    },
     {
       "task_id": "crucible-deferred",
       "phase": "in_progress",
@@ -284,6 +274,16 @@
       "status": "in_progress",
       "timestamp": 1793814379.5877578,
       "timestamp_str": "2026-11-04 20:46:19",
+      "agent": "kilo:goal"
+    },
+    {
+      "task_id": "crucible-approved-1",
+      "phase": "completed",
+      "phase_num": 5,
+      "description": "Task 'crucible-approved-1' completed successfully.",
+      "status": "completed",
+      "timestamp": 1793814404.9765668,
+      "timestamp_str": "2026-11-04 20:46:44",
       "agent": "kilo:goal"
     }
   ]
