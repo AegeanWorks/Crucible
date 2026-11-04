@@ -5,33 +5,12 @@
     "last_phase": "phase 3",
     "active_phase": 3,
     "status": "in_progress",
-    "updated_at": 1793813695.302127,
+    "updated_at": 1793813819.6144578,
     "owner": "kilo:goal",
     "started_by": "kilo:goal",
     "continuations": []
   },
   "checkpoints": [
-    {
-      "task_id": "crucible-s1",
-      "phase": "checking",
-      "phase_num": 4,
-      "description": "[4/4] run2 verdict: memorization again, 1.5/1.5 holdout, learning signal must change",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1793720475.1960201,
-      "timestamp_str": "2026-11-03 18:41:15",
-      "agent": "kilo:goal"
-    },
-    {
-      "task_id": "crucible-s1",
-      "phase": "superseded",
-      "phase_num": 4,
-      "description": "Superseded by 'crucible-wsp' without --complete or --reset",
-      "status": "superseded",
-      "timestamp": 1793732686.734333,
-      "timestamp_str": "2026-11-03 22:04:46",
-      "agent": "kilo:goal"
-    },
     {
       "task_id": "crucible-wsp",
       "phase": "in_progress",
@@ -272,6 +251,34 @@
       "status": "in_progress",
       "timestamp": 1793813695.302127,
       "timestamp_str": "2026-11-04 20:34:55",
+      "agent": "kilo:goal"
+    },
+    {
+      "task_id": "crucible-approved-1",
+      "phase": "phase 2",
+      "phase_num": 2,
+      "description": "[3/6] M2 plan: dual-rule grader audit plus placeholder guard in score_train, swap-intervention collapse gate",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1793813713.8530402,
+      "timestamp_str": "2026-11-04 20:35:13",
+      "agent": "kilo:goal",
+      "impact_assessment": {
+        "why": "Grader must survive parse failures and memorized placeholders before any tuning claim is trusted",
+        "benefits": "Two independent pass rules with agreement audit plus a swap-intervention collapse gate",
+        "risks": "contract: runs score JSON schema plus holdout audit line must stay stable; dependency: suite evaluateResponse plus checkCount only; concurrency: scoring is single-engine sequential; state: train-only IDs, holdout gate untouched",
+        "mitigation": " additive grading columns with old rate preserved; fixtures-only tests plus --help contract tests; freeze --check after"
+      }
+    },
+    {
+      "task_id": "crucible-approved-1",
+      "phase": "phase 3",
+      "phase_num": 3,
+      "description": "[3/6] M2 grader hardening landed: grade_gates dual-rule audit plus placeholder scan plus collapse verdict wired into score_train as additive columns, 50/50 tests plus aikit 4/4 green, checklists: passed",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1793813819.6144578,
+      "timestamp_str": "2026-11-04 20:36:59",
       "agent": "kilo:goal"
     }
   ]

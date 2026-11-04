@@ -36,6 +36,7 @@ const { createModelRegistry } = await import(duck("src/model-registry.js"));
 const { LlamaEngine } = await import(duck("src/engine.js"));
 const { SYSTEM_PROMPT, evaluateResponse, checkCount } = await import(duck("benchmarks/suite.mjs"));
 const { medianSorted } = await import(pathToFileURL(path.join(HERE, "stats.mjs")).href);
+const { strictPass, fallbackPass, scanPlaceholders, collapseVerdict } = await import(pathToFileURL(path.join(HERE, "grade_gates.mjs")).href);
 const suite = await import(duck("benchmarks/suite.mjs"));
 const byId = new Map(suite.PROMPTS.map((p) => [p.id, p]));
 
@@ -71,6 +72,8 @@ const allTok = [];
 for (const [task, ids] of Object.entries(idSource)) {
   const slice = split === "holdout" ? ids : ids.slice(0, limit);
   let passed = 0, total = 0, tok = [];
+  let fallbackPassed = 0, agree = 0, unreadable = 0;
+  const placeholderPassed = [];
   await ensure();
   for (const id of slice) {
     const prompt = byId.get(id);
@@ -84,13 +87,27 @@ for (const [task, ids] of Object.entries(idSource)) {
     });
     engine.dropSession(`crucible-${catalogId}-${id}`);
     const ev = await evaluateResponse(prompt, r.text);
-    passed += ev.passed === ev.total ? 1 : 0;
+    const strict = strictPass(ev);
+    const fallback = fallbackPass(ev);
+    if (ev.unreadable) unreadable += 1;
+    if (strict) {
+      passed += 1;
+      const hits = scanPlaceholders(r.text);
+      if (hits.length) placeholderPassed.push(id);
+    }
+    if (fallback) fallbackPassed += 1;
+    if (strict === fallback) agree += 1;
     total += 1;
     tok.push(r.stats?.tokensPerSecond ?? 0);
     allTok.push(r.stats?.tokensPerSecond ?? 0);
   }
   tok.sort((a, b) => a - b);
   perTask[task] = { passed, total, rate: total ? Number(((passed / total) * 100).toFixed(1)) : 0, medianTokS: medianSorted(tok) };
+  const fbRate = (n, t) => (t ? Number(((n / t) * 100).toFixed(1)) : 0);
+  perTask[task].fallbackRate = fbRate(fallbackPassed, total);
+  perTask[task].agreementRate = fbRate(agree, total);
+  perTask[task].unreadable = unreadable;
+  perTask[task].placeholderPassed = placeholderPassed;
 }
 if (split === "holdout") {
   process.stderr.write(`[score] holdout: scored all ${allTok.length} IDs; --limit applies to train only\n`);
@@ -104,6 +121,25 @@ overall.rate = overall.total ? Number(((overall.passed / overall.total) * 100).t
 allTok.sort((a, b) => a - b);
 const medTok = medianSorted(allTok);
 const out = { schema: 1, model: catalogId, split, size: entry.size ?? null, memGB, perTask, overall, medianTokS: medTok, qualityPerSec: medTok ? Number((overall.rate / medTok).toFixed(3)) : null, qualityPerGB: memGB ? Number((overall.rate / memGB).toFixed(2)) : null, ms: Date.now() - t0, trainOnly: split === "train", suiteVersion: manifest.suiteVersion, taskHash: manifest.taskHash };
+// Dual-rule audit roll-up (IDEA-1411/1409/1557): schema-additive, strict rate untouched.
+{
+  let fb = 0, ag = 0, tot = 0, unr = 0;
+  const ph = [];
+  for (const [task, t] of Object.entries(perTask)) {
+    const n = t.total ?? 0;
+    fb += Math.round(((t.fallbackRate ?? 0) / 100) * n);
+    ag += Math.round(((t.agreementRate ?? 0) / 100) * n);
+    tot += n;
+    unr += t.unreadable ?? 0;
+    for (const id of t.placeholderPassed ?? []) ph.push(`${task}:${id}`);
+  }
+  const pct = (n) => (tot ? Number(((n / tot) * 100).toFixed(1)) : 0);
+  out.fallbackRate = pct(fb);
+  out.agreementRate = pct(ag);
+  out.unreadable = unr;
+  out.placeholderPassed = ph;
+  out.verdict = collapseVerdict({ rate: overall.rate, fallbackRate: out.fallbackRate, agreementRate: out.agreementRate, placeholderPassed: ph });
+}
 await mkdir(path.join(ROOT, "runs"), { recursive: true });
 await writeFile(path.join(ROOT, "runs", `score-${catalogId}-${split}.json`), `${JSON.stringify(out, null, 2)}\n`, "utf8");
 process.stdout.write(`${JSON.stringify({ overall: overall.rate, passed: `${overall.passed}/${overall.total}`, medianTokS: medTok, memGB, qualityPerSec: out.qualityPerSec, qualityPerGB: out.qualityPerGB })}\n`);

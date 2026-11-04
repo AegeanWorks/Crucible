@@ -113,6 +113,23 @@ test("eval_gens missing tag exits 2 with Why", () => {
   assert.match(r.stderr + r.stdout, /Why:/);
 });
 
+test("grade_gates dual-rule audit, placeholder scan and collapse verdict (IDEA-1411/1409/1557)", async () => {
+  const g = await import(pathToFileURL(path.join(ROOT, "eval", "grade_gates.mjs")).href);
+  assert.equal(g.strictPass({ passed: 3, total: 3 }), true);
+  assert.equal(g.strictPass({ passed: 2, total: 3 }), false);
+  assert.equal(g.strictPass({ passed: 0, total: 0 }), false);
+  assert.equal(g.fallbackPass({ passed: 2, total: 3 }), true);
+  assert.equal(g.fallbackPass({ passed: 1, total: 3 }), false);
+  assert.equal(g.fallbackPass({ passed: 3, total: 3, unreadable: true }), false);
+  assert.deepEqual(g.scanPlaceholders("function add(x) { return x * 2; }"), []);
+  assert.ok(g.scanPlaceholders("function add(x) {\n  // TODO: implement\n}").length > 0, "TODO flagged");
+  assert.ok(g.scanPlaceholders("...").length > 0, "ellipsis flagged");
+  assert.deepEqual(g.collapseVerdict({ rate: 80, fallbackRate: 82, agreementRate: 98, placeholderPassed: [] }), { gate: "pass", reasons: [] });
+  const v = g.collapseVerdict({ rate: 60, fallbackRate: 95, agreementRate: 70, placeholderPassed: ["code:x"] });
+  assert.equal(v.gate, "review");
+  assert.ok(v.reasons.length === 3, JSON.stringify(v));
+});
+
 test("score_train unknown model exits 2 with Why", () => {
   const r = node(["eval/score_train.mjs", "--model", "bad-id-xyz"]);
   assert.equal(r.status, 2, r.stdout + r.stderr);
