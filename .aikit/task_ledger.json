@@ -1,67 +1,16 @@
 {
   "version": 1,
   "active_task": {
-    "task_id": "crucible-deferred",
-    "last_phase": "in_progress",
-    "active_phase": 4,
+    "task_id": "crucible-approved-1",
+    "last_phase": "phase 3",
+    "active_phase": 3,
     "status": "in_progress",
-    "updated_at": 1793791375.4543734,
+    "updated_at": 1793813695.302127,
     "owner": "kilo:goal",
     "started_by": "kilo:goal",
     "continuations": []
   },
   "checkpoints": [
-    {
-      "task_id": "crucible-s1",
-      "phase": "planning",
-      "phase_num": 2,
-      "description": "[1/4] Crucible revised plan: SmolLM2 smoke then Qwen2.5-Coder-1.5B LoRA, ModelDuck harness-owned split, train-only analyst API",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1793658634.0258677,
-      "timestamp_str": "2026-11-03 01:30:34",
-      "agent": "kilo:goal",
-      "impact_assessment": {
-        "why": "Fine-tune open weights for better code with analysts in the loop; ModelDuck is the exam, crucible is the fire",
-        "benefits": "Reproducible checkpoint with traceable gains on held-out coding tasks",
-        "risks": "contract: ModelDuck suite/matrix/tuner identity drift breaks comparability; dependency: HF weights plus torch stack plus GGUF quantize path; concurrency: single AMD CPU box with Vulkan inference only; state: holdout leak or repeated peeks invalidate the run",
-        "mitigation": "Freeze via harness imports with hash lock; train-only server enforcement plus payload audit; CPU-first caps with kill conditions; sealed holdout with single scoring"
-      },
-      "plan_digest": "9488ebfb90a0e0561e959a228d10fa2a7f7d624aa93b3cc993d588907b8bdf19"
-    },
-    {
-      "task_id": "crucible-s1",
-      "phase": "implementation",
-      "phase_num": 3,
-      "description": "[3/4] Stage 3 pipeline: freeze proved, analyst API sealed, SmolLM2 baselines recorded, smoke green, full run pending torch",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1793660116.3639917,
-      "timestamp_str": "2026-11-03 01:55:16",
-      "agent": "kilo:goal"
-    },
-    {
-      "task_id": "crucible-s1",
-      "phase": "checking",
-      "phase_num": 4,
-      "description": "[4/4] Stage 4 check: examiner tests green, gate incomparable pre-existing, seals hold, no quality claim yet",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1793660502.9919045,
-      "timestamp_str": "2026-11-03 02:01:42",
-      "agent": "kilo:goal"
-    },
-    {
-      "task_id": "crucible-s1",
-      "phase": "checking",
-      "phase_num": 4,
-      "description": "[4/4] run1 verdict: adapter-caused memorization, holdout tied 1.5/1.5, sent back to implementation",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1793677703.0831099,
-      "timestamp_str": "2026-11-03 06:48:23",
-      "agent": "kilo:goal"
-    },
     {
       "task_id": "crucible-s1",
       "phase": "checking",
@@ -135,16 +84,6 @@
       "agent": "kilo:goal"
     },
     {
-      "task_id": "crucible-wsp",
-      "phase": "superseded",
-      "phase_num": 3,
-      "description": "Superseded by 'crucible-deferred' without --complete or --reset",
-      "status": "superseded",
-      "timestamp": 1793774511.358044,
-      "timestamp_str": "2026-11-04 09:41:51",
-      "agent": "kilo:goal"
-    },
-    {
       "task_id": "crucible-deferred",
       "phase": "in_progress",
       "phase_num": 2,
@@ -161,6 +100,16 @@
         "mitigation": "Overlap-0 gate plus sealed roundtrip plus extended tests before commit; no holdout content reads; no weights"
       },
       "plan_digest": "eb8b5ef22bfa588341c9eac0bd67767e32c44904beab7ff741f71b445fb9d0f4"
+    },
+    {
+      "task_id": "crucible-wsp",
+      "phase": "superseded",
+      "phase_num": 3,
+      "description": "Superseded by 'crucible-deferred' without --complete or --reset",
+      "status": "superseded",
+      "timestamp": 1793774511.358044,
+      "timestamp_str": "2026-11-04 09:41:51",
+      "agent": "kilo:goal"
     },
     {
       "task_id": "crucible-deferred",
@@ -266,6 +215,63 @@
       "status": "in_progress",
       "timestamp": 1793791375.4543734,
       "timestamp_str": "2026-11-04 14:22:55",
+      "agent": "kilo:goal"
+    },
+    {
+      "task_id": "crucible-deferred",
+      "phase": "completed",
+      "phase_num": 5,
+      "description": "Task 'crucible-deferred' completed successfully.",
+      "status": "completed",
+      "timestamp": 1793813485.9070795,
+      "timestamp_str": "2026-11-04 20:31:25",
+      "agent": "kilo:goal"
+    },
+    {
+      "task_id": "crucible-approved-1",
+      "phase": "phase 2",
+      "phase_num": 2,
+      "description": "[1/5] Approved-wave plan: split hygiene, grader hardening, diff trust, probe conditioning, framing plus tuning chain",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1793813501.196523,
+      "timestamp_str": "2026-11-04 20:31:41",
+      "agent": "kilo:goal",
+      "impact_assessment": {
+        "why": "Implement the 17 Approved deep-checked crucible ideas in dependency order without breaking the frozen train/holdout wall",
+        "benefits": "Contamination gates, hardened grader, trustworthy analyst diffs and probes, then a safe tuning chain",
+        "risks": "contract: freeze manifest plus sealed hashes and score_train output schema must stay stable; dependency: ModelDuck harness plus node20 plus torch CPU only; concurrency: single trainer lock plus one analyst pass at a time; state: holdout IDs never enter train code or tests",
+        "mitigation": "Small isolated modules with fail-closed tests; freeze --check before and after; train-only fixtures; node --test plus payload audit per milestone"
+      },
+      "plan_digest": "68ed2989485ab8dc26cf365ea699b33b205534f512839aab98a742f33060d49b"
+    },
+    {
+      "task_id": "crucible-approved-1",
+      "phase": "phase 2",
+      "phase_num": 2,
+      "description": "[1/6] Revised Approved-wave plan: M1 split hygiene 1563+1575, M2 grader 1411+1409+1557, M3 diff trust 1391+1364+1413, M4 probe 1489+1465, M5 framing+tuning 1348+1481+1417+1593+1633+1579+1634",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1793813692.6448824,
+      "timestamp_str": "2026-11-04 20:34:52",
+      "agent": "kilo:goal",
+      "impact_assessment": {
+        "why": "Implement the 17 Approved deep-checked crucible ideas in dependency order without breaking the frozen train/holdout wall",
+        "benefits": "Contamination gates, hardened grader, trustworthy analyst diffs and probes, then a safe tuning chain",
+        "risks": "contract: freeze manifest plus sealed hashes and score_train output schema must stay stable; dependency: ModelDuck harness plus node20 plus torch CPU only; concurrency: single trainer lock plus one analyst pass at a time; state: holdout IDs never enter train code or tests",
+        "mitigation": "Small isolated modules with fail-closed tests; freeze --check before and after; train-only fixtures; node --test plus payload audit per milestone"
+      },
+      "plan_digest": "11b337160ab9b7ed52d651379f8c6bb0cef8b129f7ab9a5ef7791f9635a7f0c0"
+    },
+    {
+      "task_id": "crucible-approved-1",
+      "phase": "phase 3",
+      "phase_num": 3,
+      "description": "[2/6] M1 split hygiene landed: freeze global cross-task overlap plus dup-train check, janitor 13-gram ratchet with pinned baseline, 4 new guards tests, 49/49 tests plus aikit 4/4 green, checklists: passed",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1793813695.302127,
+      "timestamp_str": "2026-11-04 20:34:55",
       "agent": "kilo:goal"
     }
   ]

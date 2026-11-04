@@ -55,12 +55,37 @@ const holdoutIds = Object.fromEntries(
   Object.keys(rungs.holdout ?? {}).map((task) => [task, rungs.holdout[task]]),
 );
 
-// Overlap audit: shared IDs between train pool and holdout invalidate the freeze.
-const overlap = Object.keys(trainIds).flatMap((task) =>
-  trainIds[task].filter((id) => (holdoutIds[task] ?? []).includes(id)),
-);
+// Overlap audit (IDEA-1563 source-grouped split): shared IDs between the train
+// pool and holdout invalidate the freeze, checked GLOBALLY across source groups
+// (a train ID from one task colliding with a holdout ID from another is just as
+// fatal as a same-task collision), plus duplicate IDs inside the train pool.
+const trainOwners = new Map();
+for (const [task, ids] of Object.entries(trainIds)) {
+  for (const id of ids ?? []) {
+    if (!trainOwners.has(id)) trainOwners.set(id, []);
+    trainOwners.get(id).push(task);
+  }
+}
+const holdOwners = new Map();
+for (const [task, ids] of Object.entries(holdoutIds)) {
+  for (const id of ids ?? []) {
+    if (!holdOwners.has(id)) holdOwners.set(id, []);
+    holdOwners.get(id).push(task);
+  }
+}
+const overlap = [...trainOwners.keys()].filter((id) => holdOwners.has(id));
 if (overlap.length) {
-  process.stderr.write(`[freeze] OVERLAP: ${overlap.join(", ")}\n`);
+  for (const id of overlap.slice(0, 20)) {
+    process.stderr.write(`[freeze] OVERLAP: ${id} train[${trainOwners.get(id).join(",")}] holdout[${holdOwners.get(id).join(",")}]\n`);
+  }
+  if (overlap.length > 20) process.stderr.write(`[freeze] OVERLAP: ... and ${overlap.length - 20} more\n`);
+  process.exit(1);
+}
+const dupTrain = [...trainOwners.entries()].filter(([, tasks]) => tasks.length > 1);
+if (dupTrain.length) {
+  for (const [id, tasks] of dupTrain.slice(0, 20)) {
+    process.stderr.write(`[freeze] DUP-TRAIN: ${id} in groups [${tasks.join(",")}]\n`);
+  }
   process.exit(1);
 }
 
@@ -83,7 +108,7 @@ if (mode === "dry-run") {
   process.stdout.write(
     `[freeze] dry-run suite v${SUITE_VERSION} taskHash ${taskHash} testHash ${testHash}\n` +
       `[freeze] train ${Object.entries(trainManifest.trainCounts).map(([k, v]) => `${k}:${v}`).join(" ")} holdout ${Object.entries(trainManifest.holdoutCounts).map(([k, v]) => `${k}:${v}`).join(" ")}\n` +
-      `[freeze] overlap 0 (no writes)\n`,
+      `[freeze] overlap 0 global (no writes)\n`,
   );
   process.exit(0);
 }
@@ -140,6 +165,6 @@ try {
 process.stdout.write(
   `[freeze] suite v${SUITE_VERSION} taskHash ${taskHash} testHash ${testHash}\n` +
     `[freeze] train ${Object.entries(trainManifest.trainCounts).map(([k, v]) => `${k}:${v}`).join(" ")} holdout ${Object.entries(trainManifest.holdoutCounts).map(([k, v]) => `${k}:${v}`).join(" ")}\n` +
-    `[freeze] overlap 0 sealed-roundtrip ${sealedOk ? "ok" : "FAIL"}\n`,
+    `[freeze] overlap 0 global sealed-roundtrip ${sealedOk ? "ok" : "FAIL"}\n`,
 );
 if (!sealedOk) process.exit(1);

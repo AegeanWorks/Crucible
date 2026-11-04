@@ -15,6 +15,13 @@ test("freeze_split has no dead taskHoldout import", async () => {
   assert.ok(!src.includes("taskHoldout"), "taskHoldout must not be imported");
 });
 
+test("freeze_split overlap audit is global across source groups (IDEA-1563)", async () => {
+  const src = await readFile(path.join(ROOT, "scripts", "freeze_split.mjs"), "utf8");
+  assert.ok(src.includes("trainOwners") && src.includes("holdOwners"), "global owner maps present");
+  assert.ok(src.includes("DUP-TRAIN"), "within-train duplicate check present");
+  assert.ok(!src.includes("trainIds[task].filter((id) => (holdoutIds[task]"), "per-task-only audit removed");
+});
+
 test("freeze_split CLI contract: help/unknown/dry-run/check fail closed without writes", async () => {
   const { createHash } = await import("node:crypto");
   const shaFile = async (p) => createHash("sha256").update(await readFile(path.join(ROOT, p), "utf8")).digest("hex");
@@ -53,6 +60,41 @@ test("probe rejects non-numeric and out-of-range accuracies", () => {
   const ok = py(["analysts/probe.py", "0.8", "0.85"]);
   assert.equal(ok.status, 0);
   assert.match(ok.stdout, /"delta": 0.05/);
+});
+
+test("janitor check passes on the pinned baseline (IDEA-1575)", () => {
+  const r = node(["scripts/janitor.mjs", "--check"]);
+  assert.equal(r.status, 0, r.stdout + r.stderr);
+  assert.match(r.stdout, /\[janitor\] ok/);
+});
+
+test("janitor fails closed on unknown flags and missing baseline", () => {
+  const bogus = node(["scripts/janitor.mjs", "--bogus-flag"]);
+  assert.equal(bogus.status, 2, bogus.stdout + bogus.stderr);
+  const miss = node(["scripts/janitor.mjs", "--check", "--baseline", "data/no-such-baseline.json"]);
+  assert.equal(miss.status, 1, miss.stdout + miss.stderr);
+  assert.match(miss.stdout + miss.stderr, /Why:/);
+});
+
+test("janitor detects gram regression on fixtures", async () => {
+  const fs = await import("node:fs/promises");
+  const os = await import("node:os");
+  const dir = await fs.mkdtemp(path.join(os.tmpdir(), "crucible-janitor-"));
+  try {
+    const words = Array.from({ length: 20 }, (_, i) => `w${i}`).join(" ");
+    const prompts = { t1: `alpha train row ${words}`, h1: `alpha other row ${words}` };
+    await fs.writeFile(path.join(dir, "prompts.json"), JSON.stringify(prompts), "utf8");
+    await fs.writeFile(path.join(dir, "train.json"), JSON.stringify({ trainIds: { g: ["t1"] } }), "utf8");
+    await fs.writeFile(path.join(dir, "hold.json"), JSON.stringify({ holdoutIds: { g: ["h1"] } }), "utf8");
+    const base = path.join(dir, "baseline.json");
+    await fs.writeFile(base, JSON.stringify({ schema: 1, n: 13, shared: { t1: 0 } }), "utf8");
+    const args = ["scripts/janitor.mjs", "--check", "--baseline", base, "--prompts-json", path.join(dir, "prompts.json"), "--train-ids-json", path.join(dir, "train.json"), "--holdout-ids-json", path.join(dir, "hold.json")];
+    const bad = node(args);
+    assert.equal(bad.status, 1, bad.stdout + bad.stderr);
+    assert.match(bad.stderr + bad.stdout, /REGRESS/);
+  } finally {
+    await fs.rm(dir, { recursive: true, force: true });
+  }
 });
 
 test("diff and ablate fail closed on --help and missing files", () => {

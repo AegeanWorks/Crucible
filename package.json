@@ -1,1 +1,22 @@
-{"description": "crucible: weight-tuning with analysts in the loop; ModelDuck is the exam, crucible is the fire. Never grades its own homework.", "engines": {"node": ">=20.0.0"}, "license": "SEE LICENSE IN LICENSE", "name": "crucible", "private": true, "scripts": {"audit:payload": "python analysts/payload_audit.py --since 0", "baseline:train": "node eval/score_train.mjs --model smollm2-135m-instruct-q4", "freeze": "node scripts/freeze_split.mjs", "freeze:wsp": "node scripts/freeze_wsp_split.mjs", "smoke": "python train/smoke.py --steps 10 --seed 20261102", "test": "node --test tests/", "verify": "bash scripts/verify.sh", "verify:wsp": "bash scripts/verify_wsp.sh"}, "type": "module", "version": "0.1.0"}
+{
+  "description": "crucible: weight-tuning with analysts in the loop; ModelDuck is the exam, crucible is the fire. Never grades its own homework.",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "license": "SEE LICENSE IN LICENSE",
+  "name": "crucible",
+  "private": true,
+  "scripts": {
+    "audit:payload": "python analysts/payload_audit.py --since 0",
+    "baseline:train": "node eval/score_train.mjs --model smollm2-135m-instruct-q4",
+    "freeze": "node scripts/freeze_split.mjs",
+    "freeze:wsp": "node scripts/freeze_wsp_split.mjs",
+    "smoke": "python train/smoke.py --steps 10 --seed 20261102",
+    "test": "node --test tests/",
+    "verify": "bash scripts/verify.sh",
+    "verify:wsp": "bash scripts/verify_wsp.sh",
+    "janitor": "node scripts/janitor.mjs --check"
+  },
+  "type": "module",
+  "version": "0.1.0"
+}

@@ -74,7 +74,7 @@ crucible/
 └── train/
 ```
 
-npm: `freeze`/`freeze:wsp`, `test`, `verify`/`verify:wsp`, `smoke`, `audit:payload`, `baseline:train`
+npm: `freeze`/`freeze:wsp`, `janitor`, `test`, `verify`/`verify:wsp`, `smoke`, `audit:payload`, `baseline:train`
 
 ## Rules
 
