@@ -10,7 +10,7 @@
 - **Total Classes**: `0`
 - **Total Top-Level Functions**: `31`
 - **Total Class Methods**: `0`
-- **Total Source Lines**: `1177`
+- **Total Source Lines**: `1178`
 
 ---
 
@@ -49,7 +49,7 @@
 ### [`analysts/payload_audit.py`](analysts/payload_audit.py)
 > *Payload audit: external calls carry derivatives only (diffs, train transcripts,*
 
-**Size**: `41` lines (`1749` bytes)
+**Size**: `42` lines (`1818` bytes)
 
 **Functions:**
 - `def main(since)`

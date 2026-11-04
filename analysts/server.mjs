@@ -58,9 +58,14 @@ export const server = http.createServer(async (req, res) => {
     await audit({ route: "runs", kind: "metrics" });
     return send(res, 200, { runs: [], trainCounts: Object.fromEntries(Object.entries(manifest.trainIds ?? {}).map(([k, v]) => [k, v.length])) });
   }
-  if (req.method === "GET" && url.pathname.startsWith("/checkpoints/") && url.pathname.endsWith("/metrics")) {
+  const ckMatch = /^\/checkpoints\/([^/]+)\/metrics$/.exec(url.pathname);
+  if (req.method === "GET" && ckMatch) {
     await audit({ route: "checkpoint-metrics", kind: "metrics" });
-    return send(res, 200, { checkpoint: url.pathname.split("/")[2], metrics: null, note: "pair with train-task delta, resource bill, diff/probe/ablate triple" });
+    return send(res, 200, { checkpoint: ckMatch[1], metrics: null, note: "pair with train-task delta, resource bill, diff/probe/ablate triple" });
+  }
+  if (req.method === "GET" && url.pathname.startsWith("/checkpoints/")) {
+    await audit({ route: "checkpoint-metrics", kind: "denied", reason: "malformed-path" });
+    return send(res, 404, { error: "malformed checkpoint path" });
   }
   if (req.method === "POST" && url.pathname === "/evals/train") {
     let body = "";
@@ -69,26 +74,49 @@ export const server = http.createServer(async (req, res) => {
     try {
       parsed = JSON.parse(body || "{}");
     } catch {
+      await audit({ route: "evals/train", kind: "denied", reason: "invalid-json" });
       return send(res, 400, { error: "invalid JSON" });
     }
     const { checkpointId, taskIds } = parsed;
+    if (typeof checkpointId !== "string" || checkpointId.length === 0) {
+      await audit({ route: "evals/train", kind: "denied", reason: "missing-checkpointId" });
+      return send(res, 400, { error: "checkpointId must be a non-empty string" });
+    }
     if (!Array.isArray(taskIds)) {
+      await audit({ route: "evals/train", kind: "denied", checkpointId, reason: "non-array-taskIds" });
       return send(res, 400, { error: "taskIds must be an array" });
     }
-    const bad = checkTrainOnly(taskIds ?? []);
+    const ids = [...new Set(taskIds)];
+    if (ids.some((id) => typeof id !== "string")) {
+      await audit({ route: "evals/train", kind: "denied", checkpointId, reason: "non-string-taskId" });
+      return send(res, 400, { error: "taskIds must be strings" });
+    }
+    const bad = checkTrainOnly(ids);
     if (bad.length) {
       await audit({ route: "evals/train", kind: "denied", checkpointId, bad });
       return send(res, 403, { error: "holdout or unknown IDs rejected", bad });
     }
-    if (taskIds.length === 0) {
+    if (ids.length === 0) {
+      await audit({ route: "evals/train", kind: "denied", checkpointId, reason: "empty-taskIds" });
       return send(res, 400, { error: "taskIds must be non-empty" });
     }
     evalCount += 1;
-    if (evalCount > EVAL_CAP) return send(res, 429, { error: "eval budget exhausted" });
-    await audit({ route: "evals/train", kind: "transcripts-train-only", checkpointId, n: taskIds.length });
-    return send(res, 200, { queued: true, checkpointId, n: taskIds.length });
+    if (evalCount > EVAL_CAP) {
+      await audit({ route: "evals/train", kind: "denied", checkpointId, reason: "budget-exhausted" });
+      return send(res, 429, { error: "eval budget exhausted" });
+    }
+    await audit({ route: "evals/train", kind: "transcripts-train-only", checkpointId, n: ids.length });
+    return send(res, 200, { queued: true, checkpointId, n: ids.length });
   }
-  if (req.method === "GET" && url.pathname === "/proposals") return send(res, 200, { proposals });
+  if (req.method === "GET" && url.pathname === "/proposals") {
+    await audit({ route: "proposals", kind: "metrics" });
+    const rawLimit = url.searchParams.get("limit");
+    if (rawLimit !== null && !/^\d+$/.test(rawLimit)) {
+      return send(res, 400, { error: "limit must be a non-negative integer" });
+    }
+    const list = rawLimit === null ? proposals.slice() : proposals.slice(0, Number(rawLimit));
+    return send(res, 200, { proposals: list });
+  }
   if (req.method === "POST" && url.pathname === "/proposals") {
     let body = "";
     for await (const c of req) body += c;
@@ -96,7 +124,12 @@ export const server = http.createServer(async (req, res) => {
     try {
       p = JSON.parse(body || "{}");
     } catch {
+      await audit({ route: "proposals", kind: "denied", reason: "invalid-json" });
       return send(res, 400, { error: "invalid JSON" });
+    }
+    if (p.type !== undefined && (typeof p.type !== "string" || p.type.length === 0)) {
+      await audit({ route: "proposals", kind: "denied", reason: "bad-proposal-type" });
+      return send(res, 400, { error: "type must be a non-empty string" });
     }
     if (p.type === "train-launch") {
       if (req.headers["x-approver"] !== (process.env.CRUCIBLE_APPROVER ?? "HUMAN")) {
@@ -117,6 +150,7 @@ export const server = http.createServer(async (req, res) => {
     await audit({ route: "proposals", kind: "proposal", type: p.type ?? "analysis", status: "auto-approved" });
     return send(res, 200, { status: "auto-approved" });
   }
+  await audit({ route: "unknown", kind: "denied", method: req.method, path: url.pathname });
   return send(res, 404, { error: "not found" });
 });
 

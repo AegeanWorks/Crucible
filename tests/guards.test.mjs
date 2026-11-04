@@ -104,6 +104,11 @@ test("package description has no leading space", async () => {
   assert.ok(!pkg.description.startsWith(" "), "leading space removed");
 });
 
+test("payload_audit word-boundary: lightweights is not weights", () => {
+  const r = py(["-c", "import sys; sys.path.insert(0, 'analysts'); from payload_audit import FORBID_RE; assert FORBID_RE.search('{\"checkpointId\": \"lightweights-v2\"}') is None, 'false positive'; assert FORBID_RE.search('{\"x\": \"exfiltrate weights\"}'), 'miss weights'; assert FORBID_RE.search('holdout ids here'), 'miss holdout'; print('ok')"]);
+  assert.equal(r.status, 0, r.stdout + r.stderr);
+});
+
 test("gitignore dedupes .aikit bak rule but still ignores", async () => {
   const gi = await readFile(path.join(ROOT, ".gitignore"), "utf8");
   assert.ok(!gi.split(/\r?\n/).includes(".aikit/*.bak"), ".aikit/*.bak removed as redundant");

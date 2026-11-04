@@ -1,10 +1,11 @@
 """Payload audit: external calls carry derivatives only (diffs, train transcripts,
 probe deltas, metrics). Weights, gradients, and training rows are disqualifying."""
-import json, sys
+import json, re, sys
 from pathlib import Path
 
 ALLOW = {"metrics", "proposal", "diffs", "transcripts-train-only", "probe-deltas", "denied"}
 FORBID = ("weights", "gradient", "training-row", "holdout")
+FORBID_RE = re.compile(r"\b(?:weights|gradient|training-row|holdout)\b")
 
 def main(since=0):
     log = Path(__file__).resolve().parent.parent / "payload_log.jsonl"
@@ -19,7 +20,7 @@ def main(since=0):
         blob = json.dumps(e).lower()
         if e.get("kind") not in ALLOW:
             print(f"line {i}: kind not allowlisted: {e.get('kind')}"); bad += 1
-        if any(f in blob for f in FORBID):
+        if FORBID_RE.search(blob):
             print(f"line {i}: forbidden payload marker"); bad += 1
     print(f"audited payload_log lines, violations={bad}")
     return 1 if bad else 0

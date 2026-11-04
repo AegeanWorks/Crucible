@@ -5,7 +5,7 @@
     "last_phase": "in_progress",
     "active_phase": 3,
     "status": "in_progress",
-    "updated_at": 1793774658.9829717,
+    "updated_at": 1793790699.7982998,
     "owner": "kilo:goal",
     "started_by": "kilo:goal",
     "continuations": []
@@ -171,6 +171,34 @@
       "status": "in_progress",
       "timestamp": 1793774658.9829717,
       "timestamp_str": "2026-11-04 09:44:18",
+      "agent": "kilo:goal"
+    },
+    {
+      "task_id": "crucible-deferred",
+      "phase": "in_progress",
+      "phase_num": 2,
+      "description": "[2/4] Server audit-completeness batch: audit every decision, checkpointId required, strict routes, proposal shape, audit word-boundary",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1793790602.0454402,
+      "timestamp_str": "2026-11-04 14:10:02",
+      "agent": "kilo:goal",
+      "impact_assessment": {
+        "why": "Unaudited 429/400/404 paths plus unvalidated IDs leave budget-exhaustion and exfiltration invisible",
+        "benefits": "Complete provenance; fail-closed API on malformed input",
+        "risks": "contract: eval/proposal response shapes tighten (deduped n, sliced proposals, 404 malformed checkpoints); dependency: none new; concurrency: in-memory caps unchanged; state: payload_log grows with denied audits",
+        "mitigation": "Additive audits plus strict validation with tests per path; no auth-scheme or budget-source redesign"
+      }
+    },
+    {
+      "task_id": "crucible-deferred",
+      "phase": "in_progress",
+      "phase_num": 3,
+      "description": "[3/4] Server batch landed, 31/31 tests + aikit 4/4 green, checklists: passed",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1793790699.7982998,
+      "timestamp_str": "2026-11-04 14:11:39",
       "agent": "kilo:goal"
     }
   ]
