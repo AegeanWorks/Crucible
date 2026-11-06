@@ -145,6 +145,12 @@
 - Decision: Revisions D2-1–D2-4 binding for Stage 3 (exact-fail primary with loop co-signal; one identical generation path; frontier copy items as exact-required sanity pins; win bars and pre-registration discipline unchanged). New 40-copy holdout freeze is Stage 3 work; mode-1 seals untouched. Full evidence in `docs/wsp-mode2-stage2-verify.md`.
 - Consequences: Stage 3 implements exactly D2-1–D2-4, nothing more.
 
+## ADR-027: WSP mode-2 M2/M3 + loop-1 pre-registration (union-fail analysts)
+- Status: accepted (reproducer gate passed on committed probe; analyst legs landed; loop-1 pre-registered)
+- Context: Committed GGUF probe fails 24/39 (copy 20/30 = 66.7%) — gate passed. Union-label analysts (new `analysts/wsp2_diff.py`, `analysts/wsp2_probe.py`; copy-only contrast, HF forward passes) find n=30 fail=20/pass=10 with 41/100 AUC passers (best L27/U377 0.975, L12/U233 0.97). Top diffs are a negative-d suppression direction that the one-sided AUC screen excludes by construction (recorded limitation; plan change only, never mid-loop). New `eval/wsp2_gen_hf.py` runs the HF-direct trial path for all arms (edits exist only as HF weights).
+- Decision: Loop-1 pre-registered in `docs/wsp-mode2-loop1-prereg.md` (L27/U377 + L12/U233 ×2.0; L27 seeds 7001-7003 and L12 seeds 7101-7103 random families; HF-base 50% gate before any edit gens; frozen promotion). M2/M3 evidence in `docs/wsp-mode2-stage3-evidence.md`.
+- Consequences: No edits until the HF-base gate clears. Anything else is NOISE with no holdout spend.
+
 ## ADR-026: WSP mode-2 Stage 3 scope — additive harness, second seal
 - Status: accepted (Stage 3 implementation scope, M1 landed)
 - Context: Mode-2 Stage 3 builds a parallel verbatim-copy harness without touching frozen mode-1 files: new freeze script (second seal + hash + manifest, mode-1 prefix audits), new scorer/holdout/human-gate scripts, new tests/verify/config/npm/README entries. Checkpoint crucible-wsp2 [1/6] recorded with impact assessment.

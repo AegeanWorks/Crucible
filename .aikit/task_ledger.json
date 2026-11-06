@@ -1,34 +1,22 @@
 {
   "version": 1,
   "active_task": {
-    "task_id": "crucible-approved-1",
-    "last_phase": "phase 3",
-    "active_phase": 5,
-    "status": "completed",
-    "updated_at": 1793814379.5877578,
+    "task_id": "crucible-wsp2",
+    "last_phase": "in_progress",
+    "active_phase": 2,
+    "status": "in_progress",
+    "updated_at": 1793960376.6971684,
     "owner": "kilo:goal",
     "started_by": "kilo:goal",
     "continuations": [],
-    "completed_at": 1793814404.9765656
+    "impact_assessment": {
+      "why": "Mode-1 closed with all edits inside random variance; mode-2 needs its own sealed split and verbatim-exact metric before any edit",
+      "benefits": "Second sealed split preserves mode-1 seal; additive files leave frozen mode-1 harness untouched",
+      "risks": "contract: new manifest/seal/hash paths must not collide with mode-1; dependency: ModelDuck engine for GGUF gens; concurrency: single trainer lock unaffected; state: new sealed holdout, mode-1 seals frozen",
+      "mitigation": "New files only (freeze_wsp2, wsp2 scorer/tests/verify); wsp2- ID prefix with overlap asserts incl. mode-1 IDs; human-gated single holdout scoring"
+    }
   },
   "checkpoints": [
-    {
-      "task_id": "crucible-deferred",
-      "phase": "in_progress",
-      "phase_num": 2,
-      "description": "[2/4] Server audit-completeness batch: audit every decision, checkpointId required, strict routes, proposal shape, audit word-boundary",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1793790602.0454402,
-      "timestamp_str": "2026-11-04 14:10:02",
-      "agent": "kilo:goal",
-      "impact_assessment": {
-        "why": "Unaudited 429/400/404 paths plus unvalidated IDs leave budget-exhaustion and exfiltration invisible",
-        "benefits": "Complete provenance; fail-closed API on malformed input",
-        "risks": "contract: eval/proposal response shapes tighten (deduped n, sliced proposals, 404 malformed checkpoints); dependency: none new; concurrency: in-memory caps unchanged; state: payload_log grows with denied audits",
-        "mitigation": "Additive audits plus strict validation with tests per path; no auth-scheme or budget-source redesign"
-      }
-    },
     {
       "task_id": "crucible-deferred",
       "phase": "in_progress",
@@ -285,6 +273,24 @@
       "timestamp": 1793814404.9765668,
       "timestamp_str": "2026-11-04 20:46:44",
       "agent": "kilo:goal"
+    },
+    {
+      "task_id": "crucible-wsp2",
+      "phase": "in_progress",
+      "phase_num": 2,
+      "description": "[1/6] Mode-2 Stage 3 plan: freeze wsp2 split, copy probe, analyst legs, pre-registered edits, matched randoms, human-gated holdout",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1793960376.6971684,
+      "timestamp_str": "2026-11-06 13:19:36",
+      "agent": "kilo:goal",
+      "impact_assessment": {
+        "why": "Mode-1 closed with all edits inside random variance; mode-2 needs its own sealed split and verbatim-exact metric before any edit",
+        "benefits": "Second sealed split preserves mode-1 seal; additive files leave frozen mode-1 harness untouched",
+        "risks": "contract: new manifest/seal/hash paths must not collide with mode-1; dependency: ModelDuck engine for GGUF gens; concurrency: single trainer lock unaffected; state: new sealed holdout, mode-1 seals frozen",
+        "mitigation": "New files only (freeze_wsp2, wsp2 scorer/tests/verify); wsp2- ID prefix with overlap asserts incl. mode-1 IDs; human-gated single holdout scoring"
+      },
+      "plan_digest": "047676ce7ac969a7a2c44f6314b70ae04fd5b3e1cc251a6a926fd6158a14e095"
     }
   ]
 }

@@ -6,11 +6,11 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Python Modules**: `23`
+- **Total Python Modules**: `26`
 - **Total Classes**: `0`
-- **Total Top-Level Functions**: `63`
+- **Total Top-Level Functions**: `69`
 - **Total Class Methods**: `0`
-- **Total Source Lines**: `1990`
+- **Total Source Lines**: `2275`
 
 ---
 
@@ -127,6 +127,29 @@
 
 ---
 
+### [`analysts/wsp2_diff.py`](analysts/wsp2_diff.py)
+> *WSP mode-2 diffs: fail-vs-pass per-unit means from HF forward passes (no generation).*
+
+**Size**: `111` lines (`5948` bytes)
+
+**Functions:**
+- `def loop_of(text, max_tokens_hit)`
+- `def main()`
+
+---
+
+### [`analysts/wsp2_probe.py`](analysts/wsp2_probe.py)
+> *WSP mode-2 probe: univariate AUC per top-100 unit + shuffle control.*
+
+**Size**: `107` lines (`5276` bytes)
+
+**Functions:**
+- `def loop_of(text, max_tokens_hit)`
+- `def auc(labels, scores)`
+- `def main()`
+
+---
+
 ### [`analysts/wsp_diff.py`](analysts/wsp_diff.py)
 > *WSP diffs: failing-minus-passing per-unit means from HF forward passes (no generation).*
 
@@ -158,6 +181,16 @@
 **Functions:**
 - `def loop_of(text, max_tokens_hit)`
 - `def auc(labels, scores)`
+- `def main()`
+
+---
+
+### [`eval/wsp2_gen_hf.py`](eval/wsp2_gen_hf.py)
+> *WSP mode-2 HF-direct generation: one variant per run, wsp2 probe IDs only, never sealed.*
+
+**Size**: `67` lines (`3278` bytes)
+
+**Functions:**
 - `def main()`
 
 ---
