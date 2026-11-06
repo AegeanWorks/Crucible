@@ -197,4 +197,10 @@
 - Status: accepted (pre-registration, committed before any loop-1 edit)
 - Context: Firing stats kill the restoration cell as specified: `mean` is weight-centering (eval/wsp_edit.py L191-192), not activation restoration; scaling weights cannot flip an upstream activation gap (U101 fail -0.599 vs pass +1.946). The coherent untested cell is removal: L4/U412-zero (fail-elevated, clean shuffle) + L3/U292-zero (silent under x2.0 in mode-2 loop-2 — disambiguates unit vs intervention). Matched zero-families per layer (seeds 8001s/8101s).
 - Decision: Run loop-1 exactly as pre-registered in `docs/wsp-mode3-loop1-prereg.md` (removal-only; frozen promotion: ≤18/39 and ≥5pp vs best family random; frontier only on pass). Upstream-mapping restoration is future harness work, not this loop.
-- Consequences: No edits until specs are written from this pre-registration; anything else is NOISE with no holdout spend.
+- Consequences: Specs are written from this pre-registration; anything else is NOISE with no holdout spend.
+
+## ADR-035: WSP mode-3 loop-1 results — removal also inert
+- Status: accepted (loop-1 results vs pre-registration; probe-side only; holdout unspent)
+- Context: Both zero edits score exactly base (22/39, copy 17/30, 0 fixed / 0 broke) with family random bands at 22/39. The vs-base bar (≤18) fails outright, so the verdict is independent of the one pending random run. Cross-arm output convergence (u292-zero ≡ loop-2 L4-random outputs) recurs. Harness soundness re-verified by fingerprinting distinct safetensors. Chain-death handled by smaller chains + skip-if-exists resume.
+- Decision: Both NOISE. No frontier, no holdout spend. Full evidence in `docs/wsp-mode3-loop1-results.md`.
+- Consequences: Single-column scale/zero edits are now both exhausted on analyst-best units. Remaining options: upstream-mapping restoration (harness work), new failure mode, or program verdict. Decided in the mode-3 verdict step, not here.
