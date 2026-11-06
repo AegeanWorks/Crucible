@@ -114,3 +114,15 @@
 - Context: Only 1 of 11 HF AUC-passing units has a generation test. Loop-3 tests the next-best untested passers (L13/U59 AUC 0.972, L13/U523 AUC 0.954) as 1-col x2.0 edits sharing loop-2's matched L13 random band (zero new control cost). Suppression-direction diff leaders stay excluded (failed AUC screen, D3 forbids). L11/U50 and the rest are loop-4 material. Cap of two candidates plus the frozen promotion rule bounds the fishing risk. Full plan in `docs/wsp-stage3-loop3-prereg.md`.
 - Decision: Run exactly the two pre-registered full probe gens; frontier only on a probe pass; anything else is NOISE with no holdout spend.
 - Consequences: Loop-3 outcome (pass or third honest negative) will be recorded in a results doc against this pre-registration.
+
+## ADR-021: WSP loop-3 results — higher AUC, still NOISE
+- Status: accepted (loop-3 results vs pre-registration, probe-side only, holdout unspent)
+- Context: l13-u59 (16/30, -6.7pp, fixes 4 breaks 2) misses the vs-base bar; l13-u523 (18/30) nets zero. Both 1-col x2.0 L13, SHAs `a5241a34`/`a9667907`, scored against the loop-2 L13 random band. Firing strength (AUC 0.97/0.95) did not predict causal leverage; breaks are unit-specific. Full evidence in `docs/wsp-stage3-loop3-results.md`.
+- Decision: Both NOISE. No frontier, no holdout spend.
+- Consequences: Five analyst-picked single-col edits all land inside random variance. Loop-4 (ADR-022) is the final single-unit loop on this mode.
+
+## ADR-022: WSP loop-4 pre-registered — last AUC-1.0 unit, then pivot
+- Status: accepted (pre-registration, committed before any loop-4 generation)
+- Context: L11/U50 is the only AUC-1.0 passer without a generation test. Testing it with its own matched L11 random family (seeds 6001-6003) completes the top of the analyst ranking and bounds the search: one candidate, frozen rule, frontier-only-on-pass.
+- Decision: Run loop-4 exactly as pre-registered in `docs/wsp-stage3-loop4-prereg.md`. A NOISE closes the repetition-loop mode (mode-verdict ADR) and pivots to a new failure mode with fresh Stage 1/2; a probe WIN goes toward human-gated holdout scoring.
+- Consequences: No further single-unit draws on this mode after loop-4 regardless of outcome.
