@@ -11,7 +11,7 @@ correction (prereg §Correction). Holdout untouched.
 | wsp3-l4-u412 zero (U412, sha `839e03b2`) | 22 (56.4%) | 0.0pp (copy 17/30, 0 fixed / 0 broke) | 0.0pp vs L4 best (22) | 2/39 texts moved, net zero | NOISE |
 | wsp3-l3-u292 zero (U292, sha `ad4c3f0a`) | 22 (56.4%) | 0.0pp (copy 17/30, 0 fixed / 0 broke) | 0.0pp vs L3 best (22) | 1/39 moved, net zero; output ≡ loop-2 L4-rand-7401/7403 outputs | NOISE |
 | L4 zero randoms 8001/8002/8003 (cols 1197/1121/484) | 22 / 22 / 22 | — | band 56.4% (8001 byte-identical to base) | — | controls |
-| L3 zero randoms 8101/8102 (/8103 pending) | 22 / 22 | — | band 56.4% so far | — | controls |
+| L3 zero randoms 8101/8102/8103 | 22 / 22 / 22 | — | band 56.4% (8103 differs from base bytes, net zero) | controls |
 
 The decisive bars fail on the vs-base leg alone (need ≤18/39; both at 22),
 so the verdict does not depend on the pending 8103 run: even the

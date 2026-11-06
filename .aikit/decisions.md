@@ -199,6 +199,12 @@
 - Decision: Run loop-1 exactly as pre-registered in `docs/wsp-mode3-loop1-prereg.md` (removal-only; frozen promotion: ≤18/39 and ≥5pp vs best family random; frontier only on pass). Upstream-mapping restoration is future harness work, not this loop.
 - Consequences: Specs are written from this pre-registration; anything else is NOISE with no holdout spend.
 
+## ADR-036: WSP mode-3 verdict — removal inert, program's edit class exhausted
+- Status: accepted (mode verdict; probe-side only; both seals and all scoring budgets unspent)
+- Context: Loop-1 zeroed the two best HF-native units: both score exactly base (22/39, 0 fixed / 0 broke, ≤2 texts moved) against family random bands at 22/39. Combined with modes 1-2: 8+ analyst-best edits, 2 value semantics, combos, 2 paths, 2 failure modes — fail rate never beyond ±1 of base outside random bands (50-64%). Remaining cells are weaker variants or need new harness.
+- Decision: Mode 3 closes after one loop. The 8103 run landed at 22/39 (in-band, verdict-independent as committed). Prune loop-1 weight dirs (specs retained). No further single-column draws without a Stage-1-backed harness change or failure mode. Full record in `docs/wsp-mode3-verdict.md`.
+- Consequences: The goal's winning edit does not exist. Seals, gates, budgets intact. The program's honest output is the disconfirmation series, reproducible from hashes.
+
 ## ADR-035: WSP mode-3 loop-1 results — removal also inert
 - Status: accepted (loop-1 results vs pre-registration; probe-side only; holdout unspent)
 - Context: Both zero edits score exactly base (22/39, copy 17/30, 0 fixed / 0 broke) with family random bands at 22/39. The vs-base bar (≤18) fails outright, so the verdict is independent of the one pending random run. Cross-arm output convergence (u292-zero ≡ loop-2 L4-random outputs) recurs. Harness soundness re-verified by fingerprinting distinct safetensors. Chain-death handled by smaller chains + skip-if-exists resume.
