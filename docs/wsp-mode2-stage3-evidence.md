@@ -51,4 +51,19 @@ Known screen limitation (recorded, not fixed mid-implementation): one-sided
 AUC passes only positive-d units; the suppression direction (negative d)
 cannot pass by construction. Candidates come from the pass list per D3;
 a two-sided amendment, if ever needed, is a plan change for a later loop,
-not a mid-loop edit.
+not a mid-loop edit. Loop-1 results: both candidates NOISE (u377 byte-identical
+to base on all 39 items; u233 moves 2 items net zero; cuts 0.0pp vs best family
+randoms) — `docs/wsp-mode2-loop1-results.md`, ADR-028. Screen–trial path
+mismatch found: GGUF-screened units are silent on the HF trial path.
+
+## M4 — HF-native analyst legs (landed)
+
+Same scripts on HF-path traces (`--gens runs/wsp/wsp2-hf-full-base.json`):
+`wsp2-diffs-hf.json` n=30 fail=17 pass=13; top diffs are a NEW direction —
+unit-412 broadcast across early layers (L4/U412 d=+2.01, L3/L5/L10/L2/L6…),
+unrelated to the GGUF-native U377/U233 direction. Path-dependence of the
+analyst signal itself confirmed.
+`wsp2-probe-auc-hf.json`: 50/100 pass. Best: L3/U292 (AUC 0.9231/shuf 0.5973),
+L4/U412 (0.9186/0.4344), L6/U412 (0.8914/0.4053), L3/U412 (0.8959/0.3348).
+Caveats for loop-2: U292's shuffle margin is razor-thin (0.5973 vs 0.60 bar);
+U412 is a 9-layer broadcast (generic channel, not copy-specific).
