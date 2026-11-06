@@ -151,6 +151,12 @@
 - Decision: Loop-1 pre-registered in `docs/wsp-mode2-loop1-prereg.md` (L27/U377 + L12/U233 ×2.0; L27 seeds 7001-7003 and L12 seeds 7101-7103 random families; HF-base 50% gate before any edit gens; frozen promotion). M2/M3 evidence in `docs/wsp-mode2-stage3-evidence.md`.
 - Consequences: No edits until the HF-base gate clears. Anything else is NOISE with no holdout spend.
 
+## ADR-028: WSP mode-2 loop-1 results — GGUF-screened units silent on HF path
+- Status: accepted (loop-1 results vs pre-registration; probe-side only; holdout unspent)
+- Context: HF-base gate passed (22/39 = 56.4%). Both pre-registered candidates score exactly base (22/39, cuts 0.0pp vs best family randoms): u377 is byte-identical to base on all 39 items; u233 moves 2 items with net zero. All 8 weight files verified distinct by safetensors hash — the harness is sound, the edits are inert. Controls band 56.4-59.0%.
+- Decision: Both NOISE. No frontier, no holdout spend. Loop-2 re-runs the analyst legs on HF-path traces (same scripts, `--gens wsp2-hf-full-base.json`) to close the screen-trial path mismatch, then pre-registers ≤2 from the HF-native pass list. Full evidence in `docs/wsp-mode2-loop1-results.md`.
+- Consequences: GGUF-path analyst evidence does not transfer to the HF trial path. The mode-1 lesson (firing ≠ causal) now has a mode-2 sibling (screen path ≠ trial path).
+
 ## ADR-026: WSP mode-2 Stage 3 scope — additive harness, second seal
 - Status: accepted (Stage 3 implementation scope, M1 landed)
 - Context: Mode-2 Stage 3 builds a parallel verbatim-copy harness without touching frozen mode-1 files: new freeze script (second seal + hash + manifest, mode-1 prefix audits), new scorer/holdout/human-gate scripts, new tests/verify/config/npm/README entries. Checkpoint crucible-wsp2 [1/6] recorded with impact assessment.
