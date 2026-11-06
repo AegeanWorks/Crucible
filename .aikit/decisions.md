@@ -108,3 +108,9 @@
 - Context: Per ADR-018, loop-2 tested one owner at a time with matched-size controls: l13-239 and abl-396 full 39-item probe runs (regenerated from specs, SHAs logged) plus three 1-col x2.0 L13 randoms (seeds 2005-2007). Both candidates held frontier 7/10 and sanity 0/9.
 - Decision: l13-239 (15/30, -10.0pp vs base) ties rand-2006 (15/30) -> NOISE (0.0pp vs best random); abl-396 (16/30, -6.7pp) misses the vs-base bar -> NOISE. Randoms fix analyst-"owned" items (001, 009, 022), so firing correlates lack causal specificity at this scale. No holdout spend. Next loop must require cross-seed fix replication or beat best-of-5 randoms with 0 breaks, or pivot failure mode. Full evidence in `docs/wsp-stage3-loop2-evidence.md`.
 - Consequences: Two implementation loops closed with honest negatives. ~4.3GB of evaluated weight dirs remain under gitignored `runs/wsp/edited/` (all reproducible from committed specs + base SHA); next loop should prune them per the ADR-017 disk lesson.
+
+## ADR-020: WSP loop-3 pre-registered — next two AUC passers, fixed set
+- Status: accepted (pre-registration, committed before any loop-3 generation)
+- Context: Only 1 of 11 HF AUC-passing units has a generation test. Loop-3 tests the next-best untested passers (L13/U59 AUC 0.972, L13/U523 AUC 0.954) as 1-col x2.0 edits sharing loop-2's matched L13 random band (zero new control cost). Suppression-direction diff leaders stay excluded (failed AUC screen, D3 forbids). L11/U50 and the rest are loop-4 material. Cap of two candidates plus the frozen promotion rule bounds the fishing risk. Full plan in `docs/wsp-stage3-loop3-prereg.md`.
+- Decision: Run exactly the two pre-registered full probe gens; frontier only on a probe pass; anything else is NOISE with no holdout spend.
+- Consequences: Loop-3 outcome (pass or third honest negative) will be recorded in a results doc against this pre-registration.
