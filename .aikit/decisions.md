@@ -163,6 +163,12 @@
 - Decision: Run loop-2 exactly as pre-registered in `docs/wsp-mode2-loop2-prereg.md` (frozen win rule: ≥10pp vs base i.e. ≤18/39, ≥5pp vs best family random; frontier only on pass). M4 evidence appended to `docs/wsp-mode2-stage3-evidence.md`.
 - Consequences: No edits until specs are written from this pre-registration; anything else is NOISE with no holdout spend.
 
+## ADR-030: WSP mode-2 loop-2 results — HF-native best units also inert
+- Status: accepted (loop-2 results vs pre-registration; probe-side only; holdout unspent)
+- Context: Both HF-native best-first candidates score at/above base (u292 22/39 = base with 0 fixes; u412 23/39 = +1 fail) against family random bands at 22/39. Fingerprint audit proves harness soundness (all 8 weight files distinct; edits move 0-3 texts or none; cross-arm convergence also hits randoms). The screen-trial path mismatch excuse is exhausted: this screen was native to the trial path.
+- Decision: Both NOISE. No frontier, no holdout spend. Full evidence in `docs/wsp-mode2-loop2-results.md`. Whether mode-2 continues (two-sided screen plan change? new edit class?) or closes is decided in the mode-verdict step, not here.
+- Consequences: Six analyst-best units across two modes and two trial paths: zero improvements. The firing-predicts-leverage hypothesis is now disconfirmed on both paths, not just unscouted.
+
 ## ADR-026: WSP mode-2 Stage 3 scope — additive harness, second seal
 - Status: accepted (Stage 3 implementation scope, M1 landed)
 - Context: Mode-2 Stage 3 builds a parallel verbatim-copy harness without touching frozen mode-1 files: new freeze script (second seal + hash + manifest, mode-1 prefix audits), new scorer/holdout/human-gate scripts, new tests/verify/config/npm/README entries. Checkpoint crucible-wsp2 [1/6] recorded with impact assessment.
