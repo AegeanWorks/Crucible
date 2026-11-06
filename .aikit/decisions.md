@@ -192,3 +192,9 @@
 - Context: Two-sided backtest on committed AUC rows passes 100/100 (GGUF) and 85/100 (HF) — the screen never controlled false discovery; selectivity always came from the pre-registration cap + random controls + win rule. Zero/mean value paths validate via dry-run; both seals re-verified intact.
 - Decision: D3-amendment binding for Stage 3: candidates = top effect size per direction on the native path with shuffle sanity, ≤2 pre-registered per loop (one removal L4/U412-zero, one restoration L13/U101-mean in loop-1); backtest-first re-screening replaces forward-pass re-screens. Full evidence in `docs/wsp-mode3-stage2-verify.md`.
 - Consequences: Stage 3 implements exactly the revised plan, nothing more.
+
+## ADR-034: WSP mode-3 loop-1 pre-registered — removal-only, restoration corrected out
+- Status: accepted (pre-registration, committed before any loop-1 edit)
+- Context: Firing stats kill the restoration cell as specified: `mean` is weight-centering (eval/wsp_edit.py L191-192), not activation restoration; scaling weights cannot flip an upstream activation gap (U101 fail -0.599 vs pass +1.946). The coherent untested cell is removal: L4/U412-zero (fail-elevated, clean shuffle) + L3/U292-zero (silent under x2.0 in mode-2 loop-2 — disambiguates unit vs intervention). Matched zero-families per layer (seeds 8001s/8101s).
+- Decision: Run loop-1 exactly as pre-registered in `docs/wsp-mode3-loop1-prereg.md` (removal-only; frozen promotion: ≤18/39 and ≥5pp vs best family random; frontier only on pass). Upstream-mapping restoration is future harness work, not this loop.
+- Consequences: No edits until specs are written from this pre-registration; anything else is NOISE with no holdout spend.
