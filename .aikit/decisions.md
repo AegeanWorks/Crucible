@@ -175,6 +175,12 @@
 - Decision: (1) Mode 2 closes after two loops. (2) No holdout spend anywhere — both seals intact. (3) Mode-3 candidates, if ever proposed: two-sided suppression screen (plan change), zero/mean values on passers, or a new failure mode — each requiring a fresh Stage 1/2, none authorized now. Full record in `docs/wsp-mode2-verdict.md` (with loop-2 provenance ledger).
 - Consequences: The goal's winning edit does not exist. Prune loop-2 weight dirs per the disk lesson (specs retained); keep seals, gates, and budgets intact for any future mode.
 
+## ADR-032: WSP mode-3 Stage 1 plan proposed — removal semantics + suppression restoration
+- Status: proposed (Stage 1 plan, no code, no generations, pending Stage 2 verify)
+- Context: Modes 1-2 amplified failing-direction units (x2.0) six times with zero improvements — a backwards semantic (amplifying the failing signal should hurt). Mode-3 keeps the verbatim-copy split/seals/metric/bars and changes the screen (two-sided AUC, direction-reported) and the edit pairing ((a) zero/mean removal of positive-d passers; (b) pass-mean restoration of suppressed units). No new freeze (same task/distribution); `wsp_edit.py` already supports zero/mean; analysts gain an additive `--two-sided` flag.
+- Decision: Stage 2 verifies (two-sided backtest on existing diffs artifacts, zero/mean dry-runs, both seals re-verified) before any implementation. Full text in `docs/wsp-mode3-stage1-plan.md`.
+- Consequences: No implementation until Stage 2 is written out and presented.
+
 ## ADR-026: WSP mode-2 Stage 3 scope — additive harness, second seal
 - Status: accepted (Stage 3 implementation scope, M1 landed)
 - Context: Mode-2 Stage 3 builds a parallel verbatim-copy harness without touching frozen mode-1 files: new freeze script (second seal + hash + manifest, mode-1 prefix audits), new scorer/holdout/human-gate scripts, new tests/verify/config/npm/README entries. Checkpoint crucible-wsp2 [1/6] recorded with impact assessment.
