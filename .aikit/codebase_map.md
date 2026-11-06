@@ -6,11 +6,11 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Python Modules**: `21`
+- **Total Python Modules**: `23`
 - **Total Classes**: `0`
-- **Total Top-Level Functions**: `58`
+- **Total Top-Level Functions**: `63`
 - **Total Class Methods**: `0`
-- **Total Source Lines**: `1855`
+- **Total Source Lines**: `1990`
 
 ---
 
@@ -158,6 +158,29 @@
 **Functions:**
 - `def loop_of(text, max_tokens_hit)`
 - `def auc(labels, scores)`
+- `def main()`
+
+---
+
+### [`eval/wsp2_score.py`](eval/wsp2_score.py)
+> *WSP mode-2 scorer: loop detector + verbatim-exact (frozen thresholds).*
+
+**Size**: `76` lines (`4172` bytes)
+
+**Functions:**
+- `def loop_flags(text, max_tokens_hit)`
+- `def verbatim_match(expected, text)`
+- `def main()`
+
+---
+
+### [`eval/wsp2_score_holdout.py`](eval/wsp2_score_holdout.py)
+> *WSP mode-2 holdout scoring (sealed IDs only; human-gated wrapper enforces single run).*
+
+**Size**: `59` lines (`3246` bytes)
+
+**Functions:**
+- `def loop_flags(text, hit)`
 - `def main()`
 
 ---

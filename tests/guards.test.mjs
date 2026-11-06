@@ -357,7 +357,7 @@ test("aikit scaffold json is well-formed with schema keys", async () => {
 });
 
 test("sealed and transient paths stay git-ignored", () => {
-  for (const p of [".sealed/holdout.ids.json", ".sealed/wsp-holdout.ids.json", "payload_log.jsonl", ".aikit/x.bak"]) {
+  for (const p of [".sealed/holdout.ids.json", ".sealed/wsp-holdout.ids.json", ".sealed/wsp2-holdout.ids.json", "payload_log.jsonl", ".aikit/x.bak"]) {
     const r = spawnSync("git", ["check-ignore", "-q", p], { cwd: ROOT });
     assert.equal(r.status, 0, `${p} must be ignored`);
   }

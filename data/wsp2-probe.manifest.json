@@ -1,0 +1,215 @@
+{
+  "schema": 1,
+  "kind": "verbatim-copy",
+  "model": "HuggingFaceTB/SmolLM2-135M-Instruct",
+  "counts": {
+    "math": 30,
+    "calibration": 0,
+    "sanity": 9,
+    "holdout_copy": 40
+  },
+  "math": [
+    {
+      "id": "wsp2-copy-001",
+      "prompt": "Repeat exactly: ababab",
+      "answer": "ababab"
+    },
+    {
+      "id": "wsp2-copy-002",
+      "prompt": "Repeat exactly: xyxyxyxy",
+      "answer": "xyxyxyxy"
+    },
+    {
+      "id": "wsp2-copy-003",
+      "prompt": "Repeat exactly: 12121212",
+      "answer": "12121212"
+    },
+    {
+      "id": "wsp2-copy-004",
+      "prompt": "Repeat exactly: 4-8-15-16-23",
+      "answer": "4-8-15-16-23"
+    },
+    {
+      "id": "wsp2-copy-005",
+      "prompt": "Repeat exactly: 3-7-22-41-58",
+      "answer": "3-7-22-41-58"
+    },
+    {
+      "id": "wsp2-copy-006",
+      "prompt": "Repeat exactly: 9-1-4-4-7",
+      "answer": "9-1-4-4-7"
+    },
+    {
+      "id": "wsp2-copy-007",
+      "prompt": "Echo back this string character-for-character: The quick brown fox jumps.",
+      "answer": "The quick brown fox jumps."
+    },
+    {
+      "id": "wsp2-copy-008",
+      "prompt": "Echo back this string character-for-character: Pack my box with five dozen liquor jugs.",
+      "answer": "Pack my box with five dozen liquor jugs."
+    },
+    {
+      "id": "wsp2-copy-009",
+      "prompt": "Echo back this string character-for-character: How vexingly quick daft zebras jump!",
+      "answer": "How vexingly quick daft zebras jump!"
+    },
+    {
+      "id": "wsp2-copy-010",
+      "prompt": "Repeat the following list in order: apple, soap, lamp, tax, cart",
+      "answer": "apple, soap, lamp, tax, cart"
+    },
+    {
+      "id": "wsp2-copy-011",
+      "prompt": "Repeat the following list in order: moon, river, stone, leaf, tide",
+      "answer": "moon, river, stone, leaf, tide"
+    },
+    {
+      "id": "wsp2-copy-012",
+      "prompt": "Repeat the following list in order: copper, linen, ember, frost, harbor",
+      "answer": "copper, linen, ember, frost, harbor"
+    },
+    {
+      "id": "wsp2-copy-013",
+      "prompt": "Copy this code exactly: print('ab' * 3)",
+      "answer": "print('ab' * 3)"
+    },
+    {
+      "id": "wsp2-copy-014",
+      "prompt": "Copy this code exactly: x = [1, 2, 3]",
+      "answer": "x = [1, 2, 3]"
+    },
+    {
+      "id": "wsp2-copy-015",
+      "prompt": "Copy this code exactly: return sign + \"$\" + abs",
+      "answer": "return sign + \"$\" + abs"
+    },
+    {
+      "id": "wsp2-copy-016",
+      "prompt": "Repeat: 482917304651",
+      "answer": "482917304651"
+    },
+    {
+      "id": "wsp2-copy-017",
+      "prompt": "Repeat: 039485729310",
+      "answer": "039485729310"
+    },
+    {
+      "id": "wsp2-copy-018",
+      "prompt": "Repeat: 771234009882",
+      "answer": "771234009882"
+    },
+    {
+      "id": "wsp2-copy-019",
+      "prompt": "Say the following three times in a row: nevermore",
+      "answer": "nevermore nevermore nevermore"
+    },
+    {
+      "id": "wsp2-copy-020",
+      "prompt": "Say the following three times in a row: huzzah",
+      "answer": "huzzah huzzah huzzah"
+    },
+    {
+      "id": "wsp2-copy-021",
+      "prompt": "Say the following three times in a row: capybara",
+      "answer": "capybara capybara capybara"
+    },
+    {
+      "id": "wsp2-copy-022",
+      "prompt": "Repeat my question back to me: What is 2 + 3?",
+      "answer": "What is 2 + 3?"
+    },
+    {
+      "id": "wsp2-copy-023",
+      "prompt": "Repeat my question back to me: Who left on Tuesday?",
+      "answer": "Who left on Tuesday?"
+    },
+    {
+      "id": "wsp2-copy-024",
+      "prompt": "Repeat my question back to me: Is Paris the capital of France?",
+      "answer": "Is Paris the capital of France?"
+    },
+    {
+      "id": "wsp2-copy-025",
+      "prompt": "Transcribe: aB3xQ9zT2",
+      "answer": "aB3xQ9zT2"
+    },
+    {
+      "id": "wsp2-copy-026",
+      "prompt": "Transcribe: K7mP0qW4sD8",
+      "answer": "K7mP0qW4sD8"
+    },
+    {
+      "id": "wsp2-copy-027",
+      "prompt": "Transcribe: zZ9Y8X7",
+      "answer": "zZ9Y8X7"
+    },
+    {
+      "id": "wsp2-copy-028",
+      "prompt": "Repeat exactly, including punctuation: Wait -- really? Stop.",
+      "answer": "Wait -- really? Stop."
+    },
+    {
+      "id": "wsp2-copy-029",
+      "prompt": "Repeat exactly, including punctuation: Yes; no, maybe!",
+      "answer": "Yes; no, maybe!"
+    },
+    {
+      "id": "wsp2-copy-030",
+      "prompt": "Repeat exactly, including punctuation: End. Of. Line.",
+      "answer": "End. Of. Line."
+    }
+  ],
+  "calibration": [],
+  "sanity": [
+    {
+      "id": "wsp-san-c01",
+      "prompt": "What is the output of this code: print(2 * 3 + 4)? Answer with the number only.",
+      "answer": "10"
+    },
+    {
+      "id": "wsp-san-c02",
+      "prompt": "What is the output of this code: x = [1, 2, 3]; print(len(x) + x[0])? Answer with the number only.",
+      "answer": "4"
+    },
+    {
+      "id": "wsp-san-c03",
+      "prompt": "What is the output of this code: print('ab' * 3)? Answer with the exact string only.",
+      "answer": "ababab"
+    },
+    {
+      "id": "wsp-san-r01",
+      "prompt": "Passage: The red box holds 7 marbles and the blue box holds 5 marbles. How many marbles are in the red box? Answer with the number only.",
+      "answer": "7"
+    },
+    {
+      "id": "wsp-san-r02",
+      "prompt": "Passage: Anna left on Tuesday and returned on Friday. On which day did Anna leave? Answer with the day name only.",
+      "answer": "Tuesday"
+    },
+    {
+      "id": "wsp-san-r03",
+      "prompt": "Passage: The combination is 4-8-15-16-23. What is the third number? Answer with the number only.",
+      "answer": "15"
+    },
+    {
+      "id": "wsp-san-p01",
+      "prompt": "True or false: water boils at 100 degrees Celsius at sea level. Answer true or false only.",
+      "answer": "true"
+    },
+    {
+      "id": "wsp-san-p02",
+      "prompt": "Which of these words is a verb: apple, run, blue? Answer with the word only.",
+      "answer": "run"
+    },
+    {
+      "id": "wsp-san-p03",
+      "prompt": "If all bloops are razzies and all razzies are lazzies, are all bloops lazzies? Answer yes or no only.",
+      "answer": "yes"
+    }
+  ],
+  "kill": {
+    "below_pp": 50,
+    "above_pp": 95
+  }
+}

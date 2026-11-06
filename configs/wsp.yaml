@@ -70,3 +70,35 @@ budget:
   holdout_scorings_max: 1
   patch_candidates_max: 5
   threads: 8
+wsp2:
+  kind: "verbatim-copy"
+  probe:
+    copy_items: 30
+    sanity_items: 9
+    kill_fail_below_pp: 50
+    kill_fail_above_pp: 95
+  holdout:
+    items: 40
+  analyst:
+    diff_cohen_d: 0.5
+    diff_p: 0.01
+    prefilter_top: 100
+    auc_real_above: 0.70
+    auc_shuffle_below: 0.60
+  edit:
+    top_k: 8
+    max_cols: 16
+    primary_matrices: ["mlp.down_proj"]
+    value_primary: "scaled_2.0"
+  random_control:
+    seeds: [7001, 7002, 7003]
+    n: 3
+  win:
+    vs_base_pp: 10
+    vs_best_random_pp: 5
+    sanity_drop_pp: 2
+  budget:
+    probe_gens_max: 42
+    holdout_scorings_max: 1
+    patch_candidates_max: 5
+    threads: 8

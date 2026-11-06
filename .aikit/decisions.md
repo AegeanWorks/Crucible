@@ -144,3 +144,9 @@
 - Context: 30-item throwaway GGUF copy probe loops 1/30 (3.3%) — the loop-primary version of the plan fails its own 50% kill floor. But exact non-compliance hits ~70% (refusals, reformats, answer-instead-of-repeat, alterations). Harness wart: `wsp_gen_gguf.mjs` has no `--help` (falls through to generation); system-prompt confound recorded (identical path/settings mandatory across arms); short-text detector leans on hit_max/sentrep (verified on labeled examples).
 - Decision: Revisions D2-1–D2-4 binding for Stage 3 (exact-fail primary with loop co-signal; one identical generation path; frontier copy items as exact-required sanity pins; win bars and pre-registration discipline unchanged). New 40-copy holdout freeze is Stage 3 work; mode-1 seals untouched. Full evidence in `docs/wsp-mode2-stage2-verify.md`.
 - Consequences: Stage 3 implements exactly D2-1–D2-4, nothing more.
+
+## ADR-026: WSP mode-2 Stage 3 scope — additive harness, second seal
+- Status: accepted (Stage 3 implementation scope, M1 landed)
+- Context: Mode-2 Stage 3 builds a parallel verbatim-copy harness without touching frozen mode-1 files: new freeze script (second seal + hash + manifest, mode-1 prefix audits), new scorer/holdout/human-gate scripts, new tests/verify/config/npm/README entries. Checkpoint crucible-wsp2 [1/6] recorded with impact assessment.
+- Decision: Additive-only construction; shared detector/battery reused; analysts take the wsp2 manifest via their existing --probe/--diffs/--gens flags. Reproducer (M2) regenerates the committed probe through the identical GGUF path and must clear the 50% union-fail gate before analyst legs.
+- Consequences: M1 committed with 4/4 gates; mode-1 seal re-verified intact. Evidence accumulates in `docs/wsp-mode2-stage3-evidence.md`.

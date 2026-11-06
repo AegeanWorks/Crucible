@@ -62,6 +62,25 @@ Capability floor: `eval/wsp_frontier.json` + `eval/wsp_frontier_score.py`
 (10 trivial items, exact + loops) — any edit must hold base exact 7/10
 before loop counting matters.
 
+## WSP mode 2 (verbatim repetition, second seal)
+
+Mode 1 closed with all edits inside random variance (`docs/wsp-mode-verdict.md`).
+Same machinery, new failure: verbatim non-compliance (loop OR not-exact).
+See `docs/wsp-mode2-stage1-plan.md` (plan) and `docs/wsp-mode2-stage2-verify.md`
+(revised: exact-fail primary, loop co-signal).
+
+1. Freeze mode-2 split: `node scripts/freeze_wsp2_split.mjs` (30 copy probe
+   with verbatim answers + shared 9 sanity, sealed 40-copy holdout + hash;
+   overlap 0 incl. mode-1 ID space or exit 1; re-freeze needs
+   `WSP2_ALLOW_REFREEZE=human`). Flags: `--dry-run` / `--check` / `--help`
+   never write; unknown flags exit 2.
+2. Reproducer: `node eval/wsp_gen_gguf.mjs --manifest data/wsp2-probe.manifest.json --out runs/wsp/wsp2-probe-base.json`
+   then `python eval/wsp2_score.py --gens runs/wsp/wsp2-probe-base.json --probe data/wsp2-probe.manifest.json`.
+   Kill unless union fail ≥50%.
+3. Analyst/scorer/edit/holdout mirror mode 1 with `wsp2_*` files and `wsp2-`
+   IDs; holdout scoring is `WSP2_APPROVER=human eval/wsp2_score_holdout.sh <tag>`.
+4. Verify: `bash scripts/verify_wsp2.sh`, `node --test tests/wsp2.test.mjs`.
+
 ## What's Inside
 
 ```text
@@ -87,7 +106,7 @@ crucible/
 └── train/
 ```
 
-npm: `freeze`/`freeze:wsp`, `janitor`, `test`, `verify`/`verify:wsp`, `smoke`, `audit:payload`, `baseline:train`
+npm: `freeze`/`freeze:wsp`/`freeze:wsp2`, `janitor`, `test`, `verify`/`verify:wsp`/`verify:wsp2`, `smoke`, `audit:payload`, `baseline:train`
 
 ## Rules
 
