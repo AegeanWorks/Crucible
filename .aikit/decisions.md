@@ -138,3 +138,9 @@
 - Context: Mode 1 closed (ADR-023) with all edits inside random variance. The pivot target is verbatim-repetition degeneracy (frontier f-rec1: base copy-loops to hit_max; l13-239 anecdote shows the attractor is breakable but replaced by meta-chatter — loop and exact-fail are joint signals). Same model/harness; new 30-copy probe + 40-copy holdout with a second seal (mode-1 seals stay frozen); kill floor raised to 50% for n=30 power; ≤2 pre-registered candidates per loop; bars unchanged (≥10pp vs base, ≥5pp vs best random).
 - Decision: Stage 2 verifies the plan (base-rate contrast via existing GGUF path only, detector check on labeled examples, new-freeze design review) before any implementation. Full text in `docs/wsp-mode2-stage1-plan.md`.
 - Consequences: No implementation until Stage 2 is written out and presented.
+
+## ADR-025: WSP mode-2 Stage 2 verify — loop predicate killed, exact-fail revised in
+- Status: accepted (Stage 2 verify, no code, no holdout access, throwaway probe deleted)
+- Context: 30-item throwaway GGUF copy probe loops 1/30 (3.3%) — the loop-primary version of the plan fails its own 50% kill floor. But exact non-compliance hits ~70% (refusals, reformats, answer-instead-of-repeat, alterations). Harness wart: `wsp_gen_gguf.mjs` has no `--help` (falls through to generation); system-prompt confound recorded (identical path/settings mandatory across arms); short-text detector leans on hit_max/sentrep (verified on labeled examples).
+- Decision: Revisions D2-1–D2-4 binding for Stage 3 (exact-fail primary with loop co-signal; one identical generation path; frontier copy items as exact-required sanity pins; win bars and pre-registration discipline unchanged). New 40-copy holdout freeze is Stage 3 work; mode-1 seals untouched. Full evidence in `docs/wsp-mode2-stage2-verify.md`.
+- Consequences: Stage 3 implements exactly D2-1–D2-4, nothing more.
