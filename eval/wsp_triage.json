@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "source": "projects/modelduck/benchmarks/suite.mjs PROMPTS repo-format-cents",
+  "math_ids": [
+    "wsp-math-001",
+    "wsp-math-002",
+    "wsp-math-003",
+    "wsp-math-004",
+    "wsp-math-005"
+  ],
+  "sanity_ids": [
+    "wsp-san-r01",
+    "wsp-san-c02"
+  ],
+  "code": {
+    "duckId": "repo-format-cents",
+    "prompt": "Here is a JavaScript codebase.\n\n// file: src/money.js\nfunction toCents(amount) {\n  return Math.round(amount * 100);\n}\n\nfunction formatCents(cents) {\n  const sign = cents < 0 ? \"-\" : \"\";\n  const abs = Math.abs(cents);\n  return sign + \"$\" + Math.floor(abs / 100) + \".\" + abs % 100;\n}\n\n// file: src/catalog.js\nvar CATALOG = {\n  apple: { name: \"Apple\", price: 0.5, taxable: false },\n  soap: { name: \"Soap\", price: 2.25, taxable: true },\n  lamp: { name: \"Lamp\", price: 19.99, taxable: true },\n};\n\nfunction findProduct(sku) {\n  const product = CATALOG[sku];\n  if (!product) throw new Error(\"unknown sku \" + sku);\n  return product;\n}\n\n// file: src/tax.js\nvar TAX_RATE = 0.08;\n\nfunction taxCents(cents, taxable) {\n  return taxable ? Math.round(cents * TAX_RATE) : 0;\n}\n\n// file: src/cart.js\nfunction lineCents(line) {\n  return toCents(findProduct(line.sku).price) * line.qty;\n}\n\nfunction cartSubtotalCents(lines) {\n  return lines.reduce((sum, line) => sum + lineCents(line), 0);\n}\n\n// file: src/log.js\nvar LOG_LEVELS = [\"debug\", \"info\", \"warn\", \"error\"];\n\nfunction shouldLog(level, minimum) {\n  return LOG_LEVELS.indexOf(level) >= LOG_LEVELS.indexOf(minimum);\n}\n\nA user reports: a receipt line for 105 cents shows \"$1.5\" instead of \"$1.05\".\nFind the cause and fix it. Reply with code only: the corrected function formatCents. The other files are already loaded, so do not repeat them.",
+    "sha256": "ac571d1bf5efa95c77ad6fe4eac8d278140f33ade1c0dc38bf1ef0be46ea693f"
+  }
+}

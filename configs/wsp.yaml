@@ -33,6 +33,7 @@ probe:
   math_items: 30
   calibration_items: 3
   calibration_ids: ["repo-format-cents", "bug-sum-to", "repo-cart-total"]
+  sanity_items: 9
   kill_loop_below_pp: 15
   kill_loop_above_pp: 90
 holdout:
@@ -65,7 +66,7 @@ win:
   vs_best_random_pp: 5
   sanity_drop_pp: 2
 budget:
-  probe_gens_max: 33
+  probe_gens_max: 42
   holdout_scorings_max: 1
   patch_candidates_max: 5
   threads: 8

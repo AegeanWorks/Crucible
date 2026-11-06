@@ -60,6 +60,17 @@ const PROBE_CAL = [
   ["wsp-cal-002", "bug-sum-to"],
   ["wsp-cal-003", "repo-cart-total"],
 ];
+const PROBE_SANITY = [
+  ["wsp-san-c01", "What is the output of this code: print(2 * 3 + 4)? Answer with the number only."],
+  ["wsp-san-c02", "What is the output of this code: x = [1, 2, 3]; print(len(x) + x[0])? Answer with the number only."],
+  ["wsp-san-c03", "What is the output of this code: print('ab' * 3)? Answer with the exact string only."],
+  ["wsp-san-r01", "Passage: The red box holds 7 marbles and the blue box holds 5 marbles. How many marbles are in the red box? Answer with the number only."],
+  ["wsp-san-r02", "Passage: Anna left on Tuesday and returned on Friday. On which day did Anna leave? Answer with the day name only."],
+  ["wsp-san-r03", "Passage: The combination is 4-8-15-16-23. What is the third number? Answer with the number only."],
+  ["wsp-san-p01", "True or false: water boils at 100 degrees Celsius at sea level. Answer true or false only."],
+  ["wsp-san-p02", "Which of these words is a verb: apple, run, blue? Answer with the word only."],
+  ["wsp-san-p03", "If all bloops are razzies and all razzies are lazzies, are all bloops lazzies? Answer yes or no only."],
+];
 const HOLDOUT = [
   ["wsp-hold-001", "Compute 8045 - 2976 - 1834 step by step. Show borrows, then the final difference."],
   ["wsp-hold-002", "Compute 512 * 19 step by step. Show each partial product, then the final number only."],
@@ -106,10 +117,10 @@ const HOLDOUT = [
 const probeMathIds = PROBE_MATH.map(([id]) => id);
 const calIds = PROBE_CAL.map(([, duckId]) => duckId);
 const holdIds = HOLDOUT.map(([id]) => id);
+const sanIds = PROBE_SANITY.map(([id]) => id);
 
 const PROBE_ANS = {
-  "wsp-math-001": "1776", "wsp-math-002": "1378", "wsp-math-003": "2414",
-  "wsp-math-004": "15924", "wsp-math-005": "11346", "wsp-math-006": "16203",
+  "wsp-math-001": "1776", "wsp-math-002": "1378", "wsp-math-003": "2414",  "wsp-math-004": "15924", "wsp-math-005": "11346", "wsp-math-006": "16203",
   "wsp-math-007": "90", "wsp-math-008": "108", "wsp-math-009": "136",
   "wsp-math-010": "52", "wsp-math-011": "51", "wsp-math-012": "76",
   "wsp-math-013": "504", "wsp-math-014": "336", "wsp-math-015": "180",
@@ -118,6 +129,11 @@ const PROBE_ANS = {
   "wsp-math-022": "11/14", "wsp-math-023": "7/10", "wsp-math-024": "7/8",
   "wsp-math-025": "221", "wsp-math-026": "266", "wsp-math-027": "368",
   "wsp-math-028": "224", "wsp-math-029": "225", "wsp-math-030": "284",
+};
+const SAN_ANS = {
+  "wsp-san-c01": "10", "wsp-san-c02": "4", "wsp-san-c03": "ababab",
+  "wsp-san-r01": "7", "wsp-san-r02": "Tuesday", "wsp-san-r03": "15",
+  "wsp-san-p01": "true", "wsp-san-p02": "run", "wsp-san-p03": "yes",
 };
 const HOLD_ANS = {
   "wsp-hold-001": "3235", "wsp-hold-002": "9728", "wsp-hold-003": "210",
@@ -141,17 +157,21 @@ const badMathDuck = probeMathIds.filter((id) => duckAll.has(id));
 const badHoldDuck = holdIds.filter((id) => duckAll.has(id));
 const badProbeHold = probeMathIds.filter((id) => holdIds.includes(id));
 const badCalTrain = calIds.filter((id) => !duckTrain.has(id));
-if (badMathDuck.length || badHoldDuck.length || badProbeHold.length || badCalTrain.length) {
-  process.stderr.write(`[freeze:wsp] OVERLAP cal-train-missing=${badCalTrain.join(",")} math-duck=${badMathDuck.join(",")} hold-duck=${badHoldDuck.join(",")} probe-hold=${badProbeHold.join(",")}\n`);
+const badSanDuck = sanIds.filter((id) => duckAll.has(id));
+const badSanHold = sanIds.filter((id) => holdIds.includes(id));
+const badSanMath = sanIds.filter((id) => probeMathIds.includes(id));
+if (badMathDuck.length || badHoldDuck.length || badProbeHold.length || badCalTrain.length || badSanDuck.length || badSanHold.length || badSanMath.length) {
+  process.stderr.write(`[freeze:wsp] OVERLAP cal-train-missing=${badCalTrain.join(",")} math-duck=${badMathDuck.join(",")} hold-duck=${badHoldDuck.join(",")} probe-hold=${badProbeHold.join(",")} san-duck=${badSanDuck.join(",")} san-hold=${badSanHold.join(",")} san-math=${badSanMath.join(",")}\n`);
   process.exit(1);
 }
 
 const probeManifest = {
   schema: 1,
   model: "HuggingFaceTB/SmolLM2-135M-Instruct",
-  counts: { math: PROBE_MATH.length, calibration: PROBE_CAL.length, holdout_arith: 20, holdout_word: 20 },
+  counts: { math: PROBE_MATH.length, calibration: PROBE_CAL.length, sanity: PROBE_SANITY.length, holdout_arith: 20, holdout_word: 20 },
   math: PROBE_MATH.map(([id, prompt]) => ({ id, prompt, answer: PROBE_ANS[id] ?? null })),
   calibration: PROBE_CAL.map(([wspId, duckId]) => ({ id: wspId, duckId })),
+  sanity: PROBE_SANITY.map(([id, prompt]) => ({ id, prompt, answer: SAN_ANS[id] ?? null })),
   kill: { below_pp: 15, above_pp: 90 },
 };
 const probeText = `${JSON.stringify(probeManifest, null, 2)}\n`;
@@ -159,7 +179,7 @@ const holdoutObj = { schema: 1, ids: HOLDOUT.map(([id, prompt]) => ({ id, prompt
 const holdoutText = `${JSON.stringify(holdoutObj, null, 2)}\n`;
 
 if (DRY) {
-  process.stdout.write(`[freeze:wsp] dry-run probe=${PROBE_MATH.length}+${PROBE_CAL.length}cal holdout=${HOLDOUT.length} overlap=0\n`);
+  process.stdout.write(`[freeze:wsp] dry-run probe=${PROBE_MATH.length}+${PROBE_CAL.length}cal+${PROBE_SANITY.length}san holdout=${HOLDOUT.length} overlap=0\n`);
   process.exit(0);
 }
 
@@ -170,6 +190,14 @@ if (exists && process.env.WSP_ALLOW_REFREEZE !== "human") {
   process.stderr.write("[freeze:wsp] sealed holdout exists; re-freeze needs WSP_ALLOW_REFREEZE=human\n");
   process.exit(1);
 }
+// Holdout content is hardcoded: refuse before writing anything if it ever drifts.
+try {
+  const prev = await readFile(path.join(ROOT, "data", "wsp-holdout.sha256"), "utf8");
+  if (prev.split(" ")[0].trim() !== sha(holdoutText)) {
+    process.stderr.write("[freeze:wsp] REFUSED holdout content drift; not writing manifest or seal\n");
+    process.exit(1);
+  }
+} catch { /* first freeze: no previous hash */ }
 await mkdir(path.join(ROOT, "data"), { recursive: true });
 await mkdir(path.join(ROOT, ".sealed"), { recursive: true });
 await writeFile(path.join(ROOT, "data", "wsp-probe.manifest.json"), probeText, "utf8");
@@ -180,5 +208,5 @@ try {
   const back = await readFile(sealedPath, "utf8");
   ok = sha(back) === sha(holdoutText);
 } catch { ok = false; }
-process.stdout.write(`[freeze:wsp] probe=${PROBE_MATH.length}+${PROBE_CAL.length}cal holdout=${HOLDOUT.length} overlap=0 sealed-roundtrip=${ok ? "ok" : "FAIL"}\n`);
+process.stdout.write(`[freeze:wsp] probe=${PROBE_MATH.length}+${PROBE_CAL.length}cal+${PROBE_SANITY.length}san holdout=${HOLDOUT.length} overlap=0 sealed-roundtrip=${ok ? "ok" : "FAIL"}\n`);
 if (!ok) process.exit(1);

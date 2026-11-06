@@ -52,15 +52,18 @@ def main():
         gens = json.load(_f)
     with open(rp(a.probe), encoding="utf-8") as _f:
         probe = json.load(_f)
-    allowed = set([m["id"] for m in probe.get("math", [])] + [c["id"] for c in probe.get("calibration", [])])
+    allowed = set([m["id"] for m in probe.get("math", [])] + [c["id"] for c in probe.get("calibration", [])] + [s["id"] for s in probe.get("sanity", [])])
     # calibration gens use duck IDs; allow those too when probe maps them
     duck_allowed = set([c.get("duckId") for c in probe.get("calibration", []) if c.get("duckId")])
     ans = {m["id"]: m.get("answer") for m in probe.get("math", [])}
+    ans.update({s["id"]: s.get("answer") for s in probe.get("sanity", [])})
+    san_ids = set([s["id"] for s in probe.get("sanity", [])])
     bad = [g.get("id") for g in gens.get("gens", []) if g.get("id") not in allowed and g.get("id") not in duck_allowed]
     if bad:
         print(f"Why: gens contain non-probe IDs {bad[:5]}; holdout scoring uses eval/wsp_score_holdout.sh only.")
         raise SystemExit(2)
     items, loops, exacts, exact_n = [], 0, 0, 0
+    san_loops, san_n = 0, 0
     for g in gens.get("gens", []):
         gid, text = g.get("id"), g.get("text", "")
         hit = bool(g.get("hit_max", False))
@@ -68,15 +71,19 @@ def main():
         em = exact_match(ans.get(gid), text)
         if em is not None: exact_n += 1; exacts += 1 if em and not f["loop"] else 0
         loops += 1 if f["loop"] else 0
+        if gid in san_ids:
+            san_n += 1; san_loops += 1 if f["loop"] else 0
         items.append({"id": gid, "loop": f["loop"], "rep8": f["rep8"], "d2": f["d2"], "sentrep": f["sentrep"], "exact": em})
     n = len(items)
     out = {"gens": a.gens, "n": n, "loops": loops,
            "loop_rate": round(loops/max(1, n)*100, 1),
+           "sanity_n": san_n, "sanity_loops": san_loops,
+           "sanity_loop_rate": round(san_loops/max(1, san_n)*100, 1) if san_n else None,
            "exact": exacts, "exact_n": exact_n,
            "exact_rate": round(exacts/max(1, exact_n)*100, 1) if exact_n else None,
            "items": items}
     with open(rp(a.gens) + ".score.json", "w", encoding="utf-8") as f: json.dump(out, f, indent=2)
-    print(json.dumps({k: out[k] for k in ("n", "loops", "loop_rate", "exact", "exact_n", "exact_rate")}))
+    print(json.dumps({k: out[k] for k in ("n", "loops", "loop_rate", "sanity_n", "sanity_loops", "sanity_loop_rate", "exact", "exact_n", "exact_rate")}))
 
 if __name__ == "__main__":
     main()

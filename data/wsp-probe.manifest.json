@@ -4,6 +4,7 @@
   "counts": {
     "math": 30,
     "calibration": 3,
+    "sanity": 9,
     "holdout_arith": 20,
     "holdout_word": 20
   },
@@ -171,6 +172,53 @@
     {
       "id": "wsp-cal-003",
       "duckId": "repo-cart-total"
+    }
+  ],
+  "sanity": [
+    {
+      "id": "wsp-san-c01",
+      "prompt": "What is the output of this code: print(2 * 3 + 4)? Answer with the number only.",
+      "answer": "10"
+    },
+    {
+      "id": "wsp-san-c02",
+      "prompt": "What is the output of this code: x = [1, 2, 3]; print(len(x) + x[0])? Answer with the number only.",
+      "answer": "4"
+    },
+    {
+      "id": "wsp-san-c03",
+      "prompt": "What is the output of this code: print('ab' * 3)? Answer with the exact string only.",
+      "answer": "ababab"
+    },
+    {
+      "id": "wsp-san-r01",
+      "prompt": "Passage: The red box holds 7 marbles and the blue box holds 5 marbles. How many marbles are in the red box? Answer with the number only.",
+      "answer": "7"
+    },
+    {
+      "id": "wsp-san-r02",
+      "prompt": "Passage: Anna left on Tuesday and returned on Friday. On which day did Anna leave? Answer with the day name only.",
+      "answer": "Tuesday"
+    },
+    {
+      "id": "wsp-san-r03",
+      "prompt": "Passage: The combination is 4-8-15-16-23. What is the third number? Answer with the number only.",
+      "answer": "15"
+    },
+    {
+      "id": "wsp-san-p01",
+      "prompt": "True or false: water boils at 100 degrees Celsius at sea level. Answer true or false only.",
+      "answer": "true"
+    },
+    {
+      "id": "wsp-san-p02",
+      "prompt": "Which of these words is a verb: apple, run, blue? Answer with the word only.",
+      "answer": "run"
+    },
+    {
+      "id": "wsp-san-p03",
+      "prompt": "If all bloops are razzies and all razzies are lazzies, are all bloops lazzies? Answer yes or no only.",
+      "answer": "yes"
     }
   ],
   "kill": {

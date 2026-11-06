@@ -50,6 +50,7 @@ for (const c of manifest.calibration ?? []) {
   const p = byId.get(c.duckId);
   if (p) jobs.push({ id: c.id, prompt: p.prompt, duckId: c.duckId });
 }
+for (const s of manifest.sanity ?? []) jobs.push({ id: s.id, prompt: s.prompt });
 const slice = limit !== null ? jobs.slice(0, limit) : jobs;
 const gens = [];
 for (const j of slice) {

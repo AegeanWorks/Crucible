@@ -52,7 +52,7 @@ def main():
         gens = json.load(_f)
     with open(rp(a.probe), encoding="utf-8") as _f:
         probe = json.load(_f)
-    allowed = set([m["id"] for m in probe.get("math", [])] + [c["id"] for c in probe.get("calibration", [])])
+    allowed = set([m["id"] for m in probe.get("math", [])] + [c["id"] for c in probe.get("calibration", [])] + [s["id"] for s in probe.get("sanity", [])])
     duck_allowed = set([c.get("duckId") for c in probe.get("calibration", []) if c.get("duckId")])
     bad = [g.get("id") for g in gens.get("gens", []) if g.get("id") not in allowed and g.get("id") not in duck_allowed]
     if bad:

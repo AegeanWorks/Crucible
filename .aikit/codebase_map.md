@@ -6,11 +6,11 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Python Modules**: `20`
+- **Total Python Modules**: `21`
 - **Total Classes**: `0`
-- **Total Top-Level Functions**: `52`
+- **Total Top-Level Functions**: `58`
 - **Total Class Methods**: `0`
-- **Total Source Lines**: `1628`
+- **Total Source Lines**: `1855`
 
 ---
 
@@ -130,7 +130,7 @@
 ### [`analysts/wsp_diff.py`](analysts/wsp_diff.py)
 > *WSP diffs: failing-minus-passing per-unit means from HF forward passes (no generation).*
 
-**Size**: `97` lines (`5243` bytes)
+**Size**: `97` lines (`5288` bytes)
 
 **Functions:**
 - `def loop_of(text, max_tokens_hit)`
@@ -141,7 +141,7 @@
 ### [`analysts/wsp_patch.py`](analysts/wsp_patch.py)
 > *WSP patch: likelihood-proxy causal gate via true HF column cuts (no generation).*
 
-**Size**: `108` lines (`5558` bytes)
+**Size**: `108` lines (`5603` bytes)
 
 **Functions:**
 - `def loop_of(text, max_tokens_hit)`
@@ -153,7 +153,7 @@
 ### [`analysts/wsp_probe.py`](analysts/wsp_probe.py)
 > *WSP probe: univariate AUC per top-100 unit + shuffle control (no multivariate overfit).*
 
-**Size**: `95` lines (`4742` bytes)
+**Size**: `95` lines (`4787` bytes)
 
 **Functions:**
 - `def loop_of(text, max_tokens_hit)`
@@ -163,11 +163,26 @@
 ---
 
 ### [`eval/wsp_edit.py`](eval/wsp_edit.py)
-> *WSP direct edit: zero (primary) k columns in the modal MLP down_proj layer.*
+> *WSP direct edit: manual or analyst-backed column edits, no gradients, no training loop.*
 
-**Size**: `59` lines (`3002` bytes)
+**Size**: `216` lines (`10816` bytes)
 
 **Functions:**
+- `def _num(s)`
+- `def parse_value(v)`
+- `def check_edits(edits)`
+- `def main()`
+
+---
+
+### [`eval/wsp_frontier_score.py`](eval/wsp_frontier_score.py)
+> *WSP frontier scorer: exact-match capability battery (probe-only, never holdout).*
+
+**Size**: `63` lines (`2556` bytes)
+
+**Functions:**
+- `def last_number(text)`
+- `def exact_ok(expected, text, looped)`
 - `def main()`
 
 ---
@@ -185,7 +200,7 @@
 ### [`eval/wsp_score.py`](eval/wsp_score.py)
 > *WSP loop detector + math exact-match (frozen thresholds from configs/wsp.yaml).*
 
-**Size**: `82` lines (`4208` bytes)
+**Size**: `89` lines (`4699` bytes)
 
 **Functions:**
 - `def loop_flags(text, max_tokens_hit)`

@@ -37,7 +37,8 @@ judges against random-patch control. See `docs/wsp-stage1-plan.md` (plan),
 1. Prereqs: same as above; HF `HuggingFaceTB/SmolLM2-135M-Instruct` rev
    `12fd25f7` cached, GGUF Q4 cached. Config: `configs/wsp.yaml`.
 2. Freeze WSP split first: `node scripts/freeze_wsp_split.mjs` (probe manifest
-   committed, sealed holdout + hash; overlap 0 or exit 1; re-freeze needs
+   committed: 30 math + 3 calibration + 9 sanity, sealed holdout + hash;
+   overlap 0 or exit 1; re-freeze needs
    `WSP_ALLOW_REFREEZE=human`). Dry-run: `--dry-run`.
 3. Reproducer: `node eval/wsp_gen_gguf.mjs --manifest data/wsp-probe.manifest.json --out runs/wsp/probe-base.json`
    then `python eval/wsp_score.py --gens runs/wsp/probe-base.json --probe data/wsp-probe.manifest.json`.
@@ -46,13 +47,20 @@ judges against random-patch control. See `docs/wsp-stage1-plan.md` (plan),
    `python analysts/wsp_probe.py`, `python analysts/wsp_patch.py`. All three
    assert probe IDs and exit 2 on holdout IDs.
 5. Edit (columns only, no gradients): `python eval/wsp_edit.py --cols … --layer … --value zero --tag edited`
+   or multi-layer `--spec edits.json` (values zero/mean/scaled_<f>/const=<f>, 16-col cap, chain with `--base <dir>`);
    writes `runs/wsp/edited/<tag>/` (gitignored) + edit.json hash.
+   Inspect with `--show <tag>` / `--diff <a>,<b>`, validate with `--dry-run`.
+   Verdict logic lives in `eval/wsp_verdict.mjs` (tested in `tests/wsp_verdict.test.mjs`):
+   WIN needs ≥10pp loop cut vs base AND ≥5pp vs best of 3 randoms, no exact-regression, sanity ≤2pp.
 6. Scoring last, once: `HOLDOUT_APPROVER=human eval/wsp_score_holdout.sh <tag>`
    for tags base/edited/rand-999/rand-1000/rand-1001. Single scoring only.
 7. Verify: `bash scripts/verify_wsp.sh`, `node --test tests/wsp.test.mjs`.
 
 Rules: holdout locked before first edit; analysts never see holdout; equal-size
 random control on every run; sanity drop ≤2pp or the win is damage.
+Capability floor: `eval/wsp_frontier.json` + `eval/wsp_frontier_score.py`
+(10 trivial items, exact + loops) — any edit must hold base exact 7/10
+before loop counting matters.
 
 ## What's Inside
 
