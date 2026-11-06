@@ -169,6 +169,12 @@
 - Decision: Both NOISE. No frontier, no holdout spend. Full evidence in `docs/wsp-mode2-loop2-results.md`. Whether mode-2 continues (two-sided screen plan change? new edit class?) or closes is decided in the mode-verdict step, not here.
 - Consequences: Six analyst-best units across two modes and two trial paths: zero improvements. The firing-predicts-leverage hypothesis is now disconfirmed on both paths, not just unscouted.
 
+## ADR-031: WSP mode-2 verdict — mode closed, no further draws on these screens
+- Status: accepted (mode verdict; probe-side only; both seals and all scoring budgets unspent)
+- Context: Loop-2 tested the HF-native best-first units on the native trial path and both failed exactly at/above base (u292 22 = base with 0 fixes; u412 23 = +1 fail) against matched random bands at 22. The screen-path mismatch excuse is exhausted; the screen itself (AUC ≥ 0.92, clean shuffle) does not predict leverage. Continuing these pass lists would be fishing.
+- Decision: (1) Mode 2 closes after two loops. (2) No holdout spend anywhere — both seals intact. (3) Mode-3 candidates, if ever proposed: two-sided suppression screen (plan change), zero/mean values on passers, or a new failure mode — each requiring a fresh Stage 1/2, none authorized now. Full record in `docs/wsp-mode2-verdict.md` (with loop-2 provenance ledger).
+- Consequences: The goal's winning edit does not exist. Prune loop-2 weight dirs per the disk lesson (specs retained); keep seals, gates, and budgets intact for any future mode.
+
 ## ADR-026: WSP mode-2 Stage 3 scope — additive harness, second seal
 - Status: accepted (Stage 3 implementation scope, M1 landed)
 - Context: Mode-2 Stage 3 builds a parallel verbatim-copy harness without touching frozen mode-1 files: new freeze script (second seal + hash + manifest, mode-1 prefix audits), new scorer/holdout/human-gate scripts, new tests/verify/config/npm/README entries. Checkpoint crucible-wsp2 [1/6] recorded with impact assessment.
