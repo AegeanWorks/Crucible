@@ -186,3 +186,9 @@
 - Context: Mode-2 Stage 3 builds a parallel verbatim-copy harness without touching frozen mode-1 files: new freeze script (second seal + hash + manifest, mode-1 prefix audits), new scorer/holdout/human-gate scripts, new tests/verify/config/npm/README entries. Checkpoint crucible-wsp2 [1/6] recorded with impact assessment.
 - Decision: Additive-only construction; shared detector/battery reused; analysts take the wsp2 manifest via their existing --probe/--diffs/--gens flags. Reproducer (M2) regenerates the committed probe through the identical GGUF path and must clear the 50% union-fail gate before analyst legs.
 - Consequences: M1 committed with 4/4 gates; mode-1 seal re-verified intact. Evidence accumulates in `docs/wsp-mode2-stage3-evidence.md`.
+
+## ADR-033: WSP mode-3 Stage 2 verify — screen demoted to directional
+- Status: accepted (Stage 2 verify, no code, no weights, no holdout access)
+- Context: Two-sided backtest on committed AUC rows passes 100/100 (GGUF) and 85/100 (HF) — the screen never controlled false discovery; selectivity always came from the pre-registration cap + random controls + win rule. Zero/mean value paths validate via dry-run; both seals re-verified intact.
+- Decision: D3-amendment binding for Stage 3: candidates = top effect size per direction on the native path with shuffle sanity, ≤2 pre-registered per loop (one removal L4/U412-zero, one restoration L13/U101-mean in loop-1); backtest-first re-screening replaces forward-pass re-screens. Full evidence in `docs/wsp-mode3-stage2-verify.md`.
+- Consequences: Stage 3 implements exactly the revised plan, nothing more.
