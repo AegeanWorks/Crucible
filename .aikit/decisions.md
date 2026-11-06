@@ -126,3 +126,9 @@
 - Context: L11/U50 is the only AUC-1.0 passer without a generation test. Testing it with its own matched L11 random family (seeds 6001-6003) completes the top of the analyst ranking and bounds the search: one candidate, frozen rule, frontier-only-on-pass.
 - Decision: Run loop-4 exactly as pre-registered in `docs/wsp-stage3-loop4-prereg.md`. A NOISE closes the repetition-loop mode (mode-verdict ADR) and pivots to a new failure mode with fresh Stage 1/2; a probe WIN goes toward human-gated holdout scoring.
 - Consequences: No further single-unit draws on this mode after loop-4 regardless of outcome.
+
+## ADR-023: WSP loop-4 results — mode closed, pivot required
+- Status: accepted (loop-4 results vs pre-registration; mode verdict; holdout unspent)
+- Context: l11-u50 (last AUC-1.0 unit, sha `7a5929a8`) scored 19/30 with 0 fixes and 1 break — worse than base and 13.3pp behind the best same-family random (15/30). Five analyst-picked single-col edits plus combos all land inside random-edit variance; firing strength never predicted causal leverage.
+- Decision: (1) l11-u50 is NOISE — no frontier, no holdout spend. (2) The repetition-loop mode at 135M/single-col-x2.0 is closed: no further draws on this failure mode. (3) Pivot requires a fresh Stage 1/2 for a new failure mode with a bigger, cleaner handle (candidates: code prompt-echo repetition, frontier copy-loops); no holdout IDs reused without a fresh freeze audit. Full record in `docs/wsp-stage3-loop4-results.md` and `docs/wsp-mode-verdict.md` (includes the weight provenance ledger). (4) All 15 evaluated weight dirs pruned (specs retained; every edit reproducible from spec + base rev `12fd25f7`).
+- Consequences: The goal's winning edit does not exist. Seals, gates, and the one-shot holdout budget transfer intact to the next mode.
