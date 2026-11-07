@@ -1,68 +1,16 @@
 {
   "version": 1,
   "active_task": {
-    "task_id": "crucible-wsp4",
-    "last_phase": "in_progress",
+    "task_id": "crucible-lora4",
+    "last_phase": "implementation",
     "active_phase": 3,
     "status": "in_progress",
-    "updated_at": 1794041119.8489456,
-    "owner": "kilo:goal",
-    "started_by": "kilo:goal",
-    "continuations": [],
-    "impact_assessment": {
-      "why": "n_pass=1 makes screen degenerate; pre-registration mandates NO-GO",
-      "benefits": "Kill rule prevents noise-with-confidence; seals and budget intact for verdict step",
-      "risks": "contract: none; dependency: none; concurrency: none; state: probe artifacts gitignored, holdout sealed",
-      "mitigation": "Results doc + ADR-039 committed; no push; verdict step decides continuation vs closure"
-    }
+    "updated_at": 1794071434.9328487,
+    "owner": "opencode:goal",
+    "started_by": "opencode:goal",
+    "continuations": []
   },
   "checkpoints": [
-    {
-      "task_id": "crucible-approved-1",
-      "phase": "phase 2",
-      "phase_num": 2,
-      "description": "[1/6] Revised Approved-wave plan: M1 split hygiene 1563+1575, M2 grader 1411+1409+1557, M3 diff trust 1391+1364+1413, M4 probe 1489+1465, M5 framing+tuning 1348+1481+1417+1593+1633+1579+1634",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1793813692.6448824,
-      "timestamp_str": "2026-11-04 20:34:52",
-      "agent": "kilo:goal",
-      "impact_assessment": {
-        "why": "Implement the 17 Approved deep-checked crucible ideas in dependency order without breaking the frozen train/holdout wall",
-        "benefits": "Contamination gates, hardened grader, trustworthy analyst diffs and probes, then a safe tuning chain",
-        "risks": "contract: freeze manifest plus sealed hashes and score_train output schema must stay stable; dependency: ModelDuck harness plus node20 plus torch CPU only; concurrency: single trainer lock plus one analyst pass at a time; state: holdout IDs never enter train code or tests",
-        "mitigation": "Small isolated modules with fail-closed tests; freeze --check before and after; train-only fixtures; node --test plus payload audit per milestone"
-      },
-      "plan_digest": "11b337160ab9b7ed52d651379f8c6bb0cef8b129f7ab9a5ef7791f9635a7f0c0"
-    },
-    {
-      "task_id": "crucible-approved-1",
-      "phase": "phase 3",
-      "phase_num": 3,
-      "description": "[2/6] M1 split hygiene landed: freeze global cross-task overlap plus dup-train check, janitor 13-gram ratchet with pinned baseline, 4 new guards tests, 49/49 tests plus aikit 4/4 green, checklists: passed",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1793813695.302127,
-      "timestamp_str": "2026-11-04 20:34:55",
-      "agent": "kilo:goal"
-    },
-    {
-      "task_id": "crucible-approved-1",
-      "phase": "phase 2",
-      "phase_num": 2,
-      "description": "[3/6] M2 plan: dual-rule grader audit plus placeholder guard in score_train, swap-intervention collapse gate",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1793813713.8530402,
-      "timestamp_str": "2026-11-04 20:35:13",
-      "agent": "kilo:goal",
-      "impact_assessment": {
-        "why": "Grader must survive parse failures and memorized placeholders before any tuning claim is trusted",
-        "benefits": "Two independent pass rules with agreement audit plus a swap-intervention collapse gate",
-        "risks": "contract: runs score JSON schema plus holdout audit line must stay stable; dependency: suite evaluateResponse plus checkCount only; concurrency: scoring is single-engine sequential; state: train-only IDs, holdout gate untouched",
-        "mitigation": " additive grading columns with old rate preserved; fixtures-only tests plus --help contract tests; freeze --check after"
-      }
-    },
     {
       "task_id": "crucible-approved-1",
       "phase": "phase 3",
@@ -315,6 +263,46 @@
         "risks": "contract: none; dependency: none; concurrency: none; state: probe artifacts gitignored, holdout sealed",
         "mitigation": "Results doc + ADR-039 committed; no push; verdict step decides continuation vs closure"
       }
+    },
+    {
+      "task_id": "crucible-wsp4",
+      "phase": "completed",
+      "phase_num": 5,
+      "description": "Task 'crucible-wsp4' completed successfully.",
+      "status": "completed",
+      "timestamp": 1794071307.3575885,
+      "timestamp_str": "2026-11-07 20:08:27",
+      "agent": "opencode:goal",
+      "continued_from": "kilo:goal"
+    },
+    {
+      "task_id": "crucible-lora4",
+      "phase": "planning",
+      "phase_num": 2,
+      "description": "[1/4] LoRA run-4 Stage 1 plan: pinned grader, rebuilt code corpus, chat-template SFT, completion-only loss, two seeds",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1794071327.6012022,
+      "timestamp_str": "2026-11-07 20:08:47",
+      "agent": "opencode:goal",
+      "impact_assessment": {
+        "why": "Prior LoRA runs moved train items without holdout transfer; Stage 1 must name the learning-signal repair and freeze every gate before any code",
+        "benefits": "A testable run-4 with a pinned grader, reproducible hashes, train-only analysts, and a single human-gated holdout peek",
+        "risks": "contract: freeze manifest and score schema stay stable; dependency: torch CPU, HF cache, ModelDuck GGUF teacher; concurrency: one trainer lock; state: corpus currently stale and must be rebuilt, holdout sealed",
+        "mitigation": "Docs-only Stage 1; Stage 2 verifies all claims and measures base HF vs serving path; no holdout access; explicit kill conditions"
+      },
+      "plan_digest": "c9767092b24d9012ddef886c06bf4250b228c63728bed4e8a43de2269a5841b6"
+    },
+    {
+      "task_id": "crucible-lora4",
+      "phase": "implementation",
+      "phase_num": 3,
+      "description": "[2/4] Stage 1 delivered: plan + mode-4 verdict + ADRs 040/041 committed; 79/79 crucible tests, ModelDuck 572 pass/1 skip, freeze check green, aikit 4/4; checklists: passed",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1794071434.9328487,
+      "timestamp_str": "2026-11-07 20:10:34",
+      "agent": "opencode:goal"
     }
   ]
 }

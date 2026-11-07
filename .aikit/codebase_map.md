@@ -6,11 +6,11 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Python Modules**: `26`
+- **Total Python Modules**: `31`
 - **Total Classes**: `0`
-- **Total Top-Level Functions**: `69`
+- **Total Top-Level Functions**: `83`
 - **Total Class Methods**: `0`
-- **Total Source Lines**: `2275`
+- **Total Source Lines**: `2728`
 
 ---
 
@@ -150,6 +150,33 @@
 
 ---
 
+### [`analysts/wsp4_diff.py`](analysts/wsp4_diff.py)
+> *WSP mode-4 diffs: exact-fail-vs-pass per-unit means from HF forward passes (no generation).*
+
+**Size**: `133` lines (`6699` bytes)
+
+**Functions:**
+- `def loop_of(text, max_tokens_hit)`
+- `def norm_num(s)`
+- `def exact_match(expected, text)`
+- `def main()`
+
+---
+
+### [`analysts/wsp4_probe.py`](analysts/wsp4_probe.py)
+> *WSP mode-4 probe: univariate two-sided AUC per top-100 unit + shuffle control.*
+
+**Size**: `141` lines (`6731` bytes)
+
+**Functions:**
+- `def loop_of(text, max_tokens_hit)`
+- `def norm_num(s)`
+- `def exact_match(expected, text)`
+- `def auc(labels, scores)`
+- `def main()`
+
+---
+
 ### [`analysts/wsp_diff.py`](analysts/wsp_diff.py)
 > *WSP diffs: failing-minus-passing per-unit means from HF forward passes (no generation).*
 
@@ -214,6 +241,38 @@
 
 **Functions:**
 - `def loop_flags(text, hit)`
+- `def main()`
+
+---
+
+### [`eval/wsp4_gen_hf.py`](eval/wsp4_gen_hf.py)
+> *WSP mode-4 HF-direct generation: one variant per run, wsp4 probe IDs only, never sealed.*
+
+**Size**: `67` lines (`3300` bytes)
+
+**Functions:**
+- `def main()`
+
+---
+
+### [`eval/wsp4_gen_holdout_hf.py`](eval/wsp4_gen_holdout_hf.py)
+> *WSP mode-4 holdout generation via HF directly (all variants, same precision, no converter on box).*
+
+**Size**: `43` lines (`2402` bytes)
+
+**Functions:**
+- `def main()`
+
+---
+
+### [`eval/wsp4_score_holdout.py`](eval/wsp4_score_holdout.py)
+> *WSP mode-4 holdout scoring (sealed IDs only; human-gated wrapper enforces single run).*
+
+**Size**: `69` lines (`3512` bytes)
+
+**Functions:**
+- `def loop_flags(text, hit)`
+- `def norm_num(s)`
 - `def main()`
 
 ---
