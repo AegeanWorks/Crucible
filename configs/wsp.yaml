@@ -102,3 +102,46 @@ wsp2:
     holdout_scorings_max: 1
     patch_candidates_max: 5
     threads: 8
+wsp4:
+  kind: "math-exact"
+  probe:
+    hard_items: 25
+    anchor_items: 5
+    sanity_items: 9
+    kill_exact_fail_below_pp: 70
+    kill_n_pass_min: 3
+  holdout:
+    items: 40
+    hard_items: 34
+    anchor_items: 6
+  analyst:
+    diff_cohen_d: 0.5
+    diff_p: 0.01
+    prefilter_top: 100
+    auc_real_above: 0.70
+    auc_shuffle_below: 0.60
+    positive_d_only: true
+    patch_exact_drop_pp: 10
+    patch_perm_p: 0.05
+    patch_shuffle_below_pp: 5
+  edit:
+    pair: true
+    top_k_pairs: 1
+    max_cols: 16
+    primary_matrices: ["mlp.down_proj"]
+    value_primary: "zero"
+    value_fallback: "mean"
+    fluency_sanity_drop_pp: 2
+    fluency_ppl_delta_pp: 10
+  random_control:
+    seeds: [9001, 9002, 9003]
+    n: 3
+  win:
+    vs_base_pp: 10
+    vs_best_random_pp: 5
+    sanity_drop_pp: 2
+  budget:
+    probe_gens_max: 42
+    holdout_scorings_max: 1
+    patch_candidates_max: 5
+    threads: 8

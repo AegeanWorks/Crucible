@@ -81,6 +81,31 @@ See `docs/wsp-mode2-stage1-plan.md` (plan) and `docs/wsp-mode2-stage2-verify.md`
    IDs; holdout scoring is `WSP2_APPROVER=human eval/wsp2_score_holdout.sh <tag>`.
 4. Verify: `bash scripts/verify_wsp2.sh`, `node --test tests/wsp2.test.mjs`.
 
+## WSP mode 4 (math exact-fail, pair-removal, third seal)
+
+Modes 1–3 closed with all single-col edits inside random variance
+(`docs/wsp-mode3-verdict.md`). Same machinery, new cell: combinatorial
+pair-removal on stepwise-math exact-fail. See `docs/wsp-mode4-stage1-plan.md`
+(plan) and `docs/wsp-mode4-stage2-verify.md` (revised: 25 hard + 5 anchors,
+D4-1–D4-4 binding).
+
+1. Freeze mode-4 split: `npm run freeze:wsp4` (`node scripts/freeze_wsp4_split.mjs`, 30 math probe =
+   25 hard + 5 easy anchors + shared 9 sanity, sealed 40-item holdout
+   34 hard + 6 anchors + hash; overlap 0 incl. mode-1/mode-2 ID spaces and
+   probe-vs-holdout prompt text or exit 1; re-freeze needs
+   `WSP4_ALLOW_REFREEZE=human`). Flags: `--dry-run` / `--check` / `--help`
+   never write; unknown flags exit 2.
+2. Reproducer: `node eval/wsp_gen_gguf.mjs --manifest data/wsp4-probe.manifest.json --out runs/wsp/wsp4-probe-base.json`
+   then `python eval/wsp_score.py --gens runs/wsp/wsp4-probe-base.json --probe data/wsp4-probe.manifest.json`.
+   Kill unless exact-fail ≥70% AND n_pass ≥3. Base: 31/34 fail (91.2%), 3 passes.
+3. Analyst/scorer/edit/holdout mirror modes 1–2 with `wsp4_*` files and
+   `wsp4-` IDs (exact-fail labels, HF-native screen+trial); holdout scoring
+   is `WSP4_APPROVER=human eval/wsp4_score_holdout.sh <tag>`. One
+   pre-registered same-layer top-2 pair (zero, 1152 weights) vs 3 matched
+   pair-zero randoms (seeds 9001–9003). Win: ≥10pp vs base AND ≥5pp vs best
+   random, frontier 7/10 held, sanity ≤2pp.
+4. Verify: `npm run verify:wsp4` (`bash scripts/verify_wsp4.sh`), `node --test tests/wsp4.test.mjs`.
+
 ## What's Inside
 
 ```text

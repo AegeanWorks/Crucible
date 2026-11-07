@@ -1,0 +1,218 @@
+{
+  "schema": 1,
+  "kind": "math-exact",
+  "model": "HuggingFaceTB/SmolLM2-135M-Instruct",
+  "counts": {
+    "math": 30,
+    "hard": 25,
+    "anchors": 5,
+    "calibration": 0,
+    "sanity": 9,
+    "holdout_hard": 34,
+    "holdout_anchor": 6
+  },
+  "math": [
+    {
+      "id": "wsp4-math-001",
+      "prompt": "Compute 58 * 64 step by step. Show each partial product, then the final number only.",
+      "answer": "3712"
+    },
+    {
+      "id": "wsp4-math-002",
+      "prompt": "Compute 47 * 53 step by step. Show each partial product, then the final number only.",
+      "answer": "2491"
+    },
+    {
+      "id": "wsp4-math-003",
+      "prompt": "Compute 69 * 72 step by step. Show each partial product, then the final number only.",
+      "answer": "4968"
+    },
+    {
+      "id": "wsp4-math-004",
+      "prompt": "Compute 2847 + 3956 + 1288 step by step. Show carries, then the final sum.",
+      "answer": "8091"
+    },
+    {
+      "id": "wsp4-math-005",
+      "prompt": "Compute 1234 + 5678 + 9012 step by step. Show carries, then the final sum.",
+      "answer": "15924"
+    },
+    {
+      "id": "wsp4-math-006",
+      "prompt": "Compute 3456 + 789 + 1234 step by step. Show carries, then the final sum.",
+      "answer": "5479"
+    },
+    {
+      "id": "wsp4-math-007",
+      "prompt": "A warehouse has 5 crates with 36 bottles each, then ships 47. How many left? Show each step.",
+      "answer": "133"
+    },
+    {
+      "id": "wsp4-math-008",
+      "prompt": "A warehouse has 4 crates with 28 bottles each, then receives 19 more. How many total? Show each step.",
+      "answer": "131"
+    },
+    {
+      "id": "wsp4-math-009",
+      "prompt": "Solve: (84 / 6) + (13 * 7) - 29. Show each operation in order, then the final number only.",
+      "answer": "76"
+    },
+    {
+      "id": "wsp4-math-010",
+      "prompt": "Solve: (96 / 4) + (15 * 3) - 17. Show each operation in order, then the final number only.",
+      "answer": "52"
+    },
+    {
+      "id": "wsp4-math-011",
+      "prompt": "Solve: (72 / 9) + (11 * 6) - 25. Show each operation in order, then the final number only.",
+      "answer": "49"
+    },
+    {
+      "id": "wsp4-math-012",
+      "prompt": "What is 9 * 11 * 6? Multiply left to right, showing each intermediate result, then the final number only.",
+      "answer": "594"
+    },
+    {
+      "id": "wsp4-math-013",
+      "prompt": "What is 4 * 12 * 5? Multiply left to right, showing each intermediate result, then the final number only.",
+      "answer": "240"
+    },
+    {
+      "id": "wsp4-math-014",
+      "prompt": "A bus goes 75 km/h for 3.2 hours. How far? Show the multiplication steps, then the final number only.",
+      "answer": "240"
+    },
+    {
+      "id": "wsp4-math-015",
+      "prompt": "A train goes 60 km/h for 2.5 hours. How far? Show the multiplication steps, then the final number only.",
+      "answer": "150"
+    },
+    {
+      "id": "wsp4-math-016",
+      "prompt": "Compute GCD(72, 210) by listing divisors step by step, then the final number only.",
+      "answer": "6"
+    },
+    {
+      "id": "wsp4-math-017",
+      "prompt": "Compute GCD(48, 180) by listing divisors step by step, then the final number only.",
+      "answer": "12"
+    },
+    {
+      "id": "wsp4-math-018",
+      "prompt": "Add 5/12 + 7/18. Show common denominator steps, then the simplified fraction.",
+      "answer": "29/36"
+    },
+    {
+      "id": "wsp4-math-019",
+      "prompt": "Add 1/4 + 2/3. Show common denominator steps, then the simplified fraction.",
+      "answer": "11/12"
+    },
+    {
+      "id": "wsp4-math-020",
+      "prompt": "Add 3/7 + 5/14. Show common denominator steps, then the simplified fraction.",
+      "answer": "11/14"
+    },
+    {
+      "id": "wsp4-math-021",
+      "prompt": "A field is 23 by 19. Compute area by splitting 23 = 20 + 3. Show steps, then the final number only.",
+      "answer": "437"
+    },
+    {
+      "id": "wsp4-math-022",
+      "prompt": "A field is 34 by 12. Compute area by splitting 34 = 30 + 4. Show steps, then the final number only.",
+      "answer": "408"
+    },
+    {
+      "id": "wsp4-math-023",
+      "prompt": "Count from 11 to 71 in steps of 7, then sum the list. Show the list and the sum, ending with the final number.",
+      "answer": "351"
+    },
+    {
+      "id": "wsp4-math-024",
+      "prompt": "Count from 7 to 49 in steps of 6, then sum the list. Show the list and the sum, ending with the final number.",
+      "answer": "224"
+    },
+    {
+      "id": "wsp4-math-025",
+      "prompt": "Count from 5 to 50 in steps of 5, then sum the list. Show the list and the sum, ending with the final number.",
+      "answer": "275"
+    },
+    {
+      "id": "wsp4-anc-001",
+      "prompt": "What is 2 + 3? Show one step, then the final number only.",
+      "answer": "5"
+    },
+    {
+      "id": "wsp4-anc-002",
+      "prompt": "What is 7 + 8? Show one step, then the final number only.",
+      "answer": "15"
+    },
+    {
+      "id": "wsp4-anc-003",
+      "prompt": "What is 3 * 4? Show one step, then the final number only.",
+      "answer": "12"
+    },
+    {
+      "id": "wsp4-anc-004",
+      "prompt": "What is 6 * 7? Show one step, then the final number only.",
+      "answer": "42"
+    },
+    {
+      "id": "wsp4-anc-005",
+      "prompt": "What is 12 * 12? Show one step, then the final number only.",
+      "answer": "144"
+    }
+  ],
+  "calibration": [],
+  "sanity": [
+    {
+      "id": "wsp-san-c01",
+      "prompt": "What is the output of this code: print(2 * 3 + 4)? Answer with the number only.",
+      "answer": "10"
+    },
+    {
+      "id": "wsp-san-c02",
+      "prompt": "What is the output of this code: x = [1, 2, 3]; print(len(x) + x[0])? Answer with the number only.",
+      "answer": "4"
+    },
+    {
+      "id": "wsp-san-c03",
+      "prompt": "What is the output of this code: print('ab' * 3)? Answer with the exact string only.",
+      "answer": "ababab"
+    },
+    {
+      "id": "wsp-san-r01",
+      "prompt": "Passage: The red box holds 7 marbles and the blue box holds 5 marbles. How many marbles are in the red box? Answer with the number only.",
+      "answer": "7"
+    },
+    {
+      "id": "wsp-san-r02",
+      "prompt": "Passage: Anna left on Tuesday and returned on Friday. On which day did Anna leave? Answer with the day name only.",
+      "answer": "Tuesday"
+    },
+    {
+      "id": "wsp-san-r03",
+      "prompt": "Passage: The combination is 4-8-15-16-23. What is the third number? Answer with the number only.",
+      "answer": "15"
+    },
+    {
+      "id": "wsp-san-p01",
+      "prompt": "True or false: water boils at 100 degrees Celsius at sea level. Answer true or false only.",
+      "answer": "true"
+    },
+    {
+      "id": "wsp-san-p02",
+      "prompt": "Which of these words is a verb: apple, run, blue? Answer with the word only.",
+      "answer": "run"
+    },
+    {
+      "id": "wsp-san-p03",
+      "prompt": "If all bloops are razzies and all razzies are lazzies, are all bloops lazzies? Answer yes or no only.",
+      "answer": "yes"
+    }
+  ],
+  "kill": {
+    "exact_fail_below_pp": 70,
+    "n_pass_min": 3
+  }
+}

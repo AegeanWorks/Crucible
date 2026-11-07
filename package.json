@@ -12,11 +12,13 @@
     "freeze": "node scripts/freeze_split.mjs",
     "freeze:wsp": "node scripts/freeze_wsp_split.mjs",
     "freeze:wsp2": "node scripts/freeze_wsp2_split.mjs",
+    "freeze:wsp4": "node scripts/freeze_wsp4_split.mjs",
     "smoke": "python train/smoke.py --steps 10 --seed 20261102",
     "test": "node --test tests/",
     "verify": "bash scripts/verify.sh",
     "verify:wsp": "bash scripts/verify_wsp.sh",
     "verify:wsp2": "bash scripts/verify_wsp2.sh",
+    "verify:wsp4": "bash scripts/verify_wsp4.sh",
     "janitor": "node scripts/janitor.mjs --check"
   },
   "type": "module",

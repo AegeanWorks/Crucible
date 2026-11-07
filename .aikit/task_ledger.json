@@ -3,31 +3,20 @@
   "active_task": {
     "task_id": "crucible-wsp4",
     "last_phase": "in_progress",
-    "active_phase": 3,
+    "active_phase": 2,
     "status": "in_progress",
-    "updated_at": 1794038081.9152138,
+    "updated_at": 1794038119.4374433,
     "owner": "kilo:goal",
     "started_by": "kilo:goal",
     "continuations": [],
     "impact_assessment": {
-      "why": "Contrast missing on 10 hard templates; revisions keep the testable cell without lowering bars",
-      "benefits": "Verified hooks/edit/seals plus a contrast-feasible probe design before any implementation",
-      "risks": "contract: freeze_wsp4 CLI must match wsp2; dependency: none new; concurrency: none; state: no new seal yet, priors intact",
-      "mitigation": "Throwaway probe deleted; verify doc + ADR-038 committed before Stage 3; no push"
+      "why": "Implement exactly D4-1 to D4-4; failure real but ceiling-side so anchors engineer contrast",
+      "benefits": "Tests last coherent pair-removal cell with fenced holdout and matched controls",
+      "risks": "contract: new wsp4 seal/CLI/tests must mirror wsp2; dependency: HF fp32 + GGUF paths; concurrency: single trainer lock unaffected; state: prior seals frozen, new seal unfrozen until freeze",
+      "mitigation": "Additive wsp4 files only; pre-registered single pair vs best-of-3; human-gated single scoring; no push"
     }
   },
   "checkpoints": [
-    {
-      "task_id": "crucible-deferred",
-      "phase": "in_progress",
-      "phase_num": 4,
-      "description": "[4/4] Scaffold batch landed, 45/45 tests + verify.ps1 + aikit 4/4 green, checklists: passed",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1793791286.8661895,
-      "timestamp_str": "2026-11-04 14:21:26",
-      "agent": "kilo:goal"
-    },
     {
       "task_id": "crucible-deferred",
       "phase": "in_progress",
@@ -296,6 +285,23 @@
         "benefits": "Verified hooks/edit/seals plus a contrast-feasible probe design before any implementation",
         "risks": "contract: freeze_wsp4 CLI must match wsp2; dependency: none new; concurrency: none; state: no new seal yet, priors intact",
         "mitigation": "Throwaway probe deleted; verify doc + ADR-038 committed before Stage 3; no push"
+      }
+    },
+    {
+      "task_id": "crucible-wsp4",
+      "phase": "in_progress",
+      "phase_num": 2,
+      "description": "[4/6] Mode-4 Stage 3 plan: freeze wsp4 (25 hard + 5 anchors), probe gens, HF-native analyst, pre-registered pair + 3 randoms, single holdout scoring",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1794038119.4374433,
+      "timestamp_str": "2026-11-07 10:55:19",
+      "agent": "kilo:goal",
+      "impact_assessment": {
+        "why": "Implement exactly D4-1 to D4-4; failure real but ceiling-side so anchors engineer contrast",
+        "benefits": "Tests last coherent pair-removal cell with fenced holdout and matched controls",
+        "risks": "contract: new wsp4 seal/CLI/tests must mirror wsp2; dependency: HF fp32 + GGUF paths; concurrency: single trainer lock unaffected; state: prior seals frozen, new seal unfrozen until freeze",
+        "mitigation": "Additive wsp4 files only; pre-registered single pair vs best-of-3; human-gated single scoring; no push"
       }
     }
   ]
