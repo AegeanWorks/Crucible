@@ -5,36 +5,18 @@
     "last_phase": "in_progress",
     "active_phase": 3,
     "status": "in_progress",
-    "updated_at": 1794038976.8399231,
+    "updated_at": 1794041119.8489456,
     "owner": "kilo:goal",
     "started_by": "kilo:goal",
     "continuations": [],
     "impact_assessment": {
-      "why": "Analyst evidence backs exactly one pair; pre-registration precedes any edit",
-      "benefits": "Fenced path to M3 patch gate with matched randoms and human-gated scoring ready",
-      "risks": "contract: HF-base gate may differ from GGUF; dependency: HF CPU gens slow; concurrency: none; state: no edits, no holdout access",
-      "mitigation": "Pre-registered NO-GO fallbacks; gens gitignored; no push"
+      "why": "n_pass=1 makes screen degenerate; pre-registration mandates NO-GO",
+      "benefits": "Kill rule prevents noise-with-confidence; seals and budget intact for verdict step",
+      "risks": "contract: none; dependency: none; concurrency: none; state: probe artifacts gitignored, holdout sealed",
+      "mitigation": "Results doc + ADR-039 committed; no push; verdict step decides continuation vs closure"
     }
   },
   "checkpoints": [
-    {
-      "task_id": "crucible-approved-1",
-      "phase": "phase 2",
-      "phase_num": 2,
-      "description": "[1/5] Approved-wave plan: split hygiene, grader hardening, diff trust, probe conditioning, framing plus tuning chain",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1793813501.196523,
-      "timestamp_str": "2026-11-04 20:31:41",
-      "agent": "kilo:goal",
-      "impact_assessment": {
-        "why": "Implement the 17 Approved deep-checked crucible ideas in dependency order without breaking the frozen train/holdout wall",
-        "benefits": "Contamination gates, hardened grader, trustworthy analyst diffs and probes, then a safe tuning chain",
-        "risks": "contract: freeze manifest plus sealed hashes and score_train output schema must stay stable; dependency: ModelDuck harness plus node20 plus torch CPU only; concurrency: single trainer lock plus one analyst pass at a time; state: holdout IDs never enter train code or tests",
-        "mitigation": "Small isolated modules with fail-closed tests; freeze --check before and after; train-only fixtures; node --test plus payload audit per milestone"
-      },
-      "plan_digest": "68ed2989485ab8dc26cf365ea699b33b205534f512839aab98a742f33060d49b"
-    },
     {
       "task_id": "crucible-approved-1",
       "phase": "phase 2",
@@ -315,6 +297,23 @@
         "benefits": "Fenced path to M3 patch gate with matched randoms and human-gated scoring ready",
         "risks": "contract: HF-base gate may differ from GGUF; dependency: HF CPU gens slow; concurrency: none; state: no edits, no holdout access",
         "mitigation": "Pre-registered NO-GO fallbacks; gens gitignored; no push"
+      }
+    },
+    {
+      "task_id": "crucible-wsp4",
+      "phase": "in_progress",
+      "phase_num": 3,
+      "description": "[7/7] Mode-4 loop-1 NO-GO: HF-base 1/34 passes, kill rule held, no edits, no holdout spend",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1794041119.8489456,
+      "timestamp_str": "2026-11-07 11:45:19",
+      "agent": "kilo:goal",
+      "impact_assessment": {
+        "why": "n_pass=1 makes screen degenerate; pre-registration mandates NO-GO",
+        "benefits": "Kill rule prevents noise-with-confidence; seals and budget intact for verdict step",
+        "risks": "contract: none; dependency: none; concurrency: none; state: probe artifacts gitignored, holdout sealed",
+        "mitigation": "Results doc + ADR-039 committed; no push; verdict step decides continuation vs closure"
       }
     }
   ]
