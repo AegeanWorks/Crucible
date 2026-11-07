@@ -5,23 +5,18 @@
     "last_phase": "implementation",
     "active_phase": 3,
     "status": "in_progress",
-    "updated_at": 1794073497.5707877,
+    "updated_at": 1794077682.6538925,
     "owner": "opencode:goal",
     "started_by": "opencode:goal",
-    "continuations": []
+    "continuations": [],
+    "impact_assessment": {
+      "why": "The verified plan must be implemented exactly, with the grader and split locked before any model work",
+      "benefits": "A reproducible run-4 whose gains or failures are traceable to hashes and a train-only analyst triple",
+      "risks": "contract: report/CLI schemas and the frozen split; dependency: torch CPU, HF cache, ModelDuck GGUF teacher; concurrency: one trainer, corpus build and tune gate can contend; state: corpus rebuild overwrites runs data, holdout stays sealed",
+      "mitigation": "Explicit staging, pin test, corpus manifest + check, train-only probes, one human-gated holdout, no push"
+    }
   },
   "checkpoints": [
-    {
-      "task_id": "crucible-approved-1",
-      "phase": "phase 3",
-      "phase_num": 3,
-      "description": "[4/6] M3 analyst diff trust landed: gauge rescale audit module plus probe name-swap memorization audit, map refreshed, 52/52 tests plus aikit 4/4 green, checklists: passed",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1793813927.4287562,
-      "timestamp_str": "2026-11-04 20:38:47",
-      "agent": "kilo:goal"
-    },
     {
       "task_id": "crucible-approved-1",
       "phase": "phase 2",
@@ -297,6 +292,23 @@
       "timestamp": 1794073497.5707877,
       "timestamp_str": "2026-11-07 20:44:57",
       "agent": "opencode:goal"
+    },
+    {
+      "task_id": "crucible-lora4",
+      "phase": "implementation",
+      "phase_num": 3,
+      "description": "[4/4] Stage 3 implementation plan: D1-D9 in gate order (pin, API, baselines, smoke, full, one holdout)",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1794077682.6538925,
+      "timestamp_str": "2026-11-07 21:54:42",
+      "agent": "opencode:goal",
+      "impact_assessment": {
+        "why": "The verified plan must be implemented exactly, with the grader and split locked before any model work",
+        "benefits": "A reproducible run-4 whose gains or failures are traceable to hashes and a train-only analyst triple",
+        "risks": "contract: report/CLI schemas and the frozen split; dependency: torch CPU, HF cache, ModelDuck GGUF teacher; concurrency: one trainer, corpus build and tune gate can contend; state: corpus rebuild overwrites runs data, holdout stays sealed",
+        "mitigation": "Explicit staging, pin test, corpus manifest + check, train-only probes, one human-gated holdout, no push"
+      }
     }
   ]
 }

@@ -1,21 +1,21 @@
 """Generate answers with an HF model (base id or merged checkpoint dir) for scoring
 with the suite's own checks (eval/eval_gens.mjs). ModelDuck's engine cannot
 load LoRA adapters, so generation happens here; grading stays ModelDuck's.
+Serving-shaped decode: the tokenizer's chat template with the canonical system
+prompt, greedy, and the suite item's own maxTokens (capped at 1024).
 Usage: python train/gen_hf.py --model <hf-id-or-dir> --split train --limit 6 --tag base-hf
 Writes runs/gens/<tag>.json (gitignored). Train split only unless --split holdout
 is passed explicitly by the human single-peek step (score_holdout path).
 --limit applies to both splits: pass a large --limit for the full holdout set.
 """
-import argparse, json, os, subprocess, sys
-
-PROMPT = "### Instruction:\n{inst}\n\n### Response:\n"
+import argparse, hashlib, json, os, subprocess, sys, time
 
 
 def suite_prompts(root, ids):
     suite = os.path.join(os.path.dirname(root), "modelduck", "benchmarks", "suite.mjs")
     url = "file:///" + suite.replace("\\", "/")
     js = ("const IDS=" + json.dumps(ids) + ";import('" + url + "').then(m=>console.log(JSON.stringify("
-          "m.PROMPTS.filter(p=>IDS.includes(p.id)).map(p=>[p.id,p.prompt,p.maxTokens]))))")
+          "{system:m.SYSTEM_PROMPT,rows:m.PROMPTS.filter(p=>IDS.includes(p.id)).map(p=>[p.id,p.prompt,p.maxTokens])})))")
     try:
         out = subprocess.run(["node", "-e", js], capture_output=True,
                              text=True, check=True, timeout=120)
@@ -27,6 +27,13 @@ def suite_prompts(root, ids):
     except ValueError as e:
         print(f"Why: suite bridge returned invalid JSON ({e}). Fix: ensure node runs and projects/modelduck/benchmarks/suite.mjs exists.")
         raise SystemExit(2)
+
+
+def template_hash(tok):
+    raw = tok.chat_template
+    if not isinstance(raw, str):
+        raw = json.dumps(raw, sort_keys=True)
+    return hashlib.sha256(raw.encode("utf-8")).hexdigest()
 
 
 def topdec_targets(deltas, k):
@@ -67,6 +74,10 @@ def main():
     with open(os.path.join(root, "data", "train.manifest.json"), encoding="utf-8") as _f:
         man = json.load(_f)
     if a.split == "holdout":
+        if os.environ.get("HOLDOUT_APPROVER") != "human":
+            print("Why: holdout generation needs a human approver.")
+            print("Fix: HOLDOUT_APPROVER=human eval/score_holdout.sh <tag> <model>")
+            raise SystemExit(2)
         with open(os.path.join(root, ".sealed", "holdout.ids.json"), encoding="utf-8") as _f:
             idmap = json.load(_f)["holdoutIds"]
     else:
@@ -79,7 +90,9 @@ def main():
         raise SystemExit(2)
     tasks = [a.task] if a.task else sorted(idmap)
     ids = [i for t in tasks for i in idmap[t][:a.limit]]
-    rows = suite_prompts(root, ids)
+    bridge = suite_prompts(root, ids)
+    rows = bridge["rows"]
+    system_prompt = bridge["system"]
     by_id = {r[0]: (r[1], r[2]) for r in rows}
     print(f"[gen] {a.model} split={a.split} items={len(ids)}", flush=True)
     tok = AutoTokenizer.from_pretrained(a.model, trust_remote_code=True)
@@ -133,21 +146,52 @@ def main():
                                                       torch_dtype=torch.float32)
     model.eval()
     torch.manual_seed(a.seed)
+    model_bytes = sum(p.numel() * p.element_size() for p in model.parameters())
+    started = time.time()
+    output_tokens = 0
     gens = []
     with torch.no_grad():
         for i, pid in enumerate(ids):
             inst, maxt = by_id[pid]
-            b = tok(PROMPT.format(inst=inst), return_tensors="pt", truncation=True, max_length=1024)
-            out = model.generate(**b, max_new_tokens=min(maxt, 256), do_sample=False,
+            prompt_text = tok.apply_chat_template(
+                [{"role": "system", "content": system_prompt},
+                 {"role": "user", "content": inst}],
+                tokenize=False, add_generation_prompt=True)
+            b = tok(prompt_text, return_tensors="pt", truncation=True, max_length=1024)
+            max_new = max(1, min(int(maxt), 1024))
+            out = model.generate(**b, max_new_tokens=max_new, do_sample=False,
                                  pad_token_id=tok.eos_token_id)
-            text = tok.decode(out[0][b["input_ids"].shape[1]:], skip_special_tokens=True)
+            new_ids = out[0][b["input_ids"].shape[1]:]
+            output_tokens += int(new_ids.shape[0])
+            text = tok.decode(new_ids, skip_special_tokens=True)
             gens.append({"id": pid, "text": text})
             if (i + 1) % 6 == 0:
                 print(f"[gen] {i + 1}/{len(ids)}", flush=True)
+    elapsed = time.time() - started
+    try:
+        import psutil
+        peak_rss_gb = round(psutil.Process().memory_info().rss / 1024**3, 2)
+    except Exception:
+        peak_rss_gb = None
+    stats = {
+        "items": len(gens),
+        "elapsed_s": round(elapsed, 2),
+        "output_tokens": output_tokens,
+        "tok_s": round(output_tokens / elapsed, 2) if elapsed else None,
+        "model_gb": round(model_bytes / 1024**3, 3),
+        "peak_rss_gb": peak_rss_gb,
+        "seed": a.seed,
+        "greedy": True,
+        "max_new_tokens_cap": 1024,
+        "chat_template_sha": template_hash(tok),
+        "system_prompt_sha": hashlib.sha256(system_prompt.encode("utf-8")).hexdigest(),
+    }
     os.makedirs(os.path.join(root, "runs", "gens"), exist_ok=True)
     with open(os.path.join(root, "runs", "gens", f"{a.tag}.json"), "w", encoding="utf-8") as _f:
-        json.dump({"model": a.model, "split": a.split, "seed": a.seed, "gens": gens}, _f)
-    print(f"[gen] wrote {len(gens)} generations")
+        json.dump({"model": a.model, "split": a.split, "seed": a.seed,
+                   "stats": stats, "gens": gens}, _f)
+    print(f"[gen] wrote {len(gens)} generations in {elapsed:.1f}s "
+          f"({stats['tok_s']} tok/s, {stats['model_gb']} GB)")
 
 
 if __name__ == "__main__":

@@ -282,6 +282,31 @@ test("sft masked_labels masks pads with -100", () => {
   assert.equal(r.status, 0, r.stdout + r.stderr);
 });
 
+test("sft build_example masks the chat prompt and trains completion tokens only", () => {
+  const code = [
+    "import sys; sys.path.insert(0, 'train')",
+    "from sft import build_example, pad_batch",
+    "class T:",
+    "    eos_token = '<eos>'",
+    "    def apply_chat_template(self, messages, tokenize=False, add_generation_prompt=True):",
+    "        return 'S|' + messages[0]['content'] + '|U|' + messages[1]['content'] + '|A|'",
+    "    def __call__(self, text, add_special_tokens=False):",
+    "        return {'input_ids': [ord(c) % 50 + 1 for c in text]}",
+    "t = T(); ids, labs, cut = build_example(t, 'sys', 'prompt', 'done', 512)",
+    "assert cut is False",
+    "prompt_len = len(t.apply_chat_template([{'role':'system','content':'sys'},{'role':'user','content':'prompt'}], tokenize=False, add_generation_prompt=True))",
+    "assert all(v == -100 for v in labs[:prompt_len]), labs",
+    "assert all(v != -100 for v in labs[prompt_len:]), labs",
+    "batch = pad_batch([(ids, labs), (ids[:2], labs[:2])], 0)",
+    "assert batch['attention_mask'][1].tolist()[-1] == 0",
+    "assert batch['labels'][1].tolist()[-1] == -100",
+    "print('ok')",
+  ].join("\n");
+  const r = py(["-c", code]);
+  assert.equal(r.status, 0, r.stdout + r.stderr);
+  assert.match(r.stdout, /ok/);
+});
+
 test("gen_hf topdec_targets balances lora_A and lora_B", () => {
   const r = py(["-c", "import sys; sys.path.insert(0, 'train'); from gen_hf import topdec_targets; d = {f'layers.0.q_proj.lora_A': 2.3, f'layers.1.q_proj.lora_A': 2.1} | {f'layers.{i}.q_proj.lora_B': 1.4 - i * 0.1 for i in range(8)}; t = topdec_targets(d, 4); assert any(x.endswith('.lora_A') for x in t) and any(x.endswith('.lora_B') for x in t), t; assert len(t) == 4, t; print('ok')"]);
   assert.equal(r.status, 0, r.stdout + r.stderr);

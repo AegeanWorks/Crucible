@@ -5,6 +5,7 @@
 import { readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
+import { qualityStats } from "./hf_stats.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, "..");
@@ -56,8 +57,20 @@ for (const g of gens.gens) {
     checkTypes: (prompt.checks ?? []).map((c) => c.type), verdict: ok ? "pass" : "fail" });
 }
 const total = gens.gens.length;
+const checkPassed = Object.values(rubric).reduce((s, c) => s + (c.passed ?? 0), 0);
+const checkTotal = Object.values(rubric).reduce((s, c) => s + (c.total ?? 0), 0);
+const rate = total ? Number(((passed / total) * 100).toFixed(1)) : 0;
+const stats = gens.stats ?? null;
+const efficiency = qualityStats({
+  rate,
+  tokPerSec: stats?.tok_s,
+  modelGB: stats?.model_gb,
+});
 const out = { tag, model: gens.model, split: gens.split, seed: gens.seed,
-  passed, total, rate: total ? Number(((passed / total) * 100).toFixed(1)) : 0, perTask, rubric };
+  passed, total, rate, perTask, rubric,
+  checkPassed, checkTotal,
+  checkRate: checkTotal ? Number(((checkPassed / checkTotal) * 100).toFixed(1)) : 0,
+  ...(stats ? { stats, ...efficiency } : {}) };
 await writeFile(path.join(ROOT, "runs", "gens", `${tag}.score.json`), `${JSON.stringify(out, null, 2)}\n`, "utf8");
 if (blindAudit) {
   await writeFile(path.join(ROOT, "runs", "gens", `${tag}.blind.json`), `${JSON.stringify({ tag, items: blind }, null, 2)}\n`, "utf8");

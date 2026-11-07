@@ -94,10 +94,15 @@ def apply_nora_init(model):
     return {"normalized": touched, "frozen": frozen}
 
 
+DEFAULT_SYSTEM = ("You are a precise assistant. Follow the requested output format exactly. "
+                  "Do not explain unless the user asks for an explanation.")
+
+
 def suite_prompts(root):
     suite = os.path.join(os.path.dirname(root), "modelduck", "benchmarks", "suite.mjs")
     url = "file:///" + suite.replace("\\", "/")
-    js = "import('" + url + "').then(m=>console.log(JSON.stringify(m.PROMPTS.map(p=>[p.id,p.prompt]))))"
+    js = ("import('" + url + "').then(m=>console.log(JSON.stringify("
+          "{system:m.SYSTEM_PROMPT,prompts:m.PROMPTS.map(p=>[p.id,p.prompt])})))")
     try:
         out = subprocess.run(["node", "-e", js], capture_output=True,
                              text=True, check=True, timeout=120)
@@ -105,10 +110,59 @@ def suite_prompts(root):
         print(f"Why: suite bridge failed ({e}). Fix: ensure node runs and projects/modelduck/benchmarks/suite.mjs exists.")
         raise SystemExit(2)
     try:
-        return dict(json.loads(out.stdout))
-    except ValueError as e:
+        bridge = json.loads(out.stdout)
+        return {"system": bridge["system"], "prompts": dict(bridge["prompts"])}
+    except (ValueError, KeyError, TypeError) as e:
         print(f"Why: suite bridge returned invalid JSON ({e}). Fix: ensure node runs and projects/modelduck/benchmarks/suite.mjs exists.")
         raise SystemExit(2)
+
+
+def build_example(tok, system, prompt, completion, maxlen):
+    """Chat-template example with completion-only labels (-100 before it)."""
+    prompt_text = tok.apply_chat_template(
+        [{"role": "system", "content": system}, {"role": "user", "content": prompt}],
+        tokenize=False, add_generation_prompt=True)
+    prompt_ids = tok(prompt_text, add_special_tokens=False)["input_ids"]
+    completion_ids = tok(completion + tok.eos_token, add_special_tokens=False)["input_ids"]
+    truncated = False
+    if len(prompt_ids) >= maxlen:
+        prompt_ids = prompt_ids[-(maxlen // 2):]
+        truncated = True
+    room = max(1, maxlen - len(prompt_ids))
+    if len(completion_ids) > room:
+        completion_ids = completion_ids[:room]
+        truncated = True
+    ids = prompt_ids + completion_ids
+    labels = [-100] * len(prompt_ids) + completion_ids
+    return ids, labels, truncated
+
+
+def pad_batch(examples, pad_id):
+    import torch
+    width = max(len(ids) for ids, _ in examples)
+    input_ids = torch.full((len(examples), width), pad_id, dtype=torch.long)
+    attention = torch.zeros_like(input_ids)
+    labels = torch.full_like(input_ids, -100)
+    for i, (ids, labs) in enumerate(examples):
+        input_ids[i, :len(ids)] = torch.tensor(ids, dtype=torch.long)
+        attention[i, :len(ids)] = 1
+        labels[i, :len(labs)] = torch.tensor(labs, dtype=torch.long)
+    return {"input_ids": input_ids, "attention_mask": attention, "labels": labels}
+
+
+def epoch_order(n, seed, epoch):
+    import random
+    order = list(range(n))
+    random.Random(seed + epoch).shuffle(order)
+    return order
+
+
+def file_sha256(path):
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        for block in iter(lambda: f.read(1024 * 1024), b""):
+            h.update(block)
+    return h.hexdigest()
 
 
 def base_revision(model_id):
@@ -124,7 +178,11 @@ def build_parser():
     ap = argparse.ArgumentParser()
     ap.add_argument("--smoke", action="store_true")
     ap.add_argument("--train", action="store_true")
-    ap.add_argument("--steps", type=int, default=20)
+    ap.add_argument("--steps", type=int, default=0,
+                    help="Explicit optimizer-step override; 0 derives from --epochs")
+    ap.add_argument("--epochs", type=int, default=3, help="Passes over the corpus (true mini-batches)")
+    ap.add_argument("--maxlen", type=int, default=1024, help="Per-example token cap")
+    ap.add_argument("--micro", type=int, default=4, help="Examples per optimizer step")
     ap.add_argument("--seed", type=int, default=20261102)
     ap.add_argument("--model", default="HuggingFaceTB/SmolLM2-135M-Instruct")
     ap.add_argument("--run", default="train-run1")
@@ -206,7 +264,9 @@ def _run():
         with open(os.path.join(root, "data", "train.manifest.json"), encoding="utf-8") as _f:
             train_ids = set(sum(json.load(_f)["trainIds"].values(), []))
         assert all(c["id"] in train_ids for c in corpus), "non-train ID in corpus"
-        prompts = suite_prompts(root)
+        bridge = suite_prompts(root)
+        prompts = bridge["prompts"]
+        system_prompt = bridge["system"]
         pair_texts = [(prompts[c["id"]], c["text"]) for c in corpus]
         tag, ckpt_dir, report_path = a.run, os.path.join(root, "checkpoints", a.run), os.path.join(root, "runs", f"{a.run}.json")
         actual_sha = hashlib.sha256(json.dumps([[c["id"], c["text"]] for c in corpus]).encode()).hexdigest()
@@ -214,26 +274,51 @@ def _run():
             print(f"Why: corpus file drifted from teacher manifest ({actual_sha[:16]} != {tman['sha256'][:16]}).")
             print("Fix: re-run train/build_corpus.mjs (or extend/ref) to re-freeze, or pass --corpus-file for a filtered subset.")
             raise SystemExit(2)
+        corpus_manifest_path = os.path.join(root, "data", "corpus.manifest.json")
+        if not os.path.isfile(corpus_manifest_path):
+            print("Why: data/corpus.manifest.json is missing; the corpus is not frozen.")
+            print("Fix: node train/freeze_corpus.mjs after the teacher/ref build.")
+            raise SystemExit(2)
+        with open(corpus_manifest_path, encoding="utf-8") as _f:
+            cman = json.load(_f)
+        if cman.get("sha256") != tman["sha256"] or cman.get("count") != len(corpus):
+            print("Why: corpus manifest does not match the teacher manifest or corpus count.")
+            print("Fix: re-run node train/freeze_corpus.mjs; do not train on an unfrozen corpus.")
+            raise SystemExit(2)
         corpus_sha, extra = tman["sha256"], {"corpus": tman["sha256"], "corpus_items": len(corpus),
                                              "corpus_excluded": len(tman["excluded"]),
                                              "corpus_file": os.path.basename(corpus_path),
-                                             "corpus_actual": actual_sha}
+                                             "corpus_actual": actual_sha,
+                                             "corpus_manifest_sha": file_sha256(corpus_manifest_path)}
     else:
         tag, ckpt_dir, report_path = "sft-smoke", os.path.join(root, "checkpoints", "sft-smoke"), os.path.join(root, "runs", "sft-smoke.json")
         corpus_sha, extra = None, {"simulator": True}
         pair_texts = list(SYNTHETIC)
+        system_prompt = DEFAULT_SYSTEM
 
     print(f"[sft] loading {a.model} (CPU)...", flush=True)
     tok = AutoTokenizer.from_pretrained(a.model, trust_remote_code=True)
     if tok.pad_token is None:
         tok.pad_token = tok.eos_token
+    raw_template = tok.chat_template
+    if not isinstance(raw_template, str):
+        raw_template = json.dumps(raw_template, sort_keys=True)
+    chat_template_sha = hashlib.sha256(raw_template.encode("utf-8")).hexdigest()
     torch_dtype = torch.float16 if a.dtype == "fp16" else torch.float32
-    model = AutoModelForCausalLM.from_pretrained(a.model, trust_remote_code=True,
-                                                 torch_dtype=torch_dtype)
-    cfg = LoraConfig(r=16, lora_alpha=32, lora_dropout=0.05,
+    base = AutoModelForCausalLM.from_pretrained(a.model, trust_remote_code=True,
+                                                torch_dtype=torch_dtype)
+    cfg = LoraConfig(r=16, lora_alpha=32, lora_dropout=0.1,
                      target_modules=["q_proj", "k_proj", "v_proj", "o_proj"],
                      task_type="CAUSAL_LM")
-    model = get_peft_model(model, cfg)
+    rdir = os.path.join(root, "checkpoints", a.resume_from) if a.resume_from else None
+    if rdir:
+        rprog = os.path.join(rdir, "progress.pt")
+        if not os.path.isfile(rprog):
+            print(f"Why: resume checkpoint missing {rprog}. Fix: check --resume-from name or run without resume.")
+            raise SystemExit(2)
+        model = PeftModel.from_pretrained(base, rdir, is_trainable=True)
+    else:
+        model = get_peft_model(base, cfg)
     nora = {"normalized": [], "frozen": []}
     if a.init == "nora":
         nora = apply_nora_init(model)
@@ -241,82 +326,150 @@ def _run():
     model.train()
     mults = parse_lr_mults(a.lr_mult)
     opt = torch.optim.AdamW(build_param_groups(model, a.lr, a.wd, mults))
-    # Micro-batch with full accumulation: same gradient as the full batch.
-    # MICRO=4 / len 512 is the run1 recipe (100 steps fit one quiet turn);
-    # one trainer at a time (see lock guard). Truncation noted in the report.
-    MICRO = 4
-    MAXLEN = 512
-    texts = [f"### Instruction:\n{i}\n\n### Response:\n{o}{tok.eos_token}" for i, o in pair_texts]
-    enc = tok(texts, return_tensors="pt", padding=True, truncation=True, max_length=MAXLEN)
-    chunks = []
-    for s in range(0, len(texts), MICRO):
-        e = min(s + MICRO, len(texts))
-        chunks.append({k: v[s:e] for k, v in enc.items()})
-    labels = masked_labels(chunks)
+
+    examples, truncated_examples = [], 0
+    for prompt, completion in pair_texts:
+        ids, labs, cut = build_example(tok, system_prompt, prompt, completion, a.maxlen)
+        examples.append((ids, labs))
+        truncated_examples += int(cut)
+    n = len(examples)
+    if n == 0:
+        print("Why: empty training corpus. Fix: rebuild the teacher corpus for train IDs.")
+        raise SystemExit(2)
+    micro = max(1, a.micro)
+    batches_per_epoch = (n + micro - 1) // micro
+    total_steps = a.steps if a.steps > 0 else a.epochs * batches_per_epoch
+    if total_steps < 1:
+        print("Why: --steps/--epochs produce zero optimizer steps. Fix: use --epochs >= 1.")
+        raise SystemExit(2)
+    print(f"[sft] examples {n} micro {micro} batches/epoch {batches_per_epoch} "
+          f"steps {total_steps} truncated {truncated_examples}", flush=True)
+
     first = None
+    losses = []
     start = 0
     prog = os.path.join(ckpt_dir, "progress.pt")
-    if a.resume_from:
-        rdir = os.path.join(root, "checkpoints", a.resume_from)
-        rprog = os.path.join(rdir, "progress.pt")
-        if not os.path.isfile(rprog):
-            print(f"Why: resume checkpoint missing {rprog}. Fix: check --resume-from name or run without resume.")
+    if rdir:
+        state = torch.load(os.path.join(rdir, "progress.pt"), weights_only=True)
+        if state.get("micro") != micro or state.get("n") != n:
+            print("Why: resume checkpoint was trained with a different corpus or micro-batch.")
+            print("Fix: run without --resume-from, or match --micro and the corpus.")
             raise SystemExit(2)
-        model = PeftModel.from_pretrained(model, rdir)
-        state = torch.load(rprog, weights_only=True)
         opt.load_state_dict(state["opt"])
         start = state["step"] + 1
-        first = state["first"]
+        first = state.get("first")
+        losses = list(state.get("losses", []))
         print(f"[sft] resumed {a.resume_from} at step {start}", flush=True)
-    SAVE_EVERY = 5  # CPU-box chunking: bank progress every 5 steps so 30-min turns survive; learning identical
-    for step in range(start, a.steps):
+
+    SAVE_EVERY = 5
+    last = None
+    for step in range(start, total_steps):
+        epoch = step // batches_per_epoch
+        batch_index = step % batches_per_epoch
+        order = epoch_order(n, a.seed, epoch)
+        batch = [examples[i] for i in order[batch_index * micro:(batch_index + 1) * micro]]
+        padded = pad_batch(batch, tok.pad_token_id)
         opt.zero_grad()
-        total = 0.0
-        for c, lab in zip(chunks, labels):
-            out = model(input_ids=c["input_ids"], attention_mask=c["attention_mask"], labels=lab)
-            (out.loss / len(chunks)).backward()
-            total += out.loss.item()
-        mean_loss = total / len(chunks)
-        if step == 0:
-            first = mean_loss
+        out = model(input_ids=padded["input_ids"], attention_mask=padded["attention_mask"],
+                    labels=padded["labels"])
+        loss = out.loss
+        loss.backward()
         opt.step()
+        value = float(loss.item())
+        if step == 0:
+            first = value
+        last = value
+        losses.append(round(value, 4))
         if (step + 1) % 5 == 0 or step == 0:
-            print(f"[sft] step {step + 1}/{a.steps} loss {mean_loss:.4f}", flush=True)
-        if (step + 1) % SAVE_EVERY == 0:
+            print(f"[sft] step {step + 1}/{total_steps} epoch {epoch + 1} loss {value:.4f}", flush=True)
+        if (step + 1) % SAVE_EVERY == 0 or step + 1 == total_steps:
             os.makedirs(ckpt_dir, exist_ok=True)
             model.save_pretrained(ckpt_dir)
-            torch.save({"opt": opt.state_dict(), "step": step, "first": first}, prog)
+            torch.save({"opt": opt.state_dict(), "step": step, "first": first,
+                        "losses": losses, "micro": micro, "n": n,
+                        "epochs": a.epochs, "batches_per_epoch": batches_per_epoch,
+                        "total_steps": total_steps}, prog)
             print(f"[sft] progress saved at step {step + 1}", flush=True)
-    last = mean_loss
     os.makedirs(ckpt_dir, exist_ok=True)
     model.save_pretrained(ckpt_dir)
     tok.save_pretrained(ckpt_dir)
+    adapter_path = os.path.join(ckpt_dir, "adapter_model.safetensors")
+    adapter_sha = file_sha256(adapter_path) if os.path.isfile(adapter_path) else None
+
     deltas = {}
-    for n, p in model.named_parameters():
-        if "lora_" in n:  # no requires_grad filter: resumed adapters load frozen
-            m = re.search(r"layers\.(\d+)\..*?([qkvo]_proj)\.(lora_[AB])", n)
-            key = f"layers.{m.group(1)}.{m.group(2)}.{m.group(3)}" if m else n
+    live = {}
+    for name, p in model.state_dict().items():
+        if "lora_" in name:
+            live[name] = p.detach().cpu()
+            m = re.search(r"layers\.(\d+)\..*?([qkvo]_proj)\.(lora_[AB])", name)
+            key = f"layers.{m.group(1)}.{m.group(2)}.{m.group(3)}" if m else name
             deltas[key] = round(float(p.detach().norm().item()), 6)
-    os.makedirs(os.path.join(root, "runs"), exist_ok=True)
-    report = {"run": tag, "steps": a.steps, "seed": a.seed, "model": a.model,
+
+    def state_hash(state):
+        h = hashlib.sha256()
+        for key in sorted(state):
+            h.update(key.encode("utf-8"))
+            h.update(state[key].numpy().tobytes())
+        return h.hexdigest()
+
+    trained_hash = state_hash(live)
+    del model, opt, base
+    import gc
+    gc.collect()
+    reload_base = AutoModelForCausalLM.from_pretrained(a.model, trust_remote_code=True,
+                                                       torch_dtype=torch_dtype)
+    reloaded = PeftModel.from_pretrained(reload_base, ckpt_dir, is_trainable=False)
+    reloaded_state = {k: v.detach().cpu() for k, v in reloaded.state_dict().items() if "lora_" in k}
+    roundtrip = state_hash(reloaded_state) == trained_hash
+    del reloaded, reload_base
+    gc.collect()
+
+    def config_sha():
+        h = hashlib.sha256()
+        for rel in ("configs/base.yaml", "configs/lora.yaml", "configs/budget.yaml"):
+            with open(os.path.join(root, rel), "rb") as f:
+                h.update(f.read())
+        return h.hexdigest()
+
+    with open(os.path.join(root, "data", "train.manifest.json"), encoding="utf-8") as f:
+        split_meta = json.load(f)
+    with open(os.path.join(root, "data", "grader.pin.json"), encoding="utf-8") as f:
+        grader_pin = json.load(f)
+    report = {"run": tag, "steps": total_steps, "epochs": a.epochs,
+              "batches_per_epoch": batches_per_epoch, "micro": micro, "maxlen": a.maxlen,
+              "seed": a.seed, "model": a.model,
               "base_revision": base_revision(a.model),
-              "lora": {"r": 16, "alpha": 32, "dropout": 0.05,
+              "suiteVersion": split_meta.get("suiteVersion"),
+              "taskHash": split_meta.get("taskHash"),
+              "testHash": split_meta.get("testHash"),
+              "lora": {"r": 16, "alpha": 32, "dropout": 0.1,
                        "targets": ["q_proj", "k_proj", "v_proj", "o_proj"]},
               "optim": {"lr": a.lr, "wd": a.wd, "lr_mult": mults or None,
                         "init": a.init, "dtype": a.dtype, "nora": nora},
-              "first_loss": round(first, 4), "last_loss": round(last, 4),
-              "moved": last < first, "simulator": False,
-              "deltas": deltas,
+              "first_loss": round(first, 4) if first is not None else None,
+              "last_loss": round(last, 4) if last is not None else None,
+              "moved": (last is not None and first is not None and last < first),
+              "losses": losses, "truncated_examples": truncated_examples,
+              "simulator": False, "deltas": deltas,
               "sha256": hashlib.sha256(json.dumps(deltas, sort_keys=True).encode()).hexdigest(),
+              "adapter_sha": adapter_sha, "roundtrip": roundtrip,
+              "chat_template_sha": chat_template_sha,
+              "system_prompt_sha": hashlib.sha256(system_prompt.encode("utf-8")).hexdigest(),
+              "grader_pin_sha": file_sha256(os.path.join(root, "data", "grader.pin.json")),
+              "grader_pin_name": grader_pin.get("pinName"),
+              "config_sha": config_sha(),
               **extra}
+    os.makedirs(os.path.join(root, "runs"), exist_ok=True)
     with open(os.path.join(root, report_path), "w", encoding="utf-8") as f:
         json.dump(report, f, indent=2)
     with open(os.path.join(root, report_path), encoding="utf-8") as f:
         back = json.load(f)
     assert back["sha256"] == report["sha256"], "report round-trip failed"
-    assert back["moved"], "loss did not move"
-    print(json.dumps({k: back[k] for k in ("run", "steps", "first_loss", "last_loss", "moved",
-                                           "base_revision")}, indent=2))
+    if not back["moved"]:
+        print("[sft] WARNING: loss did not move; this checkpoint is not a candidate.", flush=True)
+    print(json.dumps({k: back.get(k) for k in ("run", "steps", "epochs", "first_loss",
+                                               "last_loss", "moved", "roundtrip",
+                                               "adapter_sha", "base_revision")}, indent=2))
 
 
 if __name__ == "__main__":

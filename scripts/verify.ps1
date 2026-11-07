@@ -6,6 +6,8 @@ $ErrorActionPreference = "Stop"
 Set-Location (Join-Path $PSScriptRoot "..")
 node scripts/freeze_split.mjs --check
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+node train/freeze_corpus.mjs --check
+if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 node --test tests/
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 python analysts/payload_audit.py --since 0

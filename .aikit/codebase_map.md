@@ -6,11 +6,11 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Python Modules**: `31`
+- **Total Python Modules**: `32`
 - **Total Classes**: `0`
-- **Total Top-Level Functions**: `83`
+- **Total Top-Level Functions**: `89`
 - **Total Class Methods**: `0`
-- **Total Source Lines**: `2728`
+- **Total Source Lines**: `2998`
 
 ---
 
@@ -212,6 +212,16 @@
 
 ---
 
+### [`eval/holdout_summary.py`](eval/holdout_summary.py)
+> *Write the human-gated holdout summary and audit line. Called only after*
+
+**Size**: `73` lines (`2894` bytes)
+
+**Functions:**
+- `def sha(path)`
+
+---
+
 ### [`eval/wsp2_gen_hf.py`](eval/wsp2_gen_hf.py)
 > *WSP mode-2 HF-direct generation: one variant per run, wsp2 probe IDs only, never sealed.*
 
@@ -340,10 +350,11 @@
 ### [`train/gen_hf.py`](train/gen_hf.py)
 > *Generate answers with an HF model (base id or merged checkpoint dir) for scoring*
 
-**Size**: `154` lines (`7752` bytes)
+**Size**: `198` lines (`9677` bytes)
 
 **Functions:**
 - `def suite_prompts(root, ids)`
+- `def template_hash(tok)`
 - `def topdec_targets(deltas, k)`
 - `def main()`
 
@@ -352,7 +363,7 @@
 ### [`train/sft.py`](train/sft.py)
 > *Real LoRA smoke/train runs (torch-gated).*
 
-**Size**: `323` lines (`15203` bytes)
+**Size**: `476` lines (`22467` bytes)
 
 **Functions:**
 - `def need()`
@@ -361,6 +372,10 @@
 - `def build_param_groups(model, base_lr, weight_decay, mults)` - *One AdamW group per target module with its multiplier; a single group*
 - `def apply_nora_init(model)` - *NoRA-style init (IDEA-1633): column-normalize LoRA A matrices and freeze*
 - `def suite_prompts(root)`
+- `def build_example(tok, system, prompt, completion, maxlen)` - *Chat-template example with completion-only labels (-100 before it).*
+- `def pad_batch(examples, pad_id)`
+- `def epoch_order(n, seed, epoch)`
+- `def file_sha256(path)`
 - `def base_revision(model_id)`
 - `def build_parser()`
 - `def main()`

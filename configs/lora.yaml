@@ -3,25 +3,25 @@ method: "lora"
 lora:
   r: 16
   alpha: 32
-  dropout: 0.05
+  dropout: 0.1
   targets: ["q_proj", "k_proj", "v_proj", "o_proj"]
-  # gate_proj/up_proj/down_proj only on smoke underfit evidence
-trainer: "trl.SFTTrainer"
-precision: "bf16-then-fp16-then-qlora4bit"
-# Depth-fraction adaptive precision ladder (IDEA-1634): one CPU pass measures
-# per-depth reconstruction error, then the top rho fraction of depths runs fp16.
-# sft.py --dtype selects the compute dtype; the ladder below is the declared
-# schedule a QLoRA pass would follow (JSON string: stdlib has no YAML parser).
+  # gate_proj/up_proj/down_proj are not used in run-4; keeping the run-1/2
+  # target set makes the learning-signal change the only variable.
+trainer: "custom-pytorch-minibatch"   # train/sft.py; true optimizer steps, not corpus epochs
+precision: "fp32"
+# Depth-fraction adaptive precision ladder (IDEA-1634): declared, not used in
+# run-4. The CPU box stays fp32 for reproducibility.
 ladder: "[{\"depth_fraction\": 0.2, \"precision\": \"fp16\", \"rho\": 0.2}]"
-optimizer: "adamw-8bit"
-lr: 0.0002
+optimizer: "adamw"
+lr: 0.0001
+weight_decay: 0.01
 schedule: "cosine"
-warmup: 0.03
-grad_accum_steps: 16
-per_device_batch: 1
-max_seq: 2048
-grad_checkpointing: true
-smoke_steps: 50
+warmup: 0.05
+per_device_batch: 4
+max_seq: 1024
+grad_checkpointing: false
+smoke_steps: 2
 smoke_seeds: [20261102]
-full_steps: 500
-full_seeds: [20261102, 20261103, 20261104]
+epochs: 3
+full_steps: 60
+full_seeds: [20261102, 20261103]

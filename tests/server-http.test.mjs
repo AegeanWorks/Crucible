@@ -1,9 +1,10 @@
 import test, { before, after } from "node:test";
 import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
-import { readFile, writeFile, stat } from "node:fs/promises";
+import { readFile, writeFile, unlink } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { approverMatches, safeCheckpointId } from "../analysts/server.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, "..");
@@ -38,8 +39,7 @@ before(async () => {
 after(async () => {
   server?.kill();
   if (logBackup === null) {
-    const { unlink } = await import("node:fs/promises").catch(() => ({}));
-    if (unlink) await unlink(LOG).catch(() => {});
+    await unlink(LOG).catch(() => {});
   } else {
     await writeFile(LOG, logBackup, "utf8");
   }
@@ -88,6 +88,45 @@ test("duplicate taskIds are deduped in n", async () => {
 test("403 on holdout IDs", async () => {
   const r = await post("/evals/train", { checkpointId: "c", taskIds: ["recall-long-4k"] });
   assert.equal(r.status, 403);
+});
+
+test("approval fails closed when the environment value is unset", async () => {
+  assert.equal(approverMatches("HUMAN", undefined), false);
+  assert.equal(approverMatches("HUMAN", ""), false);
+  assert.equal(approverMatches("HUMAN", "HUMAN"), true);
+  const r = await post("/proposals", { type: "train-launch" }, { "x-approver": "HUMAN" });
+  assert.equal(r.status, 403, "no CRUCIBLE_APPROVER means no launch");
+});
+
+test("checkpoint metrics read train-only reports and reject traversal", async () => {
+  assert.equal(safeCheckpointId("../x"), false);
+  assert.equal(safeCheckpointId("..%2Fx"), false);
+  assert.equal(safeCheckpointId("train-run2"), true);
+  const p = path.join(ROOT, "runs", "zz-test-checkpoint.json");
+  await writeFile(p, JSON.stringify({ run: "zz-test-checkpoint", seed: 1, first_loss: 1, last_loss: 0.5 }), "utf8");
+  try {
+    const ok = await fetch(`${BASE}/checkpoints/zz-test-checkpoint/metrics`, { headers: auth });
+    assert.equal(ok.status, 200);
+    assert.equal((await ok.json()).metrics.seed, 1);
+  } finally {
+    await unlink(p).catch(() => {});
+  }
+  const bad = await fetch(`${BASE}/checkpoints/..%2e/metrics`, { headers: auth });
+  assert.equal(bad.status, 404);
+});
+
+test("read-only history excludes holdout files", async () => {
+  const p = path.join(ROOT, "runs", "score-zz-holdout.json");
+  await writeFile(p, JSON.stringify({ split: "holdout", rate: 99 }), "utf8");
+  try {
+    const r = await fetch(`${BASE}/runs`, { headers: auth });
+    assert.equal(r.status, 200);
+    const body = await r.json();
+    assert.ok(Array.isArray(body.runs));
+    assert.ok(!body.runs.some((row) => String(row.run).includes("holdout")));
+  } finally {
+    await unlink(p).catch(() => {});
+  }
 });
 
 test("malformed checkpoint path is 404", async () => {

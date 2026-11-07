@@ -13,7 +13,7 @@ grades its own homework.
 ## Cold-Start Quick Reference (read this first)
 
 - **Runtime Prerequisites**: Node >= 20, Python >= 3.10; training needs torch + transformers + peft + trl (see `requirements.txt`); scoring uses the ModelDuck GGUF cache at `~/.modelduck/models`
-- **Windows note**: run `bash scripts/verify*.sh` in Git Bash (no bash on stock PowerShell); PowerShell-native alternative: `powershell -ExecutionPolicy Bypass -File scripts/verify.ps1`. In PowerShell set approvers via `$env:HOLDOUT_APPROVER='human'` instead of the `VAR=val` prefix.
+- **Windows note**: run `bash scripts/verify*.sh` in Git Bash (no bash on stock PowerShell); PowerShell-native alternative: `powershell -ExecutionPolicy Bypass -File scripts/verify.ps1`. In PowerShell set approvers via `$env:HOLDOUT_APPROVER='human'` instead of the `VAR=val` prefix; the holdout CLI mirror is `powershell -File eval/score_holdout.ps1 -Tag <tag> -Model <model>`.
 - **Canonical Regression Shield Gate**:
   ```sh
   node --test tests/
@@ -27,6 +27,48 @@ grades its own homework.
    holdout scoring is `eval/score_holdout.sh` (human CLI, once per checkpoint).
 3. Verify: `node --test tests/` then `python analysts/payload_audit.py --since 0`.
 4. Full pipeline order: freeze → analyst API → baseline → smoke → full → holdout once.
+
+## LoRA run-4 (gradient tuning, current track)
+
+The exam is the frozen ModelDuck suite v17 split; the wall and the grader are
+pinned before any baseline. See `docs/lora4-stage1-plan.md` and
+`docs/lora4-stage2-verify.md` (D1-D9 binding).
+
+1. Lock the wall and the grader:
+   ```sh
+   node scripts/freeze_split.mjs --check
+   npm run pin:check
+   ```
+2. Rebuild the teacher corpus from train IDs only, verify every completion with
+   the suite's checks, then freeze its manifest:
+   ```sh
+   node train/build_corpus.mjs --teacher qwen2.5-coder-1.5b-instruct-q4 --task code
+   node train/ref_corpus.mjs
+   npm run corpus:freeze
+   ```
+3. Baseline the HF decode path on train, then once on the sealed holdout:
+   ```sh
+   python train/gen_hf.py --model HuggingFaceTB/SmolLM2-135M-Instruct --split train --task code --limit 24 --tag base-hf-train-v2
+   node eval/eval_gens.mjs --tag base-hf-train-v2
+   HOLDOUT_APPROVER=human eval/score_holdout.sh base-hf-v2 HuggingFaceTB/SmolLM2-135M-Instruct
+   ```
+4. Smoke (loss moves, checkpoint round-trips) before the full run:
+   ```sh
+   python train/sft.py --smoke --steps 2 --seed 20261102
+   ```
+5. Full run, two seeds, then train-split evaluation (no holdout):
+   ```sh
+   python train/sft.py --train --epochs 3 --seed 20261102 --run train-run4a
+   python train/sft.py --train --epochs 3 --seed 20261103 --run train-run4b
+   python train/gen_hf.py --model checkpoints/train-run4a --split train --task code --limit 24 --tag run4a-train
+   node eval/eval_gens.mjs --tag run4a-train
+   ```
+6. Analysts: weight diff, frozen probe, train ablation. Only the selected
+   checkpoint gets one human-gated holdout scoring:
+   ```sh
+   HOLDOUT_APPROVER=human eval/score_holdout.sh run4a checkpoints/train-run4a
+   ```
+7. Verify: `bash scripts/verify.sh` (or `scripts/verify.ps1`).
 
 ## WSP track (weight-space programming, no gradients)
 
@@ -131,7 +173,7 @@ crucible/
 └── train/
 ```
 
-npm: `freeze`/`freeze:wsp`/`freeze:wsp2`, `janitor`, `test`, `verify`/`verify:wsp`/`verify:wsp2`, `smoke`, `audit:payload`, `baseline:train`
+npm: `freeze`/`freeze:wsp`/`freeze:wsp2`, `corpus:freeze`/`corpus:check`, `pin:check`, `janitor`, `test`, `verify`/`verify:wsp`/`verify:wsp2`, `smoke`, `audit:payload`, `baseline:train`, `score:holdout`
 
 ## Rules
 

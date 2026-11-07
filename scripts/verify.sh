@@ -4,6 +4,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 node scripts/freeze_split.mjs --check
+node train/freeze_corpus.mjs --check
 node --test tests/
 python analysts/payload_audit.py --since 0
 python train/smoke.py --steps 10 --seed 20261102

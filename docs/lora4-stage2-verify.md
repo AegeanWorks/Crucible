@@ -249,8 +249,9 @@ Cheaper alternatives considered:
 ## 4. Revised file list (supersedes Stage 1 §7)
 
 Adds `data/corpus.manifest.json`, `train/freeze_corpus.mjs`,
-`eval/grader_pin.mjs`, `tests/grader_pin.test.mjs`,
-`tests/hf_stats.test.mjs`, and `eval/hf_stats.mjs`; confirms
+`train/rebuild_corpus.mjs`, `eval/grader_pin.mjs`,
+`tests/grader_pin.test.mjs`, `tests/hf_stats.test.mjs`, `eval/hf_stats.mjs`,
+`eval/holdout_summary.py`, and `eval/score_holdout.ps1`; confirms
 `train/sft.py`, `train/gen_hf.py`, `eval/eval_gens.mjs`,
 `eval/score_holdout.sh`, `analysts/server.mjs`, `configs/lora.yaml`,
 `configs/budget.yaml`, `scripts/verify.*`, and the docs/ADR files. No change to

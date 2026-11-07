@@ -2,9 +2,10 @@
 // Sealed by construction: train IDs come from data/train.manifest.json; any ID
 // outside it (holdout, long-context, unknown) is 403 + audit. No holdout route
 // exists here; holdout scoring is eval/score_holdout.sh (human CLI only).
-// Auth: Bearer CRUCIBLE_TOKEN. Budget caps enforced per configs/budget.yaml.
+// Auth: Bearer CRUCIBLE_TOKEN. Approval env var must be set; it has no default.
+// Budget caps enforced per configs/budget.yaml.
 import { createHash } from "node:crypto";
-import { readFile, appendFile, mkdir } from "node:fs/promises";
+import { readFile, appendFile, mkdir, readdir } from "node:fs/promises";
 import http from "node:http";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -12,6 +13,51 @@ import { fileURLToPath } from "node:url";
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, "..");
 const sha = (t) => createHash("sha256").update(t).digest("hex");
+
+/** Approval must be explicit in the environment; an unset value never matches. */
+export function approverMatches(header, expected) {
+  return typeof expected === "string" && expected.length > 0 && header === expected;
+}
+
+/** Read-only train history. Holdout and generated-text files are never listed. */
+export async function listTrainRuns(root = ROOT) {
+  let names = [];
+  try {
+    names = await readdir(path.join(root, "runs"));
+  } catch {
+    return [];
+  }
+  const keep = /^(train-.+|sft-.+|smoke)\.json$/;
+  const out = [];
+  for (const name of names.sort()) {
+    if (!keep.test(name) || /holdout/i.test(name)) continue;
+    try {
+      const report = JSON.parse(await readFile(path.join(root, "runs", name), "utf8"));
+      out.push({
+        run: report.run ?? name.replace(/\.json$/, ""),
+        steps: report.steps ?? null,
+        seed: report.seed ?? null,
+        model: report.model ?? null,
+        base_revision: report.base_revision ?? null,
+        corpus: report.corpus ?? null,
+        first_loss: report.first_loss ?? null,
+        last_loss: report.last_loss ?? null,
+        moved: report.moved ?? null,
+        simulator: report.simulator ?? null,
+        adapter_sha: report.adapter_sha ?? null,
+        sha256: report.sha256 ?? null,
+      });
+    } catch {
+      out.push({ run: name.replace(/\.json$/, ""), error: "unreadable" });
+    }
+  }
+  return out;
+}
+
+/** A checkpoint id is a plain filename segment; path traversal is refused. */
+export function safeCheckpointId(id) {
+  return typeof id === "string" && /^[A-Za-z0-9][A-Za-z0-9._-]*$/.test(id) && !id.includes("..");
+}
 
 let manifest = null;
 try {
@@ -22,6 +68,7 @@ try {
 const TRAIN = new Set(Object.values(manifest.trainIds ?? {}).flat());
 const proposals = [];
 let autoApprovedToday = 0;
+let autoDay = new Date().toISOString().slice(0, 10);
 let evalCount = 0;
 const EVAL_CAP = 200;
 const AUTO_CAP = 2;
@@ -56,12 +103,23 @@ export const server = http.createServer(async (req, res) => {
   if (!authed(req)) return send(res, 401, { error: "unauthorized" });
   if (req.method === "GET" && url.pathname === "/runs") {
     await audit({ route: "runs", kind: "metrics" });
-    return send(res, 200, { runs: [], trainCounts: Object.fromEntries(Object.entries(manifest.trainIds ?? {}).map(([k, v]) => [k, v.length])) });
+    return send(res, 200, { runs: await listTrainRuns(), trainCounts: Object.fromEntries(Object.entries(manifest.trainIds ?? {}).map(([k, v]) => [k, v.length])) });
   }
   const ckMatch = /^\/checkpoints\/([^/]+)\/metrics$/.exec(url.pathname);
   if (req.method === "GET" && ckMatch) {
-    await audit({ route: "checkpoint-metrics", kind: "metrics" });
-    return send(res, 200, { checkpoint: ckMatch[1], metrics: null, note: "pair with train-task delta, resource bill, diff/probe/ablate triple" });
+    const id = decodeURIComponent(ckMatch[1]);
+    if (!safeCheckpointId(id)) {
+      await audit({ route: "checkpoint-metrics", kind: "denied", reason: "malformed-id" });
+      return send(res, 404, { error: "malformed checkpoint path" });
+    }
+    let metrics = null;
+    try {
+      metrics = JSON.parse(await readFile(path.join(ROOT, "runs", `${id}.json`), "utf8"));
+    } catch {
+      metrics = null;
+    }
+    await audit({ route: "checkpoint-metrics", kind: "metrics", checkpointId: id });
+    return send(res, 200, { checkpoint: id, metrics, note: "pair with train-task delta, resource bill, diff/probe/ablate triple" });
   }
   if (req.method === "GET" && url.pathname.startsWith("/checkpoints/")) {
     await audit({ route: "checkpoint-metrics", kind: "denied", reason: "malformed-path" });
@@ -132,13 +190,26 @@ export const server = http.createServer(async (req, res) => {
       return send(res, 400, { error: "type must be a non-empty string" });
     }
     if (p.type === "train-launch") {
-      if (req.headers["x-approver"] !== (process.env.CRUCIBLE_APPROVER ?? "HUMAN")) {
+      if (!approverMatches(req.headers["x-approver"], process.env.CRUCIBLE_APPROVER)) {
         await audit({ route: "proposals", kind: "denied", type: "train-launch" });
         return send(res, 403, { error: "train launches need human approver" });
       }
       proposals.push({ ...p, status: "approved-human" });
       await audit({ route: "proposals", kind: "proposal", type: "train-launch", status: "approved-human" });
       return send(res, 200, { status: "approved-human" });
+    }
+    if (process.env.CRUCIBLE_APPROVER && req.headers["x-approver"] !== undefined) {
+      // A supplied approver header on a non-launch proposal is still checked,
+      // so a wrong header cannot be silently ignored.
+      if (!approverMatches(req.headers["x-approver"], process.env.CRUCIBLE_APPROVER)) {
+        await audit({ route: "proposals", kind: "denied", type: "approver-mismatch" });
+        return send(res, 403, { error: "approver header does not match" });
+      }
+    }
+    const day = new Date().toISOString().slice(0, 10);
+    if (day !== autoDay) {
+      autoDay = day;
+      autoApprovedToday = 0;
     }
     if (autoApprovedToday >= AUTO_CAP) {
       proposals.push({ ...p, status: "queued" });
