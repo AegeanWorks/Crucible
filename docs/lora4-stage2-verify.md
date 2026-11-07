@@ -163,6 +163,22 @@ corpus_items, corpus_excluded`. Missing: config-file hash, grader pin hash,
 adapter-file hash, chat-template hash, suite/task/test hashes, decode config.
 D5 adds them. `base_revision` and corpus sha are already present.
 
+### 1.11 `--steps` is not a mini-batch step — prior runs were full-batch epochs
+
+`train/sft.py:269-283`: one outer `step` zeroes gradients, loops over **every**
+chunk of the corpus, divides each loss by `len(chunks)`, accumulates, and then
+calls `opt.step()` once. The outer step is therefore one full pass over the
+training set, not one mini-batch. With 60 items and micro-batch 4 (15 chunks),
+`--steps 100` was ~100 epochs, not 100 optimizer steps. That is the most likely
+cause of the run-1/run-2 memorization pattern and is a Stage 3 correctness bug,
+not a tuning choice.
+
+The fix is a true mini-batch loop: deterministic shuffle per epoch, one
+optimizer step per `micro` batch (micro 4), `ceil(n/micro)` batches per epoch.
+For 78 examples: 20 steps/epoch; 3 epochs = 60 optimizer steps. The report must
+record `epochs`, `batches_per_epoch`, `steps`, and the loss curve so `--steps`
+can never silently mean epochs again.
+
 ## 2. Wrong assumptions in Stage 1 (and corrections)
 
 | Stage 1 assumption | Reality | Correction |
@@ -218,15 +234,23 @@ Cheaper alternatives considered:
   split; score the selected checkpoint once on holdout. Two holdout runs total
   (base + candidate), both human-gated, both audited. No holdout result feeds
   back into training.
-- **D8 Budget and schedule:** keep 3 epochs (59 steps) per seed, two seeds,
-  fp32, r=16 qkvo. Measured 1.9 GB RSS and <=22 s/step; cap 90 min training,
-  4 h wall total. If measured projection exceeds the cap, re-plan; do not
-  lower a gate.
+- **D8 Budget and schedule:** keep 3 epochs (20 mini-batches/epoch = 60
+  optimizer steps for 78 examples) per seed, two seeds, fp32, r=16 qkvo.
+  Measured 1.9 GB RSS and <=22 s/step at micro 2; micro 4 is the planned batch
+  and will be re-measured in the Stage 3 smoke. Cap 90 min training, 4 h wall
+  total. If measured projection exceeds the cap, re-plan; do not lower a gate.
+- **D9 True mini-batch loop:** `train/sft.py` must perform one optimizer step
+  per `micro` batch, not one per corpus pass. Keep deterministic per-epoch
+  shuffling (`seed + epoch`), pad per batch, record `epochs`,
+  `batches_per_epoch`, `steps`, and a loss curve, and make resume reconstruct
+  the epoch/batch position from the saved global step. `--steps` remains an
+  explicit optimizer-step override for tests; run-4 uses `--epochs 3`.
 
 ## 4. Revised file list (supersedes Stage 1 §7)
 
-Adds `data/corpus.manifest.json`, `tests/grader_pin.test.mjs`,
-`tests/checkpoint_manifest.test.mjs`, `eval/hf_stats.mjs`; confirms
+Adds `data/corpus.manifest.json`, `train/freeze_corpus.mjs`,
+`eval/grader_pin.mjs`, `tests/grader_pin.test.mjs`,
+`tests/hf_stats.test.mjs`, and `eval/hf_stats.mjs`; confirms
 `train/sft.py`, `train/gen_hf.py`, `eval/eval_gens.mjs`,
 `eval/score_holdout.sh`, `analysts/server.mjs`, `configs/lora.yaml`,
 `configs/budget.yaml`, `scripts/verify.*`, and the docs/ADR files. No change to
