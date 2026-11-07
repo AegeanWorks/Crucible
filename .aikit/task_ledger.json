@@ -1,50 +1,22 @@
 {
   "version": 1,
   "active_task": {
-    "task_id": "crucible-wsp2",
+    "task_id": "crucible-wsp4",
     "last_phase": "in_progress",
     "active_phase": 2,
     "status": "in_progress",
-    "updated_at": 1793960376.6971684,
+    "updated_at": 1794037859.9088683,
     "owner": "kilo:goal",
     "started_by": "kilo:goal",
     "continuations": [],
     "impact_assessment": {
-      "why": "Mode-1 closed with all edits inside random variance; mode-2 needs its own sealed split and verbatim-exact metric before any edit",
-      "benefits": "Second sealed split preserves mode-1 seal; additive files leave frozen mode-1 harness untouched",
-      "risks": "contract: new manifest/seal/hash paths must not collide with mode-1; dependency: ModelDuck engine for GGUF gens; concurrency: single trainer lock unaffected; state: new sealed holdout, mode-1 seals frozen",
-      "mitigation": "New files only (freeze_wsp2, wsp2 scorer/tests/verify); wsp2- ID prefix with overlap asserts incl. mode-1 IDs; human-gated single holdout scoring"
+      "why": "Single-col edits exhausted across 3 modes inside random variance; only combinatorial removal cell untested with exact-fail handle",
+      "benefits": "Tests last coherent intervention with bigger exact-fail handle and HF-native screen-trial parity",
+      "risks": "contract: new wsp4 seal must not collide with prior ID spaces; dependency: HF fp32 + GGUF paths; concurrency: single trainer lock unaffected; state: prior seals frozen, new seal unfrozen until Stage 3",
+      "mitigation": "Plan doc only, no code/weights; additive wsp4 files; pre-registered single pair vs best-of-3 randoms; human-gated single scoring"
     }
   },
   "checkpoints": [
-    {
-      "task_id": "crucible-deferred",
-      "phase": "in_progress",
-      "phase_num": 3,
-      "description": "[3/4] Server batch landed, 31/31 tests + aikit 4/4 green, checklists: passed",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1793790699.7982998,
-      "timestamp_str": "2026-11-04 14:11:39",
-      "agent": "kilo:goal"
-    },
-    {
-      "task_id": "crucible-deferred",
-      "phase": "in_progress",
-      "phase_num": 2,
-      "description": "[3/4] Training-signal batch: pad masking, help-before-lock, atomic lock, seeding, guarded suite bridge, gen_hf limit/report guards, balanced topdec, true median, holdout audit log",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1793790804.408648,
-      "timestamp_str": "2026-11-04 14:13:24",
-      "agent": "kilo:goal",
-      "impact_assessment": {
-        "why": "Pads trained as labels corrupt the learning signal; lock blocks --help; silent limit/report gaps mislead ablations",
-        "benefits": "Trustworthy loss movement; comparable eval numbers; fail-fast generation controls",
-        "risks": "contract: train loss trajectory changes, score qualityPerSec changes on re-runs; dependency: none new; concurrency: atomic lock; state: holdout audit log appended",
-        "mitigation": "Extracted pure helpers with unit tests; live --help-under-lock test; historical artifacts untouched (gitignored evidence only on re-run)"
-      }
-    },
     {
       "task_id": "crucible-deferred",
       "phase": "in_progress",
@@ -291,6 +263,34 @@
         "mitigation": "New files only (freeze_wsp2, wsp2 scorer/tests/verify); wsp2- ID prefix with overlap asserts incl. mode-1 IDs; human-gated single holdout scoring"
       },
       "plan_digest": "047676ce7ac969a7a2c44f6314b70ae04fd5b3e1cc251a6a926fd6158a14e095"
+    },
+    {
+      "task_id": "crucible-wsp4",
+      "phase": "in_progress",
+      "phase_num": 2,
+      "description": "[1/6] Mode-4 Stage 1 plan: combinatorial pair-removal on math exact-fail, new seal, matched randoms",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1794037859.9088683,
+      "timestamp_str": "2026-11-07 10:50:59",
+      "agent": "kilo:goal",
+      "impact_assessment": {
+        "why": "Single-col edits exhausted across 3 modes inside random variance; only combinatorial removal cell untested with exact-fail handle",
+        "benefits": "Tests last coherent intervention with bigger exact-fail handle and HF-native screen-trial parity",
+        "risks": "contract: new wsp4 seal must not collide with prior ID spaces; dependency: HF fp32 + GGUF paths; concurrency: single trainer lock unaffected; state: prior seals frozen, new seal unfrozen until Stage 3",
+        "mitigation": "Plan doc only, no code/weights; additive wsp4 files; pre-registered single pair vs best-of-3 randoms; human-gated single scoring"
+      },
+      "plan_digest": "54a8f5c75ae00054aae88c17e44a88037f52e57795cb1c5d03ffcf4bf9c2fed9"
+    },
+    {
+      "task_id": "crucible-wsp2",
+      "phase": "superseded",
+      "phase_num": 2,
+      "description": "Superseded by 'crucible-wsp4' without --complete or --reset",
+      "status": "superseded",
+      "timestamp": 1794037859.9088683,
+      "timestamp_str": "2026-11-07 10:50:59",
+      "agent": "kilo:goal"
     }
   ]
 }
