@@ -5,23 +5,12 @@
     "last_phase": "implementation",
     "active_phase": 3,
     "status": "in_progress",
-    "updated_at": 1794071434.9328487,
+    "updated_at": 1794072945.600868,
     "owner": "opencode:goal",
     "started_by": "opencode:goal",
     "continuations": []
   },
   "checkpoints": [
-    {
-      "task_id": "crucible-approved-1",
-      "phase": "phase 3",
-      "phase_num": 3,
-      "description": "[3/6] M2 grader hardening landed: grade_gates dual-rule audit plus placeholder scan plus collapse verdict wired into score_train as additive columns, 50/50 tests plus aikit 4/4 green, checklists: passed",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1793813819.6144578,
-      "timestamp_str": "2026-11-04 20:36:59",
-      "agent": "kilo:goal"
-    },
     {
       "task_id": "crucible-approved-1",
       "phase": "phase 2",
@@ -302,6 +291,17 @@
       "status": "in_progress",
       "timestamp": 1794071434.9328487,
       "timestamp_str": "2026-11-07 20:10:34",
+      "agent": "opencode:goal"
+    },
+    {
+      "task_id": "crucible-lora4",
+      "phase": "implementation",
+      "phase_num": 3,
+      "description": "[3/4] Stage 2 verify: REVISE D1-D8 binding; corpus stale, ChatML/loss/decode gaps proven on train-only probes, budget 1.9GB + <=22s/step, API/pin gaps; checklists: passed",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1794072945.600868,
+      "timestamp_str": "2026-11-07 20:35:45",
       "agent": "opencode:goal"
     }
   ]
