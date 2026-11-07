@@ -5,28 +5,18 @@
     "last_phase": "in_progress",
     "active_phase": 3,
     "status": "in_progress",
-    "updated_at": 1794038419.220242,
+    "updated_at": 1794038976.8399231,
     "owner": "kilo:goal",
     "started_by": "kilo:goal",
     "continuations": [],
     "impact_assessment": {
-      "why": "Lock before analysis; reproducer proves failure on demand on frozen probe",
-      "benefits": "Fenced holdout (hash ae3f9740) + gate-passing probe for native analyst legs",
-      "risks": "contract: wsp4 scorer/analyst mirrors still pending; dependency: none new; concurrency: none; state: seal locked, no edits, no holdout access",
-      "mitigation": "Additive files only; gens gitignored; anchor hit 1/5 recorded as screen-weakness risk; no push"
+      "why": "Analyst evidence backs exactly one pair; pre-registration precedes any edit",
+      "benefits": "Fenced path to M3 patch gate with matched randoms and human-gated scoring ready",
+      "risks": "contract: HF-base gate may differ from GGUF; dependency: HF CPU gens slow; concurrency: none; state: no edits, no holdout access",
+      "mitigation": "Pre-registered NO-GO fallbacks; gens gitignored; no push"
     }
   },
   "checkpoints": [
-    {
-      "task_id": "crucible-deferred",
-      "phase": "completed",
-      "phase_num": 5,
-      "description": "Task 'crucible-deferred' completed successfully.",
-      "status": "completed",
-      "timestamp": 1793813485.9070795,
-      "timestamp_str": "2026-11-04 20:31:25",
-      "agent": "kilo:goal"
-    },
     {
       "task_id": "crucible-approved-1",
       "phase": "phase 2",
@@ -308,6 +298,23 @@
         "benefits": "Fenced holdout (hash ae3f9740) + gate-passing probe for native analyst legs",
         "risks": "contract: wsp4 scorer/analyst mirrors still pending; dependency: none new; concurrency: none; state: seal locked, no edits, no holdout access",
         "mitigation": "Additive files only; gens gitignored; anchor hit 1/5 recorded as screen-weakness risk; no push"
+      }
+    },
+    {
+      "task_id": "crucible-wsp4",
+      "phase": "in_progress",
+      "phase_num": 3,
+      "description": "[6/6] Mode-4 Stage 3 M2 landed: diffs 31/3 + 12 removal candidates, L3 pair pre-registered, scorer mirrors + HF probe gen ready, 79/79 + audit 0 + secrets OK",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1794038976.8399231,
+      "timestamp_str": "2026-11-07 11:09:36",
+      "agent": "kilo:goal",
+      "impact_assessment": {
+        "why": "Analyst evidence backs exactly one pair; pre-registration precedes any edit",
+        "benefits": "Fenced path to M3 patch gate with matched randoms and human-gated scoring ready",
+        "risks": "contract: HF-base gate may differ from GGUF; dependency: HF CPU gens slow; concurrency: none; state: no edits, no holdout access",
+        "mitigation": "Pre-registered NO-GO fallbacks; gens gitignored; no push"
       }
     }
   ]
