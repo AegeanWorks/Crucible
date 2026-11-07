@@ -3,48 +3,20 @@
   "active_task": {
     "task_id": "crucible-wsp4",
     "last_phase": "in_progress",
-    "active_phase": 2,
+    "active_phase": 3,
     "status": "in_progress",
-    "updated_at": 1794037859.9088683,
+    "updated_at": 1794038081.9152138,
     "owner": "kilo:goal",
     "started_by": "kilo:goal",
     "continuations": [],
     "impact_assessment": {
-      "why": "Single-col edits exhausted across 3 modes inside random variance; only combinatorial removal cell untested with exact-fail handle",
-      "benefits": "Tests last coherent intervention with bigger exact-fail handle and HF-native screen-trial parity",
-      "risks": "contract: new wsp4 seal must not collide with prior ID spaces; dependency: HF fp32 + GGUF paths; concurrency: single trainer lock unaffected; state: prior seals frozen, new seal unfrozen until Stage 3",
-      "mitigation": "Plan doc only, no code/weights; additive wsp4 files; pre-registered single pair vs best-of-3 randoms; human-gated single scoring"
+      "why": "Contrast missing on 10 hard templates; revisions keep the testable cell without lowering bars",
+      "benefits": "Verified hooks/edit/seals plus a contrast-feasible probe design before any implementation",
+      "risks": "contract: freeze_wsp4 CLI must match wsp2; dependency: none new; concurrency: none; state: no new seal yet, priors intact",
+      "mitigation": "Throwaway probe deleted; verify doc + ADR-038 committed before Stage 3; no push"
     }
   },
   "checkpoints": [
-    {
-      "task_id": "crucible-deferred",
-      "phase": "in_progress",
-      "phase_num": 3,
-      "description": "[3/4] Training-signal batch landed, 37/37 tests + aikit 4/4 green, checklists: passed",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1793791072.044277,
-      "timestamp_str": "2026-11-04 14:17:52",
-      "agent": "kilo:goal"
-    },
-    {
-      "task_id": "crucible-deferred",
-      "phase": "in_progress",
-      "phase_num": 2,
-      "description": "[4/4] Scaffold batch: LICENSE copy per convention, verify.ps1, env floors, drift/schema/seal/SVG/pin tests",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1793791126.4485726,
-      "timestamp_str": "2026-11-04 14:18:46",
-      "agent": "kilo:goal",
-      "impact_assessment": {
-        "why": "npm scripts unrunnable on stock Windows; env floors unenforced; README-drift and seal-ignore regressions have no tests",
-        "benefits": "Windows-native gate; drift fails fast; per-project license resolves dangling pointer",
-        "risks": "contract: none (additive files + tests only); dependency: none; concurrency: none; state: LICENSE copy is convention bytes, not new terms",
-        "mitigation": "Copy root LICENSE verbatim (convention: 5/5 sampled projects carry own copy); tests only assert, never mutate"
-      }
-    },
     {
       "task_id": "crucible-deferred",
       "phase": "in_progress",
@@ -291,6 +263,40 @@
       "timestamp": 1794037859.9088683,
       "timestamp_str": "2026-11-07 10:50:59",
       "agent": "kilo:goal"
+    },
+    {
+      "task_id": "crucible-wsp4",
+      "phase": "in_progress",
+      "phase_num": 3,
+      "description": "[2/6] Mode-4 Stage 1 landed: plan doc + ADR-037 committed 658dd82, 72/72 tests + seals overlap 0 + audit 0 + secrets OK, checklists: passed",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1794037893.8459861,
+      "timestamp_str": "2026-11-07 10:51:33",
+      "agent": "kilo:goal",
+      "impact_assessment": {
+        "why": "Stage 1 written out and committed; gates green before verification",
+        "benefits": "Frozen plan + decision trail for Stage 2 verify",
+        "risks": "contract: none new; dependency: none; concurrency: none; state: prior seals intact, no new seal yet",
+        "mitigation": "Explicit staging, conventional commit, no push per wave_push_policy correction"
+      }
+    },
+    {
+      "task_id": "crucible-wsp4",
+      "phase": "in_progress",
+      "phase_num": 3,
+      "description": "[3/6] Mode-4 Stage 2 verify landed: exact 0/10 real but ceiling-side kill, D4-1 anchors + D4-2 CLI + D4-3 NO-GO + D4-4 fairness, gates green",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1794038081.9152138,
+      "timestamp_str": "2026-11-07 10:54:41",
+      "agent": "kilo:goal",
+      "impact_assessment": {
+        "why": "Contrast missing on 10 hard templates; revisions keep the testable cell without lowering bars",
+        "benefits": "Verified hooks/edit/seals plus a contrast-feasible probe design before any implementation",
+        "risks": "contract: freeze_wsp4 CLI must match wsp2; dependency: none new; concurrency: none; state: no new seal yet, priors intact",
+        "mitigation": "Throwaway probe deleted; verify doc + ADR-038 committed before Stage 3; no push"
+      }
     }
   ]
 }
