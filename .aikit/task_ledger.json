@@ -5,29 +5,12 @@
     "last_phase": "implementation",
     "active_phase": 3,
     "status": "in_progress",
-    "updated_at": 1794072945.600868,
+    "updated_at": 1794073497.5707877,
     "owner": "opencode:goal",
     "started_by": "opencode:goal",
     "continuations": []
   },
   "checkpoints": [
-    {
-      "task_id": "crucible-approved-1",
-      "phase": "phase 2",
-      "phase_num": 2,
-      "description": "[4/6] M3 plan: gauge-invariance rescale audit for analyst diff plus name-swap evidence-absence audit in probe",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1793813833.3541703,
-      "timestamp_str": "2026-11-04 20:37:13",
-      "agent": "kilo:goal",
-      "impact_assessment": {
-        "why": "Diff and ablate rankings are raw and rescale-fragile; probe cannot tell memorized attributes from learned skill",
-        "benefits": "Rank-stability audit under c and 1-over-c rescale plus a swap-intervention memorization gap",
-        "risks": "contract: diff plus ablate CLIs and probe positional CLI must stay stable; dependency: stdlib only; concurrency: none; state: train-only fixtures, no sealed reads",
-        "mitigation": "New isolated gauge module plus additive probe flag; fixture-only tests; full suite plus aikit check after"
-      }
-    },
     {
       "task_id": "crucible-approved-1",
       "phase": "phase 3",
@@ -302,6 +285,17 @@
       "status": "in_progress",
       "timestamp": 1794072945.600868,
       "timestamp_str": "2026-11-07 20:35:45",
+      "agent": "opencode:goal"
+    },
+    {
+      "task_id": "crucible-lora4",
+      "phase": "implementation",
+      "phase_num": 3,
+      "description": "[3/4] Stage 2 addendum: D9 full-batch loop bug (prior 100 steps = 100 epochs) -> true mini-batches, 60 steps/3 epochs; checklists: passed",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1794073497.5707877,
+      "timestamp_str": "2026-11-07 20:44:57",
       "agent": "opencode:goal"
     }
   ]
