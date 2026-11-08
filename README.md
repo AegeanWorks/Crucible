@@ -126,6 +126,15 @@ larger **30+30 WSP5c** pair **did not confirm it**: Test A **9/30 -> 9/30**
 withdrawn; Q8_0 remains the clean efficiency win. See
 `docs/wsp5c-results.md`, `docs/wsp5c-stage4-check.md` / ADR-054.
 
+**Current model (after cleanup):** all crucible candidate checkpoints and
+GGUFs were removed; the baselines are Qwen2.5-Coder-0.5B F16/Q8_0 and the
+SmolLM2 F16/Q4 models. The chosen model is **Qwen2.5-Coder-0.5B F16**. A
+behavioral template edit ("Always handle empty inputs and edge cases
+explicitly.") screened at A 12/30 vs 9/30, B 24/30 vs 23/30, combined 36/60 vs
+32/60, q/GB 64.79 vs 57.56. This is a dev screen, not a claim; 30 items is
+underpowered. Next is a frozen WSP6 60+60 pair with a +6 Test A bar. See
+`docs/wsp6-plan.md` / ADR-055.
+
 ## WSP track (weight-space programming, no gradients)
 
 Goal: AI analyst finds repetition-loop units, direct column edit, locked holdout
