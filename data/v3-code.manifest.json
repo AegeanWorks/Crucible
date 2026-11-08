@@ -1,0 +1,115 @@
+{
+  "schema": 1,
+  "version": "crucible-code-v3",
+  "suiteVersion": 17,
+  "taskHash": "9e89fb9cc27ae435",
+  "testHash": "6f91233c4f2e0426",
+  "items": [
+    {
+      "id": "v3-shop-discount",
+      "label": "Discounted cart subtotal",
+      "category": "code-v3"
+    },
+    {
+      "id": "v3-shop-expensive",
+      "label": "Most expensive line",
+      "category": "code-v3"
+    },
+    {
+      "id": "v3-shop-count",
+      "label": "Total item count",
+      "category": "code-v3"
+    },
+    {
+      "id": "v3-search-all",
+      "label": "All-terms search",
+      "category": "code-v3"
+    },
+    {
+      "id": "v3-search-any",
+      "label": "Any-term search",
+      "category": "code-v3"
+    },
+    {
+      "id": "v3-search-unique",
+      "label": "Unique vocabulary",
+      "category": "code-v3"
+    },
+    {
+      "id": "v3-search-top",
+      "label": "Best matching doc",
+      "category": "code-v3"
+    },
+    {
+      "id": "v3-cal-total",
+      "label": "Total meeting minutes",
+      "category": "code-v3"
+    },
+    {
+      "id": "v3-cal-free",
+      "label": "Free minutes in a window",
+      "category": "code-v3"
+    },
+    {
+      "id": "v3-cal-at",
+      "label": "Meetings at a time",
+      "category": "code-v3"
+    },
+    {
+      "id": "v3-plan-done",
+      "label": "Done task titles",
+      "category": "code-v3"
+    },
+    {
+      "id": "v3-plan-tag",
+      "label": "Remaining hours by tag",
+      "category": "code-v3"
+    },
+    {
+      "id": "v3-plan-due",
+      "label": "Tasks due on a day",
+      "category": "code-v3"
+    },
+    {
+      "id": "v3-plan-next",
+      "label": "Next unfinished task",
+      "category": "code-v3"
+    },
+    {
+      "id": "v3-ledger-total",
+      "label": "Total ledger balance",
+      "category": "code-v3"
+    },
+    {
+      "id": "v3-ledger-deposit",
+      "label": "Deposit to an account",
+      "category": "code-v3"
+    },
+    {
+      "id": "v3-ledger-below",
+      "label": "Owners below a balance",
+      "category": "code-v3"
+    },
+    {
+      "id": "v3-order-total",
+      "label": "Order total with code",
+      "category": "code-v3"
+    },
+    {
+      "id": "v3-order-shipping",
+      "label": "Shipping for an order",
+      "category": "code-v3"
+    },
+    {
+      "id": "v3-md-headings",
+      "label": "Count Markdown headings",
+      "category": "code-v3"
+    }
+  ],
+  "count": 20,
+  "category": "code-v3",
+  "itemsHash": "c2cd3e74c19989c6d8e491edfc418c34429def93ce31d741046107e1771a1e95",
+  "refsHash": "d785803dd6faa7b252a8a8e91966264b68b6d8f3241eba57319d278380875f44",
+  "v3TestHash": "c2cd3e74c19989c6d8e491edfc418c34429def93ce31d741046107e1771a1e95",
+  "reason": "Fresh code items over pinned ModelDuck codebases; no suite v17 or trained/spent item IDs"
+}
