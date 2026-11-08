@@ -330,5 +330,58 @@
         "gguf_sha256": "609b8c305f4ce6f05d1b9f5655d23a98ce9244cc5cedbb0b577f4640daa1afb3"
       }
     }
+  },
+  "regrade": {
+    "base": {
+      "agreement": 57,
+      "total": 57,
+      "regradedPassed": 3,
+      "checks": "10/111",
+      "pin": "crucible-grader-v2"
+    },
+    "candidate": {
+      "agreement": 57,
+      "total": 57,
+      "regradedPassed": 4,
+      "checks": "18/111",
+      "pin": "crucible-grader-v2"
+    },
+    "noDecode": true
+  },
+  "freshHoldouts": {
+    "v3": {
+      "version": "crucible-code-v3",
+      "items": 20,
+      "base": {
+        "passed": 0,
+        "rate": 0,
+        "checkRate": 3.3
+      },
+      "run5b": {
+        "passed": 0,
+        "rate": 0,
+        "checkRate": 5
+      },
+      "verdict": "spent/contrast-failure"
+    },
+    "v4": {
+      "version": "crucible-code-v4",
+      "items": 20,
+      "base": {
+        "passed": 1,
+        "rate": 5,
+        "checkRate": 35.5,
+        "qualityPerSec": 0.185,
+        "qualityPerGB": 19.84
+      },
+      "run5b": {
+        "passed": 0,
+        "rate": 0,
+        "checkRate": 21,
+        "qualityPerSec": 0,
+        "qualityPerGB": 0
+      },
+      "verdict": "spent/candidate-regression"
+    }
   }
 }

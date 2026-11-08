@@ -35,6 +35,20 @@ Holdout2 was not re-decoded in the fresh checkout; that would be a repeat and
 would invalidate the cycle. The fresh check verifies the pin, seal, model hash,
 recorded score, per-item outcomes, and audit.
 
+### Saved-text regrade (no decode)
+
+A separate fresh worktree at `e5d9327` copied only the saved holdout2 texts and
+scores, then ran `eval/regrade_saved.mjs` with pin2:
+
+```text
+base-f16-v2:    57/57 agreement, regraded 3/57,  checks 10/111, pinHash c3415bf6...
+run5b-f16-v2:   57/57 agreement, regraded 4/57,  checks 18/111, pinHash c3415bf6...
+```
+
+No model was loaded and no decode occurred. This is the pinned-grader replay of
+the saved texts the reviewer requested; the recorded per-item outcomes matched
+exactly.
+
 ## Result
 
 | Arm | Overall | Code | Comprehension | Recall | Check |
