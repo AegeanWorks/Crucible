@@ -6,7 +6,9 @@ limit is recorded. No broad coding claim is made.
 
 ## Fresh-checkout setup
 
-- Worktree `projects/crucible-stage8` at `69a4ac8`, clean before the check.
+- Worktree `projects/crucible-stage8` at `69a4ac8`, clean before the check;
+  removed after the audit, with its repro score copied to
+  `runs/score-stage4-repro-run8.json`.
 - Code from the commit. Local data copied: `.sealed/*.json`, the frozen
   corpus, v7 base/candidate scores and gens, v7 regrades/variance, run8a/run8b
   train and train2 scores, both zero-all train2 scores, and `v7_audit.jsonl`.
