@@ -3,32 +3,15 @@
   "active_task": {
     "task_id": "crucible-template-tooling",
     "last_phase": "phase 3",
-    "active_phase": 3,
-    "status": "in_progress",
+    "active_phase": 5,
+    "status": "completed",
     "updated_at": 1794158803.9211402,
     "owner": "unidentified",
     "started_by": "unidentified",
-    "continuations": []
+    "continuations": [],
+    "completed_at": 1794158811.3471274
   },
   "checkpoints": [
-    {
-      "task_id": "crucible-wsp5b",
-      "phase": "in_progress",
-      "phase_num": 2,
-      "description": "[1/3] WSP5b second frozen pair: 3% activation edit selected on spent WSP5 dev, fresh A/B decision, Stage 4",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1794145964.839227,
-      "timestamp_str": "2026-11-08 16:52:44",
-      "agent": "opencode:goal",
-      "impact_assessment": {
-        "why": "The first WSP5 pair was spent and Q8 was compression, not a weight edit; a fresh pair must decide whether a gentler weight edit raises target without retention loss",
-        "benefits": "A clean manual weight-edit result with two fresh tests and a model manifest",
-        "risks": "contract: WSP5b frozen before scoring; dependency: Qwen base ea3f2471 and pinned b50d3bc grader; concurrency: one scorer; state: WSP5 spent, WSP5b frozen",
-        "mitigation": "Freeze refs/overlap first, select fraction on spent WSP5 dev, one base and one candidate pass on WSP5b, saved-text regrade, Stage 4"
-      },
-      "plan_digest": "e577d773c42969ff8a47922d5cd3935b68d4bef348cb9cbefdd2548eada88b3c"
-    },
     {
       "task_id": "crucible-wsp5b",
       "phase": "in_progress",
@@ -311,6 +294,16 @@
         "next": "complete task",
         "evidence": "docs/wsp7-mechanism.md, ADR-058"
       }
+    },
+    {
+      "task_id": "crucible-template-tooling",
+      "phase": "completed",
+      "phase_num": 5,
+      "description": "Task 'crucible-template-tooling' completed successfully.",
+      "status": "completed",
+      "timestamp": 1794158811.3471293,
+      "timestamp_str": "2026-11-08 20:26:51",
+      "agent": "unidentified"
     }
   ]
 }
