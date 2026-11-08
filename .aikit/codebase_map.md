@@ -8,9 +8,9 @@
 ## 📊 Codebase Metrics
 - **Total Python Modules**: `33`
 - **Total Classes**: `0`
-- **Total Top-Level Functions**: `90`
+- **Total Top-Level Functions**: `91`
 - **Total Class Methods**: `0`
-- **Total Source Lines**: `3120`
+- **Total Source Lines**: `3142`
 
 ---
 
@@ -363,7 +363,7 @@
 ### [`train/merge_adapter.py`](train/merge_adapter.py)
 > *Merge a LoRA checkpoint into a standalone HF directory for GGUF conversion.*
 
-**Size**: `80` lines (`3452` bytes)
+**Size**: `83` lines (`3695` bytes)
 
 **Functions:**
 - `def main()`
@@ -373,7 +373,7 @@
 ### [`train/sft.py`](train/sft.py)
 > *Real LoRA smoke/train runs (torch-gated).*
 
-**Size**: `504` lines (`23668` bytes)
+**Size**: `523` lines (`24512` bytes)
 
 **Functions:**
 - `def need()`
@@ -385,8 +385,9 @@
 - `def build_example(tok, system, prompt, completion, maxlen)` - *Chat-template example with completion-only labels (-100 before it).*
 - `def pad_batch(examples, pad_id)`
 - `def epoch_order(n, seed, epoch)`
+- `def peak_rss_gb()`
 - `def file_sha256(path)`
-- `def base_revision(model_id)`
+- `def base_revision(model_id, revision)`
 - `def build_parser()`
 - `def main()`
 - `def _run()`
