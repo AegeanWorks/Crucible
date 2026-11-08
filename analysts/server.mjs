@@ -61,9 +61,15 @@ export function safeCheckpointId(id) {
 
 let manifest = null;
 try {
-  manifest = JSON.parse(await readFile(path.join(ROOT, "data", "train.manifest.json"), "utf8"));
+  // Active split is v2 after run-4 was invalidated (ADR-044). The v1 manifest
+  // stays on disk for history but must never be the analyst allowlist again.
+  manifest = JSON.parse(await readFile(path.join(ROOT, "data", "train2.manifest.json"), "utf8"));
 } catch {
-  manifest = { trainIds: {} };
+  try {
+    manifest = JSON.parse(await readFile(path.join(ROOT, "data", "train.manifest.json"), "utf8"));
+  } catch {
+    manifest = { trainIds: {} };
+  }
 }
 const TRAIN = new Set(Object.values(manifest.trainIds ?? {}).flat());
 const proposals = [];

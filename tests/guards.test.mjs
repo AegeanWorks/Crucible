@@ -41,6 +41,23 @@ test("freeze_split CLI contract: help/unknown/dry-run/check fail closed without 
   assert.deepEqual(after, before, "help/unknown/dry-run/check must not rewrite the seal");
 });
 
+test("freeze_split_v2 CLI contract: help/unknown/dry-run/check fail closed without writes", async () => {
+  const { createHash } = await import("node:crypto");
+  const shaFile = async (p) => createHash("sha256").update(await readFile(path.join(ROOT, p), "utf8")).digest("hex");
+  const before = [await shaFile("data/train2.manifest.json"), await shaFile(".sealed/holdout2.ids.json")];
+  const help = node(["scripts/freeze_split_v2.mjs", "--help"]);
+  assert.equal(help.status, 2, help.stdout + help.stderr);
+  const bogus = node(["scripts/freeze_split_v2.mjs", "--bogus-flag"]);
+  assert.equal(bogus.status, 2, bogus.stdout + bogus.stderr);
+  const dry = node(["scripts/freeze_split_v2.mjs", "--dry-run"]);
+  assert.equal(dry.status, 0, dry.stdout + dry.stderr);
+  assert.match(dry.stdout, /dry-run/);
+  const check = node(["scripts/freeze_split_v2.mjs", "--check"]);
+  assert.equal(check.status, 0, check.stdout + check.stderr);
+  const after = [await shaFile("data/train2.manifest.json"), await shaFile(".sealed/holdout2.ids.json")];
+  assert.deepEqual(after, before, "help/unknown/dry-run/check must not rewrite the v2 seal");
+});
+
 test("payload_audit accepts --since=N and rejects negative/missing", () => {
   const eq = py(["analysts/payload_audit.py", "--since=0"]);
   assert.equal(eq.status, 0, eq.stderr + eq.stdout);

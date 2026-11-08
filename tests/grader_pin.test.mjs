@@ -35,6 +35,35 @@ test("grader pin carries the frozen split and sealed-holdout hashes", async () =
   assert.equal(pin.holdoutSha256, createHash("sha256").update(sealed).digest("hex"));
 });
 
+test("v2 pin carries the new split and records the burned v1 seal", async () => {
+  const pin = JSON.parse(await readFile(path.join(ROOT, "data", "grader.pin2.json"), "utf8"));
+  await verifyPin(pin, DUCK);
+  assert.equal(pin.pinName, "crucible-grader-v2");
+  assert.equal(pin.splitVersion, "crucible-split-v2");
+  assert.equal(pin.holdoutSha256,
+    createHash("sha256").update(await readFile(path.join(ROOT, ".sealed", "holdout2.ids.json"))).digest("hex"));
+  assert.equal(pin.trainManifestSha256,
+    createHash("sha256").update(await readFile(path.join(ROOT, "data", "train2.manifest.json"))).digest("hex"));
+  assert.equal(pin.retiredHoldoutSha256,
+    createHash("sha256").update(await readFile(path.join(ROOT, ".sealed", "holdout.ids.json"))).digest("hex"));
+  assert.notEqual(pin.holdoutSha256, pin.retiredHoldoutSha256);
+});
+
+test("v2 holdout is disjoint from v2 train, the corpus, and the burned v1 seal", async () => {
+  const train = await readJson(path.join(ROOT, "data", "train2.manifest.json"));
+  const hold = await readJson(path.join(ROOT, ".sealed", "holdout2.ids.json"));
+  const corpus = await readJson(path.join(ROOT, "data", "corpus.manifest.json"));
+  const old = await readJson(path.join(ROOT, ".sealed", "holdout.ids.json"));
+  const t = new Set(Object.values(train.trainIds).flat());
+  const h = new Set(Object.values(hold.holdoutIds).flat());
+  const c = new Set(corpus.ids);
+  const o = new Set(Object.values(old.holdoutIds).flat());
+  assert.equal([...h].filter((id) => t.has(id)).length, 0);
+  assert.equal([...h].filter((id) => c.has(id)).length, 0);
+  assert.equal([...h].filter((id) => o.has(id)).length, 0);
+  assert.equal([...t].filter((id) => o.has(id)).length, 0);
+});
+
 test("grader pin fails closed when a pinned file changes", async () => {
   const pin = await readJson(PIN_PATH);
   const changed = { ...pin, files: { ...pin.files, "benchmarks/suite.mjs": "0".repeat(64) } };

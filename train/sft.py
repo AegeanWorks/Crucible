@@ -261,8 +261,12 @@ def _run():
             corpus = json.load(_f)
         with open(os.path.join(root, "data", "teacher.manifest.json"), encoding="utf-8") as _f:
             tman = json.load(_f)
-        with open(os.path.join(root, "data", "train.manifest.json"), encoding="utf-8") as _f:
-            train_ids = set(sum(json.load(_f)["trainIds"].values(), []))
+        split_path = os.path.join(root, "data", "train2.manifest.json")
+        if not os.path.isfile(split_path):
+            split_path = os.path.join(root, "data", "train.manifest.json")
+        with open(split_path, encoding="utf-8") as _f:
+            split_meta = json.load(_f)
+        train_ids = set(sum(split_meta["trainIds"].values(), []))
         assert all(c["id"] in train_ids for c in corpus), "non-train ID in corpus"
         bridge = suite_prompts(root)
         prompts = bridge["prompts"]
@@ -447,7 +451,10 @@ def _run():
                 h.update(f.read())
         return h.hexdigest()
 
-    with open(os.path.join(root, "data", "train.manifest.json"), encoding="utf-8") as f:
+    report_split_path = os.path.join(root, "data", "train2.manifest.json")
+    if not os.path.isfile(report_split_path):
+        report_split_path = os.path.join(root, "data", "train.manifest.json")
+    with open(report_split_path, encoding="utf-8") as f:
         split_meta = json.load(f)
     with open(os.path.join(root, "data", "grader.pin.json"), encoding="utf-8") as f:
         grader_pin = json.load(f)
@@ -455,6 +462,7 @@ def _run():
               "batches_per_epoch": batches_per_epoch, "micro": micro, "maxlen": a.maxlen,
               "seed": a.seed, "model": a.model,
               "base_revision": base_revision(a.model),
+              "splitVersion": split_meta.get("splitVersion", "crucible-split-v1"),
               "suiteVersion": split_meta.get("suiteVersion"),
               "taskHash": split_meta.get("taskHash"),
               "testHash": split_meta.get("testHash"),

@@ -1,8 +1,9 @@
 // Score a GGUF file with ModelDuck's own engine and suite. This is the
 // serving-shaped path for both base and candidate; the file must live in the
 // ModelDuck models directory so the registry can resolve it.
-// Usage: node eval/score_gguf_file.mjs --file <name.gguf> --split <train|holdout> --tag <tag> [--ids a,b] [--limit N] [--context 8192]
-// Holdout requires HOLDOUT_APPROVER=human and is one-shot per tag.
+// Usage: node eval/score_gguf_file.mjs --file <name.gguf> --split <train|holdout|train2|holdout2> --tag <tag> [--ids a,b] [--corpus] [--limit N] [--context 8192]
+// Holdout/holdout2 require HOLDOUT_APPROVER=human and are one-shot per tag.
+// train2/holdout2 are the active v2 split after run-4 was invalidated (ADR-044).
 import { createHash } from "node:crypto";
 import { appendFile, mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
@@ -17,7 +18,7 @@ const args = Object.fromEntries(
   process.argv.slice(2).map((a, i, l) => (a.startsWith("--") ? [a.slice(2), l[i + 1]?.startsWith("--") ? true : l[i + 1]] : [])).filter((x) => x.length),
 );
 if (process.argv.includes("--help") || process.argv.includes("-h")) {
-  process.stdout.write("Usage: node eval/score_gguf_file.mjs --file <name.gguf> --split <train|holdout> --tag <tag> [--ids a,b] [--corpus] [--limit N] [--context 8192]\n");
+  process.stdout.write("Usage: node eval/score_gguf_file.mjs --file <name.gguf> --split <train|holdout|train2|holdout2> --tag <tag> [--ids a,b] [--corpus] [--limit N] [--context 8192]\n");
   process.exit(0);
 }
 const file = args.file;
@@ -29,16 +30,17 @@ if (!file || file === true || !tag || tag === true) {
   console.error("Why: --file and --tag are required. Fix: node eval/score_gguf_file.mjs --file <name.gguf> --tag <tag>");
   process.exit(2);
 }
-if (!["train", "holdout"].includes(split)) {
-  console.error("Why: --split must be train or holdout.");
+if (!["train", "holdout", "train2", "holdout2"].includes(split)) {
+  console.error("Why: --split must be train, holdout, train2 or holdout2.");
   process.exit(2);
 }
-if (split === "holdout" && process.env.HOLDOUT_APPROVER !== "human") {
+const isHoldout = split === "holdout" || split === "holdout2";
+if (isHoldout && process.env.HOLDOUT_APPROVER !== "human") {
   console.error("Why: holdout scoring needs a human approver. Fix: HOLDOUT_APPROVER=human ...");
   process.exit(2);
 }
-if (split === "holdout") {
-  for (const p of [`runs/holdout-${tag}.json`, `runs/score-${tag}.json`]) {
+if (isHoldout) {
+  for (const p of [`runs/holdout${split === "holdout2" ? "2" : ""}-${tag}.json`, `runs/score-${tag}.json`]) {
     try {
       await readFile(path.join(ROOT, p));
       console.error(`Why: holdout already scored for ${tag} (${p}); repeats invalidate the run.`);
@@ -47,9 +49,11 @@ if (split === "holdout") {
   }
 }
 
-const manifest = JSON.parse(await readFile(path.join(ROOT, "data", "train.manifest.json"), "utf8"));
-const idMap = split === "holdout"
-  ? JSON.parse(await readFile(path.join(ROOT, ".sealed", "holdout.ids.json"), "utf8")).holdoutIds
+const trainFile = split === "train2" || split === "holdout2" ? "train2.manifest.json" : "train.manifest.json";
+const manifest = JSON.parse(await readFile(path.join(ROOT, "data", trainFile), "utf8"));
+const sealFile = split === "holdout2" ? "holdout2.ids.json" : "holdout.ids.json";
+const idMap = isHoldout
+  ? JSON.parse(await readFile(path.join(ROOT, ".sealed", sealFile), "utf8")).holdoutIds
   : manifest.trainIds;
 let ids;
 if (Object.hasOwn(args, "corpus")) {
@@ -70,7 +74,7 @@ if (Object.hasOwn(args, "corpus")) {
     process.exit(2);
   }
 } else {
-  ids = Object.entries(idMap).flatMap(([, list]) => list.slice(0, split === "holdout" ? 999 : limit));
+  ids = Object.entries(idMap).flatMap(([, list]) => list.slice(0, isHoldout ? 999 : limit));
 }
 if (!ids.length) {
   console.error("Why: no IDs selected.");
@@ -102,8 +106,10 @@ const engine = new LlamaEngine({ registry });
 const t0 = Date.now();
 const perTask = {};
 const allTok = [];
-const saveGens = Object.hasOwn(args, "save-gens");
+const saveGens = Object.hasOwn(args, "save-gens") || split === "holdout2";
 const gens = [];
+const outcomes = {};
+const outcomeChecks = {};
 let passed = 0, checkPassed = 0, checkTotal = 0, total = 0;
 try {
   await engine.load({ modelId: entry.id, contextSize, threads: 8, batchSize: 512 });
@@ -123,6 +129,8 @@ try {
       });
       engine.dropSession(`crucible-gguf-${entry.id}-${id}`);
       const ev = await evaluateResponse(prompt, r.text);
+      outcomes[id] = ev.passed === ev.total;
+      outcomeChecks[id] = `${ev.passed}/${ev.total}`;
       if (saveGens) gens.push({ id, text: r.text, passed: ev.passed, total: ev.total });
       if (ev.passed === ev.total) tp += 1;
       tc += ev.passed;
@@ -145,14 +153,15 @@ const medianTokS = medianSorted(allTok);
 const memGB = entry.size ? Number((entry.size / 1024 ** 3).toFixed(3)) : null;
 const rate = total ? Number(((passed / total) * 100).toFixed(1)) : 0;
 const out = {
-  schema: 1, tag, split, file: entry.fileName ?? entry.file, fileSha256: fileSha,
-  passed, total, rate,
+  schema: 1, tag, split, splitVersion: manifest.splitVersion ?? "crucible-split-v1",
+  file: entry.fileName ?? entry.file, fileSha256: fileSha,
+  passed, total, rate, outcomes, outcomeChecks,
   checkPassed, checkTotal, checkRate: checkTotal ? Number(((checkPassed / checkTotal) * 100).toFixed(1)) : 0,
   perTask, memGB, medianTokS, contextSize, ms: Date.now() - t0,
   qualityPerSec: medianTokS ? Number((rate / medianTokS).toFixed(3)) : null,
   qualityPerGB: memGB ? Number((rate / memGB).toFixed(2)) : null,
   suiteVersion: manifest.suiteVersion, taskHash: manifest.taskHash, testHash: manifest.testHash,
-  graderPin: "crucible-grader-v1",
+  graderPin: split.endsWith("2") ? "crucible-grader-v2" : "crucible-grader-v1",
 };
 await mkdir(path.join(ROOT, "runs"), { recursive: true });
 await writeFile(path.join(ROOT, "runs", `score-${tag}.json`), `${JSON.stringify(out, null, 2)}\n`, "utf8");
@@ -161,11 +170,12 @@ if (saveGens && gens.length) {
   await writeFile(path.join(ROOT, "runs", "gens", `${tag}.json`),
     `${JSON.stringify({ model: out.file, split, seed: 42, gens }, null, 2)}\n`, "utf8");
 }
-if (split === "holdout") {
+if (isHoldout) {
+  const suffix = split === "holdout2" ? "2" : "";
   const summary = { ...out, scoredAt: new Date().toISOString(),
                     gitRev: process.env.GIT_REV ?? null };
-  await writeFile(path.join(ROOT, "runs", `holdout-${tag}.json`), `${JSON.stringify(summary, null, 2)}\n`, "utf8");
-  await appendFile(path.join(ROOT, "runs", "holdout_audit.jsonl"),
+  await writeFile(path.join(ROOT, "runs", `holdout${suffix}-${tag}.json`), `${JSON.stringify(summary, null, 2)}\n`, "utf8");
+  await appendFile(path.join(ROOT, "runs", `holdout${suffix}_audit.jsonl`),
     `${JSON.stringify({ tag, file: out.file, fileSha256: fileSha, items: total,
                         rate, scoredAt: summary.scoredAt })}\n`, "utf8");
 }

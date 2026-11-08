@@ -12,6 +12,8 @@
     "corpus:check": "node train/freeze_corpus.mjs --check",
     "corpus:freeze": "node train/freeze_corpus.mjs",
     "freeze": "node scripts/freeze_split.mjs",
+    "freeze2": "node scripts/freeze_split_v2.mjs",
+    "check:split2": "node scripts/freeze_split_v2.mjs --check",
     "pin:check": "node --test tests/grader_pin.test.mjs",
     "score:gguf": "node eval/score_gguf_file.mjs",
     "score:holdout": "bash eval/score_holdout.sh",

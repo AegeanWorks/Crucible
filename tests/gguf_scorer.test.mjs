@@ -11,7 +11,7 @@ test("GGUF scorer is human-gated for holdout and records hashes", async () => {
   const src = await readFile(path.join(ROOT, "eval", "score_gguf_file.mjs"), "utf8");
   assert.match(src, /HOLDOUT_APPROVER/);
   assert.match(src, /fileSha256/);
-  assert.match(src, /holdout_audit\.jsonl/);
+  assert.match(src, /audit\.jsonl/);
   assert.match(src, /qualityPerGB/);
   assert.match(src, /contextSize/);
 });

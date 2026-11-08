@@ -28,15 +28,16 @@ grades its own homework.
 3. Verify: `node --test tests/` then `python analysts/payload_audit.py --since 0`.
 4. Full pipeline order: freeze → analyst API → baseline → smoke → full → holdout once.
 
-## LoRA run-4 (gradient tuning, current track)
+## LoRA run-5 (v2 split, current track)
 
-The exam is the frozen ModelDuck suite v17 split; the wall and the grader are
-pinned before any baseline. See `docs/lora4-stage1-plan.md` and
-`docs/lora4-stage2-verify.md` (D1-D9 binding).
+The exam is the frozen ModelDuck suite v17 grader; the **v2 split** and the
+grader are pinned before any baseline. Run-4's v1 holdout is burned
+(`docs/run4-invalid.md`). See `docs/lora4-stage1-plan.md` and
+`docs/lora4-stage2-verify.md` for the still-binding D1-D10 method rules.
 
-1. Lock the wall and the grader:
+1. Lock the wall and the grader (v2 is the active split):
    ```sh
-   node scripts/freeze_split.mjs --check
+   node scripts/freeze_split_v2.mjs --check
    npm run pin:check
    ```
 2. Rebuild the teacher corpus from train IDs only, verify every completion with
@@ -50,34 +51,35 @@ pinned before any baseline. See `docs/lora4-stage1-plan.md` and
    0.36-1.28 tok/s on this box and cannot fit the holdout budget):
    ```sh
    # convert the pinned HF base once with llama.cpp convert_hf_to_gguf.py --outtype f16
-   npm run score:gguf -- --file SmolLM2-135M-Instruct-F16.gguf --split train --ids "code-palindrome,code-fizzbuzz,bug-is-even,code-title-case,code-factorial,code-chunk" --tag base-f16-train
-   $env:HOLDOUT_APPROVER='human'; npm run score:gguf -- --file SmolLM2-135M-Instruct-F16.gguf --split holdout --tag base-f16 --context 8192
+   npm run score:gguf -- --file SmolLM2-135M-Instruct-F16.gguf --split train2 --corpus --tag base-f16-v2-train
+   $env:HOLDOUT_APPROVER='human'; npm run score:gguf -- --file SmolLM2-135M-Instruct-F16.gguf --split holdout2 --tag base-f16-v2 --context 8192
    ```
 4. Smoke (fixed-batch loss moves, checkpoint round-trips) before the full run:
    ```sh
-   python train/sft.py --train --steps 6 --seed 20261102 --run sft-real-smoke
+   python train/sft.py --train --steps 6 --seed 20261108 --run sft-real-smoke
    ```
 5. Full run, two seeds, then train-split evaluation (no holdout):
    ```sh
-   python train/sft.py --train --epochs 3 --seed 20261102 --run train-run4a
-   python train/sft.py --train --epochs 3 --seed 20261103 --run train-run4b
-   python train/merge_adapter.py --checkpoint train-run4a --out train-run4a-merged
+   python train/sft.py --train --epochs 3 --seed 20261108 --run train-run5a
+   python train/sft.py --train --epochs 3 --seed 20261109 --run train-run5b
+   python train/merge_adapter.py --checkpoint train-run5a --out train-run5a-merged
    # convert the merged directory with convert_hf_to_gguf.py --outtype f16
-   npm run score:gguf -- --file train-run4a-F16.gguf --split train --ids "code-palindrome,code-fizzbuzz,bug-is-even,code-title-case,code-factorial,code-chunk" --tag run4a-f16-train
+   npm run score:gguf -- --file train-run5a-F16.gguf --split train2 --corpus --tag run5a-f16-train
    ```
 6. Analysts: weight diff, frozen probe, train ablation. Only the selected
-   checkpoint gets one human-gated holdout scoring:
+   checkpoint gets one human-gated holdout2 scoring:
    ```sh
-   $env:HOLDOUT_APPROVER='human'; npm run score:gguf -- --file train-run4a-F16.gguf --split holdout --tag run4a-f16 --context 8192
+   $env:HOLDOUT_APPROVER='human'; npm run score:gguf -- --file train-run5a-F16.gguf --split holdout2 --tag run5a-f16-v2 --context 8192
    ```
 7. Verify: `bash scripts/verify.sh` (or `scripts/verify.ps1`).
 
-**Run-4 result (2026-11-08):** base f16 holdout 5/67 (7.5%); selected
-`train-run4b` 6/67 (9.0%) — +1 recall item, code item pass flat, code
-check-rate +1.7pp, quality/GB +20%, quality/sec lower. Zeroing the adapter
-returns exactly base train; the gain is adapter-wide, narrow, and within
-Wilson noise. Full check, failures and repro steps:
-`docs/lora4-stage4-check.md` / ADR-043.
+**Run-4 is INVALID and withdrawn.** The HF scorer read the sealed IDs and
+began decoding before the official scoring (even though it wrote no output),
+which the frozen-wall gate makes disqualifying and not fixable. The v1 holdout
+is burned and must never be reused. The v2 split is frozen before any new model
+work from old-train items no model trained on: 25 code + 16 comprehension +
+16 recall = 57 holdout, 138 train. New pin: `data/grader.pin2.json`. See
+`docs/run4-invalid.md` and ADR-044. The old run-4 result is history only.
 
 ## WSP track (weight-space programming, no gradients)
 
@@ -183,7 +185,7 @@ crucible/
 └── train/
 ```
 
-npm: `freeze`/`freeze:wsp`/`freeze:wsp2`, `corpus:freeze`/`corpus:check`, `pin:check`, `janitor`, `test`, `verify`/`verify:wsp`/`verify:wsp2`, `smoke`, `audit:payload`, `baseline:train`, `score:gguf`, `score:holdout`
+npm: `freeze`/`freeze2`/`freeze:wsp`/`freeze:wsp2`, `check:split2`, `corpus:freeze`/`corpus:check`, `pin:check`, `janitor`, `test`, `verify`/`verify:wsp`/`verify:wsp2`, `smoke`, `audit:payload`, `baseline:train`, `score:gguf`, `score:holdout`
 
 ## Rules
 
