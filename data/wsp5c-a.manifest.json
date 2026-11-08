@@ -1,0 +1,168 @@
+{
+  "schema": 1,
+  "version": "wsp5c-a-target",
+  "count": 30,
+  "items": [
+    {
+      "id": "w5c-a-common-suffix-0",
+      "label": "Common suffix 1",
+      "category": "code-wsp5c-a"
+    },
+    {
+      "id": "w5c-a-common-suffix-1",
+      "label": "Common suffix 2",
+      "category": "code-wsp5c-a"
+    },
+    {
+      "id": "w5c-a-common-suffix-2",
+      "label": "Common suffix 3",
+      "category": "code-wsp5c-a"
+    },
+    {
+      "id": "w5c-a-common-prefix-0",
+      "label": "Common prefix 1",
+      "category": "code-wsp5c-a"
+    },
+    {
+      "id": "w5c-a-common-prefix-1",
+      "label": "Common prefix 2",
+      "category": "code-wsp5c-a"
+    },
+    {
+      "id": "w5c-a-common-prefix-2",
+      "label": "Common prefix 3",
+      "category": "code-wsp5c-a"
+    },
+    {
+      "id": "w5c-a-encode-counts-0",
+      "label": "Encode counts 1",
+      "category": "code-wsp5c-a"
+    },
+    {
+      "id": "w5c-a-encode-counts-1",
+      "label": "Encode counts 2",
+      "category": "code-wsp5c-a"
+    },
+    {
+      "id": "w5c-a-encode-counts-2",
+      "label": "Encode counts 3",
+      "category": "code-wsp5c-a"
+    },
+    {
+      "id": "w5c-a-decode-counts-0",
+      "label": "Decode counts 1",
+      "category": "code-wsp5c-a"
+    },
+    {
+      "id": "w5c-a-decode-counts-1",
+      "label": "Decode counts 2",
+      "category": "code-wsp5c-a"
+    },
+    {
+      "id": "w5c-a-decode-counts-2",
+      "label": "Decode counts 3",
+      "category": "code-wsp5c-a"
+    },
+    {
+      "id": "w5c-a-initials-0",
+      "label": "Initials 1",
+      "category": "code-wsp5c-a"
+    },
+    {
+      "id": "w5c-a-initials-1",
+      "label": "Initials 2",
+      "category": "code-wsp5c-a"
+    },
+    {
+      "id": "w5c-a-initials-2",
+      "label": "Initials 3",
+      "category": "code-wsp5c-a"
+    },
+    {
+      "id": "w5c-a-sentence-case-0",
+      "label": "Sentence case 1",
+      "category": "code-wsp5c-a"
+    },
+    {
+      "id": "w5c-a-sentence-case-1",
+      "label": "Sentence case 2",
+      "category": "code-wsp5c-a"
+    },
+    {
+      "id": "w5c-a-sentence-case-2",
+      "label": "Sentence case 3",
+      "category": "code-wsp5c-a"
+    },
+    {
+      "id": "w5c-a-factor-sum-0",
+      "label": "Factor sum 1",
+      "category": "code-wsp5c-a"
+    },
+    {
+      "id": "w5c-a-factor-sum-1",
+      "label": "Factor sum 2",
+      "category": "code-wsp5c-a"
+    },
+    {
+      "id": "w5c-a-factor-sum-2",
+      "label": "Factor sum 3",
+      "category": "code-wsp5c-a"
+    },
+    {
+      "id": "w5c-a-factor-list-0",
+      "label": "Factor list 1",
+      "category": "code-wsp5c-a"
+    },
+    {
+      "id": "w5c-a-factor-list-1",
+      "label": "Factor list 2",
+      "category": "code-wsp5c-a"
+    },
+    {
+      "id": "w5c-a-factor-list-2",
+      "label": "Factor list 3",
+      "category": "code-wsp5c-a"
+    },
+    {
+      "id": "w5c-a-factor-count-0",
+      "label": "Factor count 1",
+      "category": "code-wsp5c-a"
+    },
+    {
+      "id": "w5c-a-factor-count-1",
+      "label": "Factor count 2",
+      "category": "code-wsp5c-a"
+    },
+    {
+      "id": "w5c-a-factor-count-2",
+      "label": "Factor count 3",
+      "category": "code-wsp5c-a"
+    },
+    {
+      "id": "w5c-a-longest-run-0",
+      "label": "Longest run 1",
+      "category": "code-wsp5c-a"
+    },
+    {
+      "id": "w5c-a-longest-run-1",
+      "label": "Longest run 2",
+      "category": "code-wsp5c-a"
+    },
+    {
+      "id": "w5c-a-longest-run-2",
+      "label": "Longest run 3",
+      "category": "code-wsp5c-a"
+    }
+  ],
+  "itemsHash": "519f7b327efd04f5288b00c1e797c7c79d314a68a51bb624a3622ceffe5bd2d3",
+  "refsHash": "f4aa23e7b6765efa9b6039b5bdd23713e2cba7bc93d199a147f46375c29d9747",
+  "suiteVersion": 17,
+  "taskHash": "9e89fb9cc27ae435",
+  "testHash": "6f91233c4f2e0426",
+  "graderPin": "crucible-grader-v7",
+  "graderCommit": "b50d3bcefb0ba6f915149018ccbc7fd3537e8a29",
+  "model": "Qwen/Qwen2.5-Coder-0.5B-Instruct",
+  "revision": "ea3f2471cf1b1f0db85067f1ef93848e38e88c25",
+  "created": "2026-11-08",
+  "reason": "Fresh two-test WSP5C evaluation; frozen before any model edit"
+}

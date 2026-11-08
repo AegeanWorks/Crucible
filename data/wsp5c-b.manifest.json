@@ -1,0 +1,168 @@
+{
+  "schema": 1,
+  "version": "wsp5c-b-retention",
+  "count": 30,
+  "items": [
+    {
+      "id": "w5c-b-digital-root-0",
+      "label": "Digital root 1",
+      "category": "code-wsp5c-b"
+    },
+    {
+      "id": "w5c-b-digital-root-1",
+      "label": "Digital root 2",
+      "category": "code-wsp5c-b"
+    },
+    {
+      "id": "w5c-b-digital-root-2",
+      "label": "Digital root 3",
+      "category": "code-wsp5c-b"
+    },
+    {
+      "id": "w5c-b-caesar-0",
+      "label": "Caesar shift 1",
+      "category": "code-wsp5c-b"
+    },
+    {
+      "id": "w5c-b-caesar-1",
+      "label": "Caesar shift 2",
+      "category": "code-wsp5c-b"
+    },
+    {
+      "id": "w5c-b-caesar-2",
+      "label": "Caesar shift 3",
+      "category": "code-wsp5c-b"
+    },
+    {
+      "id": "w5c-b-prime-index-0",
+      "label": "Prime index 1",
+      "category": "code-wsp5c-b"
+    },
+    {
+      "id": "w5c-b-prime-index-1",
+      "label": "Prime index 2",
+      "category": "code-wsp5c-b"
+    },
+    {
+      "id": "w5c-b-prime-index-2",
+      "label": "Prime index 3",
+      "category": "code-wsp5c-b"
+    },
+    {
+      "id": "w5c-b-mode-0",
+      "label": "Array mode 1",
+      "category": "code-wsp5c-b"
+    },
+    {
+      "id": "w5c-b-mode-1",
+      "label": "Array mode 2",
+      "category": "code-wsp5c-b"
+    },
+    {
+      "id": "w5c-b-mode-2",
+      "label": "Array mode 3",
+      "category": "code-wsp5c-b"
+    },
+    {
+      "id": "w5c-b-even-squares-0",
+      "label": "Even square sum 1",
+      "category": "code-wsp5c-b"
+    },
+    {
+      "id": "w5c-b-even-squares-1",
+      "label": "Even square sum 2",
+      "category": "code-wsp5c-b"
+    },
+    {
+      "id": "w5c-b-even-squares-2",
+      "label": "Even square sum 3",
+      "category": "code-wsp5c-b"
+    },
+    {
+      "id": "w5c-b-diag-sum-0",
+      "label": "Diagonal sum 1",
+      "category": "code-wsp5c-b"
+    },
+    {
+      "id": "w5c-b-diag-sum-1",
+      "label": "Diagonal sum 2",
+      "category": "code-wsp5c-b"
+    },
+    {
+      "id": "w5c-b-diag-sum-2",
+      "label": "Diagonal sum 3",
+      "category": "code-wsp5c-b"
+    },
+    {
+      "id": "w5c-b-binary-0",
+      "label": "Binary 1",
+      "category": "code-wsp5c-b"
+    },
+    {
+      "id": "w5c-b-binary-1",
+      "label": "Binary 2",
+      "category": "code-wsp5c-b"
+    },
+    {
+      "id": "w5c-b-binary-2",
+      "label": "Binary 3",
+      "category": "code-wsp5c-b"
+    },
+    {
+      "id": "w5c-b-sorted-unique-0",
+      "label": "Sorted unique 1",
+      "category": "code-wsp5c-b"
+    },
+    {
+      "id": "w5c-b-sorted-unique-1",
+      "label": "Sorted unique 2",
+      "category": "code-wsp5c-b"
+    },
+    {
+      "id": "w5c-b-sorted-unique-2",
+      "label": "Sorted unique 3",
+      "category": "code-wsp5c-b"
+    },
+    {
+      "id": "w5c-b-inclusive-sum-0",
+      "label": "Inclusive sum 1",
+      "category": "code-wsp5c-b"
+    },
+    {
+      "id": "w5c-b-inclusive-sum-1",
+      "label": "Inclusive sum 2",
+      "category": "code-wsp5c-b"
+    },
+    {
+      "id": "w5c-b-inclusive-sum-2",
+      "label": "Inclusive sum 3",
+      "category": "code-wsp5c-b"
+    },
+    {
+      "id": "w5c-b-flatten-one-0",
+      "label": "Flatten one level 1",
+      "category": "code-wsp5c-b"
+    },
+    {
+      "id": "w5c-b-flatten-one-1",
+      "label": "Flatten one level 2",
+      "category": "code-wsp5c-b"
+    },
+    {
+      "id": "w5c-b-flatten-one-2",
+      "label": "Flatten one level 3",
+      "category": "code-wsp5c-b"
+    }
+  ],
+  "itemsHash": "0116874ac51454041c0a930af4aca34e5f3de58d5cc2dc901ac68b3663c42dfc",
+  "refsHash": "baa04e0f87a06a064f9c551d93c1c5d29a513fedac13e5775a8399633d8e0bc0",
+  "suiteVersion": 17,
+  "taskHash": "9e89fb9cc27ae435",
+  "testHash": "6f91233c4f2e0426",
+  "graderPin": "crucible-grader-v7",
+  "graderCommit": "b50d3bcefb0ba6f915149018ccbc7fd3537e8a29",
+  "model": "Qwen/Qwen2.5-Coder-0.5B-Instruct",
+  "revision": "ea3f2471cf1b1f0db85067f1ef93848e38e88c25",
+  "created": "2026-11-08",
+  "reason": "Fresh two-test WSP5C evaluation; frozen before any model edit"
+}

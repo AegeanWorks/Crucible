@@ -3,37 +3,14 @@
   "active_task": {
     "task_id": "crucible-wsp5c",
     "last_phase": "in_progress",
-    "active_phase": 2,
+    "active_phase": 3,
     "status": "in_progress",
-    "updated_at": 1794147969.1706178,
+    "updated_at": 1794150137.5077255,
     "owner": "opencode:goal",
     "started_by": "opencode:goal",
-    "continuations": [],
-    "impact_assessment": {
-      "why": "The pooled WSP5+WSP5b view is A +3/B -2/net +1, and 10-item tests cannot resolve the effect",
-      "benefits": "A statistically meaningful confirmation of the first manual weight-edit win",
-      "risks": "contract: new tests frozen before scoring; dependency: Qwen base ea3f2471 and pinned b50d3bc grader; concurrency: one scorer; state: WSP5/WSP5b spent",
-      "mitigation": "Freeze 30-40 items per test with refs/overlap checks, one base and one candidate pass, exact McNemar and Wilson intervals"
-    }
+    "continuations": []
   },
   "checkpoints": [
-    {
-      "task_id": "crucible-lora4",
-      "phase": "implementation",
-      "phase_num": 3,
-      "description": "[4/4] Stage 3 implementation plan: D1-D9 in gate order (pin, API, baselines, smoke, full, one holdout)",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1794077682.6538925,
-      "timestamp_str": "2026-11-07 21:54:42",
-      "agent": "opencode:goal",
-      "impact_assessment": {
-        "why": "The verified plan must be implemented exactly, with the grader and split locked before any model work",
-        "benefits": "A reproducible run-4 whose gains or failures are traceable to hashes and a train-only analyst triple",
-        "risks": "contract: report/CLI schemas and the frozen split; dependency: torch CPU, HF cache, ModelDuck GGUF teacher; concurrency: one trainer, corpus build and tune gate can contend; state: corpus rebuild overwrites runs data, holdout stays sealed",
-        "mitigation": "Explicit staging, pin test, corpus manifest + check, train-only probes, one human-gated holdout, no push"
-      }
-    },
     {
       "task_id": "crucible-lora4",
       "phase": "implementation",
@@ -272,6 +249,17 @@
         "mitigation": "Freeze 30-40 items per test with refs/overlap checks, one base and one candidate pass, exact McNemar and Wilson intervals"
       },
       "plan_digest": "c61bd84fdc6298b1ba8dcb1957642c3563dd94ad95af82e93959352244903c96"
+    },
+    {
+      "task_id": "crucible-wsp5c",
+      "phase": "in_progress",
+      "phase_num": 3,
+      "description": "[2/3] WSP5c 30+30 confirmation FAILS: A 9/30->9/30 (1 gain/1 loss, p=1.0), B 23/30->24/30, combined 32/60->33/60, q/GB 57.56->60.57; target claim withdrawn; 127/127 tests; project check 4/4; checklists: passed",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1794150137.5077255,
+      "timestamp_str": "2026-11-08 18:02:17",
+      "agent": "opencode:goal"
     }
   ]
 }

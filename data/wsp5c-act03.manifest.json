@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "version": "wsp5c-act03-confirmation",
+  "created": "2026-11-08",
+  "edit": "same 3% activation-guided MLP prune evaluated in WSP5b",
+  "model": "Qwen/Qwen2.5-Coder-0.5B-Instruct",
+  "revision": "ea3f2471cf1b1f0db85067f1ef93848e38e88c25",
+  "sourceF16": {
+    "file": "qwen2.5-coder-0.5b-F16.gguf",
+    "bytes": 994157088,
+    "sha256": "ef32fe9ddaa94e83190051040fb5088cb1121762fbe3eebb39006e1762999985"
+  },
+  "editedF16": {
+    "file": "wsp5b-act03-F16.gguf",
+    "bytes": 975318976,
+    "sha256": "36d4170507e2a53af28004eb507ef9d8fd0e87368ff597835325f398d639f93d"
+  },
+  "sizeReductionPct": 1.9,
+  "tests": {
+    "pin": "data/wsp5c.pin.json",
+    "aManifestSha256": "c3a2ed1d5321a8e7d3d75435b05e3022f6e98a6f47b146027394a4634045d850",
+    "bManifestSha256": "8e36ebc4ff2eb357221f2f608f15678e3b2342f028df14042f81a920dcede984"
+  },
+  "scores": {
+    "base": {
+      "a": "9/30",
+      "b": "23/30",
+      "combined": "32/60",
+      "checkRate": 72.8,
+      "memGB": 0.926,
+      "qualityPerSec": 3.835,
+      "qualityPerGB": 57.56
+    },
+    "act03": {
+      "a": "9/30",
+      "b": "24/30",
+      "combined": "33/60",
+      "checkRate": 73.3,
+      "memGB": 0.908,
+      "qualityPerSec": 2.571,
+      "qualityPerGB": 60.57
+    }
+  },
+  "flips": {
+    "aGains": ["w5c-a-factor-sum-1"],
+    "aLosses": ["w5c-a-common-prefix-2"],
+    "bGains": ["w5c-b-mode-1"],
+    "bLosses": []
+  },
+  "preRegisteredBar": "Test A +3 items, Test B no regression",
+  "verdict": "FAIL: Test A flat 9/30 -> 9/30 (one gain, one loss, McNemar p=1.0); Test B 23/30 -> 24/30; combined +1/60; q/GB +5.2%. The WSP5b 10-item A gain did not replicate.",
+  "graderPin": "crucible-grader-v7",
+  "graderCommit": "b50d3bcefb0ba6f915149018ccbc7fd3537e8a29"
+}

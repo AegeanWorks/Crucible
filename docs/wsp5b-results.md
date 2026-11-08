@@ -4,6 +4,13 @@ Status: **PASS, clean fresh-test win.** Test A improves, Test B is unchanged,
 combined and check rate improve, and quality/GB rises. The edit is a 3%
 activation-guided structural MLP prune.
 
+> **Update (WSP5c, 30+30):** this target win did **not** confirm. On the larger
+> frozen pair the same edit is Test A 9/30 -> 9/30 (one gain, one loss,
+> McNemar p=1.0), Test B 23/30 -> 24/30, combined 32/60 -> 33/60, q/GB +5.2%.
+> The WSP5b A +1 was underpowered. The manual target-performance claim is
+> withdrawn; see `docs/wsp5c-results.md` and ADR-054. The Q8_0 efficiency win
+> is unaffected.
+
 ## Pre-registered rule
 
 The two WSP5b tests were frozen before the candidate was scored. A clean win

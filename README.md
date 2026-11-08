@@ -118,15 +118,13 @@ Activation-guided 5% pruning is mixed (A 3/10, B 9/10, q/GB +3.2%, random
 control A 0/10, B 7/10); the weight-norm 5% prune was rejected on dev
 (3/20). See `docs/wsp5-results.md`, `docs/wsp5-stage4-check.md` / ADR-052.
 
-**WSP5b surgical win (Qwen 0.5B, second frozen pair):** a 3%
-activation-guided MLP prune removes 3,504 neurons and lifts Test A **3/10 ->
-4/10**, keeps Test B **7/10**, improves combined **10/20 -> 11/20** and checks
-**40/60 -> 43/60**, with the file 1.9% smaller and quality/GB **54.00 -> 60.57
-(+12.2%)**. Test A has 3 gains and 2 losses; Test B is unchanged. Pooled with
-the spent WSP5 dev pair the edit is A **+3** and B **-2**, net **+1/40**
-(McNemar p≈0.45), so this is a fresh-pair win, not a general gain; the next
-pair should use 30-40 items per test. See `docs/wsp5b-results.md`,
-`docs/wsp5b-stage4-check.md` / ADR-053.
+**WSP5b/WSP5c manual confirmation (Qwen 0.5B):** the 3% activation prune gave
+a 10-item WSP5b result (A **3/10 -> 4/10**, B 7/10, q/GB +12.2%), but the
+larger **30+30 WSP5c** pair **did not confirm it**: Test A **9/30 -> 9/30**
+(one gain, one loss, McNemar p=1.0), Test B 23/30 -> 24/30, combined
+**32/60 -> 33/60**, q/GB **+5.2%**. The manual target-performance claim is
+withdrawn; Q8_0 remains the clean efficiency win. See
+`docs/wsp5c-results.md` / ADR-054.
 
 ## WSP track (weight-space programming, no gradients)
 
@@ -232,7 +230,7 @@ crucible/
 └── train/
 ```
 
-npm: `freeze`/`freeze2`/`freeze3`/`freeze4`/`freeze5`/`freeze6`/`freeze7`/`freeze8`/`freeze:wsp`/`freeze:wsp2`/`freeze:wsp5`/`freeze:wsp5b`, `check:split2`/`check3`/`check4`/`check5`/`check6`/`check7`/`check8`/`check:wsp5`/`check:wsp5b`, `corpus:freeze`/`corpus:check`, `pin:check`/`pin:verify`, `materialize:grader`, `janitor`, `test`, `verify`/`verify:wsp`/`verify:wsp2`, `smoke`, `audit:payload`, `baseline:train`, `score:gguf`/`score:v3`/`score:v4`/`score:v5`/`score:v6`/`score:v7`/`score:v8`/`score:wsp5`/`score:wsp5b`, `regrade:wsp5`/`regrade:wsp5b`, `prune:wsp5`, `score:holdout`
+npm: `freeze`/`freeze2`/`freeze3`/`freeze4`/`freeze5`/`freeze6`/`freeze7`/`freeze8`/`freeze:wsp`/`freeze:wsp2`/`freeze:wsp5`/`freeze:wsp5b`/`freeze:wsp5c`, `check:split2`/`check3`/`check4`/`check5`/`check6`/`check7`/`check8`/`check:wsp5`/`check:wsp5b`/`check:wsp5c`, `corpus:freeze`/`corpus:check`, `pin:check`/`pin:verify`, `materialize:grader`, `janitor`, `test`, `verify`/`verify:wsp`/`verify:wsp2`, `smoke`, `audit:payload`, `baseline:train`, `score:gguf`/`score:v3`/`score:v4`/`score:v5`/`score:v6`/`score:v7`/`score:v8`/`score:wsp5`/`score:wsp5b`/`score:wsp5c`, `regrade:wsp5`/`regrade:wsp5b`/`regrade:wsp5c`, `prune:wsp5`, `score:holdout`
 
 ## Rules
 
