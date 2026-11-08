@@ -2,31 +2,15 @@
   "version": 1,
   "active_task": {
     "task_id": "crucible-run9",
-    "last_phase": "phase 3",
-    "active_phase": 3,
+    "last_phase": "phase 4",
+    "active_phase": 4,
     "status": "in_progress",
-    "updated_at": 1794176743.621049,
+    "updated_at": 1794177389.5713005,
     "owner": "unidentified",
     "started_by": "unidentified",
     "continuations": []
   },
   "checkpoints": [
-    {
-      "task_id": "crucible-wsp6",
-      "phase": "phase 3",
-      "phase_num": 3,
-      "description": "[3/3] WSP6 60+60 frozen (refs pass, overlap 0); base A13/B43, template A19/B43; +6 A bar PASS, no B regression; net +6 all longest-run (0/6->6/6), McNemar p=0.263; regrade 120/120 both; 131/131 tests; pins 15/15; project check 4/4; checklists: passed",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1794156106.987296,
-      "timestamp_str": "2026-11-08 19:41:46",
-      "agent": "unidentified",
-      "handoff": {
-        "state": "WSP6 spent and locked",
-        "next": "Stage 4 fresh-checkout reproduction at the milestone commit",
-        "evidence": "data/wsp6-template.manifest.json, runs/wsp6-*.json"
-      }
-    },
     {
       "task_id": "crucible-wsp6",
       "phase": "phase 4",
@@ -339,6 +323,22 @@
         "next": "Stage 4 check",
         "open": "broad-code corpus or new signal",
         "evidence": "docs/run9-stage3-evidence.md, ADR-062"
+      }
+    },
+    {
+      "task_id": "crucible-run9",
+      "phase": "phase 4",
+      "phase_num": 4,
+      "description": "[4/4] Stage 4 at 6b1b028: 145/145 tests; freeze9 20 items; pins 15/15; regrade base 11/20 and run9b 9/20 (20/20 both); v9 audit exactly 2; npm test 576 pass/1 skip; tune:gate exit 0; payload 0; TRANSFER FAIL (+4 bar, observed -2, check -6.7pp, q/GB -18.2%); checklists: passed",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1794177389.5713005,
+      "timestamp_str": "2026-11-09 01:36:29",
+      "agent": "unidentified",
+      "handoff": {
+        "state": "v9 spent, run-8 recipe reproduced bit-for-bit",
+        "next": "new cycle with broad-code corpus or new signal",
+        "evidence": "docs/run9-stage4-check.md, ADR-062"
       }
     }
   ]
