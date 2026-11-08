@@ -3,31 +3,15 @@
   "active_task": {
     "task_id": "crucible-run9",
     "last_phase": "phase 4",
-    "active_phase": 4,
-    "status": "in_progress",
+    "active_phase": 5,
+    "status": "completed",
     "updated_at": 1794177389.5713005,
     "owner": "unidentified",
     "started_by": "unidentified",
-    "continuations": []
+    "continuations": [],
+    "completed_at": 1794177396.9256275
   },
   "checkpoints": [
-    {
-      "task_id": "crucible-wsp6",
-      "phase": "phase 4",
-      "phase_num": 4,
-      "description": "Stage 4 at 1d8fe30: 131/131 tests; WSP6 A16/B60 freeze hashes; WSP5c freeze hashes; pins 15/15; regrade base 56/120 and template 62/120 (120/120 both); base/template bytes and sha match; checklists: passed",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1794156267.6245277,
-      "timestamp_str": "2026-11-08 19:44:27",
-      "agent": "unidentified",
-      "handoff": {
-        "state": "WSP6 spent and locked",
-        "next": "complete task",
-        "open": "none",
-        "evidence": "docs/wsp6-stage4-check.md"
-      }
-    },
     {
       "task_id": "crucible-wsp6",
       "phase": "completed",
@@ -340,6 +324,16 @@
         "next": "new cycle with broad-code corpus or new signal",
         "evidence": "docs/run9-stage4-check.md, ADR-062"
       }
+    },
+    {
+      "task_id": "crucible-run9",
+      "phase": "completed",
+      "phase_num": 5,
+      "description": "Task 'crucible-run9' completed successfully.",
+      "status": "completed",
+      "timestamp": 1794177396.9256291,
+      "timestamp_str": "2026-11-09 01:36:36",
+      "agent": "unidentified"
     }
   ]
 }
