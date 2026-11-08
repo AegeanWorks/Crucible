@@ -2,26 +2,15 @@
   "version": 1,
   "active_task": {
     "task_id": "crucible-wsp5b",
-    "last_phase": "in_progress",
-    "active_phase": 3,
+    "last_phase": "check",
+    "active_phase": 4,
     "status": "in_progress",
-    "updated_at": 1794145965.3807893,
+    "updated_at": 1794146158.67873,
     "owner": "opencode:goal",
     "started_by": "opencode:goal",
     "continuations": []
   },
   "checkpoints": [
-    {
-      "task_id": "crucible-lora4",
-      "phase": "implementation",
-      "phase_num": 3,
-      "description": "[2/4] Stage 1 delivered: plan + mode-4 verdict + ADRs 040/041 committed; 79/79 crucible tests, ModelDuck 572 pass/1 skip, freeze check green, aikit 4/4; checklists: passed",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1794071434.9328487,
-      "timestamp_str": "2026-11-07 20:10:34",
-      "agent": "opencode:goal"
-    },
     {
       "task_id": "crucible-lora4",
       "phase": "implementation",
@@ -259,6 +248,17 @@
       "status": "in_progress",
       "timestamp": 1794145965.3807893,
       "timestamp_str": "2026-11-08 16:52:45",
+      "agent": "opencode:goal"
+    },
+    {
+      "task_id": "crucible-wsp5b",
+      "phase": "check",
+      "phase_num": 4,
+      "description": "[3/3] WSP5b Stage 4 at de3d107: 123/123 tests, WSP5b freeze hashes, pins 15/15, regrade 20/20 base+act03, file bytes/sha match; checklists: passed",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1794146158.67873,
+      "timestamp_str": "2026-11-08 16:55:58",
       "agent": "opencode:goal"
     }
   ]

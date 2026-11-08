@@ -123,7 +123,7 @@ activation-guided MLP prune removes 3,504 neurons and lifts Test A **3/10 ->
 4/10**, keeps Test B **7/10**, improves combined **10/20 -> 11/20** and checks
 **40/60 -> 43/60**, with the file 1.9% smaller and quality/GB **54.00 -> 60.57
 (+12.2%)**. Test A has 3 gains and 2 losses; Test B is unchanged. See
-`docs/wsp5b-results.md` / ADR-053.
+`docs/wsp5b-results.md`, `docs/wsp5b-stage4-check.md` / ADR-053.
 
 ## WSP track (weight-space programming, no gradients)
 
