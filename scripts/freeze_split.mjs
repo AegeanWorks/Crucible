@@ -115,6 +115,7 @@ if (mode === "dry-run") {
 
 if (mode === "check") {
   const problems = [];
+  const normalize = (text) => (text ?? "").replace(/\r\n/g, "\n");
   const readOpt = async (p) => {
     try {
       return await readFile(p, "utf8");
@@ -125,9 +126,9 @@ if (mode === "check") {
   const trainFile = await readOpt(path.join(ROOT, "data", "train.manifest.json"));
   const holdFile = await readOpt(path.join(ROOT, ".sealed", "holdout.ids.json"));
   const hashFile = await readOpt(path.join(ROOT, "data", "holdout.sha256"));
-  if (trainFile !== trainText) problems.push("data/train.manifest.json differs from live freeze");
-  if (holdFile !== holdoutText) problems.push(".sealed/holdout.ids.json differs from live freeze");
-  if (hashFile !== `${sha(holdoutText)}  holdout.ids.json\n`) problems.push("data/holdout.sha256 differs from sealed hash");
+  if (normalize(trainFile) !== trainText) problems.push("data/train.manifest.json differs from live freeze");
+  if (normalize(holdFile) !== holdoutText) problems.push(".sealed/holdout.ids.json differs from live freeze");
+  if (normalize(hashFile) !== `${sha(holdoutText)}  holdout.ids.json\n`) problems.push("data/holdout.sha256 differs from sealed hash");
   if (problems.length) {
     for (const p of problems) process.stderr.write(`[freeze:check] DRIFT: ${p}\n`);
     process.stderr.write("Why: committed freeze does not match the live ModelDuck harness.\nFix: re-freeze once with CRUCIBLE_ALLOW_REFREEZE=human, or pin the harness.\n");

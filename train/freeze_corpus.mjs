@@ -83,7 +83,8 @@ if (check) {
   try {
     current = await readFile(OUT, "utf8");
   } catch {}
-  if (current !== text) {
+  const normalize = (value) => (value ?? "").replace(/\r\n/g, "\n");
+  if (normalize(current) !== text) {
     process.stderr.write("[corpus:check] DRIFT: data/corpus.manifest.json does not match the live corpus.\n");
     process.exit(1);
   }
