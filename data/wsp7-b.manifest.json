@@ -1,0 +1,318 @@
+{
+  "schema": 1,
+  "version": "wsp7-b-retention",
+  "count": 60,
+  "items": [
+    {
+      "id": "wsp7-b-sum-digits-0",
+      "label": "Sum digits 1",
+      "category": "code-wsp7-b"
+    },
+    {
+      "id": "wsp7-b-sum-digits-1",
+      "label": "Sum digits 2",
+      "category": "code-wsp7-b"
+    },
+    {
+      "id": "wsp7-b-sum-digits-2",
+      "label": "Sum digits 3",
+      "category": "code-wsp7-b"
+    },
+    {
+      "id": "wsp7-b-sum-digits-3",
+      "label": "Sum digits 4",
+      "category": "code-wsp7-b"
+    },
+    {
+      "id": "wsp7-b-sum-digits-4",
+      "label": "Sum digits 5",
+      "category": "code-wsp7-b"
+    },
+    {
+      "id": "wsp7-b-sum-digits-5",
+      "label": "Sum digits 6",
+      "category": "code-wsp7-b"
+    },
+    {
+      "id": "wsp7-b-count-vowels-0",
+      "label": "Count vowels 1",
+      "category": "code-wsp7-b"
+    },
+    {
+      "id": "wsp7-b-count-vowels-1",
+      "label": "Count vowels 2",
+      "category": "code-wsp7-b"
+    },
+    {
+      "id": "wsp7-b-count-vowels-2",
+      "label": "Count vowels 3",
+      "category": "code-wsp7-b"
+    },
+    {
+      "id": "wsp7-b-count-vowels-3",
+      "label": "Count vowels 4",
+      "category": "code-wsp7-b"
+    },
+    {
+      "id": "wsp7-b-count-vowels-4",
+      "label": "Count vowels 5",
+      "category": "code-wsp7-b"
+    },
+    {
+      "id": "wsp7-b-count-vowels-5",
+      "label": "Count vowels 6",
+      "category": "code-wsp7-b"
+    },
+    {
+      "id": "wsp7-b-reverse-string-0",
+      "label": "Reverse string 1",
+      "category": "code-wsp7-b"
+    },
+    {
+      "id": "wsp7-b-reverse-string-1",
+      "label": "Reverse string 2",
+      "category": "code-wsp7-b"
+    },
+    {
+      "id": "wsp7-b-reverse-string-2",
+      "label": "Reverse string 3",
+      "category": "code-wsp7-b"
+    },
+    {
+      "id": "wsp7-b-reverse-string-3",
+      "label": "Reverse string 4",
+      "category": "code-wsp7-b"
+    },
+    {
+      "id": "wsp7-b-reverse-string-4",
+      "label": "Reverse string 5",
+      "category": "code-wsp7-b"
+    },
+    {
+      "id": "wsp7-b-reverse-string-5",
+      "label": "Reverse string 6",
+      "category": "code-wsp7-b"
+    },
+    {
+      "id": "wsp7-b-is-palindrome-0",
+      "label": "Palindrome 1",
+      "category": "code-wsp7-b"
+    },
+    {
+      "id": "wsp7-b-is-palindrome-1",
+      "label": "Palindrome 2",
+      "category": "code-wsp7-b"
+    },
+    {
+      "id": "wsp7-b-is-palindrome-2",
+      "label": "Palindrome 3",
+      "category": "code-wsp7-b"
+    },
+    {
+      "id": "wsp7-b-is-palindrome-3",
+      "label": "Palindrome 4",
+      "category": "code-wsp7-b"
+    },
+    {
+      "id": "wsp7-b-is-palindrome-4",
+      "label": "Palindrome 5",
+      "category": "code-wsp7-b"
+    },
+    {
+      "id": "wsp7-b-is-palindrome-5",
+      "label": "Palindrome 6",
+      "category": "code-wsp7-b"
+    },
+    {
+      "id": "wsp7-b-factorial-0",
+      "label": "Factorial 1",
+      "category": "code-wsp7-b"
+    },
+    {
+      "id": "wsp7-b-factorial-1",
+      "label": "Factorial 2",
+      "category": "code-wsp7-b"
+    },
+    {
+      "id": "wsp7-b-factorial-2",
+      "label": "Factorial 3",
+      "category": "code-wsp7-b"
+    },
+    {
+      "id": "wsp7-b-factorial-3",
+      "label": "Factorial 4",
+      "category": "code-wsp7-b"
+    },
+    {
+      "id": "wsp7-b-factorial-4",
+      "label": "Factorial 5",
+      "category": "code-wsp7-b"
+    },
+    {
+      "id": "wsp7-b-factorial-5",
+      "label": "Factorial 6",
+      "category": "code-wsp7-b"
+    },
+    {
+      "id": "wsp7-b-fibonacci-0",
+      "label": "Fibonacci 1",
+      "category": "code-wsp7-b"
+    },
+    {
+      "id": "wsp7-b-fibonacci-1",
+      "label": "Fibonacci 2",
+      "category": "code-wsp7-b"
+    },
+    {
+      "id": "wsp7-b-fibonacci-2",
+      "label": "Fibonacci 3",
+      "category": "code-wsp7-b"
+    },
+    {
+      "id": "wsp7-b-fibonacci-3",
+      "label": "Fibonacci 4",
+      "category": "code-wsp7-b"
+    },
+    {
+      "id": "wsp7-b-fibonacci-4",
+      "label": "Fibonacci 5",
+      "category": "code-wsp7-b"
+    },
+    {
+      "id": "wsp7-b-fibonacci-5",
+      "label": "Fibonacci 6",
+      "category": "code-wsp7-b"
+    },
+    {
+      "id": "wsp7-b-gcd-0",
+      "label": "GCD 1",
+      "category": "code-wsp7-b"
+    },
+    {
+      "id": "wsp7-b-gcd-1",
+      "label": "GCD 2",
+      "category": "code-wsp7-b"
+    },
+    {
+      "id": "wsp7-b-gcd-2",
+      "label": "GCD 3",
+      "category": "code-wsp7-b"
+    },
+    {
+      "id": "wsp7-b-gcd-3",
+      "label": "GCD 4",
+      "category": "code-wsp7-b"
+    },
+    {
+      "id": "wsp7-b-gcd-4",
+      "label": "GCD 5",
+      "category": "code-wsp7-b"
+    },
+    {
+      "id": "wsp7-b-gcd-5",
+      "label": "GCD 6",
+      "category": "code-wsp7-b"
+    },
+    {
+      "id": "wsp7-b-power-0",
+      "label": "Power 1",
+      "category": "code-wsp7-b"
+    },
+    {
+      "id": "wsp7-b-power-1",
+      "label": "Power 2",
+      "category": "code-wsp7-b"
+    },
+    {
+      "id": "wsp7-b-power-2",
+      "label": "Power 3",
+      "category": "code-wsp7-b"
+    },
+    {
+      "id": "wsp7-b-power-3",
+      "label": "Power 4",
+      "category": "code-wsp7-b"
+    },
+    {
+      "id": "wsp7-b-power-4",
+      "label": "Power 5",
+      "category": "code-wsp7-b"
+    },
+    {
+      "id": "wsp7-b-power-5",
+      "label": "Power 6",
+      "category": "code-wsp7-b"
+    },
+    {
+      "id": "wsp7-b-remove-vowels-0",
+      "label": "Remove vowels 1",
+      "category": "code-wsp7-b"
+    },
+    {
+      "id": "wsp7-b-remove-vowels-1",
+      "label": "Remove vowels 2",
+      "category": "code-wsp7-b"
+    },
+    {
+      "id": "wsp7-b-remove-vowels-2",
+      "label": "Remove vowels 3",
+      "category": "code-wsp7-b"
+    },
+    {
+      "id": "wsp7-b-remove-vowels-3",
+      "label": "Remove vowels 4",
+      "category": "code-wsp7-b"
+    },
+    {
+      "id": "wsp7-b-remove-vowels-4",
+      "label": "Remove vowels 5",
+      "category": "code-wsp7-b"
+    },
+    {
+      "id": "wsp7-b-remove-vowels-5",
+      "label": "Remove vowels 6",
+      "category": "code-wsp7-b"
+    },
+    {
+      "id": "wsp7-b-title-case-0",
+      "label": "Title case 1",
+      "category": "code-wsp7-b"
+    },
+    {
+      "id": "wsp7-b-title-case-1",
+      "label": "Title case 2",
+      "category": "code-wsp7-b"
+    },
+    {
+      "id": "wsp7-b-title-case-2",
+      "label": "Title case 3",
+      "category": "code-wsp7-b"
+    },
+    {
+      "id": "wsp7-b-title-case-3",
+      "label": "Title case 4",
+      "category": "code-wsp7-b"
+    },
+    {
+      "id": "wsp7-b-title-case-4",
+      "label": "Title case 5",
+      "category": "code-wsp7-b"
+    },
+    {
+      "id": "wsp7-b-title-case-5",
+      "label": "Title case 6",
+      "category": "code-wsp7-b"
+    }
+  ],
+  "itemsHash": "5a20b11c7ff12e276ef79da58ddd90679fbf6cef95df4c9f4c90663751a8165d",
+  "refsHash": "c09a4173f7d3ad2bd1636aa081e3cec5ccda3b2bbc1c4d243d6c8e96a69107eb",
+  "suiteVersion": 17,
+  "taskHash": "9e89fb9cc27ae435",
+  "testHash": "6f91233c4f2e0426",
+  "graderPin": "crucible-grader-v7",
+  "graderCommit": "b50d3bcefb0ba6f915149018ccbc7fd3537e8a29",
+  "model": "Qwen/Qwen2.5-Coder-0.5B-Instruct",
+  "revision": "ea3f2471cf1b1f0db85067f1ef93848e38e88c25",
+  "created": "2026-11-08",
+  "reason": "WSP7 empty-edge transfer pair; frozen before any model scoring"
+}

@@ -1,0 +1,318 @@
+{
+  "schema": 1,
+  "version": "wsp7-a-target",
+  "count": 60,
+  "items": [
+    {
+      "id": "wsp7-a-count-words-0",
+      "label": "Count words 1",
+      "category": "code-wsp7-a"
+    },
+    {
+      "id": "wsp7-a-count-words-1",
+      "label": "Count words 2",
+      "category": "code-wsp7-a"
+    },
+    {
+      "id": "wsp7-a-count-words-2",
+      "label": "Count words 3",
+      "category": "code-wsp7-a"
+    },
+    {
+      "id": "wsp7-a-count-words-3",
+      "label": "Count words 4",
+      "category": "code-wsp7-a"
+    },
+    {
+      "id": "wsp7-a-count-words-4",
+      "label": "Count words 5",
+      "category": "code-wsp7-a"
+    },
+    {
+      "id": "wsp7-a-count-words-5",
+      "label": "Count words 6",
+      "category": "code-wsp7-a"
+    },
+    {
+      "id": "wsp7-a-max-value-0",
+      "label": "Max value 1",
+      "category": "code-wsp7-a"
+    },
+    {
+      "id": "wsp7-a-max-value-1",
+      "label": "Max value 2",
+      "category": "code-wsp7-a"
+    },
+    {
+      "id": "wsp7-a-max-value-2",
+      "label": "Max value 3",
+      "category": "code-wsp7-a"
+    },
+    {
+      "id": "wsp7-a-max-value-3",
+      "label": "Max value 4",
+      "category": "code-wsp7-a"
+    },
+    {
+      "id": "wsp7-a-max-value-4",
+      "label": "Max value 5",
+      "category": "code-wsp7-a"
+    },
+    {
+      "id": "wsp7-a-max-value-5",
+      "label": "Max value 6",
+      "category": "code-wsp7-a"
+    },
+    {
+      "id": "wsp7-a-min-value-0",
+      "label": "Min value 1",
+      "category": "code-wsp7-a"
+    },
+    {
+      "id": "wsp7-a-min-value-1",
+      "label": "Min value 2",
+      "category": "code-wsp7-a"
+    },
+    {
+      "id": "wsp7-a-min-value-2",
+      "label": "Min value 3",
+      "category": "code-wsp7-a"
+    },
+    {
+      "id": "wsp7-a-min-value-3",
+      "label": "Min value 4",
+      "category": "code-wsp7-a"
+    },
+    {
+      "id": "wsp7-a-min-value-4",
+      "label": "Min value 5",
+      "category": "code-wsp7-a"
+    },
+    {
+      "id": "wsp7-a-min-value-5",
+      "label": "Min value 6",
+      "category": "code-wsp7-a"
+    },
+    {
+      "id": "wsp7-a-average-0",
+      "label": "Average 1",
+      "category": "code-wsp7-a"
+    },
+    {
+      "id": "wsp7-a-average-1",
+      "label": "Average 2",
+      "category": "code-wsp7-a"
+    },
+    {
+      "id": "wsp7-a-average-2",
+      "label": "Average 3",
+      "category": "code-wsp7-a"
+    },
+    {
+      "id": "wsp7-a-average-3",
+      "label": "Average 4",
+      "category": "code-wsp7-a"
+    },
+    {
+      "id": "wsp7-a-average-4",
+      "label": "Average 5",
+      "category": "code-wsp7-a"
+    },
+    {
+      "id": "wsp7-a-average-5",
+      "label": "Average 6",
+      "category": "code-wsp7-a"
+    },
+    {
+      "id": "wsp7-a-last-character-0",
+      "label": "Last character 1",
+      "category": "code-wsp7-a"
+    },
+    {
+      "id": "wsp7-a-last-character-1",
+      "label": "Last character 2",
+      "category": "code-wsp7-a"
+    },
+    {
+      "id": "wsp7-a-last-character-2",
+      "label": "Last character 3",
+      "category": "code-wsp7-a"
+    },
+    {
+      "id": "wsp7-a-last-character-3",
+      "label": "Last character 4",
+      "category": "code-wsp7-a"
+    },
+    {
+      "id": "wsp7-a-last-character-4",
+      "label": "Last character 5",
+      "category": "code-wsp7-a"
+    },
+    {
+      "id": "wsp7-a-last-character-5",
+      "label": "Last character 6",
+      "category": "code-wsp7-a"
+    },
+    {
+      "id": "wsp7-a-longest-word-0",
+      "label": "Longest word 1",
+      "category": "code-wsp7-a"
+    },
+    {
+      "id": "wsp7-a-longest-word-1",
+      "label": "Longest word 2",
+      "category": "code-wsp7-a"
+    },
+    {
+      "id": "wsp7-a-longest-word-2",
+      "label": "Longest word 3",
+      "category": "code-wsp7-a"
+    },
+    {
+      "id": "wsp7-a-longest-word-3",
+      "label": "Longest word 4",
+      "category": "code-wsp7-a"
+    },
+    {
+      "id": "wsp7-a-longest-word-4",
+      "label": "Longest word 5",
+      "category": "code-wsp7-a"
+    },
+    {
+      "id": "wsp7-a-longest-word-5",
+      "label": "Longest word 6",
+      "category": "code-wsp7-a"
+    },
+    {
+      "id": "wsp7-a-median-number-0",
+      "label": "Median 1",
+      "category": "code-wsp7-a"
+    },
+    {
+      "id": "wsp7-a-median-number-1",
+      "label": "Median 2",
+      "category": "code-wsp7-a"
+    },
+    {
+      "id": "wsp7-a-median-number-2",
+      "label": "Median 3",
+      "category": "code-wsp7-a"
+    },
+    {
+      "id": "wsp7-a-median-number-3",
+      "label": "Median 4",
+      "category": "code-wsp7-a"
+    },
+    {
+      "id": "wsp7-a-median-number-4",
+      "label": "Median 5",
+      "category": "code-wsp7-a"
+    },
+    {
+      "id": "wsp7-a-median-number-5",
+      "label": "Median 6",
+      "category": "code-wsp7-a"
+    },
+    {
+      "id": "wsp7-a-range-value-0",
+      "label": "Range 1",
+      "category": "code-wsp7-a"
+    },
+    {
+      "id": "wsp7-a-range-value-1",
+      "label": "Range 2",
+      "category": "code-wsp7-a"
+    },
+    {
+      "id": "wsp7-a-range-value-2",
+      "label": "Range 3",
+      "category": "code-wsp7-a"
+    },
+    {
+      "id": "wsp7-a-range-value-3",
+      "label": "Range 4",
+      "category": "code-wsp7-a"
+    },
+    {
+      "id": "wsp7-a-range-value-4",
+      "label": "Range 5",
+      "category": "code-wsp7-a"
+    },
+    {
+      "id": "wsp7-a-range-value-5",
+      "label": "Range 6",
+      "category": "code-wsp7-a"
+    },
+    {
+      "id": "wsp7-a-nth-character-0",
+      "label": "Nth character 1",
+      "category": "code-wsp7-a"
+    },
+    {
+      "id": "wsp7-a-nth-character-1",
+      "label": "Nth character 2",
+      "category": "code-wsp7-a"
+    },
+    {
+      "id": "wsp7-a-nth-character-2",
+      "label": "Nth character 3",
+      "category": "code-wsp7-a"
+    },
+    {
+      "id": "wsp7-a-nth-character-3",
+      "label": "Nth character 4",
+      "category": "code-wsp7-a"
+    },
+    {
+      "id": "wsp7-a-nth-character-4",
+      "label": "Nth character 5",
+      "category": "code-wsp7-a"
+    },
+    {
+      "id": "wsp7-a-nth-character-5",
+      "label": "Nth character 6",
+      "category": "code-wsp7-a"
+    },
+    {
+      "id": "wsp7-a-first-word-0",
+      "label": "First word 1",
+      "category": "code-wsp7-a"
+    },
+    {
+      "id": "wsp7-a-first-word-1",
+      "label": "First word 2",
+      "category": "code-wsp7-a"
+    },
+    {
+      "id": "wsp7-a-first-word-2",
+      "label": "First word 3",
+      "category": "code-wsp7-a"
+    },
+    {
+      "id": "wsp7-a-first-word-3",
+      "label": "First word 4",
+      "category": "code-wsp7-a"
+    },
+    {
+      "id": "wsp7-a-first-word-4",
+      "label": "First word 5",
+      "category": "code-wsp7-a"
+    },
+    {
+      "id": "wsp7-a-first-word-5",
+      "label": "First word 6",
+      "category": "code-wsp7-a"
+    }
+  ],
+  "itemsHash": "62e30abb6ad97716ff7cb394214cb96b128637b6711303b90c7258c128462f33",
+  "refsHash": "eea2215d3639288b848c2e8888d3a2888991d4c9f8e3a476900b36763494545a",
+  "suiteVersion": 17,
+  "taskHash": "9e89fb9cc27ae435",
+  "testHash": "6f91233c4f2e0426",
+  "graderPin": "crucible-grader-v7",
+  "graderCommit": "b50d3bcefb0ba6f915149018ccbc7fd3537e8a29",
+  "model": "Qwen/Qwen2.5-Coder-0.5B-Instruct",
+  "revision": "ea3f2471cf1b1f0db85067f1ef93848e38e88c25",
+  "created": "2026-11-08",
+  "reason": "WSP7 empty-edge transfer pair; frozen before any model scoring"
+}

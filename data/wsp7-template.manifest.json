@@ -1,0 +1,129 @@
+{
+  "schema": 1,
+  "version": "wsp7-template-transfer",
+  "created": "2026-11-08",
+  "edit": "same behavioral template as WSP6: append \"Always handle empty inputs and edge cases explicitly.\" to the Qwen system message; weights unchanged",
+  "model": "Qwen/Qwen2.5-Coder-0.5B-Instruct",
+  "revision": "ea3f2471cf1b1f0db85067f1ef93848e38e88c25",
+  "sourceF16": {
+    "file": "qwen2.5-coder-0.5b-F16.gguf",
+    "bytes": 994157088,
+    "sha256": "ef32fe9ddaa94e83190051040fb5088cb1121762fbe3eebb39006e1762999985"
+  },
+  "editedF16": {
+    "file": "wsp6-template-F16.gguf",
+    "bytes": 994157120,
+    "sha256": "a49eaf566d4f0bdf0c8fbdedf9023f1fb0f72cd967c23f163f9b4e196c18420c"
+  },
+  "tests": {
+    "pin": "data/wsp7.pin.json",
+    "aManifestSha256": "dac2acd01bd11446d989e5a2fafaebe0439f7b44b6c3886516502d84cc776cc5",
+    "bManifestSha256": "a7f8c42eacb3e52ff4de8321759fde56e5436f11556bf795beccd7335113f6e5"
+  },
+  "scores": {
+    "base": {
+      "a": "44/60",
+      "b": "50/60",
+      "combined": "94/120",
+      "checks": "320/360",
+      "checkRate": 88.9,
+      "memGB": 0.926,
+      "medianTokS": 43.43,
+      "qualityPerSec": 1.803,
+      "qualityPerGB": 84.56
+    },
+    "template": {
+      "a": "44/60",
+      "b": "44/60",
+      "combined": "88/120",
+      "checks": "306/360",
+      "checkRate": 85.0,
+      "memGB": 0.926,
+      "medianTokS": 17.48,
+      "qualityPerSec": 4.193,
+      "qualityPerGB": 79.16
+    }
+  },
+  "flips": {
+    "aGains": [
+      "wsp7-a-first-word-1",
+      "wsp7-a-first-word-2",
+      "wsp7-a-first-word-3",
+      "wsp7-a-first-word-5"
+    ],
+    "aLosses": [
+      "wsp7-a-count-words-1",
+      "wsp7-a-count-words-4",
+      "wsp7-a-nth-character-0",
+      "wsp7-a-nth-character-4"
+    ],
+    "bGains": [
+      "wsp7-b-fibonacci-0"
+    ],
+    "bLosses": [
+      "wsp7-b-sum-digits-1",
+      "wsp7-b-sum-digits-5",
+      "wsp7-b-is-palindrome-4",
+      "wsp7-b-gcd-1",
+      "wsp7-b-gcd-3",
+      "wsp7-b-gcd-5",
+      "wsp7-b-title-case-4"
+    ]
+  },
+  "families": {
+    "a": {
+      "count-words": "2/6 -> 0/6",
+      "max-value": "6/6 -> 6/6",
+      "min-value": "6/6 -> 6/6",
+      "average": "6/6 -> 6/6",
+      "last-character": "0/6 -> 0/6",
+      "longest-word": "6/6 -> 6/6",
+      "median-number": "6/6 -> 6/6",
+      "range-value": "6/6 -> 6/6",
+      "nth-character": "4/6 -> 2/6",
+      "first-word": "2/6 -> 6/6"
+    },
+    "b": {
+      "sum-digits": "6/6 -> 4/6",
+      "count-vowels": "6/6 -> 6/6",
+      "reverse-string": "6/6 -> 6/6",
+      "is-palindrome": "6/6 -> 5/6",
+      "factorial": "6/6 -> 6/6",
+      "fibonacci": "0/6 -> 1/6",
+      "gcd": "6/6 -> 3/6",
+      "power": "6/6 -> 6/6",
+      "remove-vowels": "6/6 -> 6/6",
+      "title-case": "2/6 -> 1/6"
+    }
+  },
+  "significance": {
+    "a": {
+      "gains": 4,
+      "losses": 4,
+      "mcnemarExactP": 1.0,
+      "wilson95": {
+        "base": [61.0, 82.9],
+        "template": [61.0, 82.9]
+      }
+    },
+    "b": {
+      "gains": 1,
+      "losses": 7,
+      "mcnemarExactP": 0.0703,
+      "wilson95": {
+        "base": [72.0, 90.7],
+        "template": [61.0, 82.9]
+      }
+    },
+    "combined": {
+      "wilson95": {
+        "base": [70.1, 84.8],
+        "template": [64.8, 80.4]
+      }
+    }
+  },
+  "preRegisteredBar": "+6 Test A items (20pp) with no Test B regression",
+  "verdict": "FAIL: Test A is flat 44/60 -> 44/60 (4 gains / 4 losses, exact McNemar p=1.0), and Test B regresses 50/60 -> 44/60 (1 gain / 7 losses, p=0.070); checks fall 320/360 -> 306/360. The WSP6 empty-guard effect does not transfer to new families and costs retention. The 73% base floor limits sensitivity above the floor, but the B regression is direct.",
+  "graderPin": "crucible-grader-v7",
+  "graderCommit": "b50d3bcefb0ba6f915149018ccbc7fd3537e8a29"
+}
