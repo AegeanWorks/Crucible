@@ -2,26 +2,15 @@
   "version": 1,
   "active_task": {
     "task_id": "crucible-wsp8",
-    "last_phase": "phase 3",
-    "active_phase": 3,
+    "last_phase": "phase 4",
+    "active_phase": 4,
     "status": "in_progress",
-    "updated_at": 1794168668.6587262,
+    "updated_at": 1794168833.1558452,
     "owner": "unidentified",
     "started_by": "unidentified",
     "continuations": []
   },
   "checkpoints": [
-    {
-      "task_id": "crucible-wsp5c",
-      "phase": "check",
-      "phase_num": 4,
-      "description": "[3/3] WSP5c Stage 4 at 755ba26: 127/127 tests, freeze hashes, pins 15/15, regrade 60/60 base+act03, file bytes/sha match; target FAIL recorded; checklists: passed",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1794150363.780846,
-      "timestamp_str": "2026-11-08 18:06:03",
-      "agent": "opencode:goal"
-    },
     {
       "task_id": "crucible-wsp5c",
       "phase": "completed",
@@ -329,6 +318,22 @@
         "state": "WSP8 spent and locked",
         "next": "Stage 4 fresh-checkout reproduction at the milestone commit",
         "evidence": "data/wsp8-contract.manifest.json, runs/wsp8-*.json"
+      }
+    },
+    {
+      "task_id": "crucible-wsp8",
+      "phase": "phase 4",
+      "phase_num": 4,
+      "description": "[3/3] Stage 4 at 69af371: 141/141 tests; WSP8 A72/B72 and WSP7 A60/B60 freeze hashes; pins 15/15; regrade base 100/144 and contract 110/144 (144/144 both); base/contract bytes and sha match; checklists: passed",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1794168833.1558452,
+      "timestamp_str": "2026-11-08 23:13:53",
+      "agent": "unidentified",
+      "handoff": {
+        "state": "WSP8 spent and locked, precise contract directional +9 A (p=0.0225) and B +1",
+        "next": "complete task",
+        "evidence": "docs/wsp8-stage4-check.md"
       }
     }
   ]
