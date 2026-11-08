@@ -151,6 +151,13 @@ p=0.070). The WSP6 empty-guard effect is family-specific and costs retention; do
 not adopt the template as a broad improvement. See `docs/wsp7-results.md` /
 ADR-057.
 
+**Template edits are reproducible:** `python scripts/make_template_gguf.py
+--input <base.gguf> --output <out.gguf> --instruction "<sentence>"` inserts the
+sentence into the chat template's system branch and prints the output sha.
+The existing `wsp6-template-F16.gguf` matches the generated template text
+exactly; a rebuild with `gguf` 0.19 writes a 32-byte-different container, so the
+scored file's exact sha remains the recorded artifact (ADR-058).
+
 ## WSP track (weight-space programming, no gradients)
 
 Goal: AI analyst finds repetition-loop units, direct column edit, locked holdout

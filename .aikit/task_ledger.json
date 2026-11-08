@@ -1,38 +1,16 @@
 {
   "version": 1,
   "active_task": {
-    "task_id": "crucible-wsp7",
-    "last_phase": "phase 4",
-    "active_phase": 5,
-    "status": "completed",
-    "updated_at": 1794158038.6607907,
+    "task_id": "crucible-template-tooling",
+    "last_phase": "phase 3",
+    "active_phase": 3,
+    "status": "in_progress",
+    "updated_at": 1794158803.9211402,
     "owner": "unidentified",
     "started_by": "unidentified",
-    "continuations": [],
-    "completed_at": 1794158045.213943
+    "continuations": []
   },
   "checkpoints": [
-    {
-      "task_id": "crucible-wsp5",
-      "phase": "check",
-      "phase_num": 5,
-      "description": "[5/5] WSP5 Stage 4 at 8f398e1: 119/119 tests, WSP5 freeze hashes, pins 15/15, regrade 20/20 base+Q8, Q8 sha/size match; checklists: passed",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1794143283.0510528,
-      "timestamp_str": "2026-11-08 16:08:03",
-      "agent": "opencode:goal"
-    },
-    {
-      "task_id": "crucible-wsp5",
-      "phase": "completed",
-      "phase_num": 5,
-      "description": "Task 'crucible-wsp5' completed successfully.",
-      "status": "completed",
-      "timestamp": 1794143299.3517735,
-      "timestamp_str": "2026-11-08 16:08:19",
-      "agent": "opencode:goal"
-    },
     {
       "task_id": "crucible-wsp5b",
       "phase": "in_progress",
@@ -294,6 +272,45 @@
       "timestamp": 1794158045.2139452,
       "timestamp_str": "2026-11-08 20:14:05",
       "agent": "unidentified"
+    },
+    {
+      "task_id": "crucible-template-tooling",
+      "phase": "phase 2",
+      "phase_num": 2,
+      "description": "[1/2] Document the WSP7 regression mechanism and add a reproducible chat-template builder with tests",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1794158639.7510016,
+      "timestamp_str": "2026-11-08 20:23:59",
+      "agent": "unidentified",
+      "impact_assessment": {
+        "why": "The WSP6/WSP7 candidate GGUF had no in-repo creation method, and WSP7's negative needed a mechanism record",
+        "benefits": "A one-command, fail-closed template builder plus a documented reason the template lever was rejected",
+        "risks": "contract: no scoring or frozen test changes; dependency: gguf>=0.19 declared; concurrency: none; state: existing scored file and manifests unchanged",
+        "mitigation": "Template-only unit tests, dry-run against the base model, fail-closed marker/overwrite/usage checks, full project gates"
+      },
+      "plan_digest": "eabc7c9c9c34fbff2a7181291b7e8a7ac684380cf5864d333f0ea90ec0b796bb",
+      "handoff": {
+        "state": "script/docs/tests authored",
+        "next": "run gates and commit",
+        "evidence": "dry-run 2507->2569 chars"
+      }
+    },
+    {
+      "task_id": "crucible-template-tooling",
+      "phase": "phase 3",
+      "phase_num": 3,
+      "description": "[2/2] WSP7 mechanism doc; scripts/make_template_gguf.py with fail-closed marker/overwrite/usage checks and template-only tests; gguf>=0.19 declared; codebase map refreshed; 137/137 tests; project check 4/4; checklists: passed",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1794158803.9211402,
+      "timestamp_str": "2026-11-08 20:26:43",
+      "agent": "unidentified",
+      "handoff": {
+        "state": "no scoring change, existing candidate sha remains the artifact",
+        "next": "complete task",
+        "evidence": "docs/wsp7-mechanism.md, ADR-058"
+      }
     }
   ]
 }

@@ -8,3 +8,4 @@ numpy>=1.26
 pyyaml>=6.0
 safetensors>=0.4
 psutil>=5.9  # train/sft.py stale-lock guard (c965b70)
+gguf>=0.19  # scripts/make_template_gguf.py metadata copy

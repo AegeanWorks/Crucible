@@ -6,11 +6,11 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Python Modules**: `34`
+- **Total Python Modules**: `35`
 - **Total Classes**: `0`
-- **Total Top-Level Functions**: `95`
+- **Total Top-Level Functions**: `101`
 - **Total Class Methods**: `0`
-- **Total Source Lines**: `3356`
+- **Total Source Lines**: `3516`
 
 ---
 
@@ -344,6 +344,21 @@
 - `def loop_flags(text, hit)`
 - `def norm_num(s)`
 - `def main()`
+
+---
+
+### [`scripts/make_template_gguf.py`](scripts/make_template_gguf.py)
+> *Build a behavioral model-file edit by inserting an instruction into the chat*
+
+**Size**: `160` lines (`6511` bytes)
+
+**Functions:**
+- `def fail(message, fix, code)`
+- `def jinja_escape(text)`
+- `def build_template(base, instruction)`
+- `def read_template_from_gguf(path)`
+- `def sha256(path)`
+- `def main(argv)`
 
 ---
 
