@@ -96,8 +96,12 @@ not persisted; per-task deltas are the available evidence.
 1. **HF holdout path too slow.** 0.36–1.28 tok/s; a full 67-item holdout would
    exceed the 4-hour cap. Repro: `scratch/gen_bench.py` (32 tokens, 89.9 s).
    Fix: f16 GGUF path (D10), 12.8–31 tok/s.
-2. **First HF holdout context overflow.** A recall item needed ~2201 tokens
-   against a 2048 context; no score/audit was written. Fix: context 8192.
+2. **First HF holdout context overflow.** The HF scorer read the sealed IDs
+   and began decoding, then a recall item needed ~2201 tokens against a 2048
+   context. It wrote no generations, score, or audit line and no output was
+   inspected or used; it is recorded as a failed harness attempt, not a result.
+   Fix: context 8192. The official f16 base/candidate passes are the only
+   scored holdout runs.
 3. **Fresh checkout CRLF drift.** `freeze_split --check` and
    `freeze_corpus --check` failed on CRLF; WSP seals were absent. Fix:
    `.gitattributes` + normalized checks (commit `67990c8`). Repro: create a
