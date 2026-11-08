@@ -156,7 +156,11 @@ ADR-057.
 sentence into the chat template's system branch and prints the output sha.
 The existing `wsp6-template-F16.gguf` matches the generated template text
 exactly; a rebuild with `gguf` 0.19 writes a 32-byte-different container, so the
-scored file's exact sha remains the recorded artifact (ADR-058).
+scored file's exact sha remains the recorded artifact (ADR-058). The builder was
+validated before/after: a rebuilt model (`sha 2728d5c8...`) has identical
+template, metadata and 290/290 tensor hashes, and reproduces WSP6 at 62/120 with
+120/120 identical item outcomes and generation texts (ADR-059,
+`docs/template-builder-validation.md`).
 
 ## WSP track (weight-space programming, no gradients)
 

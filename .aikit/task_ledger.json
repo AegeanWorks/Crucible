@@ -1,28 +1,22 @@
 {
   "version": 1,
   "active_task": {
-    "task_id": "crucible-template-tooling",
-    "last_phase": "phase 3",
-    "active_phase": 5,
-    "status": "completed",
-    "updated_at": 1794158803.9211402,
+    "task_id": "crucible-builder-validation",
+    "last_phase": "phase 2",
+    "active_phase": 2,
+    "status": "in_progress",
+    "updated_at": 1794159661.104269,
     "owner": "unidentified",
     "started_by": "unidentified",
     "continuations": [],
-    "completed_at": 1794158811.3471274
+    "impact_assessment": {
+      "why": "The builder's GGUF mode was only exercised manually; the user requires a before/after model test",
+      "benefits": "Proof that the new script produces a functionally identical behavioral edit to the scored candidate",
+      "risks": "contract: WSP6 is spent, validation only, no new claim; dependency: pinned b50d3bc grader and base F16; concurrency: one scorer; state: built file is a temporary 994MB artifact",
+      "mitigation": "Verify chat-template equality and tensor hashes first, one deterministic pass, compare item-for-item to base and the original template, delete the built file after recording sha/scores"
+    }
   },
   "checkpoints": [
-    {
-      "task_id": "crucible-wsp5b",
-      "phase": "in_progress",
-      "phase_num": 3,
-      "description": "[2/3] 3% activation prune: WSP5b A 3/10->4/10, B 7/10 unchanged, combined 10/20->11/20, checks 40/60->43/60, q/GB 54.00->60.57 (+12.2%), size -1.9%; regrade 20/20 both; 123/123 tests; project check 4/4; checklists: passed",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1794145965.3807893,
-      "timestamp_str": "2026-11-08 16:52:45",
-      "agent": "opencode:goal"
-    },
     {
       "task_id": "crucible-wsp5b",
       "phase": "check",
@@ -304,6 +298,29 @@
       "timestamp": 1794158811.3471293,
       "timestamp_str": "2026-11-08 20:26:51",
       "agent": "unidentified"
+    },
+    {
+      "task_id": "crucible-builder-validation",
+      "phase": "phase 2",
+      "phase_num": 2,
+      "description": "[1/2] Build a template-edited GGUF with scripts/make_template_gguf.py, verify template text and tensor parity, then score before (base) and after (built) on the frozen WSP6 pair",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1794159661.104269,
+      "timestamp_str": "2026-11-08 20:41:01",
+      "agent": "unidentified",
+      "impact_assessment": {
+        "why": "The builder's GGUF mode was only exercised manually; the user requires a before/after model test",
+        "benefits": "Proof that the new script produces a functionally identical behavioral edit to the scored candidate",
+        "risks": "contract: WSP6 is spent, validation only, no new claim; dependency: pinned b50d3bc grader and base F16; concurrency: one scorer; state: built file is a temporary 994MB artifact",
+        "mitigation": "Verify chat-template equality and tensor hashes first, one deterministic pass, compare item-for-item to base and the original template, delete the built file after recording sha/scores"
+      },
+      "plan_digest": "a13c29ea2bb0a0f2bd618558561b6f40d14f16943db52b7096651db192c6e7e5",
+      "handoff": {
+        "state": "no scoring yet",
+        "next": "build and verify the GGUF, then score",
+        "evidence": "template-only tests already pass"
+      }
     }
   ]
 }

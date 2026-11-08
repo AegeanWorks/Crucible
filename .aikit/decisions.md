@@ -343,5 +343,12 @@
 - Decision: Add `scripts/make_template_gguf.py` as the canonical builder. It validates that the system-branch marker occurs exactly once, inserts the escaped instruction, calls `gguf_new_metadata`, and verifies the output template text. The GGUF path is a build tool; a template-only mode (`--template-in/--template-out`) is the unit-tested core. Declare `gguf>=0.19`. Keep the scored `wsp6-template-F16.gguf` as the artifact of record and its sha in the manifests; do not claim byte-identical reproduction of that file.
 - Consequences: Future template edits are fully reproducible (new file, new recorded sha), and the WSP6/WSP7 edit is reproducible at the template-content level with a one-command dry run. The exact container bytes remain tied to the tool version that produced the scored file; a future re-score must use the recorded file, not a rebuild, unless the pin is updated deliberately. `docs/wsp7-mechanism.md` records why the lever was rejected.
 
+## ADR-059: template builder validated before and after on WSP6
+- Status: accepted (tool validation; no new performance claim)
+- Context: ADR-058 added `scripts/make_template_gguf.py` but only its template-only mode was unit-tested. The GGUF mode was run on the Qwen F16 base with the WSP6 instruction, producing `wsp6-template-built.gguf` (994,157,152 bytes, sha `2728d5c8...`). Structural checks: the chat template equals the scored candidate's template exactly, all 41 metadata keys and the 40 non-template values match, and all 290 tensors have identical names, shapes, types, and data hashes. On the spent WSP6 pair, the built model scores A 19/60, B 43/60, combined 62/120, checks 230/360 - the same totals as the original candidate - with 120/120 item outcomes and 120/120 generation texts identical. Against the base, it shows the same 24 flips, including longest-run 0/6 -> 6/6.
+- Decision: Accept the builder as validated for GGUF template edits. Keep `wsp6-template-F16.gguf` as the artifact of record because its sha is pinned; treat `wsp6-template-built.gguf` as a reproducible validation artifact. Do not present the WSP6 re-run as a new result.
+- Consequences: Future template levers can be built with one command and verified structurally before scoring. The 32-byte container difference is inert at the token level, so a rebuild does not need a new pin unless the template text changes. The builder's failure modes (missing marker, existing output, marker drift) remain covered by unit tests.
+
+
 
 
