@@ -2,25 +2,15 @@
   "version": 1,
   "active_task": {
     "task_id": "crucible-lora8",
-    "last_phase": "implementation",
-    "active_phase": 3,
+    "last_phase": "check",
+    "active_phase": 4,
     "status": "in_progress",
-    "updated_at": 1794137044.306775,
+    "updated_at": 1794137565.7181308,
     "owner": "opencode:goal",
     "started_by": "opencode:goal",
     "continuations": []
   },
   "checkpoints": [
-    {
-      "task_id": "crucible-wsp2",
-      "phase": "superseded",
-      "phase_num": 2,
-      "description": "Superseded by 'crucible-wsp4' without --complete or --reset",
-      "status": "superseded",
-      "timestamp": 1794037859.9088683,
-      "timestamp_str": "2026-11-07 10:50:59",
-      "agent": "kilo:goal"
-    },
     {
       "task_id": "crucible-wsp4",
       "phase": "in_progress",
@@ -289,6 +279,17 @@
       "status": "in_progress",
       "timestamp": 1794137044.306775,
       "timestamp_str": "2026-11-08 14:24:04",
+      "agent": "opencode:goal"
+    },
+    {
+      "task_id": "crucible-lora8",
+      "phase": "check",
+      "phase_num": 4,
+      "description": "[4/5] Stage 4 fresh checkout 69a4ac8: 115/115 tests, pin verify 15/15, v7 regrade 20/20 both, train2 44/76 exact, zero-all 37/76 both, v8 blocked, overlap 0; checklists: passed",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1794137565.7181308,
+      "timestamp_str": "2026-11-08 14:32:45",
       "agent": "opencode:goal"
     }
   ]

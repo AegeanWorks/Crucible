@@ -108,7 +108,8 @@ prompt is in v7, but every gain is in a trained family, so the +5 is curriculum
 transfer, not broad coding. Wilson rate intervals overlap and q/GB intervals
 overlap. Both zero-all adapters return base 37/76 exactly. The v8
 out-of-family set is retired unscored after an interrupted pass. See
-`docs/run8-stage3-evidence.md`, `docs/run8-distribution-audit.md`, ADR-050/051.
+`docs/run8-stage3-evidence.md`, `docs/run8-stage4-check.md`,
+`docs/run8-distribution-audit.md`, ADR-050/051.
 
 ## WSP track (weight-space programming, no gradients)
 
