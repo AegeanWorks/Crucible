@@ -204,6 +204,6 @@
   "selection": "v1 train minus corpus minus v1 holdout; SHA-256(prefix:id) ascending; targets 25/16/16",
   "derivedFrom": {
     "trainManifestSha256": "850c05d99af301621a41d7bd402c81e490eeeb74b0035ec014f2849d313f34f5",
-    "corpusManifestSha256": "86dfd859e6824c1dfbd0bdbac9096865e99d4074b41b371899f2ac822cebd775"
+    "corpusManifestSha256": "d0694011252045570f4b8f6a38cf37e385d0736c439e69642ee1cd2cad4a5dfa"
   }
 }

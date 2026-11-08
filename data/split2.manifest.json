@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "splitVersion": "crucible-split-v2",
-  "trainManifestSha256": "a9383b953dd4e943b07df247e25ad909c1d6a178d7516d9670862579e11c6ada",
+  "trainManifestSha256": "5d4baec9da096e09b24785aa6dbaee398829fb15e4ff603de954ed26537ca610",
   "holdoutSha256": "38a9f648540fc37f5aaca17452adc909c180cf3c7c348ae4b7c52c7861a204cd",
   "corpusSha256": "c794136f4814ac07e2e7726c7351ca092de25501e32bb9c645f6484bb16a6ff1",
   "retiredHoldoutSha256": "af95ec9d4fb04a4a60306157f07a4e5372005bdb3e82f48cc4d670f050fc1b90",

@@ -7,7 +7,7 @@
   "taskHash": "9e89fb9cc27ae435",
   "testHash": "6f91233c4f2e0426",
   "holdoutSha256": null,
-  "trainManifestSha256": "a9383b953dd4e943b07df247e25ad909c1d6a178d7516d9670862579e11c6ada",
+  "trainManifestSha256": "5d4baec9da096e09b24785aa6dbaee398829fb15e4ff603de954ed26537ca610",
   "files": {
     "benchmarks/suite.mjs": "36c97eeaf97360315233ad00ab1e447def00d6f3b3c5fa4cb65c6258952b24ef",
     "benchmarks/test-hash.mjs": "13f354fed0affb4c224d33f67ffa9c2c27fbe16d44737b1990181a21ff90bb7b",
@@ -26,8 +26,8 @@
     "src/engine.js": "cfd51d43ecd3fc7629b6e78ca33e54344046a09664a4c41085eae78baad5670e"
   },
   "splitVersion": "crucible-code-v4",
-  "splitManifestSha256": "ebad089b35f99cc3522c4689957f9c8bc2633ccff3b2f748bf586f6e977508fc",
-  "corpusManifestSha256": "86dfd859e6824c1dfbd0bdbac9096865e99d4074b41b371899f2ac822cebd775",
+  "splitManifestSha256": "08f7ee9b8778a496be2dd4b366f44d4d04c34cd605b23cbd3a1a2817014a8b9f",
+  "corpusManifestSha256": "d0694011252045570f4b8f6a38cf37e385d0736c439e69642ee1cd2cad4a5dfa",
   "corpusSha256": "c794136f4814ac07e2e7726c7351ca092de25501e32bb9c645f6484bb16a6ff1",
   "retiredHoldoutSha256": "af95ec9d4fb04a4a60306157f07a4e5372005bdb3e82f48cc4d670f050fc1b90",
   "v4CodeManifestSha256": "036f5ac0baa058e8f63db6638857ed350f0bcd1d9455a2ed9a50dd29f7f2bd01",
