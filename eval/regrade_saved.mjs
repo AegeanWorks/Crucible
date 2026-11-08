@@ -43,7 +43,10 @@ if (!score.outcomes || typeof score.outcomes !== "object") {
 
 const suite = await import(duck("benchmarks/suite.mjs"));
 let byId;
-if (pin.splitVersion === "crucible-code-v5") {
+if (pin.splitVersion === "crucible-code-v6") {
+  const { V6_CODE_ITEMS } = await import("./v6-code-items.mjs");
+  byId = new Map(V6_CODE_ITEMS.map((p) => [p.id, p]));
+} else if (pin.splitVersion === "crucible-code-v5") {
   const { V5_CODE_ITEMS } = await import("./v5-code-items.mjs");
   byId = new Map(V5_CODE_ITEMS.map((p) => [p.id, p]));
 } else if (pin.splitVersion === "crucible-code-v4") {

@@ -14,6 +14,8 @@ node scripts/freeze_v4_code.mjs --check
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 node scripts/freeze_v5_code.mjs --check
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+node scripts/freeze_v6_code.mjs --check
+if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 node train/freeze_corpus.mjs --check
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 node scripts/run-tests.mjs

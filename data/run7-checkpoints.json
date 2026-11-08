@@ -1,0 +1,166 @@
+{
+  "schema": 1,
+  "splitVersion": "crucible-code-v6",
+  "selected": "train-run7b",
+  "base": {
+    "hf": "Qwen/Qwen2.5-Coder-0.5B-Instruct",
+    "revision": "ea3f2471cf1b1f0db85067f1ef93848e38e88c25",
+    "f16_gguf_sha256": "ef32fe9ddaa94e83190051040fb5088cb1121762fbe3eebb39006e1762999985",
+    "v6": {
+      "passed": 10,
+      "total": 20,
+      "rate": 50,
+      "checkRate": 65,
+      "qualityPerSec": 1.891,
+      "qualityPerGB": 54,
+      "outcomes": {
+        "v6-shared-ending": false,
+        "v6-ending-length": false,
+        "v6-encode-runs": false,
+        "v6-decode-runs": false,
+        "v6-count-initial": false,
+        "v6-initial-words": false,
+        "v6-sentence-case": false,
+        "v6-capitalize-clauses": false,
+        "v6-distinct-factor-sum": false,
+        "v6-factor-count": false,
+        "v6-sum-even-squares": true,
+        "v6-digital-root": true,
+        "v6-caesar-shift": true,
+        "v6-nth-prime": true,
+        "v6-diagonal-sum": true,
+        "v6-binary-string": true,
+        "v6-array-mode": true,
+        "v6-unique-sorted": true,
+        "v6-range-sum": true,
+        "v6-flatten-one": true
+      },
+      "outcomeChecks": {
+        "v6-shared-ending": "1/3",
+        "v6-ending-length": "1/3",
+        "v6-encode-runs": "0/3",
+        "v6-decode-runs": "1/3",
+        "v6-count-initial": "0/3",
+        "v6-initial-words": "0/3",
+        "v6-sentence-case": "1/3",
+        "v6-capitalize-clauses": "1/3",
+        "v6-distinct-factor-sum": "2/3",
+        "v6-factor-count": "2/3",
+        "v6-sum-even-squares": "3/3",
+        "v6-digital-root": "3/3",
+        "v6-caesar-shift": "3/3",
+        "v6-nth-prime": "3/3",
+        "v6-diagonal-sum": "3/3",
+        "v6-binary-string": "3/3",
+        "v6-array-mode": "3/3",
+        "v6-unique-sorted": "3/3",
+        "v6-range-sum": "3/3",
+        "v6-flatten-one": "3/3"
+      }
+    },
+    "train2": {
+      "passed": 37,
+      "total": 76,
+      "checkRate": 63.1
+    }
+  },
+  "checkpoints": {
+    "train-run7a": {
+      "seed": 20261112,
+      "steps": 138,
+      "adapter_sha256": "54c701f89276ddacfe8b16eeb74254ab577113689239e2364fce3afaf9581608",
+      "fixed_first": 0.0803,
+      "fixed_last": 0.1022,
+      "roundtrip": true,
+      "train2": {
+        "passed": 47,
+        "total": 76,
+        "checkRate": 70.5
+      }
+    },
+    "train-run7b": {
+      "seed": 20261113,
+      "steps": 138,
+      "adapter_sha256": "83d8e2b5f0d0bfec259d7a5f9a92619f9ede6b96db499fc2a72c60486fd34229",
+      "fixed_first": 0.0803,
+      "fixed_last": 0.0457,
+      "roundtrip": true,
+      "corpus": "71e00dee986b912e8c31c7aabe70050861007d51c234b4a939ddb415bc63a13e",
+      "corpusItems": 276,
+      "synthetic": 200,
+      "config": "34311e233594ca3bfa3b8f8d134af83f0e0fbfed1b763362866dd97d79d20eae",
+      "train2": {
+        "passed": 49,
+        "total": 76,
+        "checkRate": 73.5
+      },
+      "v6": {
+        "passed": 15,
+        "total": 20,
+        "checkRate": 81.7,
+        "qualityPerSec": 4.019,
+        "qualityPerGB": 80.99,
+        "gguf_sha256": "6f821abb07bde38c5a0d2d821e7b680a178b4bbde7808de0e83f571d480bac4e",
+        "outcomes": {
+          "v6-shared-ending": true,
+          "v6-ending-length": false,
+          "v6-encode-runs": true,
+          "v6-decode-runs": true,
+          "v6-count-initial": true,
+          "v6-initial-words": true,
+          "v6-sentence-case": true,
+          "v6-capitalize-clauses": true,
+          "v6-distinct-factor-sum": true,
+          "v6-factor-count": true,
+          "v6-sum-even-squares": true,
+          "v6-digital-root": false,
+          "v6-caesar-shift": false,
+          "v6-nth-prime": false,
+          "v6-diagonal-sum": true,
+          "v6-binary-string": true,
+          "v6-array-mode": false,
+          "v6-unique-sorted": true,
+          "v6-range-sum": true,
+          "v6-flatten-one": true
+        },
+        "outcomeChecks": {
+          "v6-shared-ending": "3/3",
+          "v6-ending-length": "0/3",
+          "v6-encode-runs": "3/3",
+          "v6-decode-runs": "3/3",
+          "v6-count-initial": "3/3",
+          "v6-initial-words": "3/3",
+          "v6-sentence-case": "3/3",
+          "v6-capitalize-clauses": "3/3",
+          "v6-distinct-factor-sum": "3/3",
+          "v6-factor-count": "3/3",
+          "v6-sum-even-squares": "3/3",
+          "v6-digital-root": "1/3",
+          "v6-caesar-shift": "0/3",
+          "v6-nth-prime": "2/3",
+          "v6-diagonal-sum": "3/3",
+          "v6-binary-string": "3/3",
+          "v6-array-mode": "1/3",
+          "v6-unique-sorted": "3/3",
+          "v6-range-sum": "3/3",
+          "v6-flatten-one": "3/3"
+        }
+      },
+      "probe_mean_cosine_shift": 0.04357,
+      "zeroall_train2": "37/76"
+    }
+  },
+  "regrade": {
+    "base": {
+      "agreement": "20/20",
+      "passed": 10,
+      "checks": "39/60"
+    },
+    "candidate": {
+      "agreement": "20/20",
+      "passed": 15,
+      "checks": "49/60"
+    },
+    "pin": "crucible-grader-v6"
+  }
+}
