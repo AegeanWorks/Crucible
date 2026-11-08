@@ -3,31 +3,14 @@
   "active_task": {
     "task_id": "crucible-wsp5",
     "last_phase": "check",
-    "active_phase": 4,
+    "active_phase": 5,
     "status": "in_progress",
-    "updated_at": 1794143057.4209805,
+    "updated_at": 1794143283.0510528,
     "owner": "opencode:goal",
     "started_by": "opencode:goal",
     "continuations": []
   },
   "checkpoints": [
-    {
-      "task_id": "crucible-wsp4",
-      "phase": "in_progress",
-      "phase_num": 3,
-      "description": "[6/6] Mode-4 Stage 3 M2 landed: diffs 31/3 + 12 removal candidates, L3 pair pre-registered, scorer mirrors + HF probe gen ready, 79/79 + audit 0 + secrets OK",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1794038976.8399231,
-      "timestamp_str": "2026-11-07 11:09:36",
-      "agent": "kilo:goal",
-      "impact_assessment": {
-        "why": "Analyst evidence backs exactly one pair; pre-registration precedes any edit",
-        "benefits": "Fenced path to M3 patch gate with matched randoms and human-gated scoring ready",
-        "risks": "contract: HF-base gate may differ from GGUF; dependency: HF CPU gens slow; concurrency: none; state: no edits, no holdout access",
-        "mitigation": "Pre-registered NO-GO fallbacks; gens gitignored; no push"
-      }
-    },
     {
       "task_id": "crucible-wsp4",
       "phase": "in_progress",
@@ -272,6 +255,17 @@
       "status": "in_progress",
       "timestamp": 1794143057.4209805,
       "timestamp_str": "2026-11-08 16:04:17",
+      "agent": "opencode:goal"
+    },
+    {
+      "task_id": "crucible-wsp5",
+      "phase": "check",
+      "phase_num": 5,
+      "description": "[5/5] WSP5 Stage 4 at 8f398e1: 119/119 tests, WSP5 freeze hashes, pins 15/15, regrade 20/20 base+Q8, Q8 sha/size match; checklists: passed",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1794143283.0510528,
+      "timestamp_str": "2026-11-08 16:08:03",
       "agent": "opencode:goal"
     }
   ]

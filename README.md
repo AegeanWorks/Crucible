@@ -116,7 +116,7 @@ out-of-family set is retired unscored after an interrupted pass. See
 with size **531 MB vs 994 MB** and quality/GB **121.21 vs 64.79 (+87.1%)**.
 Activation-guided 5% pruning is mixed (A 3/10, B 9/10, q/GB +3.2%, random
 control A 0/10, B 7/10); the weight-norm 5% prune was rejected on dev
-(3/20). See `docs/wsp5-results.md` / ADR-052.
+(3/20). See `docs/wsp5-results.md`, `docs/wsp5-stage4-check.md` / ADR-052.
 
 ## WSP track (weight-space programming, no gradients)
 
