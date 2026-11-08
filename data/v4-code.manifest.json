@@ -1,0 +1,115 @@
+{
+  "schema": 1,
+  "version": "crucible-code-v4",
+  "suiteVersion": 17,
+  "taskHash": "9e89fb9cc27ae435",
+  "testHash": "6f91233c4f2e0426",
+  "items": [
+    {
+      "id": "v4-sum-odd-squares",
+      "label": "Sum odd squares",
+      "category": "code-v4"
+    },
+    {
+      "id": "v4-count-letter",
+      "label": "Count a letter",
+      "category": "code-v4"
+    },
+    {
+      "id": "v4-reverse-each-word",
+      "label": "Reverse each word",
+      "category": "code-v4"
+    },
+    {
+      "id": "v4-perfect-square",
+      "label": "Perfect square",
+      "category": "code-v4"
+    },
+    {
+      "id": "v4-wrap-index",
+      "label": "Wrap an index",
+      "category": "code-v4"
+    },
+    {
+      "id": "v4-max-by-length",
+      "label": "Longest word",
+      "category": "code-v4"
+    },
+    {
+      "id": "v4-dedupe-last",
+      "label": "Keep last occurrences",
+      "category": "code-v4"
+    },
+    {
+      "id": "v4-chunk-count",
+      "label": "Count chunks",
+      "category": "code-v4"
+    },
+    {
+      "id": "v4-set-bits",
+      "label": "Count set bits",
+      "category": "code-v4"
+    },
+    {
+      "id": "v4-digit-product",
+      "label": "Digit product",
+      "category": "code-v4"
+    },
+    {
+      "id": "v4-rotate-left",
+      "label": "Rotate an array",
+      "category": "code-v4"
+    },
+    {
+      "id": "v4-common-prefix",
+      "label": "Common prefix",
+      "category": "code-v4"
+    },
+    {
+      "id": "v4-run-length-decode",
+      "label": "Decode run length",
+      "category": "code-v4"
+    },
+    {
+      "id": "v4-pairs-to-object",
+      "label": "Pairs to object",
+      "category": "code-v4"
+    },
+    {
+      "id": "v4-even-fib-sum",
+      "label": "Even Fibonacci sum",
+      "category": "code-v4"
+    },
+    {
+      "id": "v4-power-of-two",
+      "label": "Power of two",
+      "category": "code-v4"
+    },
+    {
+      "id": "v4-count-primes",
+      "label": "Count primes",
+      "category": "code-v4"
+    },
+    {
+      "id": "v4-safe-parse",
+      "label": "Safe integer parse",
+      "category": "code-v4"
+    },
+    {
+      "id": "v4-word-frequencies",
+      "label": "Word frequencies",
+      "category": "code-v4"
+    },
+    {
+      "id": "v4-title-words",
+      "label": "Title words",
+      "category": "code-v4"
+    }
+  ],
+  "count": 20,
+  "category": "code-v4",
+  "itemsHash": "2f7143721c91040582baed076d59cdf1bcc0f1900bff07c56a850141370b712b",
+  "refsHash": "03f30d93ca26e76997d51aca55275014162747776581d336112ad02620978a64",
+  "v4TestHash": "2f7143721c91040582baed076d59cdf1bcc0f1900bff07c56a850141370b712b",
+  "reason": "Fresh code items over pinned ModelDuck codebases; no suite v17 or trained/spent item IDs"
+}

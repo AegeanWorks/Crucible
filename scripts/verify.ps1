@@ -10,6 +10,8 @@ node scripts/freeze_split_v2.mjs --check
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 node scripts/freeze_v3_code.mjs --check
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+node scripts/freeze_v4_code.mjs --check
+if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 node train/freeze_corpus.mjs --check
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 node --test tests/
