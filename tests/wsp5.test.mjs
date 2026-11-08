@@ -68,3 +68,12 @@ test("Q8 manifest records the exact quality and size result", async () => {
   assert.equal(m.scores.base.b, m.scores.q8.b);
   assert.equal(m.scores.base.check, m.scores.q8.check);
 });
+
+test("WSP5 saved-text regrader never loads a model or decodes", async () => {
+  const source = await readFile(path.join(ROOT, "scripts", "regrade_wsp5.mjs"), "utf8");
+  assert.match(source, /evaluateResponse/);
+  assert.match(source, /verifyPin/);
+  assert.ok(!source.includes("LlamaEngine"));
+  assert.ok(!source.includes("engine.chat"));
+  assert.ok(!source.includes("model.generate"));
+});

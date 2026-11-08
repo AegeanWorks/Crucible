@@ -2,32 +2,15 @@
   "version": 1,
   "active_task": {
     "task_id": "crucible-wsp5",
-    "last_phase": "implementation",
-    "active_phase": 3,
+    "last_phase": "check",
+    "active_phase": 4,
     "status": "in_progress",
-    "updated_at": 1794142825.225938,
+    "updated_at": 1794143057.4209805,
     "owner": "opencode:goal",
     "started_by": "opencode:goal",
     "continuations": []
   },
   "checkpoints": [
-    {
-      "task_id": "crucible-wsp4",
-      "phase": "in_progress",
-      "phase_num": 3,
-      "description": "[5/6] Mode-4 Stage 3 M1 landed: wsp4 seal ae3f9740 + probe 30/9 + reproducer 31/34 fail with 3 passes (gate met), 79/79 tests + audit 0 + secrets OK, checklists: passed",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1794038419.220242,
-      "timestamp_str": "2026-11-07 11:00:19",
-      "agent": "kilo:goal",
-      "impact_assessment": {
-        "why": "Lock before analysis; reproducer proves failure on demand on frozen probe",
-        "benefits": "Fenced holdout (hash ae3f9740) + gate-passing probe for native analyst legs",
-        "risks": "contract: wsp4 scorer/analyst mirrors still pending; dependency: none new; concurrency: none; state: seal locked, no edits, no holdout access",
-        "mitigation": "Additive files only; gens gitignored; anchor hit 1/5 recorded as screen-weakness risk; no push"
-      }
-    },
     {
       "task_id": "crucible-wsp4",
       "phase": "in_progress",
@@ -278,6 +261,17 @@
       "status": "in_progress",
       "timestamp": 1794142825.225938,
       "timestamp_str": "2026-11-08 16:00:25",
+      "agent": "opencode:goal"
+    },
+    {
+      "task_id": "crucible-wsp5",
+      "phase": "check",
+      "phase_num": 4,
+      "description": "[4/5] WSP5 regrader added: base and Q8 saved texts regrade 20/20 each; 119/119 tests; project check 4/4; checklists: passed",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1794143057.4209805,
+      "timestamp_str": "2026-11-08 16:04:17",
       "agent": "opencode:goal"
     }
   ]
