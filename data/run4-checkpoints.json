@@ -129,5 +129,8 @@
       "qualityPerSec": 0.474,
       "qualityPerGB": 35.71
     }
-  }
+  },
+  "invalid": true,
+  "invalidatedBy": "ADR-044",
+  "reason": "HF holdout scorer read sealed IDs before official scoring; v1 holdout burned"
 }

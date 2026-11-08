@@ -1,6 +1,11 @@
 # crucible LoRA run-4 — Stage 3 evidence
 
-Status: complete. Gate order: split + pin → API → baselines → smoke → full
+> **INVALID — DO NOT CITE.** Run-4 was invalidated because the HF holdout
+> scorer read the sealed IDs before official scoring (ADR-044,
+> `docs/run4-invalid.md`). The v1 holdout is burned. Retained as a failure
+> record only; the valid replacement is run-5 on the v2 split.
+
+Status: invalid / withdrawn. Gate order: split + pin → API → baselines → smoke → full
 run → one holdout. No holdout text or IDs are written here.
 
 ## Gate state

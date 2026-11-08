@@ -1,6 +1,13 @@
 # crucible LoRA run-4 — Stage 4 CHECK
 
-Status: **PASS, qualified**. The selected checkpoint beats its base on the
+> **INVALID — DO NOT CITE.** The HF holdout scorer read the sealed IDs and
+> began decoding before the official scoring; the frozen-wall gate makes that
+> disqualifying and not fixable. The v1 holdout is burned. This document is
+> retained only as the failure record; the valid replacement is run-5
+> (`docs/lora5-stage4-check.md`, ADR-045) on the v2 split. See
+> `docs/run4-invalid.md` and ADR-044.
+
+Status: **INVALID / withdrawn**. The selected checkpoint beats its base on the
 locked holdout by one item; the gain is adapter-caused, but narrow and not
 statistically robust. The exam was not re-run: the holdout was executed once
 for the base and once for the candidate, exactly as the gate requires.
