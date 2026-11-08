@@ -2,43 +2,21 @@
   "version": 1,
   "active_task": {
     "task_id": "crucible-wsp6",
-    "last_phase": "in_progress",
+    "last_phase": "phase 3",
     "active_phase": 3,
     "status": "in_progress",
-    "updated_at": 1794152788.985311,
-    "owner": "opencode:goal",
+    "updated_at": 1794156106.987296,
+    "owner": "unidentified",
     "started_by": "opencode:goal",
-    "continuations": []
+    "continuations": [
+      {
+        "agent": "unidentified",
+        "from": "opencode:goal",
+        "at": 1794153598.2829363
+      }
+    ]
   },
   "checkpoints": [
-    {
-      "task_id": "crucible-lora5",
-      "phase": "completed",
-      "phase_num": 5,
-      "description": "Task 'crucible-lora5' completed successfully.",
-      "status": "completed",
-      "timestamp": 1794108361.931489,
-      "timestamp_str": "2026-11-08 06:26:01",
-      "agent": "opencode:goal"
-    },
-    {
-      "task_id": "crucible-lora8",
-      "phase": "planning",
-      "phase_num": 2,
-      "description": "[1/5] Run-8 retention-mix cycle: canonical v7/v8 pins, two-seed training, v7 scoring and distribution audit, retire interrupted v8, zero-all ablation, Stage 4",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1794133920.8446908,
-      "timestamp_str": "2026-11-08 13:32:00",
-      "agent": "opencode:goal",
-      "impact_assessment": {
-        "why": "v7's +5 gain must be separated from same-family curriculum overlap before any broad coding claim",
-        "benefits": "A reproducible scoped result with CIs, an explicit significance verdict, and no contaminated holdout claim",
-        "risks": "contract: v7 exam and pins frozen; dependency: ModelDuck b50d3bc grader and Qwen base; concurrency: one trainer/scorer plus user benchmark; state: v7 spent, v8 retired unscored",
-        "mitigation": "Canonical LF pins from git blobs, saved-text regrade 20/20, item-bootstrap CIs, no v8 reuse, Stage 4 fresh checkout"
-      },
-      "plan_digest": "ba905f2a75603ce83f19ae16f8566003369db4d6296aa1738c9f5580a9d09c0c"
-    },
     {
       "task_id": "crucible-lora8",
       "phase": "implementation",
@@ -260,6 +238,46 @@
       "timestamp": 1794152788.985311,
       "timestamp_str": "2026-11-08 18:46:28",
       "agent": "opencode:goal"
+    },
+    {
+      "task_id": "crucible-wsp6",
+      "phase": "phase 3",
+      "phase_num": 3,
+      "description": "[3/3] Freeze WSP6 60+60 pair with +6 Test A bar, score base and template once, regrade saved texts, record verdict, tests and project check",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1794153598.2829363,
+      "timestamp_str": "2026-11-08 18:59:58",
+      "agent": "unidentified",
+      "impact_assessment": {
+        "why": "The template edit's +3/30 dev screen is underpowered; a 60+60 pair is powered for the pre-registered +6 (20pp) bar",
+        "benefits": "An independent-of-WSP5c-sized confirmation of the behavioral template edit with base and candidate scored once on the same frozen items",
+        "risks": "contract: WSP6 frozen before scoring; dependency: Qwen base ea3f2471 and pinned b50d3bc grader; concurrency: one scorer; state: WSP5c spent, WSP6 draft items untracked",
+        "mitigation": "Freeze refs and overlap first, one deterministic pass per arm, saved-text regrade, Wilson/McNemar stats, Stage 4 fresh-checkout check"
+      },
+      "handoff": {
+        "state": "eval/wsp6-items.mjs untracked",
+        "next": "author freeze/score/regrade scripts and tests, then npm run freeze:wsp6",
+        "open": "none",
+        "evidence": "runs/wsp5c-template.json a49eaf56"
+      },
+      "continued_from": "opencode:goal"
+    },
+    {
+      "task_id": "crucible-wsp6",
+      "phase": "phase 3",
+      "phase_num": 3,
+      "description": "[3/3] WSP6 60+60 frozen (refs pass, overlap 0); base A13/B43, template A19/B43; +6 A bar PASS, no B regression; net +6 all longest-run (0/6->6/6), McNemar p=0.263; regrade 120/120 both; 131/131 tests; pins 15/15; project check 4/4; checklists: passed",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1794156106.987296,
+      "timestamp_str": "2026-11-08 19:41:46",
+      "agent": "unidentified",
+      "handoff": {
+        "state": "WSP6 spent and locked",
+        "next": "Stage 4 fresh-checkout reproduction at the milestone commit",
+        "evidence": "data/wsp6-template.manifest.json, runs/wsp6-*.json"
+      }
     }
   ]
 }

@@ -57,6 +57,10 @@
     "check:wsp5c": "node scripts/freeze_wsp5c_tests.mjs --check",
     "score:wsp5c": "node eval/score_wsp5c.mjs",
     "regrade:wsp5c": "node scripts/regrade_wsp5c.mjs",
+    "freeze:wsp6": "node scripts/freeze_wsp6_tests.mjs",
+    "check:wsp6": "node scripts/freeze_wsp6_tests.mjs --check",
+    "score:wsp6": "node eval/score_wsp6.mjs",
+    "regrade:wsp6": "node scripts/regrade_wsp6.mjs",
     "prune:wsp5": "python scripts/prune_qwen_mlp.py",
     "pin:verify": "node scripts/verify_grader_pins.mjs",
     "materialize:grader": "node scripts/materialize_grader.mjs"

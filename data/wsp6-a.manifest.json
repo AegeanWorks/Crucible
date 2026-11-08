@@ -1,0 +1,318 @@
+{
+  "schema": 1,
+  "version": "wsp6-a-target",
+  "count": 60,
+  "items": [
+    {
+      "id": "wsp6-a-common-suffix-0",
+      "label": "Common suffix 1",
+      "category": "code-wsp6-a"
+    },
+    {
+      "id": "wsp6-a-common-suffix-1",
+      "label": "Common suffix 2",
+      "category": "code-wsp6-a"
+    },
+    {
+      "id": "wsp6-a-common-suffix-2",
+      "label": "Common suffix 3",
+      "category": "code-wsp6-a"
+    },
+    {
+      "id": "wsp6-a-common-suffix-3",
+      "label": "Common suffix 4",
+      "category": "code-wsp6-a"
+    },
+    {
+      "id": "wsp6-a-common-suffix-4",
+      "label": "Common suffix 5",
+      "category": "code-wsp6-a"
+    },
+    {
+      "id": "wsp6-a-common-suffix-5",
+      "label": "Common suffix 6",
+      "category": "code-wsp6-a"
+    },
+    {
+      "id": "wsp6-a-common-prefix-0",
+      "label": "Common prefix 1",
+      "category": "code-wsp6-a"
+    },
+    {
+      "id": "wsp6-a-common-prefix-1",
+      "label": "Common prefix 2",
+      "category": "code-wsp6-a"
+    },
+    {
+      "id": "wsp6-a-common-prefix-2",
+      "label": "Common prefix 3",
+      "category": "code-wsp6-a"
+    },
+    {
+      "id": "wsp6-a-common-prefix-3",
+      "label": "Common prefix 4",
+      "category": "code-wsp6-a"
+    },
+    {
+      "id": "wsp6-a-common-prefix-4",
+      "label": "Common prefix 5",
+      "category": "code-wsp6-a"
+    },
+    {
+      "id": "wsp6-a-common-prefix-5",
+      "label": "Common prefix 6",
+      "category": "code-wsp6-a"
+    },
+    {
+      "id": "wsp6-a-encode-counts-0",
+      "label": "Encode counts 1",
+      "category": "code-wsp6-a"
+    },
+    {
+      "id": "wsp6-a-encode-counts-1",
+      "label": "Encode counts 2",
+      "category": "code-wsp6-a"
+    },
+    {
+      "id": "wsp6-a-encode-counts-2",
+      "label": "Encode counts 3",
+      "category": "code-wsp6-a"
+    },
+    {
+      "id": "wsp6-a-encode-counts-3",
+      "label": "Encode counts 4",
+      "category": "code-wsp6-a"
+    },
+    {
+      "id": "wsp6-a-encode-counts-4",
+      "label": "Encode counts 5",
+      "category": "code-wsp6-a"
+    },
+    {
+      "id": "wsp6-a-encode-counts-5",
+      "label": "Encode counts 6",
+      "category": "code-wsp6-a"
+    },
+    {
+      "id": "wsp6-a-decode-counts-0",
+      "label": "Decode counts 1",
+      "category": "code-wsp6-a"
+    },
+    {
+      "id": "wsp6-a-decode-counts-1",
+      "label": "Decode counts 2",
+      "category": "code-wsp6-a"
+    },
+    {
+      "id": "wsp6-a-decode-counts-2",
+      "label": "Decode counts 3",
+      "category": "code-wsp6-a"
+    },
+    {
+      "id": "wsp6-a-decode-counts-3",
+      "label": "Decode counts 4",
+      "category": "code-wsp6-a"
+    },
+    {
+      "id": "wsp6-a-decode-counts-4",
+      "label": "Decode counts 5",
+      "category": "code-wsp6-a"
+    },
+    {
+      "id": "wsp6-a-decode-counts-5",
+      "label": "Decode counts 6",
+      "category": "code-wsp6-a"
+    },
+    {
+      "id": "wsp6-a-initials-0",
+      "label": "Initials 1",
+      "category": "code-wsp6-a"
+    },
+    {
+      "id": "wsp6-a-initials-1",
+      "label": "Initials 2",
+      "category": "code-wsp6-a"
+    },
+    {
+      "id": "wsp6-a-initials-2",
+      "label": "Initials 3",
+      "category": "code-wsp6-a"
+    },
+    {
+      "id": "wsp6-a-initials-3",
+      "label": "Initials 4",
+      "category": "code-wsp6-a"
+    },
+    {
+      "id": "wsp6-a-initials-4",
+      "label": "Initials 5",
+      "category": "code-wsp6-a"
+    },
+    {
+      "id": "wsp6-a-initials-5",
+      "label": "Initials 6",
+      "category": "code-wsp6-a"
+    },
+    {
+      "id": "wsp6-a-sentence-case-0",
+      "label": "Sentence case 1",
+      "category": "code-wsp6-a"
+    },
+    {
+      "id": "wsp6-a-sentence-case-1",
+      "label": "Sentence case 2",
+      "category": "code-wsp6-a"
+    },
+    {
+      "id": "wsp6-a-sentence-case-2",
+      "label": "Sentence case 3",
+      "category": "code-wsp6-a"
+    },
+    {
+      "id": "wsp6-a-sentence-case-3",
+      "label": "Sentence case 4",
+      "category": "code-wsp6-a"
+    },
+    {
+      "id": "wsp6-a-sentence-case-4",
+      "label": "Sentence case 5",
+      "category": "code-wsp6-a"
+    },
+    {
+      "id": "wsp6-a-sentence-case-5",
+      "label": "Sentence case 6",
+      "category": "code-wsp6-a"
+    },
+    {
+      "id": "wsp6-a-factor-sum-0",
+      "label": "Factor sum 1",
+      "category": "code-wsp6-a"
+    },
+    {
+      "id": "wsp6-a-factor-sum-1",
+      "label": "Factor sum 2",
+      "category": "code-wsp6-a"
+    },
+    {
+      "id": "wsp6-a-factor-sum-2",
+      "label": "Factor sum 3",
+      "category": "code-wsp6-a"
+    },
+    {
+      "id": "wsp6-a-factor-sum-3",
+      "label": "Factor sum 4",
+      "category": "code-wsp6-a"
+    },
+    {
+      "id": "wsp6-a-factor-sum-4",
+      "label": "Factor sum 5",
+      "category": "code-wsp6-a"
+    },
+    {
+      "id": "wsp6-a-factor-sum-5",
+      "label": "Factor sum 6",
+      "category": "code-wsp6-a"
+    },
+    {
+      "id": "wsp6-a-factor-list-0",
+      "label": "Factor list 1",
+      "category": "code-wsp6-a"
+    },
+    {
+      "id": "wsp6-a-factor-list-1",
+      "label": "Factor list 2",
+      "category": "code-wsp6-a"
+    },
+    {
+      "id": "wsp6-a-factor-list-2",
+      "label": "Factor list 3",
+      "category": "code-wsp6-a"
+    },
+    {
+      "id": "wsp6-a-factor-list-3",
+      "label": "Factor list 4",
+      "category": "code-wsp6-a"
+    },
+    {
+      "id": "wsp6-a-factor-list-4",
+      "label": "Factor list 5",
+      "category": "code-wsp6-a"
+    },
+    {
+      "id": "wsp6-a-factor-list-5",
+      "label": "Factor list 6",
+      "category": "code-wsp6-a"
+    },
+    {
+      "id": "wsp6-a-factor-count-0",
+      "label": "Factor count 1",
+      "category": "code-wsp6-a"
+    },
+    {
+      "id": "wsp6-a-factor-count-1",
+      "label": "Factor count 2",
+      "category": "code-wsp6-a"
+    },
+    {
+      "id": "wsp6-a-factor-count-2",
+      "label": "Factor count 3",
+      "category": "code-wsp6-a"
+    },
+    {
+      "id": "wsp6-a-factor-count-3",
+      "label": "Factor count 4",
+      "category": "code-wsp6-a"
+    },
+    {
+      "id": "wsp6-a-factor-count-4",
+      "label": "Factor count 5",
+      "category": "code-wsp6-a"
+    },
+    {
+      "id": "wsp6-a-factor-count-5",
+      "label": "Factor count 6",
+      "category": "code-wsp6-a"
+    },
+    {
+      "id": "wsp6-a-longest-run-0",
+      "label": "Longest run 1",
+      "category": "code-wsp6-a"
+    },
+    {
+      "id": "wsp6-a-longest-run-1",
+      "label": "Longest run 2",
+      "category": "code-wsp6-a"
+    },
+    {
+      "id": "wsp6-a-longest-run-2",
+      "label": "Longest run 3",
+      "category": "code-wsp6-a"
+    },
+    {
+      "id": "wsp6-a-longest-run-3",
+      "label": "Longest run 4",
+      "category": "code-wsp6-a"
+    },
+    {
+      "id": "wsp6-a-longest-run-4",
+      "label": "Longest run 5",
+      "category": "code-wsp6-a"
+    },
+    {
+      "id": "wsp6-a-longest-run-5",
+      "label": "Longest run 6",
+      "category": "code-wsp6-a"
+    }
+  ],
+  "itemsHash": "1b42f10a62135c542529543f7ef358e25dd8fc9d5697f4f84e82a40b74127edb",
+  "refsHash": "cf2360d013f532cf051e7013badb1a5dee2617bb3c428bad5b7413e7402c6528",
+  "suiteVersion": 17,
+  "taskHash": "9e89fb9cc27ae435",
+  "testHash": "6f91233c4f2e0426",
+  "graderPin": "crucible-grader-v7",
+  "graderCommit": "b50d3bcefb0ba6f915149018ccbc7fd3537e8a29",
+  "model": "Qwen/Qwen2.5-Coder-0.5B-Instruct",
+  "revision": "ea3f2471cf1b1f0db85067f1ef93848e38e88c25",
+  "created": "2026-11-08",
+  "reason": "WSP6 60+60 confirmation pair; frozen before any model scoring"
+}

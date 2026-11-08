@@ -1,7 +1,9 @@
 # WSP6 plan - cleanup, one model, behavioral template edit
 
-Status: cleanup done; dev-screen only; no claim. The model is chosen and the
-next confirmation pair is specified.
+Status: confirmation done. The template edit met the pre-registered +6 bar on
+WSP6 (A 13/60 -> 19/60, B 43/60 unchanged), but the net gain is entirely the
+`longest-run` family and is not statistically significant. No broad claim. See
+`docs/wsp6-results.md` and ADR-056.
 
 ## Cleanup
 

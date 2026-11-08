@@ -132,8 +132,16 @@ SmolLM2 F16/Q4 models. The chosen model is **Qwen2.5-Coder-0.5B F16**. A
 behavioral template edit ("Always handle empty inputs and edge cases
 explicitly.") screened at A 12/30 vs 9/30, B 24/30 vs 23/30, combined 36/60 vs
 32/60, q/GB 64.79 vs 57.56. This is a dev screen, not a claim; 30 items is
-underpowered. Next is a frozen WSP6 60+60 pair with a +6 Test A bar. See
-`docs/wsp6-plan.md` / ADR-055.
+underpowered. See `docs/wsp6-plan.md` / ADR-055.
+
+**WSP6 60+60 confirmation (Qwen 0.5B F16, template edit):** base 56/120
+(A 13/60, B 43/60, check 63.6%, q/GB 50.43); template **62/120 (A 19/60, B
+43/60, check 63.9%, q/GB 55.83)**. The pre-registered +6 Test A bar is met with
+no Test B regression, but the net +6 is entirely `longest-run` (0/6 -> 6/6);
+the other nine Test A families net zero (7 gains / 7 losses), and exact McNemar
+is p=0.263 with overlapping Wilson intervals. Scoped edge-case-family effect,
+not a broad claim; q/sec is environment-sensitive. See
+`docs/wsp6-results.md` / ADR-056.
 
 ## WSP track (weight-space programming, no gradients)
 
@@ -239,7 +247,7 @@ crucible/
 └── train/
 ```
 
-npm: `freeze`/`freeze2`/`freeze3`/`freeze4`/`freeze5`/`freeze6`/`freeze7`/`freeze8`/`freeze:wsp`/`freeze:wsp2`/`freeze:wsp5`/`freeze:wsp5b`/`freeze:wsp5c`, `check:split2`/`check3`/`check4`/`check5`/`check6`/`check7`/`check8`/`check:wsp5`/`check:wsp5b`/`check:wsp5c`, `corpus:freeze`/`corpus:check`, `pin:check`/`pin:verify`, `materialize:grader`, `janitor`, `test`, `verify`/`verify:wsp`/`verify:wsp2`, `smoke`, `audit:payload`, `baseline:train`, `score:gguf`/`score:v3`/`score:v4`/`score:v5`/`score:v6`/`score:v7`/`score:v8`/`score:wsp5`/`score:wsp5b`/`score:wsp5c`, `regrade:wsp5`/`regrade:wsp5b`/`regrade:wsp5c`, `prune:wsp5`, `score:holdout`
+npm: `freeze`/`freeze2`/`freeze3`/`freeze4`/`freeze5`/`freeze6`/`freeze7`/`freeze8`/`freeze:wsp`/`freeze:wsp2`/`freeze:wsp5`/`freeze:wsp5b`/`freeze:wsp5c`/`freeze:wsp6`, `check:split2`/`check3`/`check4`/`check5`/`check6`/`check7`/`check8`/`check:wsp5`/`check:wsp5b`/`check:wsp5c`/`check:wsp6`, `corpus:freeze`/`corpus:check`, `pin:check`/`pin:verify`, `materialize:grader`, `janitor`, `test`, `verify`/`verify:wsp`/`verify:wsp2`, `smoke`, `audit:payload`, `baseline:train`, `score:gguf`/`score:v3`/`score:v4`/`score:v5`/`score:v6`/`score:v7`/`score:v8`/`score:wsp5`/`score:wsp5b`/`score:wsp5c`/`score:wsp6`, `regrade:wsp5`/`regrade:wsp5b`/`regrade:wsp5c`/`regrade:wsp6`, `prune:wsp5`, `score:holdout`
 
 ## Rules
 

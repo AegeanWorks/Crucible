@@ -1,0 +1,137 @@
+{
+  "schema": 1,
+  "version": "wsp6-template-confirmation",
+  "created": "2026-11-08",
+  "edit": "behavioral template: append \"Always handle empty inputs and edge cases explicitly.\" to the Qwen system message; weights unchanged",
+  "model": "Qwen/Qwen2.5-Coder-0.5B-Instruct",
+  "revision": "ea3f2471cf1b1f0db85067f1ef93848e38e88c25",
+  "sourceF16": {
+    "file": "qwen2.5-coder-0.5b-F16.gguf",
+    "bytes": 994157088,
+    "sha256": "ef32fe9ddaa94e83190051040fb5088cb1121762fbe3eebb39006e1762999985"
+  },
+  "editedF16": {
+    "file": "wsp6-template-F16.gguf",
+    "bytes": 994157120,
+    "sha256": "a49eaf566d4f0bdf0c8fbdedf9023f1fb0f72cd967c23f163f9b4e196c18420c"
+  },
+  "tests": {
+    "pin": "data/wsp6.pin.json",
+    "aManifestSha256": "b9b144ad83240567113a94a2eb1fbb30b379ee5b4bd280a48a8eae07c73635a2",
+    "bManifestSha256": "ce00f15890b68c21bbdf442672d4609054604fb9469f9ea406d03d78a12bb3fa"
+  },
+  "scores": {
+    "base": {
+      "a": "13/60",
+      "b": "43/60",
+      "combined": "56/120",
+      "checks": "229/360",
+      "checkRate": 63.6,
+      "memGB": 0.926,
+      "medianTokS": 47.5,
+      "qualityPerSec": 0.983,
+      "qualityPerGB": 50.43
+    },
+    "template": {
+      "a": "19/60",
+      "b": "43/60",
+      "combined": "62/120",
+      "checks": "230/360",
+      "checkRate": 63.9,
+      "memGB": 0.926,
+      "medianTokS": 19.14,
+      "qualityPerSec": 2.701,
+      "qualityPerGB": 55.83
+    }
+  },
+  "flips": {
+    "aGains": [
+      "wsp6-a-common-prefix-2",
+      "wsp6-a-common-prefix-3",
+      "wsp6-a-common-prefix-4",
+      "wsp6-a-encode-counts-1",
+      "wsp6-a-encode-counts-3",
+      "wsp6-a-initials-2",
+      "wsp6-a-factor-sum-4",
+      "wsp6-a-longest-run-0",
+      "wsp6-a-longest-run-1",
+      "wsp6-a-longest-run-2",
+      "wsp6-a-longest-run-3",
+      "wsp6-a-longest-run-4",
+      "wsp6-a-longest-run-5"
+    ],
+    "aLosses": [
+      "wsp6-a-common-prefix-0",
+      "wsp6-a-initials-1",
+      "wsp6-a-initials-3",
+      "wsp6-a-initials-4",
+      "wsp6-a-sentence-case-5",
+      "wsp6-a-factor-list-4",
+      "wsp6-a-factor-count-5"
+    ],
+    "bGains": [
+      "wsp6-b-prime-index-5",
+      "wsp6-b-mode-2"
+    ],
+    "bLosses": [
+      "wsp6-b-binary-5",
+      "wsp6-b-sorted-unique-4"
+    ]
+  },
+  "families": {
+    "a": {
+      "common-suffix": "0/6 -> 0/6",
+      "common-prefix": "2/6 -> 4/6",
+      "encode-counts": "0/6 -> 2/6",
+      "decode-counts": "0/6 -> 0/6",
+      "initials": "4/6 -> 2/6",
+      "sentence-case": "1/6 -> 0/6",
+      "factor-sum": "1/6 -> 2/6",
+      "factor-list": "2/6 -> 1/6",
+      "factor-count": "3/6 -> 2/6",
+      "longest-run": "0/6 -> 6/6"
+    },
+    "b": {
+      "digital-root": "2/6 -> 2/6",
+      "caesar": "0/6 -> 0/6",
+      "prime-index": "5/6 -> 6/6",
+      "mode": "5/6 -> 6/6",
+      "even-squares": "6/6 -> 6/6",
+      "diag-sum": "6/6 -> 6/6",
+      "binary": "6/6 -> 5/6",
+      "sorted-unique": "1/6 -> 0/6",
+      "inclusive-sum": "6/6 -> 6/6",
+      "flatten-one": "6/6 -> 6/6"
+    }
+  },
+  "significance": {
+    "a": {
+      "gains": 13,
+      "losses": 7,
+      "mcnemarExactP": 0.2632,
+      "wilson95": {
+        "base": [13.1, 33.6],
+        "template": [21.3, 44.2]
+      }
+    },
+    "b": {
+      "gains": 2,
+      "losses": 2,
+      "mcnemarExactP": 1.0,
+      "wilson95": {
+        "base": [59.2, 81.5],
+        "template": [59.2, 81.5]
+      }
+    },
+    "combined": {
+      "wilson95": {
+        "base": [38.0, 55.6],
+        "template": [42.8, 60.4]
+      }
+    }
+  },
+  "preRegisteredBar": "+6 Test A items (20pp) with no Test B regression",
+  "verdict": "PASS on the pre-registered bar: Test A 13/60 -> 19/60 (+6, 20pp) and Test B unchanged at 43/60. Not statistically significant: 13 gains / 7 losses, exact McNemar p=0.263, and the Wilson intervals overlap. The net +6 is entirely the longest-run family (0/6 -> 6/6); every other Test A family nets zero (7 gains / 7 losses). This is scoped evidence of an edge-case-family behavior effect, not a broad coding gain.",
+  "graderPin": "crucible-grader-v7",
+  "graderCommit": "b50d3bcefb0ba6f915149018ccbc7fd3537e8a29"
+}
