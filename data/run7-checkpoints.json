@@ -162,5 +162,27 @@
       "checks": "49/60"
     },
     "pin": "crucible-grader-v6"
+  },
+  "check": {
+    "freshWorktree": "43a395c",
+    "tests": "110/110 (scripts/run-tests.mjs)",
+    "freeze": "v1/v2/v3/v4/v5/v6/corpus green",
+    "pin": "crucible-grader-v6",
+    "train2": "49/76 check 73.5",
+    "v6Regrade": {
+      "base": {
+        "agreement": "20/20",
+        "passed": 10,
+        "checks": "39/60"
+      },
+      "candidate": {
+        "agreement": "20/20",
+        "passed": 15,
+        "checks": "49/60"
+      }
+    },
+    "v6PromptOverlap": 0,
+    "v6IdOverlap": 0,
+    "verdict": "scoped pass: code + q/sec + q/GB, 4 general regressions"
   }
 }

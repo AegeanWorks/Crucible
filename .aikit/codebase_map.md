@@ -10,7 +10,7 @@
 - **Total Classes**: `0`
 - **Total Top-Level Functions**: `91`
 - **Total Class Methods**: `0`
-- **Total Source Lines**: `3142`
+- **Total Source Lines**: `3162`
 
 ---
 
@@ -373,7 +373,7 @@
 ### [`train/sft.py`](train/sft.py)
 > *Real LoRA smoke/train runs (torch-gated).*
 
-**Size**: `523` lines (`24512` bytes)
+**Size**: `543` lines (`25917` bytes)
 
 **Functions:**
 - `def need()`

@@ -92,6 +92,13 @@ McNemar p≈1.0. The v2 holdout is spent (base + candidate) and locked. See
 q/sec 3.659, q/GB 75.59). No code item gain; q/GB lower. v5 is spent; no goal
 claim. See `docs/run6-stage4-check.md` / ADR-048.
 
+**Run-7 skill curriculum (Qwen2.5-Coder-0.5B, v6):** base 10/20 (50%, check
+65.0%, q/sec 1.891, q/GB 54.00); `train-run7b` **15/20 (75%, check 81.7%,
+q/sec 4.019, q/GB 80.99)**. Code +5, q/sec +112.5%, q/GB +50.0%; targeted
+skill families gained, 4 general items regressed. This is the first scoped
+pass of the stated requirement, not a broad code uplift. See
+`docs/run7-stage4-check.md` / ADR-049.
+
 ## WSP track (weight-space programming, no gradients)
 
 Goal: AI analyst finds repetition-loop units, direct column edit, locked holdout
