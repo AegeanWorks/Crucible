@@ -23,7 +23,9 @@
       "adapter_sha256": "89ce91c34453e3f9d0db506f49e3d28e1d4a9d2cce9f84f924c6c14199dabc9b",
       "fixed_first_loss": 0.2831,
       "fixed_last_loss": 0.1652,
-      "roundtrip": true
+      "roundtrip": true,
+      "probe_mean_cosine_shift": 0.00465,
+      "zeroall_train": "13/76"
     },
     "train-run4b": {
       "seed": 20261103,
@@ -33,7 +35,17 @@
       "adapter_sha256": "cdad8fb754184946385fe79f5b2a5269a43548aad0b7089b1b34e06d4c8e3f25",
       "fixed_first_loss": 0.2831,
       "fixed_last_loss": 0.1624,
-      "roundtrip": true
+      "roundtrip": true,
+      "probe_mean_cosine_shift": 0.00457,
+      "zeroall_train": "13/76",
+      "topdec_train": "21/76",
+      "holdout": {
+        "passed": 6,
+        "total": 67,
+        "rate": 9,
+        "checkRate": 25.8,
+        "gguf_sha256": "7ef0cd25ec0e64f868e9e265b319a8fd7a586eaefb3d842044ec6d7131ac5a5d"
+      }
     },
     "train-run4c": {
       "seed": 20261104,

@@ -124,22 +124,24 @@ within binomial noise: Wilson 95% CIs base [3.2%, 16.3%], candidate
 Audit (`runs/holdout_audit.jsonl`) has exactly two lines: `base-f16` and
 `run4b-f16`. Candidate GGUF sha `7ef0cd25...`. No repeat candidate scoring.
 
-## 8. Analysis triple (selected run4b)
+## 8. Analysis triple (both pre-registered seeds)
 
 - **Diff:** top learned `lora_B` norms are late-stack `o_proj` (layers 27, 29,
   29, 28, 26; 0.27–0.29). Early layers are quiet. The adapter is not a single
   column edit; movement is distributed.
-- **Probe:** frozen train-comprehension embeddings, 48 items, mean cosine shift
-  **0.00457**, max 0.00922. Movement + probe change = real signal, not pure
-  memorization; the shift is small.
-- **Ablate on train:** zero-all adapters → **13/76 (28.7% checks)**, exactly the
-  base; top-decile zero → 21/76 (38.8% checks), so the gain is not localized to
-  the top ten matrices. The full-adapter collapse establishes causality; the
-  top-decile result is a distribution/attribution caution, not a clean
-  single-layer story.
+- **Probe:** frozen train-comprehension embeddings, 48 items: run4a mean cosine
+  shift **0.00465** (max 0.01047); run4b **0.00457** (max 0.00922). Movement +
+  probe change = real signal, not pure memorization; both shifts are small.
+- **Ablate on train:** zero-all adapters → **13/76 (28.7% checks)** for both
+  seeds, exactly the base; run4b top-decile zero → 21/76 (38.8% checks), so the
+  gain is not localized to the top ten matrices. The full-adapter collapse
+  establishes causality; the top-decile result is a distribution/attribution
+  caution, not a clean single-layer story.
 
 Verdict: move + probe = real; movement alone would be memorization; probe alone
-would be steering. The gain here is real but distributed and narrow.
+would be steering. The gain is real but adapter-wide, distributed, and narrow.
+Both pre-registered seeds show the same pattern; run4b is selected on the
+pre-registered full-train tie-break.
 
 ## 9. Efficiency and variance
 
