@@ -111,6 +111,13 @@ out-of-family set is retired unscored after an interrupted pass. See
 `docs/run8-stage3-evidence.md`, `docs/run8-stage4-check.md`,
 `docs/run8-distribution-audit.md`, ADR-050/051.
 
+**WSP5 manual edits (Qwen 0.5B, two frozen tests):** the Q8_0 rewrite is
+**item-for-item identical** on Test A (2/10) and Test B (10/10), check 75%,
+with size **531 MB vs 994 MB** and quality/GB **121.21 vs 64.79 (+87.1%)**.
+Activation-guided 5% pruning is mixed (A 3/10, B 9/10, q/GB +3.2%, random
+control A 0/10, B 7/10); the weight-norm 5% prune was rejected on dev
+(3/20). See `docs/wsp5-results.md` / ADR-052.
+
 ## WSP track (weight-space programming, no gradients)
 
 Goal: AI analyst finds repetition-loop units, direct column edit, locked holdout
@@ -215,7 +222,7 @@ crucible/
 └── train/
 ```
 
-npm: `freeze`/`freeze2`/`freeze3`/`freeze4`/`freeze5`/`freeze6`/`freeze7`/`freeze8`/`freeze:wsp`/`freeze:wsp2`, `check:split2`/`check3`/`check4`/`check5`/`check6`/`check7`/`check8`, `corpus:freeze`/`corpus:check`, `pin:check`/`pin:verify`, `materialize:grader`, `janitor`, `test`, `verify`/`verify:wsp`/`verify:wsp2`, `smoke`, `audit:payload`, `baseline:train`, `score:gguf`/`score:v3`/`score:v4`/`score:v5`/`score:v6`/`score:v7`/`score:v8`, `score:holdout`
+npm: `freeze`/`freeze2`/`freeze3`/`freeze4`/`freeze5`/`freeze6`/`freeze7`/`freeze8`/`freeze:wsp`/`freeze:wsp2`/`freeze:wsp5`, `check:split2`/`check3`/`check4`/`check5`/`check6`/`check7`/`check8`/`check:wsp5`, `corpus:freeze`/`corpus:check`, `pin:check`/`pin:verify`, `materialize:grader`, `janitor`, `test`, `verify`/`verify:wsp`/`verify:wsp2`, `smoke`, `audit:payload`, `baseline:train`, `score:gguf`/`score:v3`/`score:v4`/`score:v5`/`score:v6`/`score:v7`/`score:v8`/`score:wsp5`, `prune:wsp5`, `score:holdout`
 
 ## Rules
 

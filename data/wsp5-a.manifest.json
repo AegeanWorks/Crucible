@@ -1,0 +1,68 @@
+{
+  "schema": 1,
+  "version": "wsp5-a-target",
+  "count": 10,
+  "items": [
+    {
+      "id": "w5-a-common-ending",
+      "label": "Common ending",
+      "category": "code-wsp5-a"
+    },
+    {
+      "id": "w5-a-encode-runs",
+      "label": "Encode runs",
+      "category": "code-wsp5-a"
+    },
+    {
+      "id": "w5-a-decode-runs",
+      "label": "Decode runs",
+      "category": "code-wsp5-a"
+    },
+    {
+      "id": "w5-a-first-letters",
+      "label": "First letters",
+      "category": "code-wsp5-a"
+    },
+    {
+      "id": "w5-a-match-initials",
+      "label": "Match initials",
+      "category": "code-wsp5-a"
+    },
+    {
+      "id": "w5-a-sentence-case",
+      "label": "Sentence case",
+      "category": "code-wsp5-a"
+    },
+    {
+      "id": "w5-a-factor-sum",
+      "label": "Factor sum",
+      "category": "code-wsp5-a"
+    },
+    {
+      "id": "w5-a-factor-count",
+      "label": "Factor count",
+      "category": "code-wsp5-a"
+    },
+    {
+      "id": "w5-a-largest-factor",
+      "label": "Largest factor",
+      "category": "code-wsp5-a"
+    },
+    {
+      "id": "w5-a-longest-run",
+      "label": "Longest run",
+      "category": "code-wsp5-a"
+    }
+  ],
+  "itemsHash": "a6f7782dcaa946bdef2cbaeb8cc2a76c7a54084d6d20c4d5706cd05859c216c9",
+  "refsHash": "57c7ee41967b71435b2805168535fa5a365e5a8287fc5e4c53e6b9b410d00ca4",
+  "suiteVersion": 17,
+  "taskHash": "9e89fb9cc27ae435",
+  "testHash": "6f91233c4f2e0426",
+  "graderPin": "crucible-grader-v7",
+  "graderCommit": "b50d3bcefb0ba6f915149018ccbc7fd3537e8a29",
+  "model": "Qwen/Qwen2.5-Coder-0.5B-Instruct",
+  "revision": "ea3f2471cf1b1f0db85067f1ef93848e38e88c25",
+  "created": "2026-11-08",
+  "reason": "Fresh two-test WSP5 evaluation; frozen before any model edit"
+}

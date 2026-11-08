@@ -6,11 +6,11 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Python Modules**: `33`
+- **Total Python Modules**: `34`
 - **Total Classes**: `0`
-- **Total Top-Level Functions**: `91`
+- **Total Top-Level Functions**: `95`
 - **Total Class Methods**: `0`
-- **Total Source Lines**: `3162`
+- **Total Source Lines**: `3326`
 
 ---
 
@@ -343,6 +343,19 @@
 **Functions:**
 - `def loop_flags(text, hit)`
 - `def norm_num(s)`
+- `def main()`
+
+---
+
+### [`scripts/prune_qwen_mlp.py`](scripts/prune_qwen_mlp.py)
+> *Manual structural MLP pruning for Qwen2.5-Coder-0.5B. Removes the*
+
+**Size**: `164` lines (`7781` bytes)
+
+**Functions:**
+- `def safetensors_sha(directory)`
+- `def load_prompts(path)`
+- `def activation_means(torch, model, tok, prompts, system)`
 - `def main()`
 
 ---

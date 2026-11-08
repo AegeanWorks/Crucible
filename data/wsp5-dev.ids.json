@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "version": "wsp5-dev",
+  "note": "Balanced 20-item train2 dev slice used only to choose between manual edits; not one of the two frozen tests",
+  "ids": [
+    "javascript",
+    "bug-sum-to",
+    "pub-humaneval-13",
+    "bug-average",
+    "code-fizzbuzz",
+    "bug-is-even",
+    "pub-humaneval-31",
+    "pub-mbpp-65",
+    "code-reverse-words",
+    "bug-reverse-string",
+    "bug-long-binary-search",
+    "pub-mbpp-80",
+    "bug-long-merge-intervals",
+    "repo-receipt",
+    "pub-mbpp-86",
+    "code-palindrome",
+    "bug-long-cart-total",
+    "bug-fahrenheit",
+    "pub-humaneval-49",
+    "repo-find-midnight"
+  ]
+}

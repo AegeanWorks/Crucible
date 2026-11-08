@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "version": "wsp5-tests",
+  "created": "2026-11-08",
+  "graderPin": "crucible-grader-v7",
+  "graderCommit": "b50d3bcefb0ba6f915149018ccbc7fd3537e8a29",
+  "aManifestSha256": "39a2c1175121539ea70a7ea7720d7b578876f89bc909471a35612d49764b0f30",
+  "bManifestSha256": "58ae3e16f63e268e78e5d02990f466f6599056772b7010a5eb56faae5e4c1b79",
+  "aItemsHash": "a6f7782dcaa946bdef2cbaeb8cc2a76c7a54084d6d20c4d5706cd05859c216c9",
+  "bItemsHash": "76358f2bae4fbed964eecf20d85d6703ea6f2690be1267901637e5b942f106b7"
+}

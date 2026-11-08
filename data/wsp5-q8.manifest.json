@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "version": "wsp5-q8",
+  "created": "2026-11-08",
+  "edit": "manual Q8_0 low-bit compression of the F16 GGUF",
+  "model": "Qwen/Qwen2.5-Coder-0.5B-Instruct",
+  "revision": "ea3f2471cf1b1f0db85067f1ef93848e38e88c25",
+  "sourceF16": {
+    "file": "qwen2.5-coder-0.5b-F16.gguf",
+    "bytes": 994157088,
+    "sha256": "ef32fe9ddaa94e83190051040fb5088cb1121762fbe3eebb39006e1762999985"
+  },
+  "q8": {
+    "file": "qwen2.5-coder-0.5b-Q8_0.gguf",
+    "bytes": 531068448,
+    "sha256": "223236345baec6d51dc9f9d7b37d9c588979697a78307bcb773642c536bdb113"
+  },
+  "sizeReductionPct": 46.6,
+  "tests": {
+    "pin": "data/wsp5.pin.json",
+    "aManifestSha256": "39a2c1175121539ea70a7ea7720d7b578876f89bc909471a35612d49764b0f30",
+    "bManifestSha256": "58ae3e16f63e268e78e5d02990f466f6599056772b7010a5eb56faae5e4c1b79"
+  },
+  "scores": {
+    "base": {
+      "a": "2/10",
+      "b": "10/10",
+      "combined": "12/20",
+      "check": "45/60",
+      "checkRate": 75.0,
+      "memGB": 0.926,
+      "qualityPerSec": 2.389,
+      "qualityPerGB": 64.79
+    },
+    "q8": {
+      "a": "2/10",
+      "b": "10/10",
+      "combined": "12/20",
+      "check": "45/60",
+      "checkRate": 75.0,
+      "memGB": 0.495,
+      "qualityPerSec": 1.974,
+      "qualityPerGB": 121.21
+    }
+  },
+  "itemLevelIdentical": true,
+  "qualityPerGBGainPct": 87.1,
+  "graderPin": "crucible-grader-v7",
+  "graderCommit": "b50d3bcefb0ba6f915149018ccbc7fd3537e8a29",
+  "verdict": "Clean efficiency win: identical item and check outcomes on both frozen tests, 46.6% smaller file, quality/GB +87.1%",
+  "command": "python .../convert_hf_to_gguf.py <base snapshot> --outfile qwen2.5-coder-0.5b-Q8_0.gguf --outtype q8_0"
+}

@@ -1,0 +1,68 @@
+{
+  "schema": 1,
+  "version": "wsp5-b-retention",
+  "count": 10,
+  "items": [
+    {
+      "id": "w5-b-digit-root",
+      "label": "Digit root",
+      "category": "code-wsp5-b"
+    },
+    {
+      "id": "w5-b-shift-letters",
+      "label": "Shift letters",
+      "category": "code-wsp5-b"
+    },
+    {
+      "id": "w5-b-nth-prime",
+      "label": "Nth prime",
+      "category": "code-wsp5-b"
+    },
+    {
+      "id": "w5-b-mode",
+      "label": "Array mode",
+      "category": "code-wsp5-b"
+    },
+    {
+      "id": "w5-b-even-square-sum",
+      "label": "Even square sum",
+      "category": "code-wsp5-b"
+    },
+    {
+      "id": "w5-b-diag-sum",
+      "label": "Diagonal sum",
+      "category": "code-wsp5-b"
+    },
+    {
+      "id": "w5-b-to-binary",
+      "label": "To binary",
+      "category": "code-wsp5-b"
+    },
+    {
+      "id": "w5-b-sorted-unique",
+      "label": "Sorted unique",
+      "category": "code-wsp5-b"
+    },
+    {
+      "id": "w5-b-inclusive-sum",
+      "label": "Inclusive sum",
+      "category": "code-wsp5-b"
+    },
+    {
+      "id": "w5-b-flatten-one",
+      "label": "Flatten one level",
+      "category": "code-wsp5-b"
+    }
+  ],
+  "itemsHash": "76358f2bae4fbed964eecf20d85d6703ea6f2690be1267901637e5b942f106b7",
+  "refsHash": "456bd3e3d9b8b51b0d4dfaa9ebbd0bede83ee5089597f4ed1dba7e5b65e0f6a5",
+  "suiteVersion": 17,
+  "taskHash": "9e89fb9cc27ae435",
+  "testHash": "6f91233c4f2e0426",
+  "graderPin": "crucible-grader-v7",
+  "graderCommit": "b50d3bcefb0ba6f915149018ccbc7fd3537e8a29",
+  "model": "Qwen/Qwen2.5-Coder-0.5B-Instruct",
+  "revision": "ea3f2471cf1b1f0db85067f1ef93848e38e88c25",
+  "created": "2026-11-08",
+  "reason": "Fresh two-test WSP5 evaluation; frozen before any model edit"
+}

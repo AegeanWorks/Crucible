@@ -1,51 +1,16 @@
 {
   "version": 1,
   "active_task": {
-    "task_id": "crucible-lora8",
-    "last_phase": "check",
-    "active_phase": 5,
-    "status": "completed",
-    "updated_at": 1794137565.7181308,
+    "task_id": "crucible-wsp5",
+    "last_phase": "implementation",
+    "active_phase": 3,
+    "status": "in_progress",
+    "updated_at": 1794142825.225938,
     "owner": "opencode:goal",
     "started_by": "opencode:goal",
-    "continuations": [],
-    "completed_at": 1794137589.535242
+    "continuations": []
   },
   "checkpoints": [
-    {
-      "task_id": "crucible-wsp4",
-      "phase": "in_progress",
-      "phase_num": 3,
-      "description": "[3/6] Mode-4 Stage 2 verify landed: exact 0/10 real but ceiling-side kill, D4-1 anchors + D4-2 CLI + D4-3 NO-GO + D4-4 fairness, gates green",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1794038081.9152138,
-      "timestamp_str": "2026-11-07 10:54:41",
-      "agent": "kilo:goal",
-      "impact_assessment": {
-        "why": "Contrast missing on 10 hard templates; revisions keep the testable cell without lowering bars",
-        "benefits": "Verified hooks/edit/seals plus a contrast-feasible probe design before any implementation",
-        "risks": "contract: freeze_wsp4 CLI must match wsp2; dependency: none new; concurrency: none; state: no new seal yet, priors intact",
-        "mitigation": "Throwaway probe deleted; verify doc + ADR-038 committed before Stage 3; no push"
-      }
-    },
-    {
-      "task_id": "crucible-wsp4",
-      "phase": "in_progress",
-      "phase_num": 2,
-      "description": "[4/6] Mode-4 Stage 3 plan: freeze wsp4 (25 hard + 5 anchors), probe gens, HF-native analyst, pre-registered pair + 3 randoms, single holdout scoring",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1794038119.4374433,
-      "timestamp_str": "2026-11-07 10:55:19",
-      "agent": "kilo:goal",
-      "impact_assessment": {
-        "why": "Implement exactly D4-1 to D4-4; failure real but ceiling-side so anchors engineer contrast",
-        "benefits": "Tests last coherent pair-removal cell with fenced holdout and matched controls",
-        "risks": "contract: new wsp4 seal/CLI/tests must mirror wsp2; dependency: HF fp32 + GGUF paths; concurrency: single trainer lock unaffected; state: prior seals frozen, new seal unfrozen until freeze",
-        "mitigation": "Additive wsp4 files only; pre-registered single pair vs best-of-3; human-gated single scoring; no push"
-      }
-    },
     {
       "task_id": "crucible-wsp4",
       "phase": "in_progress",
@@ -284,6 +249,35 @@
       "status": "completed",
       "timestamp": 1794137589.5352435,
       "timestamp_str": "2026-11-08 14:33:09",
+      "agent": "opencode:goal"
+    },
+    {
+      "task_id": "crucible-wsp5",
+      "phase": "planning",
+      "phase_num": 2,
+      "description": "[1/5] Manual structural MLP pruning on Qwen2.5-Coder-0.5B: freeze two fresh tests, baseline, 10% low-importance neuron removal, dev gate, pruned/random evaluation, Stage 4",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1794138779.7280078,
+      "timestamp_str": "2026-11-08 14:52:59",
+      "agent": "opencode:goal",
+      "impact_assessment": {
+        "why": "The user wants a manual weight edit, not training, with two tests that show whether performance improved",
+        "benefits": "A physically smaller model with measured quality/GB gain and explicit accuracy-retention evidence on two fresh tests",
+        "risks": "contract: fresh tests frozen before edit; dependency: Qwen base rev ea3f2471 and pinned b50d3bc grader; concurrency: one scorer; state: 14.4GB free, base GGUF unchanged",
+        "mitigation": "Freeze refs/overlap first, dev gate on train2, one baseline and one pruned pass per test, random-prune control, Stage 4 fresh checkout"
+      },
+      "plan_digest": "f93f5f4fbadb50769a9092cba39e05f021b12e01d94807d3864e830faa00f917"
+    },
+    {
+      "task_id": "crucible-wsp5",
+      "phase": "implementation",
+      "phase_num": 3,
+      "description": "[4/5] WSP5 two frozen tests: Q8_0 item-identical (A2/B10, check 45/60), 531MB vs 994MB, q/GB 121.21 vs 64.79 (+87.1%); activation 5% prune mixed (A3/B9, q/GB +3.2%); random A0/B7; weight-norm rejected 3/20 dev; 118/118 tests; project check 4/4; checklists: passed",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1794142825.225938,
+      "timestamp_str": "2026-11-08 16:00:25",
       "agent": "opencode:goal"
     }
   ]
