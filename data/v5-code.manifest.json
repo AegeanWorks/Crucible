@@ -1,0 +1,115 @@
+{
+  "schema": 1,
+  "version": "crucible-code-v5",
+  "suiteVersion": 17,
+  "taskHash": "9e89fb9cc27ae435",
+  "testHash": "6f91233c4f2e0426",
+  "items": [
+    {
+      "id": "v5-sum-even-squares",
+      "label": "Sum even squares",
+      "category": "code-v5"
+    },
+    {
+      "id": "v5-digital-root",
+      "label": "Digital root",
+      "category": "code-v5"
+    },
+    {
+      "id": "v5-count-vowels",
+      "label": "Count vowels",
+      "category": "code-v5"
+    },
+    {
+      "id": "v5-drop-vowels",
+      "label": "Remove vowels",
+      "category": "code-v5"
+    },
+    {
+      "id": "v5-caesar",
+      "label": "Caesar shift",
+      "category": "code-v5"
+    },
+    {
+      "id": "v5-common-suffix",
+      "label": "Common suffix",
+      "category": "code-v5"
+    },
+    {
+      "id": "v5-run-length-encode",
+      "label": "Encode run length",
+      "category": "code-v5"
+    },
+    {
+      "id": "v5-unique-sorted",
+      "label": "Unique sorted",
+      "category": "code-v5"
+    },
+    {
+      "id": "v5-array-mode",
+      "label": "Array mode",
+      "category": "code-v5"
+    },
+    {
+      "id": "v5-range-sum",
+      "label": "Inclusive range sum",
+      "category": "code-v5"
+    },
+    {
+      "id": "v5-binary-string",
+      "label": "Binary string",
+      "category": "code-v5"
+    },
+    {
+      "id": "v5-nth-prime",
+      "label": "Nth prime",
+      "category": "code-v5"
+    },
+    {
+      "id": "v5-armstrong",
+      "label": "Armstrong number",
+      "category": "code-v5"
+    },
+    {
+      "id": "v5-rotate-right",
+      "label": "Rotate right",
+      "category": "code-v5"
+    },
+    {
+      "id": "v5-flatten-one",
+      "label": "Flatten one level",
+      "category": "code-v5"
+    },
+    {
+      "id": "v5-invert-object",
+      "label": "Invert object",
+      "category": "code-v5"
+    },
+    {
+      "id": "v5-words-starting",
+      "label": "Words starting with a letter",
+      "category": "code-v5"
+    },
+    {
+      "id": "v5-diagonal-sum",
+      "label": "Matrix diagonal sum",
+      "category": "code-v5"
+    },
+    {
+      "id": "v5-capitalize-sentences",
+      "label": "Capitalize sentences",
+      "category": "code-v5"
+    },
+    {
+      "id": "v5-prime-factor-sum",
+      "label": "Sum distinct prime factors",
+      "category": "code-v5"
+    }
+  ],
+  "count": 20,
+  "category": "code-v5",
+  "itemsHash": "0cf5c987b542aa0daefbcdf924258c26b9eb952230af39b3b01fa2cda7a0bf2e",
+  "refsHash": "c2b8bcf6a077bb12460ca66d5c72b905ca3dd45d8123f75ba43a74f894b94a78",
+  "v5TestHash": "0cf5c987b542aa0daefbcdf924258c26b9eb952230af39b3b01fa2cda7a0bf2e",
+  "reason": "Fresh code items over pinned ModelDuck codebases; no suite v17 or trained/spent item IDs"
+}

@@ -22,6 +22,14 @@ kills:
   - "disk under 3 GB free"
   - "any holdout access outside eval/score_holdout.sh"
   - "a repeated holdout scoring for the same tag"
+run6:
+  wall_hours: 4
+  train_min: 180
+  epochs: 2
+  steps_per_seed: 38
+  seeds: 2
+  disk_gb: 3
+  ram_gb: 10
 env_gate:
   torch_required_for_train: true
   inference_only_without_torch: true

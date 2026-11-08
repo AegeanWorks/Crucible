@@ -16,7 +16,7 @@ const args = Object.fromEntries(
   process.argv.slice(2).map((a, i, l) => (a.startsWith("--") ? [a.slice(2), l[i + 1]?.startsWith("--") ? true : l[i + 1]] : [])).filter((x) => x.length),
 );
 if (process.argv.includes("--help") || process.argv.includes("-h")) {
-  process.stdout.write("Usage: node eval/regrade_saved.mjs --tag <tag> --gens <file> --score <file>\n");
+  process.stdout.write("Usage: node eval/regrade_saved.mjs --tag <tag> --gens <file> --score <file> [--pin data/grader.pinN.json]\n");
   process.exit(0);
 }
 const tag = args.tag;
@@ -27,7 +27,8 @@ if (!tag || tag === true || !gensPath || gensPath === true || !scorePath || scor
   process.exit(2);
 }
 
-const pin = JSON.parse(await readFile(path.join(ROOT, "data", "grader.pin2.json"), "utf8"));
+const pinPath = args.pin && args.pin !== true ? path.resolve(ROOT, args.pin) : path.join(ROOT, "data", "grader.pin2.json");
+const pin = JSON.parse(await readFile(pinPath, "utf8"));
 await verifyPin(pin, DUCK);
 const gens = JSON.parse(await readFile(path.resolve(ROOT, gensPath), "utf8"));
 const score = JSON.parse(await readFile(path.resolve(ROOT, scorePath), "utf8"));
@@ -41,7 +42,19 @@ if (!score.outcomes || typeof score.outcomes !== "object") {
 }
 
 const suite = await import(duck("benchmarks/suite.mjs"));
-const byId = new Map(suite.PROMPTS.map((p) => [p.id, p]));
+let byId;
+if (pin.splitVersion === "crucible-code-v5") {
+  const { V5_CODE_ITEMS } = await import("./v5-code-items.mjs");
+  byId = new Map(V5_CODE_ITEMS.map((p) => [p.id, p]));
+} else if (pin.splitVersion === "crucible-code-v4") {
+  const { V4_CODE_ITEMS } = await import("./v4-code-items.mjs");
+  byId = new Map(V4_CODE_ITEMS.map((p) => [p.id, p]));
+} else if (pin.splitVersion === "crucible-code-v3") {
+  const { V3_CODE_ITEMS } = await import("./v3-code-items.mjs");
+  byId = new Map(V3_CODE_ITEMS.map((p) => [p.id, p]));
+} else {
+  byId = new Map(suite.PROMPTS.map((p) => [p.id, p]));
+}
 const mismatches = [];
 let checkPassed = 0, checkTotal = 0, passed = 0;
 for (const g of gens.gens) {

@@ -16,6 +16,12 @@ primary:
   gguf_sha256: "cc324af070c2ecbfd324a30884d2f951a7ff756aba85cb811a6ec436933bb046"
   params: "1.5B"
   license: "Apache-2.0"
+run6:
+  hf_repo: "Qwen/Qwen2.5-Coder-0.5B-Instruct"
+  hf_revision: "ea3f2471cf1b1f0db85067f1ef93848e38e88c25"
+  gguf_file: "qwen2.5-coder-0.5b-F16.gguf"
+  params: "0.5B"
+  license: "Apache-2.0"
 analyst_local:
   gguf_catalog_id: "qwen2.5-0.5b-instruct-q4"
   gguf_file: "qwen2.5-0.5b-instruct-q4_k_m.gguf"

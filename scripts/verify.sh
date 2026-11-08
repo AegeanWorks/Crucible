@@ -7,6 +7,7 @@ node scripts/freeze_split.mjs --check
 node scripts/freeze_split_v2.mjs --check
 node scripts/freeze_v3_code.mjs --check
 node scripts/freeze_v4_code.mjs --check
+node scripts/freeze_v5_code.mjs --check
 node train/freeze_corpus.mjs --check
 node --test tests/
 python analysts/payload_audit.py --since 0

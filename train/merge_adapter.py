@@ -12,6 +12,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--checkpoint", required=True)
     ap.add_argument("--out", required=True)
+    ap.add_argument("--base", default=BASE, help="Base HF model id for the adapter")
+    ap.add_argument("--revision", default=None, help="Pinned HF revision for --base")
     ap.add_argument("--zero", default=None)
     ap.add_argument("--scale", type=float, default=1.0,
                     help="Multiply lora_B matrices by this factor before merging")
@@ -31,7 +33,8 @@ def main():
     tok = AutoTokenizer.from_pretrained(ckpt, trust_remote_code=True)
     if tok.pad_token is None:
         tok.pad_token = tok.eos_token
-    model = AutoModelForCausalLM.from_pretrained(BASE, trust_remote_code=True,
+    model = AutoModelForCausalLM.from_pretrained(a.base, revision=a.revision,
+                                                 trust_remote_code=True,
                                                  torch_dtype=torch.float32)
     model = PeftModel.from_pretrained(model, ckpt)
     if a.scale != 1.0:

@@ -157,6 +157,14 @@ def epoch_order(n, seed, epoch):
     return order
 
 
+def peak_rss_gb():
+    try:
+        import psutil
+        return round(psutil.Process().memory_info().rss / 1024**3, 2)
+    except Exception:
+        return None
+
+
 def file_sha256(path):
     h = hashlib.sha256()
     with open(path, "rb") as f:
@@ -165,7 +173,9 @@ def file_sha256(path):
     return h.hexdigest()
 
 
-def base_revision(model_id):
+def base_revision(model_id, revision=None):
+    if revision:
+        return revision
     try:
         from huggingface_hub import HfApi
         return HfApi().model_info(model_id).sha
@@ -185,6 +195,7 @@ def build_parser():
     ap.add_argument("--micro", type=int, default=4, help="Examples per optimizer step")
     ap.add_argument("--seed", type=int, default=20261102)
     ap.add_argument("--model", default="HuggingFaceTB/SmolLM2-135M-Instruct")
+    ap.add_argument("--revision", default=None, help="Pinned HF revision for --model")
     ap.add_argument("--run", default="train-run1")
     ap.add_argument("--resume-from", default=None)
     ap.add_argument("--corpus-file", default=None,
@@ -303,7 +314,7 @@ def _run():
         system_prompt = DEFAULT_SYSTEM
 
     print(f"[sft] loading {a.model} (CPU)...", flush=True)
-    tok = AutoTokenizer.from_pretrained(a.model, trust_remote_code=True)
+    tok = AutoTokenizer.from_pretrained(a.model, revision=a.revision, trust_remote_code=True)
     if tok.pad_token is None:
         tok.pad_token = tok.eos_token
     raw_template = tok.chat_template
@@ -311,7 +322,8 @@ def _run():
         raw_template = json.dumps(raw_template, sort_keys=True)
     chat_template_sha = hashlib.sha256(raw_template.encode("utf-8")).hexdigest()
     torch_dtype = torch.float16 if a.dtype == "fp16" else torch.float32
-    base = AutoModelForCausalLM.from_pretrained(a.model, trust_remote_code=True,
+    base = AutoModelForCausalLM.from_pretrained(a.model, revision=a.revision,
+                                                trust_remote_code=True,
                                                 torch_dtype=torch_dtype)
     cfg = LoraConfig(r=16, lora_alpha=32, lora_dropout=0.1,
                      target_modules=["q_proj", "k_proj", "v_proj", "o_proj"],
@@ -382,7 +394,9 @@ def _run():
 
     SAVE_EVERY = 5
     last = None
+    step_seconds = []
     for step in range(start, total_steps):
+        step_started = __import__("time").time()
         epoch = step // batches_per_epoch
         batch_index = step % batches_per_epoch
         order = epoch_order(n, a.seed, epoch)
@@ -394,6 +408,7 @@ def _run():
         loss = out.loss
         loss.backward()
         opt.step()
+        step_seconds.append(round(__import__("time").time() - step_started, 3))
         value = float(loss.item())
         if step == 0:
             first = value
@@ -436,7 +451,8 @@ def _run():
     del model, opt, base
     import gc
     gc.collect()
-    reload_base = AutoModelForCausalLM.from_pretrained(a.model, trust_remote_code=True,
+    reload_base = AutoModelForCausalLM.from_pretrained(a.model, revision=a.revision,
+                                                       trust_remote_code=True,
                                                        torch_dtype=torch_dtype)
     reloaded = PeftModel.from_pretrained(reload_base, ckpt_dir, is_trainable=False)
     reloaded_state = {k: v.detach().cpu() for k, v in reloaded.state_dict().items() if "lora_" in k}
@@ -461,7 +477,7 @@ def _run():
     report = {"run": tag, "steps": total_steps, "epochs": a.epochs,
               "batches_per_epoch": batches_per_epoch, "micro": micro, "maxlen": a.maxlen,
               "seed": a.seed, "model": a.model,
-              "base_revision": base_revision(a.model),
+              "base_revision": base_revision(a.model, a.revision),
               "splitVersion": split_meta.get("splitVersion", "crucible-split-v1"),
               "suiteVersion": split_meta.get("suiteVersion"),
               "taskHash": split_meta.get("taskHash"),
@@ -476,6 +492,9 @@ def _run():
               "fixed_last_loss": round(fixed_last, 4),
               "moved": fixed_last < fixed_first,
               "losses": losses, "truncated_examples": truncated_examples,
+              "step_seconds": step_seconds,
+              "median_step_seconds": round(__import__("statistics").median(step_seconds), 2) if step_seconds else None,
+              "peak_rss_gb": peak_rss_gb(),
               "simulator": False, "deltas": deltas,
               "sha256": hashlib.sha256(json.dumps(deltas, sort_keys=True).encode()).hexdigest(),
               "adapter_sha": adapter_sha, "roundtrip": roundtrip,

@@ -25,3 +25,19 @@ smoke_seeds: [20261102]
 epochs: 3
 full_steps: 60
 full_seeds: [20261102, 20261103]
+
+# Stronger-student cycle (run-6): Qwen2.5-Coder-0.5B, 2 epochs over the same
+# 76 verified code items. Same adapter shape so the student is the variable.
+run6:
+  hf_repo: "Qwen/Qwen2.5-Coder-0.5B-Instruct"
+  hf_revision: "ea3f2471cf1b1f0db85067f1ef93848e38e88c25"
+  lora: {r: 16, alpha: 32, dropout: 0.1, targets: ["q_proj", "k_proj", "v_proj", "o_proj"]}
+  precision: "fp32"
+  epochs: 2
+  micro: 4
+  max_seq: 1024
+  lr: 0.0002
+  weight_decay: 0.01
+  steps_per_epoch: 19
+  full_steps: 38
+  seeds: [20261110, 20261111]
