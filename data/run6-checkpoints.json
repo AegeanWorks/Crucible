@@ -139,5 +139,29 @@
     },
     "probe_mean_cosine_shift": 0.00083,
     "zeroall_train2": "37/76"
+  },
+  "check": {
+    "freshWorktree": "6266841",
+    "tests": "108/108",
+    "freeze": "v1/v2/v3/v4/v5/corpus green",
+    "pin": "crucible-grader-v5 sha 28deec46...",
+    "train2": "44/76 check 70.9",
+    "v5regrade": {
+      "base": {
+        "agreement": 20,
+        "total": 20,
+        "passed": 15,
+        "checks": "50/60"
+      },
+      "candidate": {
+        "agreement": 20,
+        "total": 20,
+        "passed": 14,
+        "checks": "51/60"
+      }
+    },
+    "v5PromptOverlap": 0,
+    "v5IdOverlap": 0,
+    "verdict": "negative/no-goal-claim"
   }
 }
