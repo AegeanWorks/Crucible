@@ -122,8 +122,11 @@ control A 0/10, B 7/10); the weight-norm 5% prune was rejected on dev
 activation-guided MLP prune removes 3,504 neurons and lifts Test A **3/10 ->
 4/10**, keeps Test B **7/10**, improves combined **10/20 -> 11/20** and checks
 **40/60 -> 43/60**, with the file 1.9% smaller and quality/GB **54.00 -> 60.57
-(+12.2%)**. Test A has 3 gains and 2 losses; Test B is unchanged. See
-`docs/wsp5b-results.md`, `docs/wsp5b-stage4-check.md` / ADR-053.
+(+12.2%)**. Test A has 3 gains and 2 losses; Test B is unchanged. Pooled with
+the spent WSP5 dev pair the edit is A **+3** and B **-2**, net **+1/40**
+(McNemar p≈0.45), so this is a fresh-pair win, not a general gain; the next
+pair should use 30-40 items per test. See `docs/wsp5b-results.md`,
+`docs/wsp5b-stage4-check.md` / ADR-053.
 
 ## WSP track (weight-space programming, no gradients)
 

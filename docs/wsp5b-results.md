@@ -65,6 +65,31 @@ The win is a net improvement, not a uniform one: 3 gains and 2 losses on Test
 A. Test B is exactly unchanged. The target gains transfer to fresh instances;
 the retention loss seen on the spent WSP5 pair did not transfer.
 
+## Pooled sensitivity (WSP5 dev + WSP5b fresh)
+
+The fresh WSP5b pair met the pre-registered rule, but the earlier WSP5 pair
+must be read alongside it because it selected the edit:
+
+| pair | Test A | Test B |
+|---|---|---|
+| WSP5 dev | 2/10 -> 4/10 | 10/10 -> 8/10 |
+| WSP5b fresh | 3/10 -> 4/10 | 7/10 -> 7/10 |
+| **pooled** | **5/20 -> 8/20 (+3)** | **17/20 -> 15/20 (-2)** |
+
+Combined: **22/40 -> 23/40 (+1)**. Test A has 5 gains and 2 losses, exact
+McNemar p=0.453; Test B has 0 gains and 2 losses, p=0.5. The 10-item fresh
+pair alone hides the retention cost. The pooled view is a target/retention
+trade-off, not a general capability gain.
+
+## Test-size recommendation
+
+10 items per test is too small to decide a +1 item effect. The next frozen
+pair should use **30-40 items per test (60-80 total)**, pre-register a
+minimum of +3 Test A items with no Test B regression, and report exact
+McNemar plus Wilson intervals. A 10pp net effect needs roughly 150 paired
+items for 80% power; 30-40 items can only resolve a ~20pp effect. The next
+pair is therefore a confirmation of the 3% edit, not a broad claim.
+
 ## Evidence files
 
 - Scores: `runs/wsp5b-base.json`, `runs/wsp5b-act03.json`.
@@ -79,9 +104,10 @@ the retention loss seen on the spent WSP5 pair did not transfer.
 This is the first manual **weight edit** in the WSP5 cycle that improves a
 fresh target test without regressing retention: A +1, B unchanged, combined
 +1, checks +3, quality/GB +12.2%. The model removes 3% of MLP neurons by
-activation importance. The test pair is small (10 items each), and Test A has
-item churn, so the claim is a narrow net gain, not a uniform capability
-improvement.
+activation importance. The fresh-pair rule is met, but the pooled sensitivity
+above shows a target/retention trade-off (A +3, B -2, net +1/40) and the
+10-item pair is underpowered. The claim is a narrow fresh-pair net gain, not a
+uniform capability improvement.
 
 ## Limitations
 
