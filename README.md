@@ -162,6 +162,15 @@ template, metadata and 290/290 tensor hashes, and reproduces WSP6 at 62/120 with
 120/120 identical item outcomes and generation texts (ADR-059,
 `docs/template-builder-validation.md`).
 
+**WSP8 72+72 precise-contract test (Qwen 0.5B F16, new families):** base
+100/144 (A 36/72, B 64/72, check 82.6%, q/GB 74.95); contract **110/144 (A 45/72,
+B 65/72, check 85.9%, q/GB 82.51)**. The pre-registered +15 Test A bar fails:
+A gains +9 (11 gains / 2 losses, exact McNemar p=0.0225), B +1 (4 gains / 3
+losses, p=1.0), and the Wilson intervals overlap. The gain is concentrated in
+`count-lines` (0/6 -> 6/6), `parse-int`, `last-word` and `max-index`; `line-at`,
+`first-line`, `last-line` and `nth-word` do not move. Directional positive, not
+the pre-registered effect. See `docs/wsp8-results.md` / ADR-060.
+
 ## WSP track (weight-space programming, no gradients)
 
 Goal: AI analyst finds repetition-loop units, direct column edit, locked holdout
@@ -266,7 +275,7 @@ crucible/
 └── train/
 ```
 
-npm: `freeze`/`freeze2`/`freeze3`/`freeze4`/`freeze5`/`freeze6`/`freeze7`/`freeze8`/`freeze:wsp`/`freeze:wsp2`/`freeze:wsp5`/`freeze:wsp5b`/`freeze:wsp5c`/`freeze:wsp6`/`freeze:wsp7`, `check:split2`/`check3`/`check4`/`check5`/`check6`/`check7`/`check8`/`check:wsp5`/`check:wsp5b`/`check:wsp5c`/`check:wsp6`/`check:wsp7`, `corpus:freeze`/`corpus:check`, `pin:check`/`pin:verify`, `materialize:grader`, `janitor`, `test`, `verify`/`verify:wsp`/`verify:wsp2`, `smoke`, `audit:payload`, `baseline:train`, `score:gguf`/`score:v3`/`score:v4`/`score:v5`/`score:v6`/`score:v7`/`score:v8`/`score:wsp5`/`score:wsp5b`/`score:wsp5c`/`score:wsp6`/`score:wsp7`, `regrade:wsp5`/`regrade:wsp5b`/`regrade:wsp5c`/`regrade:wsp6`/`regrade:wsp7`, `prune:wsp5`, `score:holdout`
+npm: `freeze`/`freeze2`/`freeze3`/`freeze4`/`freeze5`/`freeze6`/`freeze7`/`freeze8`/`freeze:wsp`/`freeze:wsp2`/`freeze:wsp5`/`freeze:wsp5b`/`freeze:wsp5c`/`freeze:wsp6`/`freeze:wsp7`/`freeze:wsp8`, `check:split2`/`check3`/`check4`/`check5`/`check6`/`check7`/`check8`/`check:wsp5`/`check:wsp5b`/`check:wsp5c`/`check:wsp6`/`check:wsp7`/`check:wsp8`, `corpus:freeze`/`corpus:check`, `pin:check`/`pin:verify`, `materialize:grader`, `janitor`, `test`, `verify`/`verify:wsp`/`verify:wsp2`, `smoke`, `audit:payload`, `baseline:train`, `score:gguf`/`score:v3`/`score:v4`/`score:v5`/`score:v6`/`score:v7`/`score:v8`/`score:wsp5`/`score:wsp5b`/`score:wsp5c`/`score:wsp6`/`score:wsp7`/`score:wsp8`, `regrade:wsp5`/`regrade:wsp5b`/`regrade:wsp5c`/`regrade:wsp6`/`regrade:wsp7`/`regrade:wsp8`, `prune:wsp5`, `score:holdout`
 
 ## Rules
 

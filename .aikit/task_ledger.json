@@ -1,46 +1,16 @@
 {
   "version": 1,
   "active_task": {
-    "task_id": "crucible-builder-validation",
+    "task_id": "crucible-wsp8",
     "last_phase": "phase 3",
-    "active_phase": 5,
-    "status": "completed",
-    "updated_at": 1794161905.4373977,
+    "active_phase": 3,
+    "status": "in_progress",
+    "updated_at": 1794168668.6587262,
     "owner": "unidentified",
     "started_by": "unidentified",
-    "continuations": [],
-    "completed_at": 1794161905.7595894
+    "continuations": []
   },
   "checkpoints": [
-    {
-      "task_id": "crucible-wsp5c",
-      "phase": "in_progress",
-      "phase_num": 2,
-      "description": "[1/3] WSP5c larger confirmation pair: freeze 30-40 items per test, re-score the 3% edit, pre-register +3 Test A items and no Test B regression; checklists: passed",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1794147969.1706178,
-      "timestamp_str": "2026-11-08 17:26:09",
-      "agent": "opencode:goal",
-      "impact_assessment": {
-        "why": "The pooled WSP5+WSP5b view is A +3/B -2/net +1, and 10-item tests cannot resolve the effect",
-        "benefits": "A statistically meaningful confirmation of the first manual weight-edit win",
-        "risks": "contract: new tests frozen before scoring; dependency: Qwen base ea3f2471 and pinned b50d3bc grader; concurrency: one scorer; state: WSP5/WSP5b spent",
-        "mitigation": "Freeze 30-40 items per test with refs/overlap checks, one base and one candidate pass, exact McNemar and Wilson intervals"
-      },
-      "plan_digest": "c61bd84fdc6298b1ba8dcb1957642c3563dd94ad95af82e93959352244903c96"
-    },
-    {
-      "task_id": "crucible-wsp5c",
-      "phase": "in_progress",
-      "phase_num": 3,
-      "description": "[2/3] WSP5c 30+30 confirmation FAILS: A 9/30->9/30 (1 gain/1 loss, p=1.0), B 23/30->24/30, combined 32/60->33/60, q/GB 57.56->60.57; target claim withdrawn; 127/127 tests; project check 4/4; checklists: passed",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1794150137.5077255,
-      "timestamp_str": "2026-11-08 18:02:17",
-      "agent": "opencode:goal"
-    },
     {
       "task_id": "crucible-wsp5c",
       "phase": "check",
@@ -321,6 +291,45 @@
       "timestamp": 1794161905.7595918,
       "timestamp_str": "2026-11-08 21:18:25",
       "agent": "unidentified"
+    },
+    {
+      "task_id": "crucible-wsp8",
+      "phase": "phase 2",
+      "phase_num": 2,
+      "description": "[1/3] WSP8 72+72 precise-contract pair: 12 new families per test, frozen before scoring; pre-register +15 Test A (20.8pp), no Test B regression",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1794166170.7826476,
+      "timestamp_str": "2026-11-08 22:29:30",
+      "agent": "unidentified",
+      "impact_assessment": {
+        "why": "WSP7 showed the vague empty-guard instruction does not transfer; a precise empty-value contract with a larger pair is the next retention-aware lever",
+        "benefits": "A 20% larger fresh pair over new families, testing a contract that names empty return values and forbids format changes",
+        "risks": "contract: WSP8 frozen before scoring; dependency: Qwen base ea3f2471 and pinned b50d3bc grader; concurrency: one scorer; state: WSP7 spent, contract GGUF built sha 7ee594f6",
+        "mitigation": "Dry-run all 144 refs and family/ID/prompt overlap first, freeze, one deterministic pass per arm, saved-text regrade, Stage 4"
+      },
+      "plan_digest": "235e4ed93027474e3532cc56be41526a85909ce73fbf2b8d9a2351bcfa2a3d6b",
+      "handoff": {
+        "state": "items and scripts authored, contract GGUF built",
+        "next": "freeze and score base/contract",
+        "evidence": "dry-run pending"
+      }
+    },
+    {
+      "task_id": "crucible-wsp8",
+      "phase": "phase 3",
+      "phase_num": 3,
+      "description": "[2/3] WSP8 72+72 frozen (refs pass, no family overlap); base A36/B64, contract A45/B65; +15 bar FAIL, A +9 (11 gains/2 losses, p=0.0225), B +1; regrade 144/144 both; 141/141 tests; pins 15/15; project check 4/4; checklists: passed",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1794168668.6587262,
+      "timestamp_str": "2026-11-08 23:11:08",
+      "agent": "unidentified",
+      "handoff": {
+        "state": "WSP8 spent and locked",
+        "next": "Stage 4 fresh-checkout reproduction at the milestone commit",
+        "evidence": "data/wsp8-contract.manifest.json, runs/wsp8-*.json"
+      }
     }
   ]
 }

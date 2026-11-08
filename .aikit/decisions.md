@@ -349,6 +349,13 @@
 - Decision: Accept the builder as validated for GGUF template edits. Keep `wsp6-template-F16.gguf` as the artifact of record because its sha is pinned; treat `wsp6-template-built.gguf` as a reproducible validation artifact. Do not present the WSP6 re-run as a new result.
 - Consequences: Future template levers can be built with one command and verified structurally before scoring. The 32-byte container difference is inert at the token level, so a rebuild does not need a new pin unless the template text changes. The builder's failure modes (missing marker, existing output, marker drift) remain covered by unit tests.
 
+## ADR-060: WSP8 precise contract improves A but misses the +15 bar
+- Status: accepted (larger transfer test; pre-registered bar failed; directional positive)
+- Context: WSP7 showed the vague WSP6 instruction does not transfer: A flat, B -6. The next lever from the WSP7 mechanism was a precise empty-value contract. WSP8 froze 72 target + 72 retention items (12 new families per test, six variants each) before scoring, with zero ID/prompt/family overlap against the suite, train2, corpus, v7, v8, and WSP5/5b/5c/6/7. The contract: "If the input is empty, return 0 for numeric results, an empty string for text results, null for a missing value, and an empty array for list results; otherwise implement the requested behavior exactly and keep the specified output format." Weights unchanged; GGUF 994,157,344 bytes, sha `7ee594f6...`. Pre-registered bar: Test A +15 (20.8pp), no Test B regression. Base F16: A 36/72, B 64/72, checks 357/432. Contract: A **45/72**, B **65/72**, checks 371/432.
+- Decision: WSP8 **fails the pre-registered bar** (+9, not +15). Do not claim the +15 effect. Record a directional positive: exact McNemar A p=0.0225 (11 gains / 2 losses), B p=1.0 (4 gains / 3 losses), Wilson intervals overlap. The gain is concentrated in `count-lines` (0/6 -> 6/6), `parse-int` (+2), `last-word` and `max-index`; `line-at`, `first-line`, `last-line` and `nth-word` do not move. Test B gains `sum-multiples` +4 and loses `min-of-two` -3. WSP8 is spent and locked.
+- Consequences: The precise contract is materially better than the vague WSP6 instruction (WSP7: A flat, B -6; WSP8: A +9, B +1), but it is not a 20pp lever and does not justify a broad claim. The larger pair gave a lower base floor (A 50%) and enough headroom to observe 13 discordant A items. The next lever should target the four stubborn families and avoid the `min-of-two` regression; a +9-scale claim needs either a larger pair or a precise pre-registered effect. Stage 4 reproduces the freeze hashes, 144/144 regrades, and file bytes/sha at the committed SHA.
+
+
 
 
 

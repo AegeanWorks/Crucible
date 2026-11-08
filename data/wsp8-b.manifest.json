@@ -1,0 +1,378 @@
+{
+  "schema": 1,
+  "version": "wsp8-b-retention",
+  "count": 72,
+  "items": [
+    {
+      "id": "wsp8-b-sum-multiples-0",
+      "label": "Sum multiples 1",
+      "category": "code-wsp8-b"
+    },
+    {
+      "id": "wsp8-b-sum-multiples-1",
+      "label": "Sum multiples 2",
+      "category": "code-wsp8-b"
+    },
+    {
+      "id": "wsp8-b-sum-multiples-2",
+      "label": "Sum multiples 3",
+      "category": "code-wsp8-b"
+    },
+    {
+      "id": "wsp8-b-sum-multiples-3",
+      "label": "Sum multiples 4",
+      "category": "code-wsp8-b"
+    },
+    {
+      "id": "wsp8-b-sum-multiples-4",
+      "label": "Sum multiples 5",
+      "category": "code-wsp8-b"
+    },
+    {
+      "id": "wsp8-b-sum-multiples-5",
+      "label": "Sum multiples 6",
+      "category": "code-wsp8-b"
+    },
+    {
+      "id": "wsp8-b-count-uppercase-0",
+      "label": "Count uppercase 1",
+      "category": "code-wsp8-b"
+    },
+    {
+      "id": "wsp8-b-count-uppercase-1",
+      "label": "Count uppercase 2",
+      "category": "code-wsp8-b"
+    },
+    {
+      "id": "wsp8-b-count-uppercase-2",
+      "label": "Count uppercase 3",
+      "category": "code-wsp8-b"
+    },
+    {
+      "id": "wsp8-b-count-uppercase-3",
+      "label": "Count uppercase 4",
+      "category": "code-wsp8-b"
+    },
+    {
+      "id": "wsp8-b-count-uppercase-4",
+      "label": "Count uppercase 5",
+      "category": "code-wsp8-b"
+    },
+    {
+      "id": "wsp8-b-count-uppercase-5",
+      "label": "Count uppercase 6",
+      "category": "code-wsp8-b"
+    },
+    {
+      "id": "wsp8-b-reverse-words-0",
+      "label": "Reverse words 1",
+      "category": "code-wsp8-b"
+    },
+    {
+      "id": "wsp8-b-reverse-words-1",
+      "label": "Reverse words 2",
+      "category": "code-wsp8-b"
+    },
+    {
+      "id": "wsp8-b-reverse-words-2",
+      "label": "Reverse words 3",
+      "category": "code-wsp8-b"
+    },
+    {
+      "id": "wsp8-b-reverse-words-3",
+      "label": "Reverse words 4",
+      "category": "code-wsp8-b"
+    },
+    {
+      "id": "wsp8-b-reverse-words-4",
+      "label": "Reverse words 5",
+      "category": "code-wsp8-b"
+    },
+    {
+      "id": "wsp8-b-reverse-words-5",
+      "label": "Reverse words 6",
+      "category": "code-wsp8-b"
+    },
+    {
+      "id": "wsp8-b-remove-spaces-0",
+      "label": "Remove spaces 1",
+      "category": "code-wsp8-b"
+    },
+    {
+      "id": "wsp8-b-remove-spaces-1",
+      "label": "Remove spaces 2",
+      "category": "code-wsp8-b"
+    },
+    {
+      "id": "wsp8-b-remove-spaces-2",
+      "label": "Remove spaces 3",
+      "category": "code-wsp8-b"
+    },
+    {
+      "id": "wsp8-b-remove-spaces-3",
+      "label": "Remove spaces 4",
+      "category": "code-wsp8-b"
+    },
+    {
+      "id": "wsp8-b-remove-spaces-4",
+      "label": "Remove spaces 5",
+      "category": "code-wsp8-b"
+    },
+    {
+      "id": "wsp8-b-remove-spaces-5",
+      "label": "Remove spaces 6",
+      "category": "code-wsp8-b"
+    },
+    {
+      "id": "wsp8-b-capitalize-first-0",
+      "label": "Capitalize first 1",
+      "category": "code-wsp8-b"
+    },
+    {
+      "id": "wsp8-b-capitalize-first-1",
+      "label": "Capitalize first 2",
+      "category": "code-wsp8-b"
+    },
+    {
+      "id": "wsp8-b-capitalize-first-2",
+      "label": "Capitalize first 3",
+      "category": "code-wsp8-b"
+    },
+    {
+      "id": "wsp8-b-capitalize-first-3",
+      "label": "Capitalize first 4",
+      "category": "code-wsp8-b"
+    },
+    {
+      "id": "wsp8-b-capitalize-first-4",
+      "label": "Capitalize first 5",
+      "category": "code-wsp8-b"
+    },
+    {
+      "id": "wsp8-b-capitalize-first-5",
+      "label": "Capitalize first 6",
+      "category": "code-wsp8-b"
+    },
+    {
+      "id": "wsp8-b-count-char-0",
+      "label": "Count character 1",
+      "category": "code-wsp8-b"
+    },
+    {
+      "id": "wsp8-b-count-char-1",
+      "label": "Count character 2",
+      "category": "code-wsp8-b"
+    },
+    {
+      "id": "wsp8-b-count-char-2",
+      "label": "Count character 3",
+      "category": "code-wsp8-b"
+    },
+    {
+      "id": "wsp8-b-count-char-3",
+      "label": "Count character 4",
+      "category": "code-wsp8-b"
+    },
+    {
+      "id": "wsp8-b-count-char-4",
+      "label": "Count character 5",
+      "category": "code-wsp8-b"
+    },
+    {
+      "id": "wsp8-b-count-char-5",
+      "label": "Count character 6",
+      "category": "code-wsp8-b"
+    },
+    {
+      "id": "wsp8-b-max-of-two-0",
+      "label": "Max of two 1",
+      "category": "code-wsp8-b"
+    },
+    {
+      "id": "wsp8-b-max-of-two-1",
+      "label": "Max of two 2",
+      "category": "code-wsp8-b"
+    },
+    {
+      "id": "wsp8-b-max-of-two-2",
+      "label": "Max of two 3",
+      "category": "code-wsp8-b"
+    },
+    {
+      "id": "wsp8-b-max-of-two-3",
+      "label": "Max of two 4",
+      "category": "code-wsp8-b"
+    },
+    {
+      "id": "wsp8-b-max-of-two-4",
+      "label": "Max of two 5",
+      "category": "code-wsp8-b"
+    },
+    {
+      "id": "wsp8-b-max-of-two-5",
+      "label": "Max of two 6",
+      "category": "code-wsp8-b"
+    },
+    {
+      "id": "wsp8-b-min-of-two-0",
+      "label": "Min of two 1",
+      "category": "code-wsp8-b"
+    },
+    {
+      "id": "wsp8-b-min-of-two-1",
+      "label": "Min of two 2",
+      "category": "code-wsp8-b"
+    },
+    {
+      "id": "wsp8-b-min-of-two-2",
+      "label": "Min of two 3",
+      "category": "code-wsp8-b"
+    },
+    {
+      "id": "wsp8-b-min-of-two-3",
+      "label": "Min of two 4",
+      "category": "code-wsp8-b"
+    },
+    {
+      "id": "wsp8-b-min-of-two-4",
+      "label": "Min of two 5",
+      "category": "code-wsp8-b"
+    },
+    {
+      "id": "wsp8-b-min-of-two-5",
+      "label": "Min of two 6",
+      "category": "code-wsp8-b"
+    },
+    {
+      "id": "wsp8-b-abs-value-0",
+      "label": "Absolute value 1",
+      "category": "code-wsp8-b"
+    },
+    {
+      "id": "wsp8-b-abs-value-1",
+      "label": "Absolute value 2",
+      "category": "code-wsp8-b"
+    },
+    {
+      "id": "wsp8-b-abs-value-2",
+      "label": "Absolute value 3",
+      "category": "code-wsp8-b"
+    },
+    {
+      "id": "wsp8-b-abs-value-3",
+      "label": "Absolute value 4",
+      "category": "code-wsp8-b"
+    },
+    {
+      "id": "wsp8-b-abs-value-4",
+      "label": "Absolute value 5",
+      "category": "code-wsp8-b"
+    },
+    {
+      "id": "wsp8-b-abs-value-5",
+      "label": "Absolute value 6",
+      "category": "code-wsp8-b"
+    },
+    {
+      "id": "wsp8-b-sign-of-0",
+      "label": "Sign 1",
+      "category": "code-wsp8-b"
+    },
+    {
+      "id": "wsp8-b-sign-of-1",
+      "label": "Sign 2",
+      "category": "code-wsp8-b"
+    },
+    {
+      "id": "wsp8-b-sign-of-2",
+      "label": "Sign 3",
+      "category": "code-wsp8-b"
+    },
+    {
+      "id": "wsp8-b-sign-of-3",
+      "label": "Sign 4",
+      "category": "code-wsp8-b"
+    },
+    {
+      "id": "wsp8-b-sign-of-4",
+      "label": "Sign 5",
+      "category": "code-wsp8-b"
+    },
+    {
+      "id": "wsp8-b-sign-of-5",
+      "label": "Sign 6",
+      "category": "code-wsp8-b"
+    },
+    {
+      "id": "wsp8-b-square-number-0",
+      "label": "Square 1",
+      "category": "code-wsp8-b"
+    },
+    {
+      "id": "wsp8-b-square-number-1",
+      "label": "Square 2",
+      "category": "code-wsp8-b"
+    },
+    {
+      "id": "wsp8-b-square-number-2",
+      "label": "Square 3",
+      "category": "code-wsp8-b"
+    },
+    {
+      "id": "wsp8-b-square-number-3",
+      "label": "Square 4",
+      "category": "code-wsp8-b"
+    },
+    {
+      "id": "wsp8-b-square-number-4",
+      "label": "Square 5",
+      "category": "code-wsp8-b"
+    },
+    {
+      "id": "wsp8-b-square-number-5",
+      "label": "Square 6",
+      "category": "code-wsp8-b"
+    },
+    {
+      "id": "wsp8-b-count-even-0",
+      "label": "Count even 1",
+      "category": "code-wsp8-b"
+    },
+    {
+      "id": "wsp8-b-count-even-1",
+      "label": "Count even 2",
+      "category": "code-wsp8-b"
+    },
+    {
+      "id": "wsp8-b-count-even-2",
+      "label": "Count even 3",
+      "category": "code-wsp8-b"
+    },
+    {
+      "id": "wsp8-b-count-even-3",
+      "label": "Count even 4",
+      "category": "code-wsp8-b"
+    },
+    {
+      "id": "wsp8-b-count-even-4",
+      "label": "Count even 5",
+      "category": "code-wsp8-b"
+    },
+    {
+      "id": "wsp8-b-count-even-5",
+      "label": "Count even 6",
+      "category": "code-wsp8-b"
+    }
+  ],
+  "itemsHash": "28a7d9b1b0788b058405da1a741d4fa1b807df083806159fa4ce37a7a38b6657",
+  "refsHash": "8b1ff94d02eea25e6340e35b1f9dff00fd982944952a1b28ba4c2eb5b2181418",
+  "suiteVersion": 17,
+  "taskHash": "9e89fb9cc27ae435",
+  "testHash": "6f91233c4f2e0426",
+  "graderPin": "crucible-grader-v7",
+  "graderCommit": "b50d3bcefb0ba6f915149018ccbc7fd3537e8a29",
+  "model": "Qwen/Qwen2.5-Coder-0.5B-Instruct",
+  "revision": "ea3f2471cf1b1f0db85067f1ef93848e38e88c25",
+  "created": "2026-11-08",
+  "reason": "WSP8 72+72 precise-contract transfer pair; frozen before any model scoring"
+}

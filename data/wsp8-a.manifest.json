@@ -1,0 +1,378 @@
+{
+  "schema": 1,
+  "version": "wsp8-a-target",
+  "count": 72,
+  "items": [
+    {
+      "id": "wsp8-a-first-character-0",
+      "label": "First character 1",
+      "category": "code-wsp8-a"
+    },
+    {
+      "id": "wsp8-a-first-character-1",
+      "label": "First character 2",
+      "category": "code-wsp8-a"
+    },
+    {
+      "id": "wsp8-a-first-character-2",
+      "label": "First character 3",
+      "category": "code-wsp8-a"
+    },
+    {
+      "id": "wsp8-a-first-character-3",
+      "label": "First character 4",
+      "category": "code-wsp8-a"
+    },
+    {
+      "id": "wsp8-a-first-character-4",
+      "label": "First character 5",
+      "category": "code-wsp8-a"
+    },
+    {
+      "id": "wsp8-a-first-character-5",
+      "label": "First character 6",
+      "category": "code-wsp8-a"
+    },
+    {
+      "id": "wsp8-a-last-word-0",
+      "label": "Last word 1",
+      "category": "code-wsp8-a"
+    },
+    {
+      "id": "wsp8-a-last-word-1",
+      "label": "Last word 2",
+      "category": "code-wsp8-a"
+    },
+    {
+      "id": "wsp8-a-last-word-2",
+      "label": "Last word 3",
+      "category": "code-wsp8-a"
+    },
+    {
+      "id": "wsp8-a-last-word-3",
+      "label": "Last word 4",
+      "category": "code-wsp8-a"
+    },
+    {
+      "id": "wsp8-a-last-word-4",
+      "label": "Last word 5",
+      "category": "code-wsp8-a"
+    },
+    {
+      "id": "wsp8-a-last-word-5",
+      "label": "Last word 6",
+      "category": "code-wsp8-a"
+    },
+    {
+      "id": "wsp8-a-second-word-0",
+      "label": "Second word 1",
+      "category": "code-wsp8-a"
+    },
+    {
+      "id": "wsp8-a-second-word-1",
+      "label": "Second word 2",
+      "category": "code-wsp8-a"
+    },
+    {
+      "id": "wsp8-a-second-word-2",
+      "label": "Second word 3",
+      "category": "code-wsp8-a"
+    },
+    {
+      "id": "wsp8-a-second-word-3",
+      "label": "Second word 4",
+      "category": "code-wsp8-a"
+    },
+    {
+      "id": "wsp8-a-second-word-4",
+      "label": "Second word 5",
+      "category": "code-wsp8-a"
+    },
+    {
+      "id": "wsp8-a-second-word-5",
+      "label": "Second word 6",
+      "category": "code-wsp8-a"
+    },
+    {
+      "id": "wsp8-a-count-lines-0",
+      "label": "Count lines 1",
+      "category": "code-wsp8-a"
+    },
+    {
+      "id": "wsp8-a-count-lines-1",
+      "label": "Count lines 2",
+      "category": "code-wsp8-a"
+    },
+    {
+      "id": "wsp8-a-count-lines-2",
+      "label": "Count lines 3",
+      "category": "code-wsp8-a"
+    },
+    {
+      "id": "wsp8-a-count-lines-3",
+      "label": "Count lines 4",
+      "category": "code-wsp8-a"
+    },
+    {
+      "id": "wsp8-a-count-lines-4",
+      "label": "Count lines 5",
+      "category": "code-wsp8-a"
+    },
+    {
+      "id": "wsp8-a-count-lines-5",
+      "label": "Count lines 6",
+      "category": "code-wsp8-a"
+    },
+    {
+      "id": "wsp8-a-line-at-0",
+      "label": "Line at 1",
+      "category": "code-wsp8-a"
+    },
+    {
+      "id": "wsp8-a-line-at-1",
+      "label": "Line at 2",
+      "category": "code-wsp8-a"
+    },
+    {
+      "id": "wsp8-a-line-at-2",
+      "label": "Line at 3",
+      "category": "code-wsp8-a"
+    },
+    {
+      "id": "wsp8-a-line-at-3",
+      "label": "Line at 4",
+      "category": "code-wsp8-a"
+    },
+    {
+      "id": "wsp8-a-line-at-4",
+      "label": "Line at 5",
+      "category": "code-wsp8-a"
+    },
+    {
+      "id": "wsp8-a-line-at-5",
+      "label": "Line at 6",
+      "category": "code-wsp8-a"
+    },
+    {
+      "id": "wsp8-a-max-index-0",
+      "label": "Max index 1",
+      "category": "code-wsp8-a"
+    },
+    {
+      "id": "wsp8-a-max-index-1",
+      "label": "Max index 2",
+      "category": "code-wsp8-a"
+    },
+    {
+      "id": "wsp8-a-max-index-2",
+      "label": "Max index 3",
+      "category": "code-wsp8-a"
+    },
+    {
+      "id": "wsp8-a-max-index-3",
+      "label": "Max index 4",
+      "category": "code-wsp8-a"
+    },
+    {
+      "id": "wsp8-a-max-index-4",
+      "label": "Max index 5",
+      "category": "code-wsp8-a"
+    },
+    {
+      "id": "wsp8-a-max-index-5",
+      "label": "Max index 6",
+      "category": "code-wsp8-a"
+    },
+    {
+      "id": "wsp8-a-min-index-0",
+      "label": "Min index 1",
+      "category": "code-wsp8-a"
+    },
+    {
+      "id": "wsp8-a-min-index-1",
+      "label": "Min index 2",
+      "category": "code-wsp8-a"
+    },
+    {
+      "id": "wsp8-a-min-index-2",
+      "label": "Min index 3",
+      "category": "code-wsp8-a"
+    },
+    {
+      "id": "wsp8-a-min-index-3",
+      "label": "Min index 4",
+      "category": "code-wsp8-a"
+    },
+    {
+      "id": "wsp8-a-min-index-4",
+      "label": "Min index 5",
+      "category": "code-wsp8-a"
+    },
+    {
+      "id": "wsp8-a-min-index-5",
+      "label": "Min index 6",
+      "category": "code-wsp8-a"
+    },
+    {
+      "id": "wsp8-a-find-index-0",
+      "label": "Find index 1",
+      "category": "code-wsp8-a"
+    },
+    {
+      "id": "wsp8-a-find-index-1",
+      "label": "Find index 2",
+      "category": "code-wsp8-a"
+    },
+    {
+      "id": "wsp8-a-find-index-2",
+      "label": "Find index 3",
+      "category": "code-wsp8-a"
+    },
+    {
+      "id": "wsp8-a-find-index-3",
+      "label": "Find index 4",
+      "category": "code-wsp8-a"
+    },
+    {
+      "id": "wsp8-a-find-index-4",
+      "label": "Find index 5",
+      "category": "code-wsp8-a"
+    },
+    {
+      "id": "wsp8-a-find-index-5",
+      "label": "Find index 6",
+      "category": "code-wsp8-a"
+    },
+    {
+      "id": "wsp8-a-parse-int-0",
+      "label": "Parse integer 1",
+      "category": "code-wsp8-a"
+    },
+    {
+      "id": "wsp8-a-parse-int-1",
+      "label": "Parse integer 2",
+      "category": "code-wsp8-a"
+    },
+    {
+      "id": "wsp8-a-parse-int-2",
+      "label": "Parse integer 3",
+      "category": "code-wsp8-a"
+    },
+    {
+      "id": "wsp8-a-parse-int-3",
+      "label": "Parse integer 4",
+      "category": "code-wsp8-a"
+    },
+    {
+      "id": "wsp8-a-parse-int-4",
+      "label": "Parse integer 5",
+      "category": "code-wsp8-a"
+    },
+    {
+      "id": "wsp8-a-parse-int-5",
+      "label": "Parse integer 6",
+      "category": "code-wsp8-a"
+    },
+    {
+      "id": "wsp8-a-first-line-0",
+      "label": "First line 1",
+      "category": "code-wsp8-a"
+    },
+    {
+      "id": "wsp8-a-first-line-1",
+      "label": "First line 2",
+      "category": "code-wsp8-a"
+    },
+    {
+      "id": "wsp8-a-first-line-2",
+      "label": "First line 3",
+      "category": "code-wsp8-a"
+    },
+    {
+      "id": "wsp8-a-first-line-3",
+      "label": "First line 4",
+      "category": "code-wsp8-a"
+    },
+    {
+      "id": "wsp8-a-first-line-4",
+      "label": "First line 5",
+      "category": "code-wsp8-a"
+    },
+    {
+      "id": "wsp8-a-first-line-5",
+      "label": "First line 6",
+      "category": "code-wsp8-a"
+    },
+    {
+      "id": "wsp8-a-last-line-0",
+      "label": "Last line 1",
+      "category": "code-wsp8-a"
+    },
+    {
+      "id": "wsp8-a-last-line-1",
+      "label": "Last line 2",
+      "category": "code-wsp8-a"
+    },
+    {
+      "id": "wsp8-a-last-line-2",
+      "label": "Last line 3",
+      "category": "code-wsp8-a"
+    },
+    {
+      "id": "wsp8-a-last-line-3",
+      "label": "Last line 4",
+      "category": "code-wsp8-a"
+    },
+    {
+      "id": "wsp8-a-last-line-4",
+      "label": "Last line 5",
+      "category": "code-wsp8-a"
+    },
+    {
+      "id": "wsp8-a-last-line-5",
+      "label": "Last line 6",
+      "category": "code-wsp8-a"
+    },
+    {
+      "id": "wsp8-a-nth-word-0",
+      "label": "Nth word 1",
+      "category": "code-wsp8-a"
+    },
+    {
+      "id": "wsp8-a-nth-word-1",
+      "label": "Nth word 2",
+      "category": "code-wsp8-a"
+    },
+    {
+      "id": "wsp8-a-nth-word-2",
+      "label": "Nth word 3",
+      "category": "code-wsp8-a"
+    },
+    {
+      "id": "wsp8-a-nth-word-3",
+      "label": "Nth word 4",
+      "category": "code-wsp8-a"
+    },
+    {
+      "id": "wsp8-a-nth-word-4",
+      "label": "Nth word 5",
+      "category": "code-wsp8-a"
+    },
+    {
+      "id": "wsp8-a-nth-word-5",
+      "label": "Nth word 6",
+      "category": "code-wsp8-a"
+    }
+  ],
+  "itemsHash": "bbdc95b0881c4f212f21e6a341dc4d930805f2f5d844149b45860e1778cd12e1",
+  "refsHash": "561506ec61f3d2b013e3f9e46a4916d165f57b9d24cee584d64902c6cbd93d89",
+  "suiteVersion": 17,
+  "taskHash": "9e89fb9cc27ae435",
+  "testHash": "6f91233c4f2e0426",
+  "graderPin": "crucible-grader-v7",
+  "graderCommit": "b50d3bcefb0ba6f915149018ccbc7fd3537e8a29",
+  "model": "Qwen/Qwen2.5-Coder-0.5B-Instruct",
+  "revision": "ea3f2471cf1b1f0db85067f1ef93848e38e88c25",
+  "created": "2026-11-08",
+  "reason": "WSP8 72+72 precise-contract transfer pair; frozen before any model scoring"
+}

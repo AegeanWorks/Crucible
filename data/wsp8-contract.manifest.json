@@ -1,0 +1,137 @@
+{
+  "schema": 1,
+  "version": "wsp8-contract-transfer",
+  "created": "2026-11-08",
+  "edit": "behavioral template: append \"If the input is empty, return 0 for numeric results, an empty string for text results, null for a missing value, and an empty array for list results; otherwise implement the requested behavior exactly and keep the specified output format.\" to the Qwen system message; weights unchanged",
+  "model": "Qwen/Qwen2.5-Coder-0.5B-Instruct",
+  "revision": "ea3f2471cf1b1f0db85067f1ef93848e38e88c25",
+  "sourceF16": {
+    "file": "qwen2.5-coder-0.5b-F16.gguf",
+    "bytes": 994157088,
+    "sha256": "ef32fe9ddaa94e83190051040fb5088cb1121762fbe3eebb39006e1762999985"
+  },
+  "editedF16": {
+    "file": "wsp8-contract-F16.gguf",
+    "bytes": 994157344,
+    "sha256": "7ee594f65d514664bac5088ceab4dfbd3bba518538ce70310b4e69aa125dc186"
+  },
+  "tests": {
+    "pin": "data/wsp8.pin.json",
+    "aManifestSha256": "20951aa45aa216c98a281a05b22ec6dc5f5829e8cbfaf1d994d4063893754fcc",
+    "bManifestSha256": "a5eda3e7956cef5e45b803b6967dbf73acda018354ac4a711d30c988fd4b139a"
+  },
+  "scores": {
+    "base": {
+      "a": "36/72",
+      "b": "64/72",
+      "combined": "100/144",
+      "checks": "357/432",
+      "checkRate": 82.6,
+      "memGB": 0.926,
+      "medianTokS": 20.23,
+      "qualityPerSec": 3.431,
+      "qualityPerGB": 74.95
+    },
+    "contract": {
+      "a": "45/72",
+      "b": "65/72",
+      "combined": "110/144",
+      "checks": "371/432",
+      "checkRate": 85.9,
+      "memGB": 0.926,
+      "medianTokS": 11.25,
+      "qualityPerSec": 6.791,
+      "qualityPerGB": 82.51
+    }
+  },
+  "flips": {
+    "aGains": [
+      "wsp8-a-last-word-2",
+      "wsp8-a-count-lines-0",
+      "wsp8-a-count-lines-1",
+      "wsp8-a-count-lines-2",
+      "wsp8-a-count-lines-3",
+      "wsp8-a-count-lines-4",
+      "wsp8-a-count-lines-5",
+      "wsp8-a-max-index-5",
+      "wsp8-a-parse-int-0",
+      "wsp8-a-parse-int-2",
+      "wsp8-a-parse-int-3"
+    ],
+    "aLosses": [
+      "wsp8-a-second-word-3",
+      "wsp8-a-parse-int-1"
+    ],
+    "bGains": [
+      "wsp8-b-sum-multiples-0",
+      "wsp8-b-sum-multiples-1",
+      "wsp8-b-sum-multiples-2",
+      "wsp8-b-sum-multiples-5"
+    ],
+    "bLosses": [
+      "wsp8-b-min-of-two-1",
+      "wsp8-b-min-of-two-2",
+      "wsp8-b-min-of-two-4"
+    ]
+  },
+  "families": {
+    "a": {
+      "first-character": "6/6 -> 6/6",
+      "last-word": "5/6 -> 6/6",
+      "second-word": "5/6 -> 4/6",
+      "count-lines": "0/6 -> 6/6",
+      "line-at": "0/6 -> 0/6",
+      "max-index": "5/6 -> 6/6",
+      "min-index": "6/6 -> 6/6",
+      "find-index": "5/6 -> 5/6",
+      "parse-int": "2/6 -> 4/6",
+      "first-line": "0/6 -> 0/6",
+      "last-line": "0/6 -> 0/6",
+      "nth-word": "2/6 -> 2/6"
+    },
+    "b": {
+      "sum-multiples": "2/6 -> 6/6",
+      "count-uppercase": "6/6 -> 6/6",
+      "reverse-words": "3/6 -> 3/6",
+      "remove-spaces": "5/6 -> 5/6",
+      "capitalize-first": "6/6 -> 6/6",
+      "count-char": "6/6 -> 6/6",
+      "max-of-two": "6/6 -> 6/6",
+      "min-of-two": "6/6 -> 3/6",
+      "abs-value": "6/6 -> 6/6",
+      "sign-of": "6/6 -> 6/6",
+      "square-number": "6/6 -> 6/6",
+      "count-even": "6/6 -> 6/6"
+    }
+  },
+  "significance": {
+    "a": {
+      "gains": 11,
+      "losses": 2,
+      "mcnemarExactP": 0.0225,
+      "wilson95": {
+        "base": [38.7, 61.3],
+        "contract": [51.0, 72.8]
+      }
+    },
+    "b": {
+      "gains": 4,
+      "losses": 3,
+      "mcnemarExactP": 1.0,
+      "wilson95": {
+        "base": [79.6, 94.3],
+        "contract": [81.3, 95.2]
+      }
+    },
+    "combined": {
+      "wilson95": {
+        "base": [61.5, 76.4],
+        "contract": [68.8, 82.6]
+      }
+    }
+  },
+  "preRegisteredBar": "+15 Test A items (20.8pp) with no Test B regression",
+  "verdict": "FAIL on the pre-registered bar: Test A 36/72 -> 45/72 (+9, 12.5pp), not +15; Test B 64/72 -> 65/72 (+1, no regression). Exact McNemar for A is p=0.0225 (11 gains / 2 losses), so the direction is statistically real but below the pre-registered effect size, and the Wilson intervals overlap. The gain is concentrated in count-lines (0/6 -> 6/6), parse-int (+2), last-word and max-index; line-at, first-line, last-line and nth-word do not move. B gains sum-multiples +4 and loses min-of-two -3. Record a directional positive, not the +15 bar.",
+  "graderPin": "crucible-grader-v7",
+  "graderCommit": "b50d3bcefb0ba6f915149018ccbc7fd3537e8a29"
+}
