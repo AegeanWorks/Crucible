@@ -124,7 +124,7 @@ larger **30+30 WSP5c** pair **did not confirm it**: Test A **9/30 -> 9/30**
 (one gain, one loss, McNemar p=1.0), Test B 23/30 -> 24/30, combined
 **32/60 -> 33/60**, q/GB **+5.2%**. The manual target-performance claim is
 withdrawn; Q8_0 remains the clean efficiency win. See
-`docs/wsp5c-results.md` / ADR-054.
+`docs/wsp5c-results.md`, `docs/wsp5c-stage4-check.md` / ADR-054.
 
 ## WSP track (weight-space programming, no gradients)
 

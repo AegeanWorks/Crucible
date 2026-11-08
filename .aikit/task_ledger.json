@@ -2,26 +2,15 @@
   "version": 1,
   "active_task": {
     "task_id": "crucible-wsp5c",
-    "last_phase": "in_progress",
-    "active_phase": 3,
+    "last_phase": "check",
+    "active_phase": 4,
     "status": "in_progress",
-    "updated_at": 1794150137.5077255,
+    "updated_at": 1794150363.780846,
     "owner": "opencode:goal",
     "started_by": "opencode:goal",
     "continuations": []
   },
   "checkpoints": [
-    {
-      "task_id": "crucible-lora4",
-      "phase": "implementation",
-      "phase_num": 3,
-      "description": "[4/4] Stage 3 M1-M3 landed: grader pin 5/5 + freeze check, API 18/18, tune:gate green, 94/94 tests; corpus rebuild in progress; checklists: passed",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1794078777.3180962,
-      "timestamp_str": "2026-11-07 22:12:57",
-      "agent": "opencode:goal"
-    },
     {
       "task_id": "crucible-lora4",
       "phase": "check",
@@ -259,6 +248,17 @@
       "status": "in_progress",
       "timestamp": 1794150137.5077255,
       "timestamp_str": "2026-11-08 18:02:17",
+      "agent": "opencode:goal"
+    },
+    {
+      "task_id": "crucible-wsp5c",
+      "phase": "check",
+      "phase_num": 4,
+      "description": "[3/3] WSP5c Stage 4 at 755ba26: 127/127 tests, freeze hashes, pins 15/15, regrade 60/60 base+act03, file bytes/sha match; target FAIL recorded; checklists: passed",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1794150363.780846,
+      "timestamp_str": "2026-11-08 18:06:03",
       "agent": "opencode:goal"
     }
   ]
