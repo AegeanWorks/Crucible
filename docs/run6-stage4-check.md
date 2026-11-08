@@ -5,8 +5,8 @@ loses one v5 code item. v5 is spent and locked.
 
 ## Fresh-checkout setup
 
-- Worktree `projects/crucible-stage6` at `6266841` (run-6 code at `733b8ae`
-  plus the config/pin metadata refresh).
+- Worktree `projects/crucible-stage6` at `6f2dda4` (run-6 code at `733b8ae`,
+  config/pin metadata refresh, and the explicit test runner).
 - Code from the commit; local data copied: all `.sealed/*.json`, the frozen
   corpus, v5/base/run6a scores, v5 gens, `train-run6a.json`, `v5_audit.jsonl`.
 
@@ -21,7 +21,7 @@ loses one v5 code item. v5 is spent and locked.
 | `freeze_v5_code.mjs --check` | ok 20 items refs c2b8bcf6… |
 | `freeze_corpus.mjs --check` | ok count 76 sha c794136f… |
 | `npm run pin:check` | 7/7 |
-| `node --test tests/` | **108/108 pass** |
+| `node scripts/run-tests.mjs` | **108/108 pass** |
 | ModelDuck `npm test` | 575 pass, 1 skip, 0 fail |
 | train2 repro | run6a **44/76 (57.9%), check 70.9%** — exact |
 | v5 saved-text regrade | base **15/20**, run6a **14/20**, **20/20 agreement** each |
@@ -78,7 +78,7 @@ git -C projects/crucible worktree add --detach ../crucible-stage6 6266841
 node scripts/freeze_v5_code.mjs --check
 node train/freeze_corpus.mjs --check
 npm run pin:check
-node --test tests/
+node scripts/run-tests.mjs
 node eval/score_gguf_file.mjs --file train-run6a-F16.gguf --split train2 --corpus --tag stage4-repro-run6 --context 4096
 node eval/regrade_saved.mjs --tag run6a-v5 --gens runs/gens/v5-run6a-v5.json --score runs/score-v5-run6a-v5.json --pin data/grader.pin5.json
 ```
