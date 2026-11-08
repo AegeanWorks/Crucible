@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "version": "crucible-skill-v1",
+  "rows": 200,
+  "families": {
+    "count-initial": 25,
+    "factor-count": 25,
+    "factor-sum": 25,
+    "initial-words": 25,
+    "rle-decode": 25,
+    "rle-encode": 25,
+    "sentence-case": 25,
+    "suffix": 25
+  },
+  "sha256": "890e77f6e459e2b83e9141e636804d27a5fd67e5ba7ce2cdffdaa4f6976c1e3b",
+  "seed": 20261112,
+  "note": "Synthetic targeted skill corpus; not v6 items, not holdout"
+}

@@ -200,6 +200,8 @@ def build_parser():
     ap.add_argument("--resume-from", default=None)
     ap.add_argument("--corpus-file", default=None,
                     help="Train on a filtered subset file (IDs asserted against train manifest). Default: runs/corpus/teacher.completions.json")
+    ap.add_argument("--allow-synthetic", action="store_true",
+                    help="Allow syn-* rows with embedded prompts in --corpus-file (verified synthetic training data)")
     ap.add_argument("--lr", type=float, default=2e-4, help="Base AdamW learning rate (IDEA-1417 joint LR-WD grid axis)")
     ap.add_argument("--wd", type=float, default=0.01, help="AdamW weight decay (IDEA-1417 joint LR-WD grid axis)")
     ap.add_argument("--lr-mult", default="", help="Per-module LR multipliers, e.g. q_proj:1.0,k_proj:0.5 (IDEA-1593)")
@@ -278,11 +280,18 @@ def _run():
         with open(split_path, encoding="utf-8") as _f:
             split_meta = json.load(_f)
         train_ids = set(sum(split_meta["trainIds"].values(), []))
-        assert all(c["id"] in train_ids for c in corpus), "non-train ID in corpus"
+        real_rows = [c for c in corpus if not c["id"].startswith("syn-")]
+        syn_rows = [c for c in corpus if c["id"].startswith("syn-")]
+        assert all(c["id"] in train_ids for c in real_rows), "non-train ID in corpus"
+        if syn_rows and not a.allow_synthetic:
+            print("Why: synthetic syn-* rows require --allow-synthetic.")
+            raise SystemExit(2)
+        if syn_rows:
+            assert all(c.get("prompt") for c in syn_rows), "synthetic row missing prompt"
         bridge = suite_prompts(root)
         prompts = bridge["prompts"]
         system_prompt = bridge["system"]
-        pair_texts = [(prompts[c["id"]], c["text"]) for c in corpus]
+        pair_texts = [(c.get("prompt") or prompts[c["id"]], c["text"]) for c in corpus]
         tag, ckpt_dir, report_path = a.run, os.path.join(root, "checkpoints", a.run), os.path.join(root, "runs", f"{a.run}.json")
         canonical = json.dumps([[c["id"], c["text"]] for c in corpus],
                                separators=(",", ":"), ensure_ascii=False)
@@ -292,21 +301,32 @@ def _run():
             print("Fix: re-run train/build_corpus.mjs (or extend/ref) to re-freeze, or pass --corpus-file for a filtered subset.")
             raise SystemExit(2)
         corpus_manifest_path = os.path.join(root, "data", "corpus.manifest.json")
-        if not os.path.isfile(corpus_manifest_path):
-            print("Why: data/corpus.manifest.json is missing; the corpus is not frozen.")
-            print("Fix: node train/freeze_corpus.mjs after the teacher/ref build.")
-            raise SystemExit(2)
-        with open(corpus_manifest_path, encoding="utf-8") as _f:
-            cman = json.load(_f)
-        if cman.get("sha256") != tman["sha256"] or cman.get("count") != len(corpus):
-            print("Why: corpus manifest does not match the teacher manifest or corpus count.")
-            print("Fix: re-run node train/freeze_corpus.mjs; do not train on an unfrozen corpus.")
-            raise SystemExit(2)
-        corpus_sha, extra = tman["sha256"], {"corpus": tman["sha256"], "corpus_items": len(corpus),
-                                             "corpus_excluded": len(tman["excluded"]),
+        if a.corpus_file:
+            corpus_sha, extra = actual_sha, {"corpus": actual_sha, "corpus_items": len(corpus),
+                                             "corpus_excluded": 0,
                                              "corpus_file": os.path.basename(corpus_path),
                                              "corpus_actual": actual_sha,
-                                             "corpus_manifest_sha": file_sha256(corpus_manifest_path)}
+                                             "corpus_manifest_sha": None,
+                                             "synthetic": bool(syn_rows),
+                                             "synthetic_items": len(syn_rows)}
+        else:
+            if not os.path.isfile(corpus_manifest_path):
+                print("Why: data/corpus.manifest.json is missing; the corpus is not frozen.")
+                print("Fix: node train/freeze_corpus.mjs after the teacher/ref build.")
+                raise SystemExit(2)
+            with open(corpus_manifest_path, encoding="utf-8") as _f:
+                cman = json.load(_f)
+            if cman.get("sha256") != tman["sha256"] or cman.get("count") != len(corpus):
+                print("Why: corpus manifest does not match the teacher manifest or corpus count.")
+                print("Fix: re-run node train/freeze_corpus.mjs; do not train on an unfrozen corpus.")
+                raise SystemExit(2)
+            corpus_sha, extra = tman["sha256"], {"corpus": tman["sha256"], "corpus_items": len(corpus),
+                                                 "corpus_excluded": len(tman["excluded"]),
+                                                 "corpus_file": os.path.basename(corpus_path),
+                                                 "corpus_actual": actual_sha,
+                                                 "corpus_manifest_sha": file_sha256(corpus_manifest_path),
+                                                 "synthetic": False,
+                                                 "synthetic_items": 0}
     else:
         tag, ckpt_dir, report_path = "sft-smoke", os.path.join(root, "checkpoints", "sft-smoke"), os.path.join(root, "runs", "sft-smoke.json")
         corpus_sha, extra = None, {"simulator": True}

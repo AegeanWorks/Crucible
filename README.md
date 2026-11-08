@@ -196,7 +196,7 @@ crucible/
 └── train/
 ```
 
-npm: `freeze`/`freeze2`/`freeze3`/`freeze4`/`freeze5`/`freeze:wsp`/`freeze:wsp2`, `check:split2`/`check3`/`check4`/`check5`, `corpus:freeze`/`corpus:check`, `pin:check`, `janitor`, `test`, `verify`/`verify:wsp`/`verify:wsp2`, `smoke`, `audit:payload`, `baseline:train`, `score:gguf`/`score:v3`/`score:v4`/`score:v5`, `score:holdout`
+npm: `freeze`/`freeze2`/`freeze3`/`freeze4`/`freeze5`/`freeze6`/`freeze:wsp`/`freeze:wsp2`, `check:split2`/`check3`/`check4`/`check5`/`check6`, `corpus:freeze`/`corpus:check`, `pin:check`, `janitor`, `test`, `verify`/`verify:wsp`/`verify:wsp2`, `smoke`, `audit:payload`, `baseline:train`, `score:gguf`/`score:v3`/`score:v4`/`score:v5`/`score:v6`, `score:holdout`
 
 ## Rules
 

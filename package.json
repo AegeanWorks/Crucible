@@ -35,7 +35,10 @@
     "verify:wsp": "bash scripts/verify_wsp.sh",
     "verify:wsp2": "bash scripts/verify_wsp2.sh",
     "verify:wsp4": "bash scripts/verify_wsp4.sh",
-    "janitor": "node scripts/janitor.mjs --check"
+    "janitor": "node scripts/janitor.mjs --check",
+    "freeze6": "node scripts/freeze_v6_code.mjs",
+    "check6": "node scripts/freeze_v6_code.mjs --check",
+    "score:v6": "node eval/score_v6.mjs"
   },
   "type": "module",
   "version": "0.1.0"

@@ -1,0 +1,115 @@
+{
+  "schema": 1,
+  "version": "crucible-code-v6",
+  "suiteVersion": 17,
+  "taskHash": "9e89fb9cc27ae435",
+  "testHash": "6f91233c4f2e0426",
+  "items": [
+    {
+      "id": "v6-shared-ending",
+      "label": "Longest shared ending",
+      "category": "code-v6"
+    },
+    {
+      "id": "v6-ending-length",
+      "label": "Shared ending length",
+      "category": "code-v6"
+    },
+    {
+      "id": "v6-encode-runs",
+      "label": "Encode runs",
+      "category": "code-v6"
+    },
+    {
+      "id": "v6-decode-runs",
+      "label": "Decode runs",
+      "category": "code-v6"
+    },
+    {
+      "id": "v6-count-initial",
+      "label": "Count initial letter",
+      "category": "code-v6"
+    },
+    {
+      "id": "v6-initial-words",
+      "label": "Words by initial",
+      "category": "code-v6"
+    },
+    {
+      "id": "v6-sentence-case",
+      "label": "Sentence case",
+      "category": "code-v6"
+    },
+    {
+      "id": "v6-capitalize-clauses",
+      "label": "Capitalize clauses",
+      "category": "code-v6"
+    },
+    {
+      "id": "v6-distinct-factor-sum",
+      "label": "Sum distinct factors",
+      "category": "code-v6"
+    },
+    {
+      "id": "v6-factor-count",
+      "label": "Count distinct factors",
+      "category": "code-v6"
+    },
+    {
+      "id": "v6-sum-even-squares",
+      "label": "Sum even squares",
+      "category": "code-v6"
+    },
+    {
+      "id": "v6-digital-root",
+      "label": "Digital root",
+      "category": "code-v6"
+    },
+    {
+      "id": "v6-caesar-shift",
+      "label": "Caesar shift",
+      "category": "code-v6"
+    },
+    {
+      "id": "v6-nth-prime",
+      "label": "Nth prime",
+      "category": "code-v6"
+    },
+    {
+      "id": "v6-diagonal-sum",
+      "label": "Matrix diagonal sum",
+      "category": "code-v6"
+    },
+    {
+      "id": "v6-binary-string",
+      "label": "Binary string",
+      "category": "code-v6"
+    },
+    {
+      "id": "v6-array-mode",
+      "label": "Array mode",
+      "category": "code-v6"
+    },
+    {
+      "id": "v6-unique-sorted",
+      "label": "Unique sorted",
+      "category": "code-v6"
+    },
+    {
+      "id": "v6-range-sum",
+      "label": "Inclusive range sum",
+      "category": "code-v6"
+    },
+    {
+      "id": "v6-flatten-one",
+      "label": "Flatten one level",
+      "category": "code-v6"
+    }
+  ],
+  "count": 20,
+  "category": "code-v6",
+  "itemsHash": "d4604450b11973ffa25ed30e4af125e1ea0a3c1575d8bae70770819117342feb",
+  "refsHash": "32f954a03582edf7ad3d0ebf33fcec0e9839f4e4ebbe5493cb8e57f9dbdac5f8",
+  "v6TestHash": "d4604450b11973ffa25ed30e4af125e1ea0a3c1575d8bae70770819117342feb",
+  "reason": "Fresh code items over pinned ModelDuck codebases; no suite v17 or trained/spent item IDs"
+}
