@@ -16,7 +16,7 @@ grades its own homework.
 - **Windows note**: run `bash scripts/verify*.sh` in Git Bash (no bash on stock PowerShell); PowerShell-native alternative: `powershell -ExecutionPolicy Bypass -File scripts/verify.ps1`. In PowerShell set approvers via `$env:HOLDOUT_APPROVER='human'` instead of the `VAR=val` prefix; the holdout CLI mirror is `powershell -File eval/score_holdout.ps1 -Tag <tag> -Model <model>`.
 - **Canonical Regression Shield Gate**:
   ```sh
-  node --test tests/
+  node scripts/run-tests.mjs
   ```
 
 1. Freeze the split before anything else: `node scripts/freeze_split.mjs`
@@ -25,7 +25,7 @@ grades its own homework.
 2. Analyst API is train-only: every `/evals/train` ID outside
    `data/train.manifest.json` is 403 + audit. No holdout route exists for agents;
    holdout scoring is `eval/score_holdout.sh` (human CLI, once per checkpoint).
-3. Verify: `node --test tests/` then `python analysts/payload_audit.py --since 0`.
+3. Verify: `node scripts/run-tests.mjs` then `python analysts/payload_audit.py --since 0`.
 4. Full pipeline order: freeze → analyst API → baseline → smoke → full → holdout once.
 
 ## LoRA run-5 (v2 split, current track)
@@ -87,6 +87,11 @@ quality/GB 27.78 vs 21.03 (+32%); quality/sec lower. Per-item flips: +2 / -1;
 McNemar p≈1.0. The v2 holdout is spent (base + candidate) and locked. See
 `docs/lora5-stage4-check.md` / ADR-045.
 
+**Run-6 stronger student (Qwen2.5-Coder-0.5B, v5):** base 15/20 (75%, check
+83.3%, q/sec 2.959, q/GB 80.99); `train-run6a` 14/20 (70%, check 85.0%,
+q/sec 3.659, q/GB 75.59). No code item gain; q/GB lower. v5 is spent; no goal
+claim. See `docs/run6-stage4-check.md` / ADR-048.
+
 ## WSP track (weight-space programming, no gradients)
 
 Goal: AI analyst finds repetition-loop units, direct column edit, locked holdout
@@ -113,7 +118,7 @@ judges against random-patch control. See `docs/wsp-stage1-plan.md` (plan),
    WIN needs ≥10pp loop cut vs base AND ≥5pp vs best of 3 randoms, no exact-regression, sanity ≤2pp.
 6. Scoring last, once: `HOLDOUT_APPROVER=human eval/wsp_score_holdout.sh <tag>`
    for tags base/edited/rand-999/rand-1000/rand-1001. Single scoring only.
-7. Verify: `bash scripts/verify_wsp.sh`, `node --test tests/wsp.test.mjs`.
+7. Verify: `bash scripts/verify_wsp.sh`, `node scripts/run-tests.mjswsp.test.mjs`.
 
 Rules: holdout locked before first edit; analysts never see holdout; equal-size
 random control on every run; sanity drop ≤2pp or the win is damage.
@@ -138,7 +143,7 @@ See `docs/wsp-mode2-stage1-plan.md` (plan) and `docs/wsp-mode2-stage2-verify.md`
    Kill unless union fail ≥50%.
 3. Analyst/scorer/edit/holdout mirror mode 1 with `wsp2_*` files and `wsp2-`
    IDs; holdout scoring is `WSP2_APPROVER=human eval/wsp2_score_holdout.sh <tag>`.
-4. Verify: `bash scripts/verify_wsp2.sh`, `node --test tests/wsp2.test.mjs`.
+4. Verify: `bash scripts/verify_wsp2.sh`, `node scripts/run-tests.mjswsp2.test.mjs`.
 
 ## WSP mode 4 (math exact-fail, pair-removal, third seal)
 
@@ -163,7 +168,7 @@ D4-1–D4-4 binding).
    pre-registered same-layer top-2 pair (zero, 1152 weights) vs 3 matched
    pair-zero randoms (seeds 9001–9003). Win: ≥10pp vs base AND ≥5pp vs best
    random, frontier 7/10 held, sanity ≤2pp.
-4. Verify: `npm run verify:wsp4` (`bash scripts/verify_wsp4.sh`), `node --test tests/wsp4.test.mjs`.
+4. Verify: `npm run verify:wsp4` (`bash scripts/verify_wsp4.sh`), `node scripts/run-tests.mjswsp4.test.mjs`.
 
 ## What's Inside
 

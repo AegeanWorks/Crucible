@@ -16,7 +16,7 @@ node scripts/freeze_v5_code.mjs --check
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 node train/freeze_corpus.mjs --check
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-node --test tests/
+node scripts/run-tests.mjs
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 python analysts/payload_audit.py --since 0
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }

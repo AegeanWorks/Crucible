@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "name": "crucible",
-  "test_command": "node --test tests/",
+  "test_command": "node scripts/run-tests.mjs",
   "topics": [
     "aikit",
     "aikit-integrated",

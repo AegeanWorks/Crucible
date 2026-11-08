@@ -30,7 +30,7 @@
     "freeze:wsp2": "node scripts/freeze_wsp2_split.mjs",
     "freeze:wsp4": "node scripts/freeze_wsp4_split.mjs",
     "smoke": "python train/smoke.py --steps 10 --seed 20261102",
-    "test": "node --test tests/",
+    "test": "node scripts/run-tests.mjs",
     "verify": "bash scripts/verify.sh",
     "verify:wsp": "bash scripts/verify_wsp.sh",
     "verify:wsp2": "bash scripts/verify_wsp2.sh",
