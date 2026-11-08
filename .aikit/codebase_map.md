@@ -10,7 +10,7 @@
 - **Total Classes**: `0`
 - **Total Top-Level Functions**: `95`
 - **Total Class Methods**: `0`
-- **Total Source Lines**: `3326`
+- **Total Source Lines**: `3356`
 
 ---
 
@@ -350,7 +350,7 @@
 ### [`scripts/prune_qwen_mlp.py`](scripts/prune_qwen_mlp.py)
 > *Manual structural MLP pruning for Qwen2.5-Coder-0.5B. Removes the*
 
-**Size**: `164` lines (`7781` bytes)
+**Size**: `194` lines (`10063` bytes)
 
 **Functions:**
 - `def safetensors_sha(directory)`

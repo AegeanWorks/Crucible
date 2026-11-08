@@ -1,0 +1,68 @@
+{
+  "schema": 1,
+  "version": "wsp5b-a-target",
+  "count": 10,
+  "items": [
+    {
+      "id": "w5b-a-common-prefix",
+      "label": "Common prefix",
+      "category": "code-wsp5b-a"
+    },
+    {
+      "id": "w5b-a-encode-pairs",
+      "label": "Encode pairs",
+      "category": "code-wsp5b-a"
+    },
+    {
+      "id": "w5b-a-decode-pairs",
+      "label": "Decode pairs",
+      "category": "code-wsp5b-a"
+    },
+    {
+      "id": "w5b-a-word-prefixes",
+      "label": "Word prefixes",
+      "category": "code-wsp5b-a"
+    },
+    {
+      "id": "w5b-a-filter-prefix",
+      "label": "Filter prefix",
+      "category": "code-wsp5b-a"
+    },
+    {
+      "id": "w5b-a-capitalize-starts",
+      "label": "Capitalize starts",
+      "category": "code-wsp5b-a"
+    },
+    {
+      "id": "w5b-a-factor-product",
+      "label": "Factor product",
+      "category": "code-wsp5b-a"
+    },
+    {
+      "id": "w5b-a-factor-list",
+      "label": "Factor list",
+      "category": "code-wsp5b-a"
+    },
+    {
+      "id": "w5b-a-smallest-factor",
+      "label": "Smallest factor",
+      "category": "code-wsp5b-a"
+    },
+    {
+      "id": "w5b-a-run-count",
+      "label": "Run count",
+      "category": "code-wsp5b-a"
+    }
+  ],
+  "itemsHash": "0cfdc82a87538679e8a3accdc0a2b9ba877cb871e06bfb2817e17c766b1472d2",
+  "refsHash": "304a7bf65de069672c7894c48aa0545b40d725a7832aa45106380e41136cbc26",
+  "suiteVersion": 17,
+  "taskHash": "9e89fb9cc27ae435",
+  "testHash": "6f91233c4f2e0426",
+  "graderPin": "crucible-grader-v7",
+  "graderCommit": "b50d3bcefb0ba6f915149018ccbc7fd3537e8a29",
+  "model": "Qwen/Qwen2.5-Coder-0.5B-Instruct",
+  "revision": "ea3f2471cf1b1f0db85067f1ef93848e38e88c25",
+  "created": "2026-11-08",
+  "reason": "Fresh two-test WSP5B evaluation; frozen before any model edit"
+}

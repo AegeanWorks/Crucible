@@ -118,6 +118,13 @@ Activation-guided 5% pruning is mixed (A 3/10, B 9/10, q/GB +3.2%, random
 control A 0/10, B 7/10); the weight-norm 5% prune was rejected on dev
 (3/20). See `docs/wsp5-results.md`, `docs/wsp5-stage4-check.md` / ADR-052.
 
+**WSP5b surgical win (Qwen 0.5B, second frozen pair):** a 3%
+activation-guided MLP prune removes 3,504 neurons and lifts Test A **3/10 ->
+4/10**, keeps Test B **7/10**, improves combined **10/20 -> 11/20** and checks
+**40/60 -> 43/60**, with the file 1.9% smaller and quality/GB **54.00 -> 60.57
+(+12.2%)**. Test A has 3 gains and 2 losses; Test B is unchanged. See
+`docs/wsp5b-results.md` / ADR-053.
+
 ## WSP track (weight-space programming, no gradients)
 
 Goal: AI analyst finds repetition-loop units, direct column edit, locked holdout
@@ -222,7 +229,7 @@ crucible/
 └── train/
 ```
 
-npm: `freeze`/`freeze2`/`freeze3`/`freeze4`/`freeze5`/`freeze6`/`freeze7`/`freeze8`/`freeze:wsp`/`freeze:wsp2`/`freeze:wsp5`, `check:split2`/`check3`/`check4`/`check5`/`check6`/`check7`/`check8`/`check:wsp5`, `corpus:freeze`/`corpus:check`, `pin:check`/`pin:verify`, `materialize:grader`, `janitor`, `test`, `verify`/`verify:wsp`/`verify:wsp2`, `smoke`, `audit:payload`, `baseline:train`, `score:gguf`/`score:v3`/`score:v4`/`score:v5`/`score:v6`/`score:v7`/`score:v8`/`score:wsp5`, `regrade:wsp5`, `prune:wsp5`, `score:holdout`
+npm: `freeze`/`freeze2`/`freeze3`/`freeze4`/`freeze5`/`freeze6`/`freeze7`/`freeze8`/`freeze:wsp`/`freeze:wsp2`/`freeze:wsp5`/`freeze:wsp5b`, `check:split2`/`check3`/`check4`/`check5`/`check6`/`check7`/`check8`/`check:wsp5`/`check:wsp5b`, `corpus:freeze`/`corpus:check`, `pin:check`/`pin:verify`, `materialize:grader`, `janitor`, `test`, `verify`/`verify:wsp`/`verify:wsp2`, `smoke`, `audit:payload`, `baseline:train`, `score:gguf`/`score:v3`/`score:v4`/`score:v5`/`score:v6`/`score:v7`/`score:v8`/`score:wsp5`/`score:wsp5b`, `regrade:wsp5`/`regrade:wsp5b`, `prune:wsp5`, `score:holdout`
 
 ## Rules
 

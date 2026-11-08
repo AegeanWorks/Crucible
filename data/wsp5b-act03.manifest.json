@@ -1,0 +1,64 @@
+{
+  "schema": 1,
+  "version": "wsp5b-act03",
+  "created": "2026-11-08",
+  "edit": "activation-guided 3% structural MLP neuron prune (gate/up rows + down columns)",
+  "model": "Qwen/Qwen2.5-Coder-0.5B-Instruct",
+  "revision": "ea3f2471cf1b1f0db85067f1ef93848e38e88c25",
+  "criterion": "mean absolute post-SiLU activation on 20 train2 dev prompts times down-column norm",
+  "fraction": 0.03,
+  "intermediateBefore": 4864,
+  "intermediateAfter": 4718,
+  "removedNeuronsTotal": 3504,
+  "paramCount": 484614016,
+  "devIds": "data/wsp5-dev.ids.json",
+  "devPromptCount": 20,
+  "sourceF16": {
+    "file": "qwen2.5-coder-0.5b-F16.gguf",
+    "bytes": 994157088,
+    "sha256": "ef32fe9ddaa94e83190051040fb5088cb1121762fbe3eebb39006e1762999985"
+  },
+  "editedF16": {
+    "file": "wsp5b-act03-F16.gguf",
+    "bytes": 975318976,
+    "sha256": "36d4170507e2a53af28004eb507ef9d8fd0e87368ff597835325f398d639f93d"
+  },
+  "sizeReductionPct": 1.9,
+  "tests": {
+    "pin": "data/wsp5b.pin.json",
+    "aManifestSha256": "eb596b721ca0b6a1feab2ca23dabb361a1d210c20cbd134db4788efb06d51894",
+    "bManifestSha256": "df67b32ebb8b7744437098998229ce2d1bbd0695bbe441768ca925c20f973c98"
+  },
+  "scores": {
+    "base": {
+      "a": "3/10",
+      "b": "7/10",
+      "combined": "10/20",
+      "aChecks": "17/30",
+      "bChecks": "23/30",
+      "checkRate": 66.7,
+      "memGB": 0.926,
+      "qualityPerSec": 2.472,
+      "qualityPerGB": 54.0
+    },
+    "act03": {
+      "a": "4/10",
+      "b": "7/10",
+      "combined": "11/20",
+      "aChecks": "20/30",
+      "bChecks": "23/30",
+      "checkRate": 71.7,
+      "memGB": 0.908,
+      "qualityPerSec": 2.761,
+      "qualityPerGB": 60.57
+    }
+  },
+  "flips": {
+    "aGains": ["w5b-a-encode-pairs", "w5b-a-decode-pairs", "w5b-a-factor-list"],
+    "aLosses": ["w5b-a-common-prefix", "w5b-a-filter-prefix"],
+    "aCheckOnlyGains": ["w5b-a-capitalize-starts", "w5b-a-run-count"],
+    "bChanges": []
+  },
+  "verdict": "Clean fresh-test win: Test A +1 item, Test B unchanged, combined +1, checks +3, quality/GB +12.2%, file 1.9% smaller",
+  "command": "python scripts/prune_qwen_mlp.py --fraction 0.03 --criterion activation --prompts runs/wsp5-dev-prompts.json --out checkpoints/wsp5b-act03"
+}

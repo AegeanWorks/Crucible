@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "version": "wsp5b-retention-dev",
+  "note": "Activation-only dev prompts used to protect retention neurons; not one of the frozen tests",
+  "prompts": [
+    { "id": "dev-digital-0", "prompt": "Write a JavaScript function named devDig0 that returns the repeated digit sum of a non-negative integer n. Reply with code only." },
+    { "id": "dev-digital-1", "prompt": "Write a JavaScript function named devDig1 that repeatedly adds the digits of n until one digit remains. Reply with code only." },
+    { "id": "dev-digital-2", "prompt": "Write a JavaScript function named devDig2 that computes the digital root of n. Reply with code only." },
+    { "id": "dev-digital-3", "prompt": "Write a JavaScript function named devDig3 that reduces n to one digit by summing digits. Reply with code only." },
+    { "id": "dev-prime-0", "prompt": "Write a JavaScript function named devPrime0 that returns the nth prime, counting 2 as the first prime. Reply with code only." },
+    { "id": "dev-prime-1", "prompt": "Write a JavaScript function named devPrime1 that finds the prime at a given one-based position. Reply with code only." },
+    { "id": "dev-prime-2", "prompt": "Write a JavaScript function named devPrime2 that returns the prime number at index n, or null for n below one. Reply with code only." },
+    { "id": "dev-prime-3", "prompt": "Write a JavaScript function named devPrime3 that lists primes until it reaches the nth one and returns it. Reply with code only." },
+    { "id": "dev-caesar-0", "prompt": "Write a JavaScript function named devCaesar0 that shifts ASCII letters by a number inside their case. Reply with code only." },
+    { "id": "dev-caesar-1", "prompt": "Write a JavaScript function named devCaesar1 that applies a Caesar shift to letters and leaves other characters alone. Reply with code only." },
+    { "id": "dev-caesar-2", "prompt": "Write a JavaScript function named devCaesar2 that rotates each letter by shift positions, wrapping around the alphabet. Reply with code only." },
+    { "id": "dev-caesar-3", "prompt": "Write a JavaScript function named devCaesar3 that shifts lowercase and uppercase letters separately. Reply with code only." },
+    { "id": "dev-mode-0", "prompt": "Write a JavaScript function named devMode0 that returns the most frequent value in an array. Reply with code only." },
+    { "id": "dev-mode-1", "prompt": "Write a JavaScript function named devMode1 that finds the array mode and keeps the first value on a tie. Reply with code only." },
+    { "id": "dev-mode-2", "prompt": "Write a JavaScript function named devMode2 that returns the value with the highest count, or null for an empty array. Reply with code only." },
+    { "id": "dev-mode-3", "prompt": "Write a JavaScript function named devMode3 that computes the mode of a list of numbers. Reply with code only." }
+  ]
+}

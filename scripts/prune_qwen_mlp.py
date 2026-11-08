@@ -27,6 +27,8 @@ def safetensors_sha(directory):
 def load_prompts(path):
     with open(path, encoding="utf-8") as fh:
         data = json.load(fh)
+    if isinstance(data, dict):
+        data = data.get("prompts", [])
     out = []
     for row in data:
         out.append(row.get("prompt", "") if isinstance(row, dict) else str(row))
@@ -75,6 +77,9 @@ def main():
     ap.add_argument("--revision", default=REVISION)
     ap.add_argument("--criterion", choices=["weight", "activation"], default="weight")
     ap.add_argument("--prompts", default=None, help="JSON list of prompts for activation scoring")
+    ap.add_argument("--protect-prompts", default=None, help="JSON prompts whose active neurons are protected from pruning")
+    ap.add_argument("--protect-fraction", type=float, default=0.0,
+                    help="Fraction of each layer's neurons protected by protect-prompt activation (0-0.5)")
     ap.add_argument("--system", default="", help="Optional system prompt for activation scoring")
     ap.add_argument("--random", action="store_true")
     ap.add_argument("--seed", type=int, default=5005)
@@ -85,6 +90,12 @@ def main():
         raise SystemExit(2)
     if a.criterion == "activation" and not a.random and not a.prompts:
         print("Why: activation pruning needs --prompts. Fix: --prompts runs/wsp5-dev-prompts.json")
+        raise SystemExit(2)
+    if not 0 <= a.protect_fraction < 0.5:
+        print("Why: --protect-fraction must be in [0, 0.5). Fix: --protect-fraction 0.20")
+        raise SystemExit(2)
+    if a.protect_fraction and not a.protect_prompts:
+        print("Why: --protect-fraction needs --protect-prompts. Fix: add the retention dev prompts.")
         raise SystemExit(2)
     try:
         import torch
@@ -104,6 +115,7 @@ def main():
         k = max(1, round((1 - a.fraction) * cfg.intermediate_size))
         print(json.dumps({"model": a.model, "revision": a.revision, "fraction": a.fraction,
                           "criterion": criterion, "prompts": a.prompts, "seed": a.seed,
+                          "protect_prompts": a.protect_prompts, "protect_fraction": a.protect_fraction,
                           "intermediate_before": cfg.intermediate_size,
                           "intermediate_after": k, "layers": cfg.num_hidden_layers}, indent=2))
         return
@@ -114,6 +126,9 @@ def main():
     model.eval()
     prompts = load_prompts(os.path.join(root, a.prompts)) if (a.prompts and not a.random) else []
     acts = activation_means(torch, model, tok, prompts, a.system) if (criterion == "activation") else None
+    protect_prompts = load_prompts(os.path.join(root, a.protect_prompts)) if (a.protect_prompts and criterion == "activation") else []
+    protect_acts = activation_means(torch, model, tok, protect_prompts, a.system) if protect_prompts else None
+    protected_total = 0
     generator = torch.Generator().manual_seed(a.seed)
     keep_counts = []
     removed = 0
@@ -131,7 +146,20 @@ def main():
                 keep = torch.randperm(n, generator=generator)[:k].sort().values
             elif criterion == "activation":
                 importance = (acts[index] * down.norm(dim=0).double().cpu()).float()
-                keep = torch.topk(importance, k).indices.sort().values
+                if a.protect_fraction:
+                    protect_importance = (protect_acts[index] * down.norm(dim=0).double().cpu()).float()
+                    protected_count = max(1, round(a.protect_fraction * n))
+                    protected = set(torch.topk(protect_importance, protected_count).indices.tolist())
+                    allowed = torch.tensor([i for i in range(n) if i not in protected], dtype=torch.long)
+                    remove_count = n - k
+                    if allowed.numel() < remove_count:
+                        print("Why: protected neurons leave fewer than the required prunable neurons. Fix: lower --protect-fraction or --fraction.")
+                        raise SystemExit(2)
+                    remove = allowed[torch.topk(importance[allowed], remove_count, largest=False).indices].tolist()
+                    keep = torch.tensor([i for i in range(n) if i not in set(remove)], dtype=torch.long)
+                    protected_total += len(protected)
+                else:
+                    keep = torch.topk(importance, k).indices.sort().values
             else:
                 importance = gate.norm(dim=1) * up.norm(dim=1) * down.norm(dim=0)
                 keep = torch.topk(importance, k).indices.sort().values
@@ -149,6 +177,8 @@ def main():
         "schema": 1, "model": a.model, "revision": a.revision,
         "fraction": a.fraction, "criterion": criterion, "random": a.random, "seed": a.seed,
         "prompts": a.prompts, "prompt_count": len(prompts),
+        "protect_prompts": a.protect_prompts, "protect_count": len(protect_prompts),
+        "protect_fraction": a.protect_fraction, "protected_neurons_total": protected_total,
         "intermediate_before": before,
         "intermediate_after": keep_counts[0], "keep_counts": keep_counts,
         "removed_neurons_total": removed, "param_count": int(param_count),

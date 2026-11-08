@@ -1,0 +1,68 @@
+{
+  "schema": 1,
+  "version": "wsp5b-b-retention",
+  "count": 10,
+  "items": [
+    {
+      "id": "w5b-b-digital-root",
+      "label": "Digital root",
+      "category": "code-wsp5b-b"
+    },
+    {
+      "id": "w5b-b-caesar",
+      "label": "Caesar shift",
+      "category": "code-wsp5b-b"
+    },
+    {
+      "id": "w5b-b-prime-index",
+      "label": "Prime index",
+      "category": "code-wsp5b-b"
+    },
+    {
+      "id": "w5b-b-mode-value",
+      "label": "Mode value",
+      "category": "code-wsp5b-b"
+    },
+    {
+      "id": "w5b-b-even-squares",
+      "label": "Even squares",
+      "category": "code-wsp5b-b"
+    },
+    {
+      "id": "w5b-b-trace",
+      "label": "Trace",
+      "category": "code-wsp5b-b"
+    },
+    {
+      "id": "w5b-b-binary-string",
+      "label": "Binary string",
+      "category": "code-wsp5b-b"
+    },
+    {
+      "id": "w5b-b-unique-sorted",
+      "label": "Unique sorted",
+      "category": "code-wsp5b-b"
+    },
+    {
+      "id": "w5b-b-range-sum",
+      "label": "Range sum",
+      "category": "code-wsp5b-b"
+    },
+    {
+      "id": "w5b-b-flatten-level",
+      "label": "Flatten level",
+      "category": "code-wsp5b-b"
+    }
+  ],
+  "itemsHash": "b01bc3f61d247838a23c9de23d253a7fdda78f77c1ff530d5f4f5b96a315d1a0",
+  "refsHash": "f413d1b5103c8789790a1019bb018ab341b63adf6e7e5bf43d5dfa82aae12d41",
+  "suiteVersion": 17,
+  "taskHash": "9e89fb9cc27ae435",
+  "testHash": "6f91233c4f2e0426",
+  "graderPin": "crucible-grader-v7",
+  "graderCommit": "b50d3bcefb0ba6f915149018ccbc7fd3537e8a29",
+  "model": "Qwen/Qwen2.5-Coder-0.5B-Instruct",
+  "revision": "ea3f2471cf1b1f0db85067f1ef93848e38e88c25",
+  "created": "2026-11-08",
+  "reason": "Fresh two-test WSP5B evaluation; frozen before any model edit"
+}
