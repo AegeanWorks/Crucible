@@ -81,6 +81,12 @@ work from old-train items no model trained on: 25 code + 16 comprehension +
 16 recall = 57 holdout, 138 train. New pin: `data/grader.pin2.json`. See
 `docs/run4-invalid.md` and ADR-044. The old run-4 result is history only.
 
+**Run-5 v2 (clean-room):** base f16 holdout2 3/57 (code 0/25, check 9.0%);
+selected `train-run5b` 4/57 (code **1/25**, check 16.2%, code check 19.0%);
+quality/GB 27.78 vs 21.03 (+32%); quality/sec lower. Per-item flips: +2 / -1;
+McNemar p≈1.0. The v2 holdout is spent (base + candidate) and locked. See
+`docs/lora5-stage4-check.md` / ADR-045.
+
 ## WSP track (weight-space programming, no gradients)
 
 Goal: AI analyst finds repetition-loop units, direct column edit, locked holdout
