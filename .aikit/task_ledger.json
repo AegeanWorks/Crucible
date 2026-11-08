@@ -2,26 +2,15 @@
   "version": 1,
   "active_task": {
     "task_id": "crucible-wsp7",
-    "last_phase": "phase 3",
-    "active_phase": 3,
+    "last_phase": "phase 4",
+    "active_phase": 4,
     "status": "in_progress",
-    "updated_at": 1794157928.5239773,
+    "updated_at": 1794158038.6607907,
     "owner": "unidentified",
     "started_by": "unidentified",
     "continuations": []
   },
   "checkpoints": [
-    {
-      "task_id": "crucible-wsp5",
-      "phase": "implementation",
-      "phase_num": 3,
-      "description": "[4/5] WSP5 two frozen tests: Q8_0 item-identical (A2/B10, check 45/60), 531MB vs 994MB, q/GB 121.21 vs 64.79 (+87.1%); activation 5% prune mixed (A3/B9, q/GB +3.2%); random A0/B7; weight-norm rejected 3/20 dev; 118/118 tests; project check 4/4; checklists: passed",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1794142825.225938,
-      "timestamp_str": "2026-11-08 16:00:25",
-      "agent": "opencode:goal"
-    },
     {
       "task_id": "crucible-wsp5",
       "phase": "check",
@@ -287,6 +276,23 @@
         "state": "WSP7 spent and locked",
         "next": "Stage 4 fresh-checkout reproduction at the milestone commit",
         "evidence": "data/wsp7-template.manifest.json, runs/wsp7-*.json"
+      }
+    },
+    {
+      "task_id": "crucible-wsp7",
+      "phase": "phase 4",
+      "phase_num": 4,
+      "description": "[3/3] Stage 4 at 0d56666: 135/135 tests; WSP7 A60/B60 and WSP6 A60/B60 freeze hashes; pins 15/15; regrade base 94/120 and template 88/120 (120/120 both); base/template bytes and sha match; checklists: passed",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1794158038.6607907,
+      "timestamp_str": "2026-11-08 20:13:58",
+      "agent": "unidentified",
+      "handoff": {
+        "state": "WSP7 spent and locked, template rejected as broad lever",
+        "next": "complete task",
+        "open": "none",
+        "evidence": "docs/wsp7-stage4-check.md"
       }
     }
   ]
