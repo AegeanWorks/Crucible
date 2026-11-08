@@ -3,25 +3,15 @@
   "active_task": {
     "task_id": "crucible-wsp7",
     "last_phase": "phase 4",
-    "active_phase": 4,
-    "status": "in_progress",
+    "active_phase": 5,
+    "status": "completed",
     "updated_at": 1794158038.6607907,
     "owner": "unidentified",
     "started_by": "unidentified",
-    "continuations": []
+    "continuations": [],
+    "completed_at": 1794158045.213943
   },
   "checkpoints": [
-    {
-      "task_id": "crucible-wsp5",
-      "phase": "check",
-      "phase_num": 4,
-      "description": "[4/5] WSP5 regrader added: base and Q8 saved texts regrade 20/20 each; 119/119 tests; project check 4/4; checklists: passed",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1794143057.4209805,
-      "timestamp_str": "2026-11-08 16:04:17",
-      "agent": "opencode:goal"
-    },
     {
       "task_id": "crucible-wsp5",
       "phase": "check",
@@ -294,6 +284,16 @@
         "open": "none",
         "evidence": "docs/wsp7-stage4-check.md"
       }
+    },
+    {
+      "task_id": "crucible-wsp7",
+      "phase": "completed",
+      "phase_num": 5,
+      "description": "Task 'crucible-wsp7' completed successfully.",
+      "status": "completed",
+      "timestamp": 1794158045.2139452,
+      "timestamp_str": "2026-11-08 20:14:05",
+      "agent": "unidentified"
     }
   ]
 }
