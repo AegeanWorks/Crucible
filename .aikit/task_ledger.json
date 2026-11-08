@@ -2,26 +2,15 @@
   "version": 1,
   "active_task": {
     "task_id": "crucible-lora4",
-    "last_phase": "implementation",
-    "active_phase": 3,
+    "last_phase": "check",
+    "active_phase": 4,
     "status": "in_progress",
-    "updated_at": 1794078777.3180962,
+    "updated_at": 1794099380.875313,
     "owner": "opencode:goal",
     "started_by": "opencode:goal",
     "continuations": []
   },
   "checkpoints": [
-    {
-      "task_id": "crucible-approved-1",
-      "phase": "phase 3",
-      "phase_num": 3,
-      "description": "[5/6] M4 probe conditioning landed: cloze audit with random baseline plus conditioning variance audit in probe, map refreshed, 53/53 tests plus aikit 4/4 green, checklists: passed",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1793813998.6388845,
-      "timestamp_str": "2026-11-04 20:39:58",
-      "agent": "kilo:goal"
-    },
     {
       "task_id": "crucible-approved-1",
       "phase": "phase 2",
@@ -296,6 +285,17 @@
       "status": "in_progress",
       "timestamp": 1794078777.3180962,
       "timestamp_str": "2026-11-07 22:12:57",
+      "agent": "opencode:goal"
+    },
+    {
+      "task_id": "crucible-lora4",
+      "phase": "check",
+      "phase_num": 4,
+      "description": "Stage 4 check: fresh worktree 67990c8 green (96/96, freeze/corpus/pin), train 20/76 reproduced, base 5/67 vs run4b 6/67, seal/audit clean; qualified win; checklists: passed",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1794099380.875313,
+      "timestamp_str": "2026-11-08 03:56:20",
       "agent": "opencode:goal"
     }
   ]

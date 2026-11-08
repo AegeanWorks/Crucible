@@ -72,6 +72,13 @@ pinned before any baseline. See `docs/lora4-stage1-plan.md` and
    ```
 7. Verify: `bash scripts/verify.sh` (or `scripts/verify.ps1`).
 
+**Run-4 result (2026-11-08):** base f16 holdout 5/67 (7.5%); selected
+`train-run4b` 6/67 (9.0%) — +1 recall item, code item pass flat, code
+check-rate +1.7pp, quality/GB +20%, quality/sec lower. Zeroing the adapter
+returns exactly base train; the gain is adapter-wide, narrow, and within
+Wilson noise. Full check, failures and repro steps:
+`docs/lora4-stage4-check.md` / ADR-043.
+
 ## WSP track (weight-space programming, no gradients)
 
 Goal: AI analyst finds repetition-loop units, direct column edit, locked holdout
@@ -155,6 +162,7 @@ D4-1–D4-4 binding).
 ```text
 crucible/
 ├── .aikit/
+├── .gitattributes
 ├── .gitignore
 ├── .npmrc
 ├── .python-version

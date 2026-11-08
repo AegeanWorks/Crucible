@@ -38,7 +38,7 @@ false and a `train-launch` without `CRUCIBLE_APPROVER` returns 403. Holdout IDs
 return 403; the eval cap returns 429; `/runs` excludes holdout files;
 checkpoint metrics read train-only reports and reject traversal.
 
-ModelDuck `npm test` = 572 pass, 1 skip, 0 fail. `tune:gate` passed on the
+ModelDuck `npm test` = 574 pass, 1 skip, 0 fail (575 tests). `tune:gate` passed on the
 trimmed one-model default baseline (the full three-model baseline is not
 generated on this box):
 
