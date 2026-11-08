@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "version": "crucible-retention-v1",
+  "rows": 120,
+  "families": {
+    "digital": 30,
+    "caesar": 30,
+    "prime": 30,
+    "mode": 30
+  },
+  "sha256": "09b27ee9f0ff0eee8a21f19900fbeed31a5d7595bfbbb793d0eb65c0519eb410",
+  "seed": 20261114,
+  "note": "Retention mix for four general skill families; not v7 items"
+}

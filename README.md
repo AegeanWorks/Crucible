@@ -99,6 +99,17 @@ skill families gained, 4 general items regressed. This is the first scoped
 pass of the stated requirement, not a broad code uplift. See
 `docs/run7-stage4-check.md` / ADR-049.
 
+**Run-8 retention mix (Qwen2.5-Coder-0.5B, v7):** base 12/20 (60.0%, check
+68.3%, q/sec 3.058, q/GB 64.79); `train-run8b` **17/20 (85.0%, check 85.0%,
+q/sec 8.034, q/GB 91.79)**, five gains (3 skill + 2 retention) and **zero
+losses** versus v6's four regressions; the six untrained controls are
+unchanged. The significance audit is the point: no training row, ID, or exact
+prompt is in v7, but every gain is in a trained family, so the +5 is curriculum
+transfer, not broad coding. Wilson rate intervals overlap and q/GB intervals
+overlap. Both zero-all adapters return base 37/76 exactly. The v8
+out-of-family set is retired unscored after an interrupted pass. See
+`docs/run8-stage3-evidence.md`, `docs/run8-distribution-audit.md`, ADR-050/051.
+
 ## WSP track (weight-space programming, no gradients)
 
 Goal: AI analyst finds repetition-loop units, direct column edit, locked holdout
@@ -203,7 +214,7 @@ crucible/
 └── train/
 ```
 
-npm: `freeze`/`freeze2`/`freeze3`/`freeze4`/`freeze5`/`freeze6`/`freeze:wsp`/`freeze:wsp2`, `check:split2`/`check3`/`check4`/`check5`/`check6`, `corpus:freeze`/`corpus:check`, `pin:check`, `janitor`, `test`, `verify`/`verify:wsp`/`verify:wsp2`, `smoke`, `audit:payload`, `baseline:train`, `score:gguf`/`score:v3`/`score:v4`/`score:v5`/`score:v6`, `score:holdout`
+npm: `freeze`/`freeze2`/`freeze3`/`freeze4`/`freeze5`/`freeze6`/`freeze7`/`freeze8`/`freeze:wsp`/`freeze:wsp2`, `check:split2`/`check3`/`check4`/`check5`/`check6`/`check7`/`check8`, `corpus:freeze`/`corpus:check`, `pin:check`/`pin:verify`, `materialize:grader`, `janitor`, `test`, `verify`/`verify:wsp`/`verify:wsp2`, `smoke`, `audit:payload`, `baseline:train`, `score:gguf`/`score:v3`/`score:v4`/`score:v5`/`score:v6`/`score:v7`/`score:v8`, `score:holdout`
 
 ## Rules
 

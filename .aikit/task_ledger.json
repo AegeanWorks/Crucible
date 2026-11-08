@@ -1,59 +1,16 @@
 {
   "version": 1,
   "active_task": {
-    "task_id": "crucible-lora5",
-    "last_phase": "planning",
-    "active_phase": 5,
-    "status": "completed",
-    "updated_at": 1794108361.5028846,
+    "task_id": "crucible-lora8",
+    "last_phase": "implementation",
+    "active_phase": 3,
+    "status": "in_progress",
+    "updated_at": 1794137044.306775,
     "owner": "opencode:goal",
     "started_by": "opencode:goal",
-    "continuations": [],
-    "impact_assessment": {
-      "why": "Run-4 was invalidated for pre-scoring holdout decoding; a new clean split and zero-peek rerun are mandatory",
-      "benefits": "A valid code-item win (0/25 to 1/25), per-item evidence, burned v1 excluded, pin v2",
-      "risks": "contract: new train2/holdout2 paths; dependency: ModelDuck v17 grader and GGUF engine; concurrency: one trainer; state: v1 burned, v2 sealed",
-      "mitigation": "Freeze and pin before model work; base once; select on train2; candidate holdout2 once; fresh-checkout artifact audit"
-    },
-    "completed_at": 1794108361.9314866
+    "continuations": []
   },
   "checkpoints": [
-    {
-      "task_id": "crucible-wsp2",
-      "phase": "in_progress",
-      "phase_num": 2,
-      "description": "[1/6] Mode-2 Stage 3 plan: freeze wsp2 split, copy probe, analyst legs, pre-registered edits, matched randoms, human-gated holdout",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1793960376.6971684,
-      "timestamp_str": "2026-11-06 13:19:36",
-      "agent": "kilo:goal",
-      "impact_assessment": {
-        "why": "Mode-1 closed with all edits inside random variance; mode-2 needs its own sealed split and verbatim-exact metric before any edit",
-        "benefits": "Second sealed split preserves mode-1 seal; additive files leave frozen mode-1 harness untouched",
-        "risks": "contract: new manifest/seal/hash paths must not collide with mode-1; dependency: ModelDuck engine for GGUF gens; concurrency: single trainer lock unaffected; state: new sealed holdout, mode-1 seals frozen",
-        "mitigation": "New files only (freeze_wsp2, wsp2 scorer/tests/verify); wsp2- ID prefix with overlap asserts incl. mode-1 IDs; human-gated single holdout scoring"
-      },
-      "plan_digest": "047676ce7ac969a7a2c44f6314b70ae04fd5b3e1cc251a6a926fd6158a14e095"
-    },
-    {
-      "task_id": "crucible-wsp4",
-      "phase": "in_progress",
-      "phase_num": 2,
-      "description": "[1/6] Mode-4 Stage 1 plan: combinatorial pair-removal on math exact-fail, new seal, matched randoms",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1794037859.9088683,
-      "timestamp_str": "2026-11-07 10:50:59",
-      "agent": "kilo:goal",
-      "impact_assessment": {
-        "why": "Single-col edits exhausted across 3 modes inside random variance; only combinatorial removal cell untested with exact-fail handle",
-        "benefits": "Tests last coherent intervention with bigger exact-fail handle and HF-native screen-trial parity",
-        "risks": "contract: new wsp4 seal must not collide with prior ID spaces; dependency: HF fp32 + GGUF paths; concurrency: single trainer lock unaffected; state: prior seals frozen, new seal unfrozen until Stage 3",
-        "mitigation": "Plan doc only, no code/weights; additive wsp4 files; pre-registered single pair vs best-of-3 randoms; human-gated single scoring"
-      },
-      "plan_digest": "54a8f5c75ae00054aae88c17e44a88037f52e57795cb1c5d03ffcf4bf9c2fed9"
-    },
     {
       "task_id": "crucible-wsp2",
       "phase": "superseded",
@@ -303,6 +260,35 @@
       "status": "completed",
       "timestamp": 1794108361.931489,
       "timestamp_str": "2026-11-08 06:26:01",
+      "agent": "opencode:goal"
+    },
+    {
+      "task_id": "crucible-lora8",
+      "phase": "planning",
+      "phase_num": 2,
+      "description": "[1/5] Run-8 retention-mix cycle: canonical v7/v8 pins, two-seed training, v7 scoring and distribution audit, retire interrupted v8, zero-all ablation, Stage 4",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1794133920.8446908,
+      "timestamp_str": "2026-11-08 13:32:00",
+      "agent": "opencode:goal",
+      "impact_assessment": {
+        "why": "v7's +5 gain must be separated from same-family curriculum overlap before any broad coding claim",
+        "benefits": "A reproducible scoped result with CIs, an explicit significance verdict, and no contaminated holdout claim",
+        "risks": "contract: v7 exam and pins frozen; dependency: ModelDuck b50d3bc grader and Qwen base; concurrency: one trainer/scorer plus user benchmark; state: v7 spent, v8 retired unscored",
+        "mitigation": "Canonical LF pins from git blobs, saved-text regrade 20/20, item-bootstrap CIs, no v8 reuse, Stage 4 fresh checkout"
+      },
+      "plan_digest": "ba905f2a75603ce83f19ae16f8566003369db4d6296aa1738c9f5580a9d09c0c"
+    },
+    {
+      "task_id": "crucible-lora8",
+      "phase": "implementation",
+      "phase_num": 3,
+      "description": "[3/5] v7 17/20 vs base 12/20; regrade 20/20 both; flips 3 skill + 2 retention + 0 controls; v8 retired unscored; zero-all both 37/76 exactly base; 115/115 tests; pin verify 15/15; project check 4/4; checklists: passed",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1794137044.306775,
+      "timestamp_str": "2026-11-08 14:24:04",
       "agent": "opencode:goal"
     }
   ]

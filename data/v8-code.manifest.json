@@ -1,0 +1,85 @@
+{
+  "schema": 1,
+  "version": "crucible-code-v8",
+  "suiteVersion": 17,
+  "taskHash": "9e89fb9cc27ae435",
+  "testHash": "6f91233c4f2e0426",
+  "items": [
+    {
+      "id": "v8-edit-distance",
+      "label": "Edit distance",
+      "category": "code-v8"
+    },
+    {
+      "id": "v8-count-islands",
+      "label": "Count islands",
+      "category": "code-v8"
+    },
+    {
+      "id": "v8-rotate-matrix",
+      "label": "Rotate matrix",
+      "category": "code-v8"
+    },
+    {
+      "id": "v8-spiral-order",
+      "label": "Spiral order",
+      "category": "code-v8"
+    },
+    {
+      "id": "v8-coin-change",
+      "label": "Coin change",
+      "category": "code-v8"
+    },
+    {
+      "id": "v8-lis-length",
+      "label": "Longest increasing subsequence",
+      "category": "code-v8"
+    },
+    {
+      "id": "v8-word-break",
+      "label": "Word break",
+      "category": "code-v8"
+    },
+    {
+      "id": "v8-top-k",
+      "label": "Top k values",
+      "category": "code-v8"
+    },
+    {
+      "id": "v8-parse-query",
+      "label": "Parse query string",
+      "category": "code-v8"
+    },
+    {
+      "id": "v8-valid-ipv4",
+      "label": "Valid IPv4",
+      "category": "code-v8"
+    },
+    {
+      "id": "v8-simplify-path",
+      "label": "Simplify path",
+      "category": "code-v8"
+    },
+    {
+      "id": "v8-two-sum",
+      "label": "Two sum",
+      "category": "code-v8"
+    },
+    {
+      "id": "v8-group-anagrams",
+      "label": "Group anagrams",
+      "category": "code-v8"
+    },
+    {
+      "id": "v8-flatten-object",
+      "label": "Flatten object",
+      "category": "code-v8"
+    }
+  ],
+  "count": 14,
+  "category": "code-v8",
+  "itemsHash": "1475e2721a73f4e5916933f6641cfad954c29e3a0b7e28776d2c3662347b12d2",
+  "refsHash": "2ea95e37501ab7c88533a2c915f405801c3f726f1a152f33dde9d2f1b0808d3b",
+  "v8TestHash": "1475e2721a73f4e5916933f6641cfad954c29e3a0b7e28776d2c3662347b12d2",
+  "reason": "Fresh code items over pinned ModelDuck codebases; no suite v17 or trained/spent item IDs"
+}

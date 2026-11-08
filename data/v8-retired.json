@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "version": "crucible-code-v8",
+  "retired": "2026-11-08",
+  "reason": "One-shot base scoring pass was interrupted by a shell timeout with no score, generations, or audit persisted; zero decoding cannot be proven, so v8 is not scoreable or reusable",
+  "items": 14,
+  "manifestSha256": "78c5370ca0c6d75c472a49cb7874d94fa13cd4e710f0b40aab06c6004252a683",
+  "graderCommit": "b50d3bcefb0ba6f915149018ccbc7fd3537e8a29"
+}

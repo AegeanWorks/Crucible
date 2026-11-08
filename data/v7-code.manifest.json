@@ -1,0 +1,115 @@
+{
+  "schema": 1,
+  "version": "crucible-code-v7",
+  "suiteVersion": 17,
+  "taskHash": "9e89fb9cc27ae435",
+  "testHash": "6f91233c4f2e0426",
+  "items": [
+    {
+      "id": "v7-shared-tail",
+      "label": "Shared tail",
+      "category": "code-v7"
+    },
+    {
+      "id": "v7-tail-length",
+      "label": "Tail length",
+      "category": "code-v7"
+    },
+    {
+      "id": "v7-pack-runs",
+      "label": "Pack runs",
+      "category": "code-v7"
+    },
+    {
+      "id": "v7-unpack-runs",
+      "label": "Unpack runs",
+      "category": "code-v7"
+    },
+    {
+      "id": "v7-initial-count",
+      "label": "Initial count",
+      "category": "code-v7"
+    },
+    {
+      "id": "v7-initial-list",
+      "label": "Initial list",
+      "category": "code-v7"
+    },
+    {
+      "id": "v7-fix-sentence",
+      "label": "Fix sentence case",
+      "category": "code-v7"
+    },
+    {
+      "id": "v7-fix-clause",
+      "label": "Fix clause case",
+      "category": "code-v7"
+    },
+    {
+      "id": "v7-factor-total",
+      "label": "Factor total",
+      "category": "code-v7"
+    },
+    {
+      "id": "v7-factor-types",
+      "label": "Factor types",
+      "category": "code-v7"
+    },
+    {
+      "id": "v7-reduce-digits",
+      "label": "Reduce digits",
+      "category": "code-v7"
+    },
+    {
+      "id": "v7-shift-letters",
+      "label": "Shift letters",
+      "category": "code-v7"
+    },
+    {
+      "id": "v7-prime-at",
+      "label": "Prime at",
+      "category": "code-v7"
+    },
+    {
+      "id": "v7-most-common",
+      "label": "Most common value",
+      "category": "code-v7"
+    },
+    {
+      "id": "v7-even-square-sum",
+      "label": "Even square sum",
+      "category": "code-v7"
+    },
+    {
+      "id": "v7-diag-sum",
+      "label": "Diagonal sum",
+      "category": "code-v7"
+    },
+    {
+      "id": "v7-to-binary",
+      "label": "To binary",
+      "category": "code-v7"
+    },
+    {
+      "id": "v7-sorted-unique",
+      "label": "Sorted unique",
+      "category": "code-v7"
+    },
+    {
+      "id": "v7-inclusive-sum",
+      "label": "Inclusive sum",
+      "category": "code-v7"
+    },
+    {
+      "id": "v7-flatten-level",
+      "label": "Flatten one level",
+      "category": "code-v7"
+    }
+  ],
+  "count": 20,
+  "category": "code-v7",
+  "itemsHash": "1f3e7db2b8bc8d79a8e3c4347b32547171250d1e4a1a77312262f9d87d0c2478",
+  "refsHash": "703b8303875e0f01e9fe354d8f0a901ef944272ce7ea95109eab8b73c724bff0",
+  "v7TestHash": "1f3e7db2b8bc8d79a8e3c4347b32547171250d1e4a1a77312262f9d87d0c2478",
+  "reason": "Fresh code items over pinned ModelDuck codebases; no suite v17 or trained/spent item IDs"
+}

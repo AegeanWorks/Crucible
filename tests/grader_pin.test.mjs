@@ -1,7 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
-import { readFile } from "node:fs/promises";
+import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -9,43 +10,68 @@ import { pinHash, verifyPin } from "../eval/grader_pin.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, "..");
-const DUCK = path.resolve(ROOT, "..", "modelduck");
-const PIN_PATH = path.join(ROOT, "data", "grader.pin.json");
-
+const sha256 = (data) => createHash("sha256").update(data).digest("hex");
 const readJson = async (p) => JSON.parse(await readFile(p, "utf8"));
 
-test("grader pin verifies every pinned file against the live ModelDuck tree", async () => {
-  const pin = await readJson(PIN_PATH);
-  await verifyPin(pin, DUCK);
-  assert.equal(pin.schema, 1);
-  assert.equal(pin.pinName, "crucible-grader-v1");
-  assert.equal(pin.suiteVersion, 17);
-  assert.equal(pin.taskHash, "9e89fb9cc27ae435");
-  assert.equal(pin.testHash, "6f91233c4f2e0426");
+async function fixture(t, bytes) {
+  const dir = await mkdtemp(path.join(os.tmpdir(), "crucible-pin-"));
+  t.after(() => rm(dir, { recursive: true, force: true }));
+  await writeFile(path.join(dir, "grader.mjs"), bytes);
+  return dir;
+}
+
+test("canonical pins verify LF and CRLF checkouts by normalizing line endings", async (t) => {
+  const bytes = Buffer.from("export const answer = 42;\n", "utf8");
+  const dir = await fixture(t, Buffer.from(bytes.toString("utf8").replace(/\n/g, "\r\n"), "utf8"));
+  const pin = { schema: 1, lineEndings: "lf", files: { "grader.mjs": sha256(bytes) } };
+  await verifyPin(pin, dir);
 });
 
-test("grader pin carries the frozen split and sealed-holdout hashes", async () => {
-  const pin = await readJson(PIN_PATH);
-  const train = await readJson(path.join(ROOT, "data", "train.manifest.json"));
-  assert.equal(pin.trainManifestSha256,
-    createHash("sha256").update(await readFile(path.join(ROOT, "data", "train.manifest.json"))).digest("hex"));
-  assert.equal(pin.taskHash, train.taskHash);
-  assert.equal(pin.testHash, train.testHash);
-  const sealed = await readFile(path.join(ROOT, ".sealed", "holdout.ids.json"));
-  assert.equal(pin.holdoutSha256, createHash("sha256").update(sealed).digest("hex"));
+test("a legacy pin without lineEndings still hashes exact bytes", async (t) => {
+  const bytes = Buffer.from("export const answer = 42;\n", "utf8");
+  const dir = await fixture(t, Buffer.from(bytes.toString("utf8").replace(/\n/g, "\r\n"), "utf8"));
+  const pin = { schema: 1, files: { "grader.mjs": sha256(bytes) } };
+  await assert.rejects(() => verifyPin(pin, dir), /drift in grader\.mjs/);
+});
+
+test("grader pin fails closed when a pinned file changes", async (t) => {
+  const dir = await fixture(t, Buffer.from("export const answer = 42;\n", "utf8"));
+  const pin = { schema: 1, lineEndings: "lf",
+    files: { "grader.mjs": "0".repeat(64) } };
+  await assert.rejects(() => verifyPin(pin, dir), /drift in grader\.mjs/);
+});
+
+test("grader pin fails closed when a pinned file is missing", async (t) => {
+  const dir = await fixture(t, Buffer.from("export const answer = 42;\n", "utf8"));
+  const pin = { schema: 1, lineEndings: "lf",
+    files: { "no-such-grader.mjs": "0".repeat(64) } };
+  await assert.rejects(() => verifyPin(pin, dir), /missing no-such-grader\.mjs/);
+});
+
+test("grader pin rejects an unknown line-ending convention", async (t) => {
+  const dir = await fixture(t, Buffer.from("export const answer = 42;\n", "utf8"));
+  const pin = { schema: 1, lineEndings: "crlf", files: { "grader.mjs": "0".repeat(64) } };
+  await assert.rejects(() => verifyPin(pin, dir), /unsupported lineEndings crlf/);
+});
+
+test("pin hash is stable and not empty", async () => {
+  const pin = await readJson(path.join(ROOT, "data", "grader.pin.json"));
+  const a = pinHash(pin);
+  const b = pinHash(JSON.parse(JSON.stringify(pin)));
+  assert.equal(a, b);
+  assert.match(a, /^[0-9a-f]{64}$/);
 });
 
 test("v2 pin carries the new split and records the burned v1 seal", async () => {
-  const pin = JSON.parse(await readFile(path.join(ROOT, "data", "grader.pin2.json"), "utf8"));
-  await verifyPin(pin, DUCK);
+  const pin = await readJson(path.join(ROOT, "data", "grader.pin2.json"));
   assert.equal(pin.pinName, "crucible-grader-v2");
   assert.equal(pin.splitVersion, "crucible-split-v2");
   assert.equal(pin.holdoutSha256,
-    createHash("sha256").update(await readFile(path.join(ROOT, ".sealed", "holdout2.ids.json"))).digest("hex"));
+    sha256(await readFile(path.join(ROOT, ".sealed", "holdout2.ids.json"))));
   assert.equal(pin.trainManifestSha256,
-    createHash("sha256").update(await readFile(path.join(ROOT, "data", "train2.manifest.json"))).digest("hex"));
+    sha256(await readFile(path.join(ROOT, "data", "train2.manifest.json"))));
   assert.equal(pin.retiredHoldoutSha256,
-    createHash("sha256").update(await readFile(path.join(ROOT, ".sealed", "holdout.ids.json"))).digest("hex"));
+    sha256(await readFile(path.join(ROOT, ".sealed", "holdout.ids.json"))));
   assert.notEqual(pin.holdoutSha256, pin.retiredHoldoutSha256);
 });
 
@@ -64,22 +90,17 @@ test("v2 holdout is disjoint from v2 train, the corpus, and the burned v1 seal",
   assert.equal([...t].filter((id) => o.has(id)).length, 0);
 });
 
-test("grader pin fails closed when a pinned file changes", async () => {
-  const pin = await readJson(PIN_PATH);
-  const changed = { ...pin, files: { ...pin.files, "benchmarks/suite.mjs": "0".repeat(64) } };
-  await assert.rejects(() => verifyPin(changed, DUCK), /drift in benchmarks\/suite\.mjs/);
-});
-
-test("grader pin fails closed when a pinned file is missing", async () => {
-  const pin = await readJson(PIN_PATH);
-  const missing = { ...pin, files: { ...pin.files, "benchmarks/no-such-grader.mjs": "0".repeat(64) } };
-  await assert.rejects(() => verifyPin(missing, DUCK), /missing benchmarks\/no-such-grader\.mjs/);
-});
-
-test("pin hash is stable and not empty", async () => {
-  const pin = await readJson(PIN_PATH);
-  const a = pinHash(pin);
-  const b = pinHash(JSON.parse(JSON.stringify(pin)));
-  assert.equal(a, b);
-  assert.match(a, /^[0-9a-f]{64}$/);
+test("v7 and v8 pins share the canonical LF grader identity at one commit", async () => {
+  const pin2 = await readJson(path.join(ROOT, "data", "grader.pin2.json"));
+  const pin7 = await readJson(path.join(ROOT, "data", "grader.pin7.json"));
+  const pin8 = await readJson(path.join(ROOT, "data", "grader.pin8.json"));
+  for (const [name, pin, split] of [["v7", pin7, "crucible-code-v7"], ["v8", pin8, "crucible-code-v8"]]) {
+    assert.equal(pin.lineEndings, "lf", `${name} must declare canonical LF hashes`);
+    assert.match(pin.graderCommit, /^[0-9a-f]{40}$/, `${name} must name its grader commit`);
+    assert.equal(pin.splitVersion, split);
+    assert.deepEqual(Object.keys(pin.files).sort(), Object.keys(pin2.files).sort());
+    assert.ok(Object.values(pin.files).every((hash) => /^[0-9a-f]{64}$/.test(hash)));
+    assert.notEqual(pinHash(pin), pinHash(pin2));
+  }
+  assert.notEqual(pinHash(pin7), pinHash(pin8));
 });

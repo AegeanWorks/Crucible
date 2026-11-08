@@ -9,7 +9,9 @@ import { verifyPin, pinHash } from "./grader_pin.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, "..");
-const DUCK = path.resolve(ROOT, "..", "modelduck");
+const DUCK = process.env.CRUCIBLE_MODELDUCK
+  ? path.resolve(process.env.CRUCIBLE_MODELDUCK)
+  : path.resolve(ROOT, "..", "modelduck");
 const duck = (f) => pathToFileURL(path.join(DUCK, f)).href;
 
 const args = Object.fromEntries(
@@ -43,7 +45,13 @@ if (!score.outcomes || typeof score.outcomes !== "object") {
 
 const suite = await import(duck("benchmarks/suite.mjs"));
 let byId;
-if (pin.splitVersion === "crucible-code-v6") {
+if (pin.splitVersion === "crucible-code-v8") {
+  const { V8_CODE_ITEMS } = await import("./v8-code-items.mjs");
+  byId = new Map(V8_CODE_ITEMS.map((p) => [p.id, p]));
+} else if (pin.splitVersion === "crucible-code-v7") {
+  const { V7_CODE_ITEMS } = await import("./v7-code-items.mjs");
+  byId = new Map(V7_CODE_ITEMS.map((p) => [p.id, p]));
+} else if (pin.splitVersion === "crucible-code-v6") {
   const { V6_CODE_ITEMS } = await import("./v6-code-items.mjs");
   byId = new Map(V6_CODE_ITEMS.map((p) => [p.id, p]));
 } else if (pin.splitVersion === "crucible-code-v5") {

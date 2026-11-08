@@ -38,7 +38,15 @@
     "janitor": "node scripts/janitor.mjs --check",
     "freeze6": "node scripts/freeze_v6_code.mjs",
     "check6": "node scripts/freeze_v6_code.mjs --check",
-    "score:v6": "node eval/score_v6.mjs"
+    "score:v6": "node eval/score_v6.mjs",
+    "freeze7": "node scripts/freeze_v7_code.mjs",
+    "check7": "node scripts/freeze_v7_code.mjs --check",
+    "score:v7": "node eval/score_v7.mjs",
+    "freeze8": "node scripts/freeze_v8_code.mjs",
+    "check8": "node scripts/freeze_v8_code.mjs --check",
+    "score:v8": "node eval/score_v8.mjs",
+    "pin:verify": "node scripts/verify_grader_pins.mjs",
+    "materialize:grader": "node scripts/materialize_grader.mjs"
   },
   "type": "module",
   "version": "0.1.0"
