@@ -46,27 +46,29 @@ pinned before any baseline. See `docs/lora4-stage1-plan.md` and
    node train/ref_corpus.mjs
    npm run corpus:freeze
    ```
-3. Baseline the HF decode path on train, then once on the sealed holdout:
+3. Baseline both sides on the same f16 GGUF path (HF generation measured
+   0.36-1.28 tok/s on this box and cannot fit the holdout budget):
    ```sh
-   python train/gen_hf.py --model HuggingFaceTB/SmolLM2-135M-Instruct --split train --task code --limit 24 --tag base-hf-train-v2
-   node eval/eval_gens.mjs --tag base-hf-train-v2
-   HOLDOUT_APPROVER=human eval/score_holdout.sh base-hf-v2 HuggingFaceTB/SmolLM2-135M-Instruct
+   # convert the pinned HF base once with llama.cpp convert_hf_to_gguf.py --outtype f16
+   npm run score:gguf -- --file SmolLM2-135M-Instruct-F16.gguf --split train --ids "code-palindrome,code-fizzbuzz,bug-is-even,code-title-case,code-factorial,code-chunk" --tag base-f16-train
+   $env:HOLDOUT_APPROVER='human'; npm run score:gguf -- --file SmolLM2-135M-Instruct-F16.gguf --split holdout --tag base-f16 --context 8192
    ```
-4. Smoke (loss moves, checkpoint round-trips) before the full run:
+4. Smoke (fixed-batch loss moves, checkpoint round-trips) before the full run:
    ```sh
-   python train/sft.py --smoke --steps 2 --seed 20261102
+   python train/sft.py --train --steps 6 --seed 20261102 --run sft-real-smoke
    ```
 5. Full run, two seeds, then train-split evaluation (no holdout):
    ```sh
    python train/sft.py --train --epochs 3 --seed 20261102 --run train-run4a
    python train/sft.py --train --epochs 3 --seed 20261103 --run train-run4b
-   python train/gen_hf.py --model checkpoints/train-run4a --split train --task code --limit 24 --tag run4a-train
-   node eval/eval_gens.mjs --tag run4a-train
+   python train/merge_adapter.py --checkpoint train-run4a --out train-run4a-merged
+   # convert the merged directory with convert_hf_to_gguf.py --outtype f16
+   npm run score:gguf -- --file train-run4a-F16.gguf --split train --ids "code-palindrome,code-fizzbuzz,bug-is-even,code-title-case,code-factorial,code-chunk" --tag run4a-f16-train
    ```
 6. Analysts: weight diff, frozen probe, train ablation. Only the selected
    checkpoint gets one human-gated holdout scoring:
    ```sh
-   HOLDOUT_APPROVER=human eval/score_holdout.sh run4a checkpoints/train-run4a
+   $env:HOLDOUT_APPROVER='human'; npm run score:gguf -- --file train-run4a-F16.gguf --split holdout --tag run4a-f16 --context 8192
    ```
 7. Verify: `bash scripts/verify.sh` (or `scripts/verify.ps1`).
 
@@ -173,7 +175,7 @@ crucible/
 └── train/
 ```
 
-npm: `freeze`/`freeze:wsp`/`freeze:wsp2`, `corpus:freeze`/`corpus:check`, `pin:check`, `janitor`, `test`, `verify`/`verify:wsp`/`verify:wsp2`, `smoke`, `audit:payload`, `baseline:train`, `score:holdout`
+npm: `freeze`/`freeze:wsp`/`freeze:wsp2`, `corpus:freeze`/`corpus:check`, `pin:check`, `janitor`, `test`, `verify`/`verify:wsp`/`verify:wsp2`, `smoke`, `audit:payload`, `baseline:train`, `score:gguf`, `score:holdout`
 
 ## Rules
 

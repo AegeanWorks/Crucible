@@ -175,9 +175,29 @@ not a tuning choice.
 
 The fix is a true mini-batch loop: deterministic shuffle per epoch, one
 optimizer step per `micro` batch (micro 4), `ceil(n/micro)` batches per epoch.
-For 78 examples: 20 steps/epoch; 3 epochs = 60 optimizer steps. The report must
+For 76 examples: 19 steps/epoch; 3 epochs = 57 optimizer steps. The report must
 record `epochs`, `batches_per_epoch`, `steps`, and the loss curve so `--steps`
 can never silently mean epochs again.
+
+### 1.12 HF generation is too slow for the holdout budget — D10
+
+Measured on this box with the 135M model: base train generation was
+**1.28 tok/s** for six items; a 32-token benchmark was **0.36 tok/s**. A
+full 67-item holdout at the suite's maxTokens would exceed the 4-hour wall cap
+before reaching the first long item. This is a machine-throughput fact, not a
+model result.
+
+A fast same-format alternative was verified: `convert_hf_to_gguf.py` produces
+an f16 GGUF in ~5 s, and ModelDuck's serving engine scores it at **31.25 tok/s**
+on the six-item train slice (4/6, 0.252 GB). The base f16 GGUF holdout scores
+**5/67 (7.5%)**, matching the Q4 base 5/67 and validating the path.
+
+Revision D10: train in HF fp32, merge the adapter, convert both base and
+candidate to f16 GGUF, and score both with ModelDuck's engine at context 8192.
+The f16 pair is the comparison; the Q4 base remains the serving cross-check.
+Record the GGUF SHA-256, converter path, context, and engine version in every
+checkpoint summary. The HF generator stays available for smoke/analysis but is
+not the holdout scorer.
 
 ## 2. Wrong assumptions in Stage 1 (and corrections)
 
@@ -245,6 +265,12 @@ Cheaper alternatives considered:
   `batches_per_epoch`, `steps`, and a loss curve, and make resume reconstruct
   the epoch/batch position from the saved global step. `--steps` remains an
   explicit optimizer-step override for tests; run-4 uses `--epochs 3`.
+- **D10 f16 GGUF scoring path:** convert the base and each merged candidate to
+  f16 GGUF, score both with ModelDuck's engine at context 8192, and compare
+  same-format. Record GGUF SHA-256, converter path, context, and engine
+  version. HF generation remains for smoke/analysis only. A failed HF holdout
+  attempt (context overflow, no score/audit) is recorded in Stage 3; it did
+  not produce a result used for training.
 
 ## 4. Revised file list (supersedes Stage 1 §7)
 

@@ -58,6 +58,8 @@ def main():
     ap.add_argument("--split", default="train", choices=["train", "holdout"])
     ap.add_argument("--task", default=None)
     ap.add_argument("--limit", type=int, default=6)
+    ap.add_argument("--ids", default=None,
+                    help="Comma-separated split IDs; overrides --limit for a fixed short slice")
     ap.add_argument("--tag", required=True)
     ap.add_argument("--seed", type=int, default=42)
     ap.add_argument("--zero", default=None,
@@ -89,7 +91,19 @@ def main():
         print("Why: --limit must be >= 1. Fix: python train/gen_hf.py --model <id> --limit 6 --tag <t>.")
         raise SystemExit(2)
     tasks = [a.task] if a.task else sorted(idmap)
-    ids = [i for t in tasks for i in idmap[t][:a.limit]]
+    if a.ids:
+        ids = [x.strip() for x in a.ids.split(",") if x.strip()]
+        allowed = set(i for t in tasks for i in idmap[t])
+        bad = [x for x in ids if x not in allowed]
+        if bad:
+            print(f"Why: --ids contains IDs outside the {a.split} split: {', '.join(bad)}.")
+            print("Fix: use only IDs from data/train.manifest.json for train, or the sealed split for holdout.")
+            raise SystemExit(2)
+        if len(set(ids)) != len(ids):
+            print("Why: --ids contains a duplicate. Fix: list each ID once.")
+            raise SystemExit(2)
+    else:
+        ids = [i for t in tasks for i in idmap[t][:a.limit]]
     bridge = suite_prompts(root, ids)
     rows = bridge["rows"]
     system_prompt = bridge["system"]

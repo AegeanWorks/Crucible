@@ -13,7 +13,7 @@ precision: "fp32"
 # run-4. The CPU box stays fp32 for reproducibility.
 ladder: "[{\"depth_fraction\": 0.2, \"precision\": \"fp16\", \"rho\": 0.2}]"
 optimizer: "adamw"
-lr: 0.0001
+lr: 0.0002
 weight_decay: 0.01
 schedule: "cosine"
 warmup: 0.05

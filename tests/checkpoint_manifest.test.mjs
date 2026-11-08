@@ -12,7 +12,7 @@ test("checkpoint report declares every reproducibility field", async () => {
     "base_revision", "corpus", "corpus_manifest_sha", "config_sha",
     "grader_pin_sha", "chat_template_sha", "adapter_sha", "roundtrip",
     "seed", "suiteVersion", "taskHash", "testHash", "epochs", "micro",
-    "batches_per_epoch", "losses",
+    "batches_per_epoch", "losses", "fixed_first_loss", "fixed_last_loss",
   ]) {
     assert.ok(src.includes(`"${field}"`), `missing report field ${field}`);
   }

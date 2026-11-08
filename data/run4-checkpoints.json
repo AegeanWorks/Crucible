@@ -1,0 +1,121 @@
+{
+  "schema": 1,
+  "base": {
+    "hf": "HuggingFaceTB/SmolLM2-135M-Instruct",
+    "revision": "12fd25f77366fa6b3b4b768ec3050bf629380bac",
+    "f16_gguf_sha256": "29495de5693ebfdaeaf5dbe4bc36e4022d44ab0210fafbe9af4bf43a0d4b547b"
+  },
+  "corpus": {
+    "sha256": "c794136f4814ac07e2e7726c7351ca092de25501e32bb9c645f6484bb16a6ff1",
+    "items": 76,
+    "config_sha256": "38074c9f2c5bd8abbdda6679c19a972f1fab7a47d0814bf49164ad923c42e86c",
+    "grader_pin_sha256": "2bec7ecd92b7510276bd58af003ff5034bbd6dbf5a801e7e624baf243ede6700",
+    "chat_template_sha256": "872be49dbb638044ad01b60388f48d469ff2980e5f0dccdc22ec907db54d0788",
+    "config_at_run_sha256": "e232ad69d4b7028a3ff1d5db4f502bd5a8e8dd2d7f90fb2671fa68488fe9000a"
+  },
+  "selected": "train-run4b",
+  "checkpoints": {
+    "train-run4a": {
+      "seed": 20261102,
+      "steps": 57,
+      "epochs": 3,
+      "lr": 0.0002,
+      "adapter_sha256": "89ce91c34453e3f9d0db506f49e3d28e1d4a9d2cce9f84f924c6c14199dabc9b",
+      "fixed_first_loss": 0.2831,
+      "fixed_last_loss": 0.1652,
+      "roundtrip": true
+    },
+    "train-run4b": {
+      "seed": 20261103,
+      "steps": 57,
+      "epochs": 3,
+      "lr": 0.0002,
+      "adapter_sha256": "cdad8fb754184946385fe79f5b2a5269a43548aad0b7089b1b34e06d4c8e3f25",
+      "fixed_first_loss": 0.2831,
+      "fixed_last_loss": 0.1624,
+      "roundtrip": true
+    },
+    "train-run4c": {
+      "seed": 20261104,
+      "steps": 19,
+      "epochs": 1,
+      "lr": 0.00002,
+      "adapter_sha256": "6c680cd4ae2a07dab3a5aea997667a9725d8568683d6ec44e9e103c7915f9b4d",
+      "fixed_first_loss": 0.2831,
+      "fixed_last_loss": 0.2705,
+      "roundtrip": true,
+      "cli": [
+        "--train",
+        "--epochs",
+        "1",
+        "--lr",
+        "2e-5",
+        "--seed",
+        "20261104",
+        "--run",
+        "train-run4c"
+      ]
+    },
+    "train-run4d": {
+      "seed": 20261105,
+      "steps": 38,
+      "epochs": 2,
+      "lr": 0.00002,
+      "adapter_sha256": "45cd249da2e9b9ef11dc0e7b718e01f9587266ab80b34e6cd8f0c1f419c4f7f8",
+      "fixed_first_loss": 0.2831,
+      "fixed_last_loss": 0.2567,
+      "roundtrip": true,
+      "cli": [
+        "--train",
+        "--epochs",
+        "2",
+        "--lr",
+        "2e-5",
+        "--seed",
+        "20261105",
+        "--run",
+        "train-run4d"
+      ]
+    },
+    "run4a": {
+      "gguf_sha256": "b4dc008cc3b3acea87d4955e55919ea4190fc44fa86909ac06b66c37356477b7",
+      "split": "train",
+      "passed": 20,
+      "total": 76,
+      "rate": 26.3,
+      "checkRate": 41,
+      "qualityPerSec": 1.255,
+      "qualityPerGB": 104.37
+    },
+    "run4b": {
+      "gguf_sha256": "7ef0cd25ec0e64f868e9e265b319a8fd7a586eaefb3d842044ec6d7131ac5a5d",
+      "split": "train",
+      "passed": 20,
+      "total": 76,
+      "rate": 26.3,
+      "checkRate": 41.4,
+      "qualityPerSec": 1.183,
+      "qualityPerGB": 104.37
+    },
+    "run4c": {
+      "gguf_sha256": "fccb08042da765c11167650a80805dedb32e62121f8c580ce876f665b0ff8468",
+      "split": "train",
+      "passed": 12,
+      "total": 76,
+      "rate": 15.8,
+      "checkRate": 30.2,
+      "qualityPerSec": 0.467,
+      "qualityPerGB": 62.7
+    },
+    "run4b-holdout": {
+      "gguf_sha256": "7ef0cd25ec0e64f868e9e265b319a8fd7a586eaefb3d842044ec6d7131ac5a5d",
+      "split": "holdout",
+      "passed": 6,
+      "total": 67,
+      "rate": 9,
+      "checkRate": 25.8,
+      "qualityPerSec": 0.474,
+      "qualityPerGB": 35.71
+    }
+  }
+}

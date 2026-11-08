@@ -5,35 +5,12 @@
     "last_phase": "implementation",
     "active_phase": 3,
     "status": "in_progress",
-    "updated_at": 1794077682.6538925,
+    "updated_at": 1794078777.3180962,
     "owner": "opencode:goal",
     "started_by": "opencode:goal",
-    "continuations": [],
-    "impact_assessment": {
-      "why": "The verified plan must be implemented exactly, with the grader and split locked before any model work",
-      "benefits": "A reproducible run-4 whose gains or failures are traceable to hashes and a train-only analyst triple",
-      "risks": "contract: report/CLI schemas and the frozen split; dependency: torch CPU, HF cache, ModelDuck GGUF teacher; concurrency: one trainer, corpus build and tune gate can contend; state: corpus rebuild overwrites runs data, holdout stays sealed",
-      "mitigation": "Explicit staging, pin test, corpus manifest + check, train-only probes, one human-gated holdout, no push"
-    }
+    "continuations": []
   },
   "checkpoints": [
-    {
-      "task_id": "crucible-approved-1",
-      "phase": "phase 2",
-      "phase_num": 2,
-      "description": "[5/6] M4 plan: no-source cloze probe with random-adapter baseline plus skill-conditioning variance audit in probe",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1793813936.5601852,
-      "timestamp_str": "2026-11-04 20:38:56",
-      "agent": "kilo:goal",
-      "impact_assessment": {
-        "why": "Frozen probe deltas cannot tell retrieval-dependent memory from usable skill",
-        "benefits": "Cloze-vs-open gap plus random baseline and a conditioning-variance check on the same probe surface",
-        "risks": "contract: probe positional and swap CLIs must stay stable; dependency: stdlib only; concurrency: none; state: train-only fixtures",
-        "mitigation": "Additive probe flags with shared numeric validation; fixture tests; full suite plus aikit check after"
-      }
-    },
     {
       "task_id": "crucible-approved-1",
       "phase": "phase 3",
@@ -309,6 +286,17 @@
         "risks": "contract: report/CLI schemas and the frozen split; dependency: torch CPU, HF cache, ModelDuck GGUF teacher; concurrency: one trainer, corpus build and tune gate can contend; state: corpus rebuild overwrites runs data, holdout stays sealed",
         "mitigation": "Explicit staging, pin test, corpus manifest + check, train-only probes, one human-gated holdout, no push"
       }
+    },
+    {
+      "task_id": "crucible-lora4",
+      "phase": "implementation",
+      "phase_num": 3,
+      "description": "[4/4] Stage 3 M1-M3 landed: grader pin 5/5 + freeze check, API 18/18, tune:gate green, 94/94 tests; corpus rebuild in progress; checklists: passed",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1794078777.3180962,
+      "timestamp_str": "2026-11-07 22:12:57",
+      "agent": "opencode:goal"
     }
   ]
 }

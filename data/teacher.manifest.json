@@ -302,8 +302,8 @@
     },
     {
       "id": "code-run-length",
-      "seed": 42,
-      "temp": 0,
+      "seed": 2,
+      "temp": 0.4,
       "source": "teacher",
       "checks": "4/4"
     },
@@ -316,8 +316,8 @@
     },
     {
       "id": "code-balanced",
-      "seed": 42,
-      "temp": 0,
+      "seed": 3,
+      "temp": 0.7,
       "source": "teacher",
       "checks": "5/5"
     },
@@ -379,8 +379,8 @@
     },
     {
       "id": "repo-ledger-fee",
-      "seed": 42,
-      "temp": 0,
+      "seed": 3,
+      "temp": 0.7,
       "source": "teacher",
       "checks": "2/2"
     },
@@ -434,13 +434,6 @@
       "checks": "3/3"
     },
     {
-      "id": "repo-tokenize-digits",
-      "seed": 3,
-      "temp": 0.7,
-      "source": "teacher",
-      "checks": "3/3"
-    },
-    {
       "id": "repo-whole-balance",
       "seed": 1,
       "temp": 0.4,
@@ -453,20 +446,6 @@
       "temp": 0.4,
       "source": "teacher",
       "checks": "5/5"
-    },
-    {
-      "id": "pub-mbpp-11",
-      "seed": 3,
-      "temp": 0.7,
-      "source": "teacher",
-      "checks": "3/3"
-    },
-    {
-      "id": "bug-long-rotate",
-      "seed": 2,
-      "temp": 0.4,
-      "source": "teacher",
-      "checks": "4/4"
     },
     {
       "id": "repo-end-times",
@@ -488,6 +467,13 @@
       "temp": 0.7,
       "source": "teacher",
       "checks": "3/3"
+    },
+    {
+      "id": "bug-long-rotate",
+      "seed": 0,
+      "temp": 0,
+      "source": "reference:tests/reference-solutions-v13.js#rotate",
+      "checks": "4/4"
     },
     {
       "id": "code-long-calculator",
@@ -554,6 +540,8 @@
     }
   ],
   "excluded": [
+    "repo-tokenize-digits",
+    "pub-mbpp-11",
     "repo-format-cents",
     "pub-humaneval-26",
     "repo-search",
@@ -578,5 +566,5 @@
     "bug-flatten-one",
     "code-format-duration"
   ],
-  "sha256": "3605a906e5b75f75a0821c4ff80667b98e3c6e2ee2b9ff12bfb9b7e9066dea2a"
+  "sha256": "c794136f4814ac07e2e7726c7351ca092de25501e32bb9c645f6484bb16a6ff1"
 }

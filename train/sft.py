@@ -269,7 +269,9 @@ def _run():
         system_prompt = bridge["system"]
         pair_texts = [(prompts[c["id"]], c["text"]) for c in corpus]
         tag, ckpt_dir, report_path = a.run, os.path.join(root, "checkpoints", a.run), os.path.join(root, "runs", f"{a.run}.json")
-        actual_sha = hashlib.sha256(json.dumps([[c["id"], c["text"]] for c in corpus]).encode()).hexdigest()
+        canonical = json.dumps([[c["id"], c["text"]] for c in corpus],
+                               separators=(",", ":"), ensure_ascii=False)
+        actual_sha = hashlib.sha256(canonical.encode("utf-8")).hexdigest()
         if actual_sha != tman["sha256"] and not a.corpus_file:
             print(f"Why: corpus file drifted from teacher manifest ({actual_sha[:16]} != {tman['sha256'][:16]}).")
             print("Fix: re-run train/build_corpus.mjs (or extend/ref) to re-freeze, or pass --corpus-file for a filtered subset.")
@@ -345,6 +347,19 @@ def _run():
     print(f"[sft] examples {n} micro {micro} batches/epoch {batches_per_epoch} "
           f"steps {total_steps} truncated {truncated_examples}", flush=True)
 
+    fixed_batch = pad_batch(examples[:micro], tok.pad_token_id)
+
+    def fixed_loss():
+        model.eval()
+        with torch.no_grad():
+            result = model(input_ids=fixed_batch["input_ids"],
+                           attention_mask=fixed_batch["attention_mask"],
+                           labels=fixed_batch["labels"])
+        model.train()
+        return float(result.loss.item())
+
+    fixed_first = fixed_loss()
+
     first = None
     losses = []
     start = 0
@@ -390,6 +405,7 @@ def _run():
                         "epochs": a.epochs, "batches_per_epoch": batches_per_epoch,
                         "total_steps": total_steps}, prog)
             print(f"[sft] progress saved at step {step + 1}", flush=True)
+    fixed_last = fixed_loss()
     os.makedirs(ckpt_dir, exist_ok=True)
     model.save_pretrained(ckpt_dir)
     tok.save_pretrained(ckpt_dir)
@@ -448,7 +464,9 @@ def _run():
                         "init": a.init, "dtype": a.dtype, "nora": nora},
               "first_loss": round(first, 4) if first is not None else None,
               "last_loss": round(last, 4) if last is not None else None,
-              "moved": (last is not None and first is not None and last < first),
+              "fixed_first_loss": round(fixed_first, 4),
+              "fixed_last_loss": round(fixed_last, 4),
+              "moved": fixed_last < fixed_first,
               "losses": losses, "truncated_examples": truncated_examples,
               "simulator": False, "deltas": deltas,
               "sha256": hashlib.sha256(json.dumps(deltas, sort_keys=True).encode()).hexdigest(),
@@ -458,6 +476,7 @@ def _run():
               "grader_pin_sha": file_sha256(os.path.join(root, "data", "grader.pin.json")),
               "grader_pin_name": grader_pin.get("pinName"),
               "config_sha": config_sha(),
+              "cli": sys.argv[1:],
               **extra}
     os.makedirs(os.path.join(root, "runs"), exist_ok=True)
     with open(os.path.join(root, report_path), "w", encoding="utf-8") as f:
@@ -468,7 +487,8 @@ def _run():
     if not back["moved"]:
         print("[sft] WARNING: loss did not move; this checkpoint is not a candidate.", flush=True)
     print(json.dumps({k: back.get(k) for k in ("run", "steps", "epochs", "first_loss",
-                                               "last_loss", "moved", "roundtrip",
+                                               "last_loss", "fixed_first_loss",
+                                               "fixed_last_loss", "moved", "roundtrip",
                                                "adapter_sha", "base_revision")}, indent=2))
 
 

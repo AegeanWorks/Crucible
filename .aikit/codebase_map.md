@@ -6,11 +6,11 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Python Modules**: `32`
+- **Total Python Modules**: `33`
 - **Total Classes**: `0`
-- **Total Top-Level Functions**: `89`
+- **Total Top-Level Functions**: `90`
 - **Total Class Methods**: `0`
-- **Total Source Lines**: `2998`
+- **Total Source Lines**: `3112`
 
 ---
 
@@ -350,7 +350,7 @@
 ### [`train/gen_hf.py`](train/gen_hf.py)
 > *Generate answers with an HF model (base id or merged checkpoint dir) for scoring*
 
-**Size**: `198` lines (`9677` bytes)
+**Size**: `212` lines (`10421` bytes)
 
 **Functions:**
 - `def suite_prompts(root, ids)`
@@ -360,10 +360,20 @@
 
 ---
 
+### [`train/merge_adapter.py`](train/merge_adapter.py)
+> *Merge a LoRA checkpoint into a standalone HF directory for GGUF conversion.*
+
+**Size**: `80` lines (`3452` bytes)
+
+**Functions:**
+- `def main()`
+
+---
+
 ### [`train/sft.py`](train/sft.py)
 > *Real LoRA smoke/train runs (torch-gated).*
 
-**Size**: `476` lines (`22467` bytes)
+**Size**: `496` lines (`23235` bytes)
 
 **Functions:**
 - `def need()`
