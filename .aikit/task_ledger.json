@@ -1,70 +1,16 @@
 {
   "version": 1,
   "active_task": {
-    "task_id": "crucible-wsp8",
-    "last_phase": "phase 4",
-    "active_phase": 5,
-    "status": "completed",
-    "updated_at": 1794168833.1558452,
+    "task_id": "crucible-run9",
+    "last_phase": "phase 3",
+    "active_phase": 3,
+    "status": "in_progress",
+    "updated_at": 1794176743.621049,
     "owner": "unidentified",
     "started_by": "unidentified",
-    "continuations": [],
-    "completed_at": 1794168841.217523
+    "continuations": []
   },
   "checkpoints": [
-    {
-      "task_id": "crucible-wsp6",
-      "phase": "in_progress",
-      "phase_num": 2,
-      "description": "[1/3] WSP6: clean all candidate models except baselines, choose Qwen 0.5B F16, behavioral template edit, freeze 60+60 with +6 Test A bar",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1794152788.574909,
-      "timestamp_str": "2026-11-08 18:46:28",
-      "agent": "opencode:goal",
-      "impact_assessment": {
-        "why": "The project had accumulated many candidate models and the 3% weight prune failed its larger confirmation; a single model and a behavioral lever are needed",
-        "benefits": "A clean baseline set and the first non-weight edit that hits the +3 dev bar",
-        "risks": "contract: WSP6 frozen before scoring; dependency: Qwen base ea3f2471 and pinned b50d3bc grader; concurrency: one scorer; state: all candidates deleted, baselines kept",
-        "mitigation": "Freeze 60+60 with refs/overlap, score base and template once, pre-register +6 A and B no regression, Stage 4"
-      },
-      "plan_digest": "850b5bf965aa37f75be258b82bdea55fe49c436a46d9dd20a5a64b87f2ce13f7"
-    },
-    {
-      "task_id": "crucible-wsp6",
-      "phase": "in_progress",
-      "phase_num": 3,
-      "description": "[2/3] Template dev screen on spent WSP5c: A 9/30->12/30, B 23/30->24/30, combined 32/60->36/60, q/GB 57.56->64.79; 30 underpowered (10pp power 9%); next 60+60 with +6 A bar; checklists: passed",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1794152788.985311,
-      "timestamp_str": "2026-11-08 18:46:28",
-      "agent": "opencode:goal"
-    },
-    {
-      "task_id": "crucible-wsp6",
-      "phase": "phase 3",
-      "phase_num": 3,
-      "description": "[3/3] Freeze WSP6 60+60 pair with +6 Test A bar, score base and template once, regrade saved texts, record verdict, tests and project check",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1794153598.2829363,
-      "timestamp_str": "2026-11-08 18:59:58",
-      "agent": "unidentified",
-      "impact_assessment": {
-        "why": "The template edit's +3/30 dev screen is underpowered; a 60+60 pair is powered for the pre-registered +6 (20pp) bar",
-        "benefits": "An independent-of-WSP5c-sized confirmation of the behavioral template edit with base and candidate scored once on the same frozen items",
-        "risks": "contract: WSP6 frozen before scoring; dependency: Qwen base ea3f2471 and pinned b50d3bc grader; concurrency: one scorer; state: WSP5c spent, WSP6 draft items untracked",
-        "mitigation": "Freeze refs and overlap first, one deterministic pass per arm, saved-text regrade, Wilson/McNemar stats, Stage 4 fresh-checkout check"
-      },
-      "handoff": {
-        "state": "eval/wsp6-items.mjs untracked",
-        "next": "author freeze/score/regrade scripts and tests, then npm run freeze:wsp6",
-        "open": "none",
-        "evidence": "runs/wsp5c-template.json a49eaf56"
-      },
-      "continued_from": "opencode:goal"
-    },
     {
       "task_id": "crucible-wsp6",
       "phase": "phase 3",
@@ -336,6 +282,64 @@
       "timestamp": 1794168841.217525,
       "timestamp_str": "2026-11-08 23:14:01",
       "agent": "unidentified"
+    },
+    {
+      "task_id": "crucible-run9",
+      "phase": "phase 2",
+      "phase_num": 2,
+      "description": "[1/4] Stage 1 plan: reproduce the run-8 recipe on the frozen 396-row corpus and judge on a new 20-item out-of-family v9 holdout; base Qwen 0.5B F16; LoRA r16; bar +4/20, no check regression, q/GB not lower",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1794169342.5184412,
+      "timestamp_str": "2026-11-08 23:22:22",
+      "agent": "unidentified",
+      "impact_assessment": {
+        "why": "Run-8 was a scoped win whose checkpoint was deleted in ADR-055; the cheapest decisive next test is to rebuild its recipe and test out-of-family transfer on a new holdout",
+        "benefits": "A fully reproducible, low-cost transfer test with no new corpus, a frozen v9 wall and a pinned additive grader",
+        "risks": "contract: v9 frozen before scoring, pin7/pin8 untouched; dependency: Qwen base ea3f2471 and grader b50d3bc; concurrency: one trainer/scorer; state: run-8 corpus present, candidates deleted",
+        "mitigation": "Stage 2 verified 141/141 tests, 15/15 pins, split/corpus/v7/v8 checks and payload 0; D-R1..D-R7 bind Stage 3; stop for approval"
+      },
+      "plan_digest": "09512876291cede8e0b7dcd43650da5491468e9880911358dc383646655b1dac",
+      "handoff": {
+        "state": "plan/verify docs written, no code",
+        "next": "Stage 3 after approval",
+        "open": "approval",
+        "evidence": "docs/run9-stage1-plan.md, docs/run9-stage2-verify.md, ADR-061"
+      }
+    },
+    {
+      "task_id": "crucible-run9",
+      "phase": "phase 4",
+      "phase_num": 4,
+      "description": "[2/4] Stage 2 verified with revisions: 141/141 tests; pins 15/15 at b50d3bc; split2/corpus/v7/v8 checks; payload 0 violations; revised to rebuild the run-8 recipe on the frozen 396-row corpus (sha 966b2a84, seeds 20261114/15) and judge a new 20-item out-of-family v9 holdout; D-R1..D-R7 binding; awaiting approval for Stage 3",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1794169353.2121346,
+      "timestamp_str": "2026-11-08 23:22:33",
+      "agent": "unidentified",
+      "handoff": {
+        "state": "no code written, plan/verify docs and ADR-061 on disk",
+        "next": "Stage 3 on approval",
+        "open": "operator approval",
+        "evidence": "docs/run9-stage1-plan.md, docs/run9-stage2-verify.md"
+      }
+    },
+    {
+      "task_id": "crucible-run9",
+      "phase": "phase 3",
+      "phase_num": 3,
+      "description": "[3/4] Run-9 reproduced run-8 bit-for-bit (a 7735a119, b 15477b7c, corpus 966b2a84, train2 43/44, zero-all 37/76); selected run9b v9 9/20 vs base 11/20, check 68.3 vs 75, q/GB 48.6 vs 59.4; +4 bar FAILS on all three; v9 spent; checklists: passed",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1794176743.621049,
+      "timestamp_str": "2026-11-09 01:25:43",
+      "agent": "unidentified",
+      "handoff": {
+        "state": "transfer negative, no re-score",
+        "next": "Stage 4 check",
+        "open": "broad-code corpus or new signal",
+        "evidence": "docs/run9-stage3-evidence.md, ADR-062"
+      }
     }
   ]
 }

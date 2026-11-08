@@ -1,0 +1,27 @@
+# Run-9 recipe: reproduce the run-8 checkpoint on the frozen corpus and test
+# out-of-family transfer on the v9 holdout. No new corpus (Stage 2 revision).
+method: "lora"
+corpus: "runs/corpus/run8.combined.json"
+corpus_sha256: "966b2a840d0eaa2a4b41107286810369780371d2eb354fdced1a760b9cb84c6e"
+corpus_items: 396
+model: "Qwen/Qwen2.5-Coder-0.5B-Instruct"
+revision: "ea3f2471cf1b1f0db85067f1ef93848e38e88c25"
+lora:
+  r: 16
+  alpha: 32
+  dropout: 0.1
+  targets: ["q_proj", "k_proj", "v_proj", "o_proj"]
+precision: "fp32"
+seeds: [20261114, 20261115]
+epochs: 1
+steps_per_seed: 198
+micro: 2
+maxlen: 512
+lr: 0.00003
+budget:
+  wall_hours: 4
+  train_min: 180
+  ram_gb: 10
+  disk_gb: 3
+  external_usd: 0
+bar: "+4/20 v9 items, no check-rate regression, quality/GB not lower"

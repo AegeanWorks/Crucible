@@ -88,6 +88,8 @@ test("duplicate taskIds are deduped in n", async () => {
 test("403 on holdout IDs", async () => {
   const r = await post("/evals/train", { checkpointId: "c", taskIds: ["recall-long-4k"] });
   assert.equal(r.status, 403);
+  const v9 = await post("/evals/train", { checkpointId: "c", taskIds: ["v9-merge-intervals"] });
+  assert.equal(v9.status, 403, "v9 holdout IDs are outside the train allowlist");
 });
 
 test("approval fails closed when the environment value is unset", async () => {

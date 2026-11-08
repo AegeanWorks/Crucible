@@ -1,0 +1,115 @@
+{
+  "schema": 1,
+  "version": "crucible-code-v9",
+  "suiteVersion": 17,
+  "taskHash": "9e89fb9cc27ae435",
+  "testHash": "6f91233c4f2e0426",
+  "items": [
+    {
+      "id": "v9-merge-intervals",
+      "label": "Merge intervals",
+      "category": "code-v9"
+    },
+    {
+      "id": "v9-merge-ranges",
+      "label": "Merge ranges",
+      "category": "code-v9"
+    },
+    {
+      "id": "v9-rotate-matrix",
+      "label": "Rotate matrix",
+      "category": "code-v9"
+    },
+    {
+      "id": "v9-rotate-grid",
+      "label": "Rotate grid",
+      "category": "code-v9"
+    },
+    {
+      "id": "v9-top-k",
+      "label": "Top k",
+      "category": "code-v9"
+    },
+    {
+      "id": "v9-largest-k",
+      "label": "Largest k",
+      "category": "code-v9"
+    },
+    {
+      "id": "v9-balanced-brackets",
+      "label": "Balanced brackets",
+      "category": "code-v9"
+    },
+    {
+      "id": "v9-balanced-text",
+      "label": "Balanced text",
+      "category": "code-v9"
+    },
+    {
+      "id": "v9-group-anagrams",
+      "label": "Group anagrams",
+      "category": "code-v9"
+    },
+    {
+      "id": "v9-anagram-groups",
+      "label": "Anagram groups",
+      "category": "code-v9"
+    },
+    {
+      "id": "v9-spiral-order",
+      "label": "Spiral order",
+      "category": "code-v9"
+    },
+    {
+      "id": "v9-spiral-walk",
+      "label": "Spiral walk",
+      "category": "code-v9"
+    },
+    {
+      "id": "v9-two-sum",
+      "label": "Two sum",
+      "category": "code-v9"
+    },
+    {
+      "id": "v9-pair-sum",
+      "label": "Pair sum",
+      "category": "code-v9"
+    },
+    {
+      "id": "v9-chunk-array",
+      "label": "Chunk array",
+      "category": "code-v9"
+    },
+    {
+      "id": "v9-chunk-by",
+      "label": "Chunk by",
+      "category": "code-v9"
+    },
+    {
+      "id": "v9-merge-sorted",
+      "label": "Merge sorted",
+      "category": "code-v9"
+    },
+    {
+      "id": "v9-merge-lists",
+      "label": "Merge lists",
+      "category": "code-v9"
+    },
+    {
+      "id": "v9-search-insert",
+      "label": "Search insert",
+      "category": "code-v9"
+    },
+    {
+      "id": "v9-insert-index",
+      "label": "Insert index",
+      "category": "code-v9"
+    }
+  ],
+  "count": 20,
+  "category": "code-v9",
+  "itemsHash": "a88210ef7ca4571be883e81b003034b20fd8c5ff68caeaf201fe953240d050b2",
+  "refsHash": "40dfd57485e7cd5de70a4bf8dcc9d46c71637328a1363ae55ea57b197f7b2f62",
+  "v9TestHash": "a88210ef7ca4571be883e81b003034b20fd8c5ff68caeaf201fe953240d050b2",
+  "reason": "Run-9 out-of-family code holdout; fresh items over pinned ModelDuck codebases, no suite/train2/corpus/v3-v8/WSP ID or prompt overlap"
+}
