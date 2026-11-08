@@ -2,42 +2,16 @@
   "version": 1,
   "active_task": {
     "task_id": "crucible-builder-validation",
-    "last_phase": "phase 2",
-    "active_phase": 2,
-    "status": "in_progress",
-    "updated_at": 1794159661.104269,
+    "last_phase": "phase 3",
+    "active_phase": 5,
+    "status": "completed",
+    "updated_at": 1794161905.4373977,
     "owner": "unidentified",
     "started_by": "unidentified",
     "continuations": [],
-    "impact_assessment": {
-      "why": "The builder's GGUF mode was only exercised manually; the user requires a before/after model test",
-      "benefits": "Proof that the new script produces a functionally identical behavioral edit to the scored candidate",
-      "risks": "contract: WSP6 is spent, validation only, no new claim; dependency: pinned b50d3bc grader and base F16; concurrency: one scorer; state: built file is a temporary 994MB artifact",
-      "mitigation": "Verify chat-template equality and tensor hashes first, one deterministic pass, compare item-for-item to base and the original template, delete the built file after recording sha/scores"
-    }
+    "completed_at": 1794161905.7595894
   },
   "checkpoints": [
-    {
-      "task_id": "crucible-wsp5b",
-      "phase": "check",
-      "phase_num": 4,
-      "description": "[3/3] WSP5b Stage 4 at de3d107: 123/123 tests, WSP5b freeze hashes, pins 15/15, regrade 20/20 base+act03, file bytes/sha match; checklists: passed",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1794146158.67873,
-      "timestamp_str": "2026-11-08 16:55:58",
-      "agent": "opencode:goal"
-    },
-    {
-      "task_id": "crucible-wsp5b",
-      "phase": "completed",
-      "phase_num": 5,
-      "description": "Task 'crucible-wsp5b' completed successfully.",
-      "status": "completed",
-      "timestamp": 1794146175.1470788,
-      "timestamp_str": "2026-11-08 16:56:15",
-      "agent": "opencode:goal"
-    },
     {
       "task_id": "crucible-wsp5c",
       "phase": "in_progress",
@@ -321,6 +295,32 @@
         "next": "build and verify the GGUF, then score",
         "evidence": "template-only tests already pass"
       }
+    },
+    {
+      "task_id": "crucible-builder-validation",
+      "phase": "phase 3",
+      "phase_num": 3,
+      "description": "[2/2] Built wsp6-template-built.gguf (sha 2728d5c8, 994,157,152 B); template == scored candidate, 41/41 metadata equal, 290/290 tensor hashes equal; before base 56/120, after built 62/120 (A 13->19, B 43->43); built matches original candidate 120/120 outcomes and texts; regrade 120/120; 137/137 tests; project check 4/4; checklists: passed",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1794161905.4373977,
+      "timestamp_str": "2026-11-08 21:18:25",
+      "agent": "unidentified",
+      "handoff": {
+        "state": "builder validated, built file is a rebuildable artifact in ~/.modelduck/models",
+        "next": "complete task",
+        "evidence": "docs/template-builder-validation.md, runs/wsp6-built.json"
+      }
+    },
+    {
+      "task_id": "crucible-builder-validation",
+      "phase": "completed",
+      "phase_num": 5,
+      "description": "Task 'crucible-builder-validation' completed successfully.",
+      "status": "completed",
+      "timestamp": 1794161905.7595918,
+      "timestamp_str": "2026-11-08 21:18:25",
+      "agent": "unidentified"
     }
   ]
 }
