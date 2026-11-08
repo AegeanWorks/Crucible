@@ -2,10 +2,10 @@
   "version": 1,
   "active_task": {
     "task_id": "crucible-wsp6",
-    "last_phase": "phase 3",
-    "active_phase": 3,
+    "last_phase": "phase 4",
+    "active_phase": 4,
     "status": "in_progress",
-    "updated_at": 1794156106.987296,
+    "updated_at": 1794156267.6245277,
     "owner": "unidentified",
     "started_by": "opencode:goal",
     "continuations": [
@@ -17,17 +17,6 @@
     ]
   },
   "checkpoints": [
-    {
-      "task_id": "crucible-lora8",
-      "phase": "implementation",
-      "phase_num": 3,
-      "description": "[3/5] v7 17/20 vs base 12/20; regrade 20/20 both; flips 3 skill + 2 retention + 0 controls; v8 retired unscored; zero-all both 37/76 exactly base; 115/115 tests; pin verify 15/15; project check 4/4; checklists: passed",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1794137044.306775,
-      "timestamp_str": "2026-11-08 14:24:04",
-      "agent": "opencode:goal"
-    },
     {
       "task_id": "crucible-lora8",
       "phase": "check",
@@ -277,6 +266,23 @@
         "state": "WSP6 spent and locked",
         "next": "Stage 4 fresh-checkout reproduction at the milestone commit",
         "evidence": "data/wsp6-template.manifest.json, runs/wsp6-*.json"
+      }
+    },
+    {
+      "task_id": "crucible-wsp6",
+      "phase": "phase 4",
+      "phase_num": 4,
+      "description": "Stage 4 at 1d8fe30: 131/131 tests; WSP6 A16/B60 freeze hashes; WSP5c freeze hashes; pins 15/15; regrade base 56/120 and template 62/120 (120/120 both); base/template bytes and sha match; checklists: passed",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1794156267.6245277,
+      "timestamp_str": "2026-11-08 19:44:27",
+      "agent": "unidentified",
+      "handoff": {
+        "state": "WSP6 spent and locked",
+        "next": "complete task",
+        "open": "none",
+        "evidence": "docs/wsp6-stage4-check.md"
       }
     }
   ]
