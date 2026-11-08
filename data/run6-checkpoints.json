@@ -141,8 +141,8 @@
     "zeroall_train2": "37/76"
   },
   "check": {
-    "freshWorktree": "6266841",
-    "tests": "108/108",
+    "freshWorktree": "6f2dda4",
+    "tests": "108/108 (scripts/run-tests.mjs)",
     "freeze": "v1/v2/v3/v4/v5/corpus green",
     "pin": "crucible-grader-v5 sha 28deec46...",
     "train2": "44/76 check 70.9",
