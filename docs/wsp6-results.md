@@ -61,7 +61,9 @@ The pre-registered bar was **Test A +6 items (20pp) with no Test B regression**.
 The net +6 is exactly `longest-run`: all six variants flip from fail to pass.
 Every other family nets zero (7 gains against 7 losses). The three reused and
 three new `longest-run` variants all flip, so the family effect is not an
-artifact of the reused subset.
+artifact of the reused subset. The saved generations show why: every base
+variant returns 1 for an empty string, and every template variant adds
+`if (str.length === 0) return 0;`. See `docs/wsp6-mechanism.md`.
 
 Test B is flat overall: `prime-index` 5/6 -> 6/6 and `mode` 5/6 -> 6/6, against
 `binary` 6/6 -> 5/6 and `sorted-unique` 1/6 -> 0/6.

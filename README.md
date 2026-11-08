@@ -143,6 +143,14 @@ is p=0.263 with overlapping Wilson intervals. Scoped edge-case-family effect,
 not a broad claim; q/sec is environment-sensitive. See
 `docs/wsp6-results.md` / ADR-056.
 
+**WSP7 transfer test (Qwen 0.5B F16, same template, new families):** base 94/120
+(A 44/60, B 50/60, check 88.9%, q/GB 84.56); template **88/120 (A 44/60, B
+44/60, check 85.0%, q/GB 79.16)**. The pre-registered +6 Test A bar fails:
+A is flat (4 gains / 4 losses, p=1.0) and B regresses (1 gain / 7 losses,
+p=0.070). The WSP6 empty-guard effect is family-specific and costs retention; do
+not adopt the template as a broad improvement. See `docs/wsp7-results.md` /
+ADR-057.
+
 ## WSP track (weight-space programming, no gradients)
 
 Goal: AI analyst finds repetition-loop units, direct column edit, locked holdout
@@ -247,7 +255,7 @@ crucible/
 └── train/
 ```
 
-npm: `freeze`/`freeze2`/`freeze3`/`freeze4`/`freeze5`/`freeze6`/`freeze7`/`freeze8`/`freeze:wsp`/`freeze:wsp2`/`freeze:wsp5`/`freeze:wsp5b`/`freeze:wsp5c`/`freeze:wsp6`, `check:split2`/`check3`/`check4`/`check5`/`check6`/`check7`/`check8`/`check:wsp5`/`check:wsp5b`/`check:wsp5c`/`check:wsp6`, `corpus:freeze`/`corpus:check`, `pin:check`/`pin:verify`, `materialize:grader`, `janitor`, `test`, `verify`/`verify:wsp`/`verify:wsp2`, `smoke`, `audit:payload`, `baseline:train`, `score:gguf`/`score:v3`/`score:v4`/`score:v5`/`score:v6`/`score:v7`/`score:v8`/`score:wsp5`/`score:wsp5b`/`score:wsp5c`/`score:wsp6`, `regrade:wsp5`/`regrade:wsp5b`/`regrade:wsp5c`/`regrade:wsp6`, `prune:wsp5`, `score:holdout`
+npm: `freeze`/`freeze2`/`freeze3`/`freeze4`/`freeze5`/`freeze6`/`freeze7`/`freeze8`/`freeze:wsp`/`freeze:wsp2`/`freeze:wsp5`/`freeze:wsp5b`/`freeze:wsp5c`/`freeze:wsp6`/`freeze:wsp7`, `check:split2`/`check3`/`check4`/`check5`/`check6`/`check7`/`check8`/`check:wsp5`/`check:wsp5b`/`check:wsp5c`/`check:wsp6`/`check:wsp7`, `corpus:freeze`/`corpus:check`, `pin:check`/`pin:verify`, `materialize:grader`, `janitor`, `test`, `verify`/`verify:wsp`/`verify:wsp2`, `smoke`, `audit:payload`, `baseline:train`, `score:gguf`/`score:v3`/`score:v4`/`score:v5`/`score:v6`/`score:v7`/`score:v8`/`score:wsp5`/`score:wsp5b`/`score:wsp5c`/`score:wsp6`/`score:wsp7`, `regrade:wsp5`/`regrade:wsp5b`/`regrade:wsp5c`/`regrade:wsp6`/`regrade:wsp7`, `prune:wsp5`, `score:holdout`
 
 ## Rules
 
