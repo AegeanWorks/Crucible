@@ -10,7 +10,7 @@
 - **Total Classes**: `0`
 - **Total Top-Level Functions**: `101`
 - **Total Class Methods**: `0`
-- **Total Source Lines**: `3516`
+- **Total Source Lines**: `3525`
 
 ---
 
@@ -29,7 +29,7 @@
 ### [`analysts/build_probe.py`](analysts/build_probe.py)
 > *Frozen probe embeddings for the probe job (train comprehension IDs only).*
 
-**Size**: `60` lines (`3199` bytes)
+**Size**: `66` lines (`3570` bytes)
 
 **Functions:**
 - `def main()`
@@ -98,7 +98,7 @@
 ### [`analysts/probe_delta.py`](analysts/probe_delta.py)
 > *Probe delta: 1 - cosine(base, candidate) over the frozen probe embeddings.*
 
-**Size**: `58` lines (`2938` bytes)
+**Size**: `61` lines (`3078` bytes)
 
 **Functions:**
 - `def main()`

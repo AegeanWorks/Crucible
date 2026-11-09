@@ -1,0 +1,22 @@
+# Run-10 broad-code corpus: 200 new general rows + 76 code + 120 retention.
+# The v10 holdout is out-of-family (DP/grid/stack/selection) and frozen.
+method: "lora"
+corpus: "runs/corpus/run10.combined.json"
+corpus_file_sha256: "0b90c5e5a83cc63a"
+corpus_trainer_sha256: "5413d4660ec215181f963b76fc64eea6a44f7dfe91edf402cee2164431b20f8a"
+corpus_items: 396
+corpus_breakdown: { code: 76, retention: 120, broad: 200 }
+broad_manifest: "data/broad-corpus.manifest.json"
+model: "Qwen/Qwen2.5-Coder-0.5B-Instruct"
+revision: "ea3f2471cf1b1f0db85067f1ef93848e38e88c25"
+lora: { r: 16, alpha: 32, dropout: 0.1, targets: [q_proj, k_proj, v_proj, o_proj] }
+precision: "fp32"
+seeds: [20261116, 20261117]
+epochs: 1
+steps_per_seed: 198
+micro: 2
+maxlen: 512
+lr: 0.00003
+budget: { wall_hours: 4, train_min: 180, ram_gb: 10, disk_gb: 3, external_usd: 0 }
+holdout: "v10, 20 out-of-family items, frozen before scoring"
+bar: "+4/20 v10 items, no check-rate regression, quality/GB not lower"

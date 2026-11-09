@@ -11,6 +11,10 @@ import argparse, hashlib, json, os, sys
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--model", default="HuggingFaceTB/SmolLM2-135M-Instruct")
+    ap.add_argument("--manifest-out", default=None,
+                    help="manifest path (default data/probe.manifest.json)")
+    ap.add_argument("--embeddings-out", default=None,
+                    help="embeddings path (default runs/probe/base-embeddings.json)")
     a = ap.parse_args()
     try:
         import torch
@@ -21,6 +25,8 @@ def main():
         raise SystemExit(2)
     import urllib.request
     root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    manifest_out = a.manifest_out or os.path.join(root, "data", "probe.manifest.json")
+    embeddings_out = a.embeddings_out or os.path.join(root, "runs", "probe", "base-embeddings.json")
     with open(os.path.join(root, "data", "train.manifest.json"), encoding="utf-8") as _f:
         train_ids = json.load(_f)["trainIds"]["comprehension"]
     suite_path = os.path.join(os.path.dirname(root), "modelduck", "benchmarks", "suite.mjs")
@@ -47,12 +53,12 @@ def main():
             v = (h * mask).sum(0) / mask.sum()
             vecs.append(v.tolist())
             ids.append(pid)
-    os.makedirs(os.path.join(root, "runs", "probe"), exist_ok=True)
+    os.makedirs(os.path.dirname(embeddings_out), exist_ok=True)
     raw = json.dumps({"ids": ids, "vectors": vecs})
-    with open(os.path.join(root, "runs", "probe", "base-embeddings.json"), "w", encoding="utf-8") as _f:
+    with open(embeddings_out, "w", encoding="utf-8") as _f:
         _f.write(raw)
     sha = hashlib.sha256(raw.encode()).hexdigest()
-    with open(os.path.join(root, "data", "probe.manifest.json"), "w", encoding="utf-8") as _f:
+    with open(manifest_out, "w", encoding="utf-8") as _f:
         json.dump({"schema": 1, "model": a.model, "items": len(ids), "ids": ids, "sha256": sha}, _f, indent=2)
     print(f"[probe] {len(ids)} embeddings sha {sha[:16]}")
 

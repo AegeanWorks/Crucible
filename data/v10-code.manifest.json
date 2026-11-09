@@ -1,0 +1,115 @@
+{
+  "schema": 1,
+  "version": "crucible-code-v10",
+  "suiteVersion": 17,
+  "taskHash": "9e89fb9cc27ae435",
+  "testHash": "6f91233c4f2e0426",
+  "items": [
+    {
+      "id": "v10-climb-stairs",
+      "label": "Climb stairs",
+      "category": "code-v10"
+    },
+    {
+      "id": "v10-stairs-ways",
+      "label": "Stairs ways",
+      "category": "code-v10"
+    },
+    {
+      "id": "v10-unique-paths",
+      "label": "Unique paths",
+      "category": "code-v10"
+    },
+    {
+      "id": "v10-grid-paths",
+      "label": "Grid paths",
+      "category": "code-v10"
+    },
+    {
+      "id": "v10-max-subarray",
+      "label": "Max subarray",
+      "category": "code-v10"
+    },
+    {
+      "id": "v10-largest-subarray-sum",
+      "label": "Largest subarray sum",
+      "category": "code-v10"
+    },
+    {
+      "id": "v10-house-robber",
+      "label": "House robber",
+      "category": "code-v10"
+    },
+    {
+      "id": "v10-rob-houses",
+      "label": "Rob houses",
+      "category": "code-v10"
+    },
+    {
+      "id": "v10-coin-change",
+      "label": "Coin change",
+      "category": "code-v10"
+    },
+    {
+      "id": "v10-min-coins",
+      "label": "Min coins",
+      "category": "code-v10"
+    },
+    {
+      "id": "v10-count-islands",
+      "label": "Count islands",
+      "category": "code-v10"
+    },
+    {
+      "id": "v10-island-count",
+      "label": "Island count",
+      "category": "code-v10"
+    },
+    {
+      "id": "v10-flood-fill",
+      "label": "Flood fill",
+      "category": "code-v10"
+    },
+    {
+      "id": "v10-fill-region",
+      "label": "Fill region",
+      "category": "code-v10"
+    },
+    {
+      "id": "v10-evaluate-rpn",
+      "label": "Evaluate RPN",
+      "category": "code-v10"
+    },
+    {
+      "id": "v10-rpn-value",
+      "label": "RPN value",
+      "category": "code-v10"
+    },
+    {
+      "id": "v10-kth-smallest",
+      "label": "Kth smallest",
+      "category": "code-v10"
+    },
+    {
+      "id": "v10-smallest-k",
+      "label": "Smallest k",
+      "category": "code-v10"
+    },
+    {
+      "id": "v10-rotate-array",
+      "label": "Rotate array",
+      "category": "code-v10"
+    },
+    {
+      "id": "v10-rotate-list",
+      "label": "Rotate list",
+      "category": "code-v10"
+    }
+  ],
+  "count": 20,
+  "category": "code-v10",
+  "itemsHash": "ddfde35512de2af64b76b44768030eac09128578371effe298d6e54368aa9318",
+  "refsHash": "206e70ddf35eb106382d0c9e6a39404156d02f5b3d9b7e9218f54b73b8385c23",
+  "v10TestHash": "ddfde35512de2af64b76b44768030eac09128578371effe298d6e54368aa9318",
+  "reason": "Run-9 out-of-family code holdout; fresh items over pinned ModelDuck codebases, no suite/train2/corpus/v3-v8/WSP ID or prompt overlap"
+}

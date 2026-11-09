@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "version": "crucible-broad-v1",
+  "seed": 20261116,
+  "rows": 200,
+  "families": {
+    "array-sum": 10,
+    "array-max": 10,
+    "array-min": 10,
+    "array-average": 10,
+    "array-unique": 10,
+    "flatten-one": 10,
+    "chunk-array": 10,
+    "zip-pairs": 10,
+    "intersection": 10,
+    "difference": 10,
+    "reverse-string": 10,
+    "count-vowels": 10,
+    "palindrome": 10,
+    "capitalize-words": 10,
+    "word-count": 10,
+    "object-keys": 10,
+    "object-values": 10,
+    "merge-objects": 10,
+    "gcd": 10,
+    "factorial": 10
+  },
+  "sha256": "9c7aed38db6bb1cf8b056220caa59b62f46dde000874ee80473681066cc28d7a",
+  "combinedRows": 396,
+  "combinedBreakdown": {
+    "code": 76,
+    "retention": 120,
+    "broad": 200
+  },
+  "combinedSha256": "0b90c5e5a83cc63abfb27d041d8b3d522bdcc301dceed6d829145522e96a5676",
+  "combinedFile": "run10.combined.json",
+  "source": "run-8 code + retention rows plus 200 new broad synthetic rows"
+}
