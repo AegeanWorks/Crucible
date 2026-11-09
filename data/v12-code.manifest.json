@@ -1,0 +1,115 @@
+{
+  "schema": 1,
+  "version": "crucible-code-v12",
+  "suiteVersion": 17,
+  "taskHash": "9e89fb9cc27ae435",
+  "testHash": "6f91233c4f2e0426",
+  "items": [
+    {
+      "id": "v12-edit-distance",
+      "label": "Edit distance",
+      "category": "code-v12"
+    },
+    {
+      "id": "v12-min-edits",
+      "label": "Min edits",
+      "category": "code-v12"
+    },
+    {
+      "id": "v12-lcs-length",
+      "label": "LCS length",
+      "category": "code-v12"
+    },
+    {
+      "id": "v12-common-subsequence",
+      "label": "Common subsequence",
+      "category": "code-v12"
+    },
+    {
+      "id": "v12-lis-length",
+      "label": "LIS length",
+      "category": "code-v12"
+    },
+    {
+      "id": "v12-longest-increasing",
+      "label": "Longest increasing",
+      "category": "code-v12"
+    },
+    {
+      "id": "v12-word-break",
+      "label": "Word break",
+      "category": "code-v12"
+    },
+    {
+      "id": "v12-can-segment",
+      "label": "Can segment",
+      "category": "code-v12"
+    },
+    {
+      "id": "v12-decode-ways",
+      "label": "Decode ways",
+      "category": "code-v12"
+    },
+    {
+      "id": "v12-decodings",
+      "label": "Decodings",
+      "category": "code-v12"
+    },
+    {
+      "id": "v12-knapsack",
+      "label": "Knapsack",
+      "category": "code-v12"
+    },
+    {
+      "id": "v12-max-knapsack",
+      "label": "Max knapsack",
+      "category": "code-v12"
+    },
+    {
+      "id": "v12-wildcard-match",
+      "label": "Wildcard match",
+      "category": "code-v12"
+    },
+    {
+      "id": "v12-glob-match",
+      "label": "Glob match",
+      "category": "code-v12"
+    },
+    {
+      "id": "v12-integer-break",
+      "label": "Integer break",
+      "category": "code-v12"
+    },
+    {
+      "id": "v12-break-product",
+      "label": "Break product",
+      "category": "code-v12"
+    },
+    {
+      "id": "v12-subarray-sum-k",
+      "label": "Subarray sum k",
+      "category": "code-v12"
+    },
+    {
+      "id": "v12-count-subarrays",
+      "label": "Count subarrays",
+      "category": "code-v12"
+    },
+    {
+      "id": "v12-count-bits",
+      "label": "Count bits",
+      "category": "code-v12"
+    },
+    {
+      "id": "v12-bit-counts",
+      "label": "Bit counts",
+      "category": "code-v12"
+    }
+  ],
+  "count": 20,
+  "category": "code-v12",
+  "itemsHash": "61964c73140e46a38662548ac1d22ba34c2e676bcbfd6489614a688e0195c3cf",
+  "refsHash": "9bae5f5d47fb4415cb4a453886dc1659c56c3735adbffea7709b6604a98f6be2",
+  "v12TestHash": "61964c73140e46a38662548ac1d22ba34c2e676bcbfd6489614a688e0195c3cf",
+  "reason": "Run-9 out-of-family code holdout; fresh items over pinned ModelDuck codebases, no suite/train2/corpus/v3-v8/WSP ID or prompt overlap"
+}
