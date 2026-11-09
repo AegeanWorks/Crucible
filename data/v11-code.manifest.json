@@ -1,0 +1,115 @@
+{
+  "schema": 1,
+  "version": "crucible-code-v11",
+  "suiteVersion": 17,
+  "taskHash": "9e89fb9cc27ae435",
+  "testHash": "6f91233c4f2e0426",
+  "items": [
+    {
+      "id": "v11-max-profit",
+      "label": "Max profit",
+      "category": "code-v11"
+    },
+    {
+      "id": "v11-best-profit",
+      "label": "Best profit",
+      "category": "code-v11"
+    },
+    {
+      "id": "v11-gas-station",
+      "label": "Gas station",
+      "category": "code-v11"
+    },
+    {
+      "id": "v11-station-start",
+      "label": "Station start",
+      "category": "code-v11"
+    },
+    {
+      "id": "v11-jump-game",
+      "label": "Jump game",
+      "category": "code-v11"
+    },
+    {
+      "id": "v11-jump-reach",
+      "label": "Jump reach",
+      "category": "code-v11"
+    },
+    {
+      "id": "v11-set-zeroes",
+      "label": "Set zeroes",
+      "category": "code-v11"
+    },
+    {
+      "id": "v11-zero-matrix",
+      "label": "Zero matrix",
+      "category": "code-v11"
+    },
+    {
+      "id": "v11-word-search",
+      "label": "Word search",
+      "category": "code-v11"
+    },
+    {
+      "id": "v11-word-exists",
+      "label": "Word exists",
+      "category": "code-v11"
+    },
+    {
+      "id": "v11-provinces",
+      "label": "Provinces",
+      "category": "code-v11"
+    },
+    {
+      "id": "v11-province-count",
+      "label": "Province count",
+      "category": "code-v11"
+    },
+    {
+      "id": "v11-course-schedule",
+      "label": "Course schedule",
+      "category": "code-v11"
+    },
+    {
+      "id": "v11-finish-courses",
+      "label": "Finish courses",
+      "category": "code-v11"
+    },
+    {
+      "id": "v11-product-except-self",
+      "label": "Product except self",
+      "category": "code-v11"
+    },
+    {
+      "id": "v11-product-except",
+      "label": "Product except",
+      "category": "code-v11"
+    },
+    {
+      "id": "v11-move-zeroes",
+      "label": "Move zeroes",
+      "category": "code-v11"
+    },
+    {
+      "id": "v11-move-zeros",
+      "label": "Move zeros",
+      "category": "code-v11"
+    },
+    {
+      "id": "v11-majority-element",
+      "label": "Majority element",
+      "category": "code-v11"
+    },
+    {
+      "id": "v11-majority-value",
+      "label": "Majority value",
+      "category": "code-v11"
+    }
+  ],
+  "count": 20,
+  "category": "code-v11",
+  "itemsHash": "4f21fff72d26feb74169e2370a25fe14b740af799b8e94258c12ff5c8780ce2d",
+  "refsHash": "1618fbd2d8ba3c8a1114b6d4800379250489b435060a253507ac9cce0bcbeab4",
+  "v11TestHash": "4f21fff72d26feb74169e2370a25fe14b740af799b8e94258c12ff5c8780ce2d",
+  "reason": "Run-9 out-of-family code holdout; fresh items over pinned ModelDuck codebases, no suite/train2/corpus/v3-v8/WSP ID or prompt overlap"
+}

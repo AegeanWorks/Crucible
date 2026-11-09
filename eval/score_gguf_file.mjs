@@ -5,6 +5,7 @@
 // Holdout/holdout2 require HOLDOUT_APPROVER=human and are one-shot per tag.
 // train2/holdout2 are the active v2 split after run-4 was invalidated (ADR-044).
 import { createHash } from "node:crypto";
+import { createReadStream } from "node:fs";
 import { appendFile, mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
@@ -15,6 +16,13 @@ const DUCK = process.env.CRUCIBLE_MODELDUCK
   ? path.resolve(process.env.CRUCIBLE_MODELDUCK)
   : path.resolve(ROOT, "..", "modelduck");
 const duck = (f) => pathToFileURL(path.join(DUCK, f)).href;
+const shaFile = (file) => new Promise((resolve, reject) => {
+  const hash = createHash("sha256");
+  createReadStream(file)
+    .on("data", (chunk) => hash.update(chunk))
+    .on("end", () => resolve(hash.digest("hex")))
+    .on("error", reject);
+});
 
 const args = Object.fromEntries(
   process.argv.slice(2).map((a, i, l) => (a.startsWith("--") ? [a.slice(2), l[i + 1]?.startsWith("--") ? true : l[i + 1]] : [])).filter((x) => x.length),
@@ -102,7 +110,7 @@ if (!hit) {
 }
 const entry = registry.findById(hit.id);
 const filePath = path.join(resolvePaths({}).models, entry.fileName ?? entry.file);
-const fileSha = createHash("sha256").update(await readFile(filePath)).digest("hex");
+const fileSha = await shaFile(filePath);
 
 const engine = new LlamaEngine({ registry });
 const t0 = Date.now();
