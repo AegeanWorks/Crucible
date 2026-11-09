@@ -5,29 +5,12 @@
     "last_phase": "phase 4",
     "active_phase": 4,
     "status": "in_progress",
-    "updated_at": 1794205983.1803923,
+    "updated_at": 1794206444.406101,
     "owner": "unidentified",
     "started_by": "unidentified",
     "continuations": []
   },
   "checkpoints": [
-    {
-      "task_id": "crucible-wsp7",
-      "phase": "phase 4",
-      "phase_num": 4,
-      "description": "[3/3] Stage 4 at 0d56666: 135/135 tests; WSP7 A60/B60 and WSP6 A60/B60 freeze hashes; pins 15/15; regrade base 94/120 and template 88/120 (120/120 both); base/template bytes and sha match; checklists: passed",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1794158038.6607907,
-      "timestamp_str": "2026-11-08 20:13:58",
-      "agent": "unidentified",
-      "handoff": {
-        "state": "WSP7 spent and locked, template rejected as broad lever",
-        "next": "complete task",
-        "open": "none",
-        "evidence": "docs/wsp7-stage4-check.md"
-      }
-    },
     {
       "task_id": "crucible-wsp7",
       "phase": "completed",
@@ -338,6 +321,22 @@
         "state": "probe base corrected",
         "next": "Stage 3 result",
         "evidence": "docs/run10-stage2-verify.md"
+      }
+    },
+    {
+      "task_id": "crucible-run10",
+      "phase": "phase 4",
+      "phase_num": 4,
+      "description": "[4/4] Stage 4 at b5a0ec4: 149/149 tests; freeze10 20 items; pins 15/15; broad corpus re-gen exact 200/396 combined 0b90c5e5; regrade base 8/20 and run10a 7/20 (20/20 both); v10 audit exactly 2; npm test 576/1; tune:gate exit 0; payload 0; TRANSFER FAIL (+4 bar, 0 gains/1 loss, check 55->51.7, q/GB 43.2->37.8); checklists: passed",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1794206444.406101,
+      "timestamp_str": "2026-11-09 09:40:44",
+      "agent": "unidentified",
+      "handoff": {
+        "state": "0.5B corpus-breadth closed, v10 spent",
+        "next": "next cycle with a stronger student (editable Qwen 1.5B) or a new method",
+        "evidence": "docs/run10-stage4-check.md, ADR-063"
       }
     }
   ]
