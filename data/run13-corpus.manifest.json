@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "version": "crucible-dp-v1",
+  "seed": 20261120,
+  "rows": 80,
+  "families": {
+    "edit-distance": 8,
+    "lcs": 8,
+    "lis": 8,
+    "word-break": 8,
+    "decode-ways": 8,
+    "knapsack": 8,
+    "wildcard-match": 8,
+    "integer-break": 8,
+    "subarray-sum-k": 8,
+    "count-bits": 8
+  },
+  "sha256": "36a432d134632371a33c57a090a6ff2ffbabd2c8fe780275434da7287df39e02",
+  "combinedRows": 476,
+  "combinedBreakdown": {
+    "code": 76,
+    "retention": 120,
+    "broad": 200,
+    "dp": 80
+  },
+  "combinedSha256": "1ddc1603db12975b2afd45b429d9a9ecec084a4328c4b7ee61e13ea64a231f05",
+  "combinedFile": "run13.combined.json",
+  "source": "run-10 combined corpus plus 80 targeted DP/string synthetic rows"
+}

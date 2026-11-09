@@ -1,0 +1,115 @@
+{
+  "schema": 1,
+  "version": "crucible-code-v13",
+  "suiteVersion": 17,
+  "taskHash": "9e89fb9cc27ae435",
+  "testHash": "6f91233c4f2e0426",
+  "items": [
+    {
+      "id": "v13-lps-length",
+      "label": "LPS length",
+      "category": "code-v13"
+    },
+    {
+      "id": "v13-palindromic-subsequence",
+      "label": "Palindromic subsequence",
+      "category": "code-v13"
+    },
+    {
+      "id": "v13-min-path-sum",
+      "label": "Min path sum",
+      "category": "code-v13"
+    },
+    {
+      "id": "v13-grid-min-sum",
+      "label": "Grid min sum",
+      "category": "code-v13"
+    },
+    {
+      "id": "v13-target-sum",
+      "label": "Target sum",
+      "category": "code-v13"
+    },
+    {
+      "id": "v13-ways-to-target",
+      "label": "Ways to target",
+      "category": "code-v13"
+    },
+    {
+      "id": "v13-partition-equal-subset",
+      "label": "Partition equal subset",
+      "category": "code-v13"
+    },
+    {
+      "id": "v13-equal-partition",
+      "label": "Equal partition",
+      "category": "code-v13"
+    },
+    {
+      "id": "v13-max-product",
+      "label": "Max product",
+      "category": "code-v13"
+    },
+    {
+      "id": "v13-largest-product",
+      "label": "Largest product",
+      "category": "code-v13"
+    },
+    {
+      "id": "v13-longest-palindrome",
+      "label": "Longest palindrome",
+      "category": "code-v13"
+    },
+    {
+      "id": "v13-palindromic-substring",
+      "label": "Palindromic substring",
+      "category": "code-v13"
+    },
+    {
+      "id": "v13-count-palindromes",
+      "label": "Count palindromes",
+      "category": "code-v13"
+    },
+    {
+      "id": "v13-palindromic-substrings",
+      "label": "Palindromic substrings",
+      "category": "code-v13"
+    },
+    {
+      "id": "v13-interleaving-string",
+      "label": "Interleaving string",
+      "category": "code-v13"
+    },
+    {
+      "id": "v13-interleaves",
+      "label": "Interleaves",
+      "category": "code-v13"
+    },
+    {
+      "id": "v13-perfect-squares",
+      "label": "Perfect squares",
+      "category": "code-v13"
+    },
+    {
+      "id": "v13-least-squares",
+      "label": "Least squares",
+      "category": "code-v13"
+    },
+    {
+      "id": "v13-hamming-distance",
+      "label": "Hamming distance",
+      "category": "code-v13"
+    },
+    {
+      "id": "v13-bit-difference",
+      "label": "Bit difference",
+      "category": "code-v13"
+    }
+  ],
+  "count": 20,
+  "category": "code-v13",
+  "itemsHash": "942a2f1dc907cc459dc5396dc16e8a725de2c9f5407d1c14a2a85e89950db296",
+  "refsHash": "0c0fa1d64a7f363a1319f269bc36f2137191ad4091c2a7923a05f9e80a5143d8",
+  "v13TestHash": "942a2f1dc907cc459dc5396dc16e8a725de2c9f5407d1c14a2a85e89950db296",
+  "reason": "Run-9 out-of-family code holdout; fresh items over pinned ModelDuck codebases, no suite/train2/corpus/v3-v8/WSP ID or prompt overlap"
+}
