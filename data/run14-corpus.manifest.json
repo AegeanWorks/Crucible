@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "version": "crucible-dp2-v1",
+  "seed": 20261122,
+  "rows": 80,
+  "families": {
+    "target-sum": 8,
+    "perfect-squares": 8,
+    "lps": 8,
+    "ways-to-target": 8,
+    "least-squares": 8,
+    "count-palindromes": 8,
+    "interleaving": 8,
+    "coin-change-ways": 8,
+    "maximal-square": 8,
+    "min-cost-climb": 8
+  },
+  "sha256": "04a2b76406ce76a807daa82aa7e26d5b3f095d2fb6ccc4f2b29b2e97e59350f1",
+  "combinedRows": 556,
+  "combinedBreakdown": {
+    "code": 76,
+    "retention": 120,
+    "broad": 200,
+    "dp": 80,
+    "dp2": 80
+  },
+  "combinedSha256": "97a706dec35a1869364a4fb5885892f812fd44e71534f94856ee6d21e5f58ad2",
+  "combinedFile": "run14.combined.json",
+  "source": "run-13 combined corpus plus 80 residual-skill DP synthetic rows"
+}

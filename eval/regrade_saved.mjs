@@ -48,6 +48,9 @@ let byId;
 if (pin.splitVersion === "crucible-code-v8") {
   const { V8_CODE_ITEMS } = await import("./v8-code-items.mjs");
   byId = new Map(V8_CODE_ITEMS.map((p) => [p.id, p]));
+} else if (pin.splitVersion === "crucible-code-v14") {
+  const { V14_CODE_ITEMS } = await import("./v14-code-items.mjs");
+  byId = new Map(V14_CODE_ITEMS.map((p) => [p.id, p]));
 } else if (pin.splitVersion === "crucible-code-v13") {
   const { V13_CODE_ITEMS } = await import("./v13-code-items.mjs");
   byId = new Map(V13_CODE_ITEMS.map((p) => [p.id, p]));

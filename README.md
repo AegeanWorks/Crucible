@@ -220,6 +220,15 @@ by **+10pp** and q/GB by +7.7%; q/s is lower. Same-skill, new-family transfer;
 second directional positive, not a win. See
 `docs/run13-stage3-evidence.md` / ADR-066.
 
+**Run-14 residual-skill corpus extension (v14):** adding 80 rows for the
+run-13 regressed/residual families (556 total, sha `97a706de`) keeps train2 at
+**61/76** vs base 58/76, but on the new hard-DP v14 wall the base is **7/20**
+(checks 34/60, q/s 2.153, q/GB 12.15) and run14b is **3/20** (checks 28/60,
+q/s 0.828, q/GB 5.21): 1 gain / 5 losses, net **-4**; all four guards fail.
+The extended corpus overfit near-neighbour skills and regressed them; the
+run-13 476-row corpus remains the best configuration. Clean negative. See
+`docs/run14-stage3-evidence.md` / ADR-067.
+
 ## WSP track (weight-space programming, no gradients)
 
 Goal: AI analyst finds repetition-loop units, direct column edit, locked holdout
@@ -324,7 +333,7 @@ crucible/
 └── train/
 ```
 
-npm: `freeze`/`freeze2`/`freeze3`/`freeze4`/`freeze5`/`freeze6`/`freeze7`/`freeze8`/`freeze9`/`freeze10`/`freeze11`/`freeze12`/`freeze13`/`freeze:wsp`/`freeze:wsp2`/`freeze:wsp5`/`freeze:wsp5b`/`freeze:wsp5c`/`freeze:wsp6`/`freeze:wsp7`/`freeze:wsp8`, `check:split2`/`check3`/`check4`/`check5`/`check6`/`check7`/`check8`/`check9`/`check10`/`check11`/`check12`/`check13`/`check:wsp5`/`check:wsp5b`/`check:wsp5c`/`check:wsp6`/`check:wsp7`/`check:wsp8`, `corpus:freeze`/`corpus:check`, `pin:check`/`pin:verify`, `materialize:grader`, `janitor`, `test`, `verify`/`verify:wsp`/`verify:wsp2`, `smoke`, `audit:payload`, `baseline:train`, `score:gguf`/`score:v3`/`score:v4`/`score:v5`/`score:v6`/`score:v7`/`score:v8`/`score:v9`/`score:v10`/`score:v11`/`score:v12`/`score:v13`/`score:wsp5`/`score:wsp5b`/`score:wsp5c`/`score:wsp6`/`score:wsp7`/`score:wsp8`, `regrade:wsp5`/`regrade:wsp5b`/`regrade:wsp5c`/`regrade:wsp6`/`regrade:wsp7`/`regrade:wsp8`, `prune:wsp5`, `score:holdout`
+npm: `freeze`/`freeze2`/`freeze3`/`freeze4`/`freeze5`/`freeze6`/`freeze7`/`freeze8`/`freeze9`/`freeze10`/`freeze11`/`freeze12`/`freeze13`/`freeze14`/`freeze:wsp`/`freeze:wsp2`/`freeze:wsp5`/`freeze:wsp5b`/`freeze:wsp5c`/`freeze:wsp6`/`freeze:wsp7`/`freeze:wsp8`, `check:split2`/`check3`/`check4`/`check5`/`check6`/`check7`/`check8`/`check9`/`check10`/`check11`/`check12`/`check13`/`check14`/`check:wsp5`/`check:wsp5b`/`check:wsp5c`/`check:wsp6`/`check:wsp7`/`check:wsp8`, `corpus:freeze`/`corpus:check`, `pin:check`/`pin:verify`, `materialize:grader`, `janitor`, `test`, `verify`/`verify:wsp`/`verify:wsp2`, `smoke`, `audit:payload`, `baseline:train`, `score:gguf`/`score:v3`/`score:v4`/`score:v5`/`score:v6`/`score:v7`/`score:v8`/`score:v9`/`score:v10`/`score:v11`/`score:v12`/`score:v13`/`score:v14`/`score:wsp5`/`score:wsp5b`/`score:wsp5c`/`score:wsp6`/`score:wsp7`/`score:wsp8`, `regrade:wsp5`/`regrade:wsp5b`/`regrade:wsp5c`/`regrade:wsp6`/`regrade:wsp7`/`regrade:wsp8`, `prune:wsp5`, `score:holdout`
 
 ## Rules
 

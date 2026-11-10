@@ -1,0 +1,115 @@
+{
+  "schema": 1,
+  "version": "crucible-code-v14",
+  "suiteVersion": 17,
+  "taskHash": "9e89fb9cc27ae435",
+  "testHash": "6f91233c4f2e0426",
+  "items": [
+    {
+      "id": "v14-lcs-substring",
+      "label": "LCS substring",
+      "category": "code-v14"
+    },
+    {
+      "id": "v14-longest-common-substring",
+      "label": "Longest common substring",
+      "category": "code-v14"
+    },
+    {
+      "id": "v14-delete-operation",
+      "label": "Delete operation",
+      "category": "code-v14"
+    },
+    {
+      "id": "v14-delete-ops",
+      "label": "Delete ops",
+      "category": "code-v14"
+    },
+    {
+      "id": "v14-distinct-subsequences",
+      "label": "Distinct subsequences",
+      "category": "code-v14"
+    },
+    {
+      "id": "v14-count-distinct",
+      "label": "Count distinct",
+      "category": "code-v14"
+    },
+    {
+      "id": "v14-frog-jump",
+      "label": "Frog jump",
+      "category": "code-v14"
+    },
+    {
+      "id": "v14-frog-jump-2",
+      "label": "Frog jump 2",
+      "category": "code-v14"
+    },
+    {
+      "id": "v14-count-squares",
+      "label": "Count squares",
+      "category": "code-v14"
+    },
+    {
+      "id": "v14-square-count",
+      "label": "Square count",
+      "category": "code-v14"
+    },
+    {
+      "id": "v14-maximal-rectangle",
+      "label": "Maximal rectangle",
+      "category": "code-v14"
+    },
+    {
+      "id": "v14-largest-rectangle",
+      "label": "Largest rectangle",
+      "category": "code-v14"
+    },
+    {
+      "id": "v14-burst-balloons",
+      "label": "Burst balloons",
+      "category": "code-v14"
+    },
+    {
+      "id": "v14-burst-coins",
+      "label": "Burst coins",
+      "category": "code-v14"
+    },
+    {
+      "id": "v14-matrix-chain",
+      "label": "Matrix chain",
+      "category": "code-v14"
+    },
+    {
+      "id": "v14-chain-cost",
+      "label": "Chain cost",
+      "category": "code-v14"
+    },
+    {
+      "id": "v14-scramble-string",
+      "label": "Scramble string",
+      "category": "code-v14"
+    },
+    {
+      "id": "v14-scramble-match",
+      "label": "Scramble match",
+      "category": "code-v14"
+    },
+    {
+      "id": "v14-regex-match",
+      "label": "Regex match",
+      "category": "code-v14"
+    },
+    {
+      "id": "v14-regex-match-2",
+      "label": "Regex match 2",
+      "category": "code-v14"
+    }
+  ],
+  "count": 20,
+  "category": "code-v14",
+  "itemsHash": "05bb2d632e94588b66444dbf9770c4bbad0ffc9c3f4de37977e5bb4cefab3044",
+  "refsHash": "3ffc5fba60b0c290907ced26abc5641b65d8d224d6a75a2d1c4bae240c971aae",
+  "v14TestHash": "05bb2d632e94588b66444dbf9770c4bbad0ffc9c3f4de37977e5bb4cefab3044",
+  "reason": "Run-9 out-of-family code holdout; fresh items over pinned ModelDuck codebases, no suite/train2/corpus/v3-v8/WSP ID or prompt overlap"
+}
