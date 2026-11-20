@@ -189,11 +189,14 @@ above; the model is resolved by GGUF basename from `~/.modelduck/models`; and
 all three recorded v16 arms (base F16, base Q8, probe) used `--context 4096`,
 the same value staged for the candidate.
 
-The load source is not a crucible process: PID 20748 is ModelDuck's active
+The load source is not a crucible process: PID 20748 was ModelDuck's
 `node benchmarks/tune-gate.mjs --update-baseline --reuse-from ...`, started
-2026-11-20T16:18Z under the `tune-system-prompt-optional` task. It must not be
-killed from this task; the correct action is to wait for it to finish and then
-re-run the control, not to spend a wall tag in the loaded window.
+2026-11-20T16:18Z under the `tune-system-prompt-optional` task, and it has since
+exited. At 2026-11-20T23:03Z a new ModelDuck `node benchmarks/tune-run.mjs
+--model Llama-3.2-3B-Instruct-Q4_K_M.gguf --force` (PID 30060) held the host at
+93% CPU. The rule is the same for any load source: it must not be killed from
+this task, and the correct action is to wait for it to finish and then re-run
+the control, not to spend a wall tag in the loaded window.
 
 `npm run bar16` applies the frozen criteria mechanically and exits 0 only on
 ADOPT; a check regression, a Q8 outcome disagreement or a slower Q8 arm is a
