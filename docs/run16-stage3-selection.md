@@ -189,6 +189,16 @@ above; the model is resolved by GGUF basename from `~/.modelduck/models`; and
 all three recorded v16 arms (base F16, base Q8, probe) used `--context 4096`,
 the same value staged for the candidate.
 
+The exam is self-contained: scoring loads the local pinned tree through
+`scripts/duck-root.mjs` (here `.grader/modelduck-v17`, because
+`.grader/modelduck-b50d3bc` is not materialized) and never needs the ModelDuck
+application to run. Re-verified 2026-11-20T23:1xZ on the committed tree: all 15
+files listed in `data/grader.pin16.json` hash-match that tree (`verifyPin`
+passes, and `benchmarks/suite.mjs` is `a923c8a3` exactly as pinned), and
+`node-llama-cpp` resolves through the tree's `node_modules` junction into the
+sibling checkout. A broken ModelDuck dev app therefore cannot change the exam;
+only a missing model file, the junction, or a busy host window can stop a pass.
+
 The load source is not a crucible process: PID 20748 was ModelDuck's
 `node benchmarks/tune-gate.mjs --update-baseline --reuse-from ...`, started
 2026-11-20T16:18Z under the `tune-system-prompt-optional` task, and it has since
