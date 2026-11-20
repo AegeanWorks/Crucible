@@ -1,0 +1,35 @@
+Release manifest — qwen2.5-coder-1.5b-instruct-Q8_0
+=====================================================
+
+Artifact
+  file      qwen2.5-coder-1.5b-instruct-Q8_0.gguf
+  bytes     1646572800
+  sha256    5ef260aa72c9692d664982923dd66ee8d91e7ba325099967ff8cfa496976d1ce
+
+Upstream
+  model     Qwen/Qwen2.5-Coder-1.5B-Instruct
+  revision  2e1fd397ee46e1388853d2af2c993145b0f1098a
+  license   Apache-2.0 (per the upstream model metadata; not gated)
+  relation  quantized — no training, no adapter merge, no vocabulary change
+
+Conversion
+  tool      convert_hf_to_gguf.py --outtype q8_0
+  template  chat template byte-identical to upstream (2507 chars, verified)
+
+Verification (self-measured, not third-party)
+  benchmark 20-item frozen code wall, greedy, seed 42, 8 threads, ctx 4096
+  F16       12/20 items, 47/60 checks, 12.60 tok/s, 3093669120 B
+  Q8_0      12/20 items, 49/60 checks, 23.28 tok/s, 1646572800 B
+  equality  0/20 item outcomes differ; the single check change is an improvement
+  speed     1.85x median decode throughput; 38% less wall time for the same items
+  size      46.78% smaller than F16
+  screen    18-item second run: 13/18 both arms, 74.3% checks both, 22.73 vs 12.50 tok/s
+
+Notes
+  - Fine-tuned adapters from the same work are excluded: none beat the untrained
+    model on the same benchmark (12/20 vs a 16/20 bar; 13/20 with a lost check).
+  - Throughput is hardware- and load-dependent; 18% run-to-run spread was measured
+    with byte-identical output on the same machine.
+  - Greedy decoding was verified byte-reproducible across separate processes.
+
+License text for the derivative: LICENSE (Apache License 2.0, unmodified).

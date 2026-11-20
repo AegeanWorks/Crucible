@@ -1,0 +1,115 @@
+{
+  "schema": 1,
+  "version": "crucible-code-v15",
+  "suiteVersion": 17,
+  "taskHash": "9e89fb9cc27ae435",
+  "testHash": "6f91233c4f2e0426",
+  "items": [
+    {
+      "id": "v15-rotate-image",
+      "label": "Rotate image",
+      "category": "code-v15"
+    },
+    {
+      "id": "v15-rotate-matrix",
+      "label": "Rotate matrix",
+      "category": "code-v15"
+    },
+    {
+      "id": "v15-trapping-rain-water",
+      "label": "Trapping rain water",
+      "category": "code-v15"
+    },
+    {
+      "id": "v15-rain-water",
+      "label": "Rain water",
+      "category": "code-v15"
+    },
+    {
+      "id": "v15-product-except-self",
+      "label": "Product except self",
+      "category": "code-v15"
+    },
+    {
+      "id": "v15-except-product",
+      "label": "Except product",
+      "category": "code-v15"
+    },
+    {
+      "id": "v15-longest-consecutive",
+      "label": "Longest consecutive",
+      "category": "code-v15"
+    },
+    {
+      "id": "v15-consecutive-run",
+      "label": "Consecutive run",
+      "category": "code-v15"
+    },
+    {
+      "id": "v15-count-islands",
+      "label": "Count islands",
+      "category": "code-v15"
+    },
+    {
+      "id": "v15-island-count",
+      "label": "Island count",
+      "category": "code-v15"
+    },
+    {
+      "id": "v15-word-search",
+      "label": "Word search",
+      "category": "code-v15"
+    },
+    {
+      "id": "v15-grid-word",
+      "label": "Grid word",
+      "category": "code-v15"
+    },
+    {
+      "id": "v15-set-matrix-zeroes",
+      "label": "Set matrix zeroes",
+      "category": "code-v15"
+    },
+    {
+      "id": "v15-zero-matrix",
+      "label": "Zero matrix",
+      "category": "code-v15"
+    },
+    {
+      "id": "v15-generate-parentheses",
+      "label": "Generate parentheses",
+      "category": "code-v15"
+    },
+    {
+      "id": "v15-paren-combos",
+      "label": "Paren combos",
+      "category": "code-v15"
+    },
+    {
+      "id": "v15-simplify-path",
+      "label": "Simplify path",
+      "category": "code-v15"
+    },
+    {
+      "id": "v15-canonical-path",
+      "label": "Canonical path",
+      "category": "code-v15"
+    },
+    {
+      "id": "v15-valid-sudoku",
+      "label": "Valid sudoku",
+      "category": "code-v15"
+    },
+    {
+      "id": "v15-sudoku-ok",
+      "label": "Sudoku ok",
+      "category": "code-v15"
+    }
+  ],
+  "count": 20,
+  "category": "code-v15",
+  "itemsHash": "18e78e60665d71cd621cac9548a087160b7863db21b4f0f18e5c11bad845777c",
+  "refsHash": "acc8e2374513be84a9ee62d2177b4c6ee16efe8871fcce345eb0d3fb790c5a83",
+  "v15TestHash": "18e78e60665d71cd621cac9548a087160b7863db21b4f0f18e5c11bad845777c",
+  "reason": "Run-15 efficiency cycle holdout; fresh grid/backtracking/string items, no suite/train2/run13-corpus/v3-v14/WSP ID or prompt overlap"
+}
