@@ -4,11 +4,14 @@ import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
+
+import { duckRoot } from "../scripts/duck-root.mjs";
+import { evaluateReference } from "./support/reference.mjs";
 import { V3_CODE_ITEMS } from "../eval/v3-code-items.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, "..");
-const DUCK = path.resolve(ROOT, "..", "modelduck");
+const DUCK = duckRoot();
 
 test("v3 code holdout has 20 unique, non-suite items", async () => {
   const suite = await import(pathToFileURL(path.join(DUCK, "benchmarks", "suite.mjs")).href);
@@ -24,7 +27,7 @@ test("v3 code holdout has 20 unique, non-suite items", async () => {
 test("every v3 reference passes the suite's own evaluateResponse", async () => {
   const suite = await import(pathToFileURL(path.join(DUCK, "benchmarks", "suite.mjs")).href);
   for (const item of V3_CODE_ITEMS) {
-    const ev = await suite.evaluateResponse(item, item.ref);
+    const ev = await evaluateReference(suite, item, item.ref);
     assert.equal(ev.passed, ev.total, `${item.id}: ${ev.passed}/${ev.total}`);
   }
 });

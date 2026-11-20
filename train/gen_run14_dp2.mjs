@@ -11,15 +11,30 @@ import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { V14_CODE_ITEMS } from "../eval/v14-code-items.mjs";
 
+import { duckRoot } from "../scripts/duck-root.mjs";
+
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, "..");
-const DUCK = process.env.CRUCIBLE_MODELDUCK
-  ? path.resolve(process.env.CRUCIBLE_MODELDUCK)
-  : path.resolve(ROOT, "..", "modelduck");
+const DUCK = duckRoot();
 const duck = (f) => pathToFileURL(path.join(DUCK, f)).href;
 const sha = (data) => createHash("sha256").update(data).digest("hex");
 const norm = (text) => (text || "").toLowerCase().replace(/\s+/g, " ").trim();
 const c = (args, expect) => ({ args, expect });
+
+// Strict flags before any generation: a typo must not fall through to the write
+// path and rewrite the tracked manifest.
+const ARGS = process.argv.slice(2);
+if (ARGS.includes("--help") || ARGS.includes("-h")) {
+  process.stdout.write("Usage: node train/gen_run14_dp2.mjs [--check]\n");
+  process.exit(0);
+}
+const unknown14 = ARGS.find((a) => a !== "--check");
+if (unknown14) {
+  process.stderr.write(`Why: unknown flag ${unknown14}; a silent fall-through would rewrite data/run14-corpus.manifest.json.\n`);
+  process.stderr.write("Fix: node train/gen_run14_dp2.mjs [--check]\n");
+  process.exit(2);
+}
+const CHECK14 = ARGS.includes("--check");
 
 const families = [
   {
@@ -289,6 +304,7 @@ const broad = run13.filter((row) => String(row.id).startsWith("syn-broad-"));
 const dp = run13.filter((row) => String(row.id).startsWith("syn-dp-"));
 const dp2Text = `${JSON.stringify(rows, null, 2)}\n`;
 const combinedText = `${JSON.stringify(combined, null, 2)}\n`;
+const combinedCanonical = sha(JSON.stringify(combined.map((row) => [row.id, row.text])));
 const manifest = {
   schema: 1,
   version: "crucible-dp2-v1",
@@ -299,30 +315,40 @@ const manifest = {
   combinedRows: combined.length,
   combinedBreakdown: { code: code.length, retention: retention.length, broad: broad.length, dp: dp.length, dp2: rows.length },
   combinedSha256: sha(combinedText),
+  combinedCanonicalSha256: combinedCanonical,
   combinedFile: "run14.combined.json",
   source: "run-13 combined corpus plus 80 residual-skill DP synthetic rows",
 };
 
-if (process.argv.includes("--check")) {
+if (CHECK14) {
   const existing = JSON.parse(await readFile(path.join(ROOT, "data", "run14-corpus.manifest.json"), "utf8"));
   const ok = existing.sha256 === manifest.sha256
-    && existing.combinedSha256 === manifest.combinedSha256
     && existing.rows === manifest.rows
     && existing.combinedRows === manifest.combinedRows
-    && JSON.stringify(existing.combinedBreakdown) === JSON.stringify(manifest.combinedBreakdown);
+    && JSON.stringify(existing.combinedBreakdown) === JSON.stringify(manifest.combinedBreakdown)
+    && existing.combinedCanonicalSha256 === combinedCanonical;
   if (!ok) {
-    console.error("Why: run-14 corpus drifted from the manifest.");
+    console.error("Why: run-14 corpus drifted from the manifest (or the manifest lacks combinedCanonicalSha256).");
     process.exit(1);
   }
-  process.stdout.write(`[run14:check] ok ${manifest.rows} rows / ${manifest.combinedRows} combined sha ${manifest.combinedSha256.slice(0, 8)}\n`);
+  process.stdout.write(`[run14:check] ok ${manifest.rows} rows / ${manifest.combinedRows} combined canonical ${combinedCanonical.slice(0, 8)}\n`);
   process.exit(0);
 }
 
 await mkdir(path.join(ROOT, "runs", "corpus"), { recursive: true });
 await writeFile(path.join(ROOT, "runs", "corpus", "run14.dp2.json"), dp2Text, "utf8");
 await writeFile(path.join(ROOT, "runs", "corpus", "run14.combined.json"), combinedText, "utf8");
-await writeFile(path.join(ROOT, "data", "run14-corpus.manifest.json"),
-  `${JSON.stringify(manifest, null, 2)}\n`, "utf8");
+const manifestPath = path.join(ROOT, "data", "run14-corpus.manifest.json");
+let previous = null;
+try {
+  previous = JSON.parse(await readFile(manifestPath, "utf8"));
+} catch {}
+const recorded = {
+  ...manifest,
+  combinedSha256: previous?.combinedSha256 ?? manifest.combinedSha256,
+  combinedFileSha256: manifest.combinedSha256,
+};
+await writeFile(manifestPath, `${JSON.stringify(recorded, null, 2)}\n`, "utf8");
 process.stdout.write(`${JSON.stringify({
   rows: manifest.rows, combined: manifest.combinedRows,
   dp2Sha: manifest.sha256.slice(0, 16), combinedSha: manifest.combinedSha256.slice(0, 16),

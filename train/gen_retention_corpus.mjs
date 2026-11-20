@@ -2,15 +2,29 @@
 // general v6 regressions (digital root, Caesar, nth prime, array mode). New
 // instances, not v7 items.
 import { createHash } from "node:crypto";
-import { writeFile } from "node:fs/promises";
+import { readFileSync } from "node:fs";
+import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
+import { duckRoot } from "../scripts/duck-root.mjs";
+
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, "..");
-const DUCK = path.resolve(ROOT, "..", "modelduck");
+const DUCK = duckRoot();
 const duck = (f) => pathToFileURL(path.join(DUCK, f)).href;
 const sha = (data) => createHash("sha256").update(data).digest("hex");
+const ARGS = process.argv.slice(2);
+if (ARGS.includes("--help") || ARGS.includes("-h")) {
+  process.stdout.write("Usage: node train/gen_retention_corpus.mjs\n");
+  process.exit(0);
+}
+const unknown = ARGS.find((arg) => arg !== "--check");
+if (unknown) {
+  process.stderr.write(`Why: unknown flag ${unknown}; a silent fall-through would rewrite a tracked corpus manifest.\n`);
+  process.stderr.write("Fix: node train/gen_retention_corpus.mjs\n");
+  process.exit(2);
+}
 
 let seed = 20261114;
 const rnd = () => {
@@ -121,11 +135,30 @@ for (const row of rows) {
     process.exit(1);
   }
 }
-const out = rows.map(({ id, family, prompt, text }) => ({ id, family, prompt, text }));
-await writeFile(path.join(ROOT, "runs", "corpus", "retention-corpus.json"), `${JSON.stringify(out, null, 2)}\n`, "utf8");
+// Keep each row's checks in the stored corpus so the verification is re-runnable
+// later; the canonical identity (id, text) and its sha are unchanged by this.
+const out = rows.map(({ id, family, prompt, text, checks }) => ({ id, family, prompt, text, checks }));
 const corpusSha = sha(JSON.stringify(out.map((r) => [r.id, r.text])));
-await writeFile(path.join(ROOT, "data", "retention-corpus.manifest.json"), `${JSON.stringify({
+const corpusText = `${JSON.stringify(out, null, 2)}\n`;
+const manifestPath = path.join(ROOT, "data", "retention-corpus.manifest.json");
+const manifestText = `${JSON.stringify({
   schema: 1, version: "crucible-retention-v1", rows: out.length, families: { digital: 30, caesar: 30, prime: 30, mode: 30 },
   sha256: corpusSha, seed: 20261114, note: "Retention mix for four general skill families; not v7 items",
-}, null, 2)}\n`, "utf8");
+}, null, 2)}\n`;
+if (ARGS.includes("--check")) {
+  // Read-only, for the same reason as the skill generator (ADR-075).
+  const problems = [];
+  const readOrNull = (p) => { try { return readFileSync(p, "utf8"); } catch { return null; } };
+  if (readOrNull(path.join(ROOT, "runs", "corpus", "retention-corpus.json")) !== corpusText) problems.push("runs/corpus/retention-corpus.json");
+  if (readOrNull(manifestPath) !== manifestText) problems.push("data/retention-corpus.manifest.json");
+  if (problems.length) {
+    for (const problem of problems) process.stderr.write(`[retention:check] DRIFT: ${problem}\n`);
+    process.exit(1);
+  }
+  process.stdout.write(`[retention:check] ok ${out.length} rows sha ${corpusSha.slice(0, 16)}\n`);
+  process.exit(0);
+}
+await mkdir(path.join(ROOT, "runs", "corpus"), { recursive: true });
+await writeFile(path.join(ROOT, "runs", "corpus", "retention-corpus.json"), corpusText, "utf8");
+await writeFile(manifestPath, manifestText, "utf8");
 process.stdout.write(`[retention] ${out.length} verified rows sha ${corpusSha.slice(0, 16)}\n`);

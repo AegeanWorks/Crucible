@@ -25,6 +25,8 @@
     "dp2": 80
   },
   "combinedSha256": "97a706dec35a1869364a4fb5885892f812fd44e71534f94856ee6d21e5f58ad2",
+  "combinedCanonicalSha256": "4e3e357bc1645002511a86776d87bfe735cb1fa3dd354e3fb43c7b9e4d2f8594",
   "combinedFile": "run14.combined.json",
-  "source": "run-13 combined corpus plus 80 residual-skill DP synthetic rows"
+  "source": "run-13 combined corpus plus 80 residual-skill DP synthetic rows",
+  "combinedFileSha256": "d9ab7f7fcbcacb28c1d6bac51f33134fe962025d44895b070f5d29339fbdc9fd"
 }

@@ -7,15 +7,15 @@ import { createReadStream } from "node:fs";
 import { appendFile, mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
+
+import { duckRoot } from "../scripts/duck-root.mjs";
 import { verifyPin, pinHash } from "./grader_pin.mjs";
 import { V13_CODE_ITEMS } from "./v13-code-items.mjs";
 import { medianSorted } from "./stats.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, "..");
-const DUCK = process.env.CRUCIBLE_MODELDUCK
-  ? path.resolve(process.env.CRUCIBLE_MODELDUCK)
-  : path.resolve(ROOT, "..", "modelduck");
+const DUCK = duckRoot();
 const duck = (f) => pathToFileURL(path.join(DUCK, f)).href;
 const sha = (data) => createHash("sha256").update(data).digest("hex");
 const shaFile = (file) => new Promise((resolve, reject) => {
@@ -157,7 +157,7 @@ for (let b = 0; b < 2000; b += 1) {
   const toks = pickIds.map((id) => tokById[id] || medianTokS).sort((a, b) => a - b);
   const med = toks[Math.floor(toks.length / 2)] || medianTokS;
   bootRate.push(correct * 100);
-  bootQS.push(med ? (correct * 100) / med : 0);
+  bootQS.push(med ? correct * med : 0);
   bootQG.push(memGB ? (correct * 100) / memGB : 0);
 }
 const ci = {
@@ -173,7 +173,7 @@ const out = {
   outcomes, outcomeChecks, tokById, ci,
   checkPassed, checkTotal, checkRate: Number(((checkPassed / checkTotal) * 100).toFixed(1)),
   memGB, medianTokS, contextSize, elapsedS: Number(elapsed.toFixed(1)), ms: Date.now() - t0,
-  qualityPerSec: medianTokS ? Number((rate / medianTokS).toFixed(3)) : null,
+  qualityPerSec: medianTokS ? Number(((rate / 100) * medianTokS).toFixed(3)) : null,
   qualityPerGB: memGB ? Number((rate / memGB).toFixed(2)) : null,
   suiteVersion: pin.suiteVersion, taskHash: pin.taskHash, testHash: pin.testHash,
   graderPin: pin.pinName, pinHash: pinHash(pin), v13TestHash: pin.v13TestHash,

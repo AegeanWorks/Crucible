@@ -5,6 +5,9 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
+import { duckRoot } from "../scripts/duck-root.mjs";
+import { evaluateReference } from "./support/reference.mjs";
+
 import { WSP8_A_ITEMS, WSP8_B_ITEMS } from "../eval/wsp8-items.mjs";
 import { WSP5_A_ITEMS, WSP5_B_ITEMS } from "../eval/wsp5-items.mjs";
 import { WSP5B_A_ITEMS, WSP5B_B_ITEMS } from "../eval/wsp5b-items.mjs";
@@ -15,7 +18,7 @@ import { V7_CODE_ITEMS } from "../eval/v7-code-items.mjs";
 import { V8_CODE_ITEMS } from "../eval/v8-code-items.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const DUCK = path.resolve(ROOT, "..", "modelduck");
+const DUCK = duckRoot();
 const sha = (data) => createHash("sha256").update(data).digest("hex");
 const norm = (text) => (text || "").toLowerCase().replace(/\s+/g, " ").trim();
 const readJson = async (p) => JSON.parse(await readFile(path.join(ROOT, p), "utf8"));
@@ -53,7 +56,7 @@ test("WSP8 has two 72-item tests over new families, and all references pass", as
       assert.ok(!forbiddenPrompts.has(norm(item.prompt)), item.id);
       const family = item.id.replace(/^wsp8-[ab]-/, "").replace(/-\d+$/, "");
       assert.ok(!oldFamilies.has(family), `reused family ${family}`);
-      const ev = await suite.evaluateResponse(item, item.ref);
+      const ev = await evaluateReference(suite, item, item.ref);
       assert.equal(ev.passed, ev.total, `${item.id}: ${ev.passed}/${ev.total}`);
     }
   }

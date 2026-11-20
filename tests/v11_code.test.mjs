@@ -5,6 +5,9 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
+import { duckRoot } from "../scripts/duck-root.mjs";
+import { evaluateReference } from "./support/reference.mjs";
+
 import { V11_CODE_ITEMS } from "../eval/v11-code-items.mjs";
 import { V3_CODE_ITEMS } from "../eval/v3-code-items.mjs";
 import { V4_CODE_ITEMS } from "../eval/v4-code-items.mjs";
@@ -22,7 +25,7 @@ import { WSP7_A_ITEMS, WSP7_B_ITEMS } from "../eval/wsp7-items.mjs";
 import { WSP8_A_ITEMS, WSP8_B_ITEMS } from "../eval/wsp8-items.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const DUCK = path.resolve(ROOT, "..", "modelduck");
+const DUCK = duckRoot();
 const sha = (data) => createHash("sha256").update(data).digest("hex");
 const norm = (text) => (text || "").toLowerCase().replace(/\s+/g, " ").trim();
 const readJson = async (p) => JSON.parse(await readFile(path.join(ROOT, p), "utf8"));
@@ -51,7 +54,7 @@ test("v11 has 20 fresh out-of-family items and every reference passes", async ()
     assert.ok(item.id.startsWith("v11-"));
     assert.ok(!forbiddenIds.has(item.id), item.id);
     assert.ok(!forbiddenPrompts.has(norm(item.prompt)), item.id);
-    const ev = await suite.evaluateResponse(item, item.ref);
+    const ev = await evaluateReference(suite, item, item.ref);
     assert.equal(ev.passed, ev.total, `${item.id}: ${ev.passed}/${ev.total}`);
   }
 });

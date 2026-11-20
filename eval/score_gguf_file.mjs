@@ -1,20 +1,22 @@
 // Score a GGUF file with ModelDuck's own engine and suite. This is the
 // serving-shaped path for both base and candidate; the file must live in the
 // ModelDuck models directory so the registry can resolve it.
-// Usage: node eval/score_gguf_file.mjs --file <name.gguf> --split <train|holdout|train2|holdout2> --tag <tag> [--ids a,b] [--corpus] [--limit N] [--context 8192]
+// Usage: node eval/score_gguf_file.mjs --file <name.gguf> --split <train|holdout|train2|holdout2> --tag <tag> [--ids a,b] [--corpus] [--limit N] [--context 8192] [--force-load]
 // Holdout/holdout2 require HOLDOUT_APPROVER=human and are one-shot per tag.
 // train2/holdout2 are the active v2 split after run-4 was invalidated (ADR-044).
+// --force-load bypasses the 75%-of-free-memory refusal on a busy host; it is
+// explicit, printed, and never used for a holdout pass by default.
 import { createHash } from "node:crypto";
 import { createReadStream } from "node:fs";
 import { appendFile, mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
+import { duckRoot } from "../scripts/duck-root.mjs";
+
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, "..");
-const DUCK = process.env.CRUCIBLE_MODELDUCK
-  ? path.resolve(process.env.CRUCIBLE_MODELDUCK)
-  : path.resolve(ROOT, "..", "modelduck");
+const DUCK = duckRoot();
 const duck = (f) => pathToFileURL(path.join(DUCK, f)).href;
 const shaFile = (file) => new Promise((resolve, reject) => {
   const hash = createHash("sha256");
@@ -28,7 +30,7 @@ const args = Object.fromEntries(
   process.argv.slice(2).map((a, i, l) => (a.startsWith("--") ? [a.slice(2), l[i + 1]?.startsWith("--") ? true : l[i + 1]] : [])).filter((x) => x.length),
 );
 if (process.argv.includes("--help") || process.argv.includes("-h")) {
-  process.stdout.write("Usage: node eval/score_gguf_file.mjs --file <name.gguf> --split <train|holdout|train2|holdout2> --tag <tag> [--ids a,b] [--corpus] [--limit N] [--context 8192]\n");
+  process.stdout.write("Usage: node eval/score_gguf_file.mjs --file <name.gguf> --split <train|holdout|train2|holdout2> --tag <tag> [--ids a,b] [--corpus] [--limit N] [--context 8192] [--threads 8] [--force-load]\n");
   process.exit(0);
 }
 const file = args.file;
@@ -36,6 +38,12 @@ const split = args.split ?? "train";
 const tag = args.tag;
 const limit = Number(args.limit ?? 6);
 const contextSize = Number(args.context ?? 8192);
+const threads = Number(args.threads ?? 8);
+if (!Number.isInteger(threads) || threads < 1 || threads > 64) {
+  console.error("Why: --threads must be an integer between 1 and 64.");
+  console.error("Fix: pass --threads <n>, or omit it for the default 8.");
+  process.exit(2);
+}
 if (!file || file === true || !tag || tag === true) {
   console.error("Why: --file and --tag are required. Fix: node eval/score_gguf_file.mjs --file <name.gguf> --tag <tag>");
   process.exit(2);
@@ -47,6 +55,11 @@ if (!["train", "holdout", "train2", "holdout2"].includes(split)) {
 const isHoldout = split === "holdout" || split === "holdout2";
 if (isHoldout && process.env.HOLDOUT_APPROVER !== "human") {
   console.error("Why: holdout scoring needs a human approver. Fix: HOLDOUT_APPROVER=human ...");
+  process.exit(2);
+}
+if (isHoldout && Object.hasOwn(args, "force-load")) {
+  console.error("Why: --force-load is refused on a holdout split; a swapping one-shot pass is not a valid score.");
+  console.error("Fix: wait for free memory (a normal load needs ~3.3 GB headroom) and score without --force-load.");
   process.exit(2);
 }
 if (isHoldout) {
@@ -113,16 +126,22 @@ const filePath = path.join(resolvePaths({}).models, entry.fileName ?? entry.file
 const fileSha = await shaFile(filePath);
 
 const engine = new LlamaEngine({ registry });
+const forceLoad = Object.hasOwn(args, "force-load");
+if (forceLoad) {
+  process.stderr.write("[score] --force-load: bypassing the memory-fit refusal; the OS may start swapping\n");
+}
 const t0 = Date.now();
 const perTask = {};
 const allTok = [];
-const saveGens = Object.hasOwn(args, "save-gens") || split === "holdout2";
+// Always keep the generated text: it is a few KB, gitignored, and it is the
+// only way a later regrade_saved can re-verify this score (ADR-091).
+const saveGens = true;
 const gens = [];
 const outcomes = {};
 const outcomeChecks = {};
 let passed = 0, checkPassed = 0, checkTotal = 0, total = 0;
 try {
-  await engine.load({ modelId: entry.id, contextSize, threads: 8, batchSize: 512 });
+  await engine.load({ modelId: entry.id, contextSize, threads, batchSize: 512, force: forceLoad });
   for (const [task, list] of Object.entries(idMap)) {
     const slice = split === "holdout" ? list : ids.filter((id) => list.includes(id));
     let tp = 0, tt = 0, tc = 0, tcheck = 0;
@@ -134,7 +153,7 @@ try {
         messages: [{ role: "user", content: prompt.prompt }],
         systemPrompt: SYSTEM_PROMPT,
         settings: { temperature: 0, topP: 1, topK: 40, minP: 0.05, repeatPenalty: 1,
-                    maxTokens: prompt.maxTokens, seed: 42, contextSize, threads: 8, kvCache: "f16" },
+                    maxTokens: prompt.maxTokens, seed: 42, contextSize, threads, kvCache: "f16" },
         onToken: () => {},
       });
       engine.dropSession(`crucible-gguf-${entry.id}-${id}`);
@@ -167,8 +186,8 @@ const out = {
   file: entry.fileName ?? entry.file, fileSha256: fileSha,
   passed, total, rate, outcomes, outcomeChecks,
   checkPassed, checkTotal, checkRate: checkTotal ? Number(((checkPassed / checkTotal) * 100).toFixed(1)) : 0,
-  perTask, memGB, medianTokS, contextSize, ms: Date.now() - t0,
-  qualityPerSec: medianTokS ? Number((rate / medianTokS).toFixed(3)) : null,
+  perTask, memGB, medianTokS, contextSize, threads, ms: Date.now() - t0, forcedLoad: forceLoad,
+  qualityPerSec: medianTokS ? Number(((rate / 100) * medianTokS).toFixed(3)) : null,
   qualityPerGB: memGB ? Number((rate / memGB).toFixed(2)) : null,
   suiteVersion: manifest.suiteVersion, taskHash: manifest.taskHash, testHash: manifest.testHash,
   graderPin: split.endsWith("2") ? "crucible-grader-v2" : "crucible-grader-v1",

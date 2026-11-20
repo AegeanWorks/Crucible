@@ -1,13 +1,31 @@
 """Write the human-gated holdout summary and audit line. Called only after
 `train/gen_hf.py --split holdout` and `eval/eval_gens.mjs` have produced the
-one-shot score. Refuses to overwrite an existing summary."""
+one-shot score. Refuses to overwrite an existing summary.
+
+Usage: python eval/holdout_summary.py <tag> <model> [--pin data/grader.pinN.json]
+Without --pin the newest pin that records a holdoutSha256 is recorded, so a
+summary can never attribute a fresh score to the burned v1 holdout or to an
+exam whose files are not the ones scored."""
 import datetime, hashlib, json, os, subprocess, sys
 
-if len(sys.argv) != 3:
-    print("Usage: python eval/holdout_summary.py <tag> <model>")
-    raise SystemExit(2)
-tag, model = sys.argv[1], sys.argv[2]
 root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(root, "eval"))
+from grader_pin_select import describe as describe_pin, resolve as resolve_pin
+
+args = [a for a in sys.argv[1:]]
+explicit_pin = None
+if "--pin" in args:
+    index = args.index("--pin")
+    if index + 1 >= len(args):
+        print("Why: --pin needs a value.")
+        print("Fix: python eval/holdout_summary.py <tag> <model> [--pin data/grader.pinN.json]")
+        raise SystemExit(2)
+    explicit_pin = args[index + 1]
+    del args[index:index + 2]
+if len(args) != 2:
+    print("Usage: python eval/holdout_summary.py <tag> <model> [--pin data/grader.pinN.json]")
+    raise SystemExit(2)
+tag, model = args[0], args[1]
 os.chdir(root)
 summary_path = os.path.join(root, "runs", f"holdout-{tag}.json")
 if os.path.exists(summary_path):
@@ -42,9 +60,8 @@ try:
                              check=True, timeout=10).stdout.strip()
 except Exception:
     git_rev = None
-pin_path = os.path.join(root, "data", "grader.pin.json")
-with open(pin_path, encoding="utf-8") as f:
-    pin = json.load(f)
+pin_path = resolve_pin(root, explicit_pin, require_holdout=True)
+pin = describe_pin(root, pin_path)
 summary = {
     "tag": tag,
     "model": model,
@@ -57,9 +74,10 @@ summary = {
     "qualityPerSec": score.get("qualityPerSec"),
     "qualityPerGB": score.get("qualityPerGB"),
     "stats": score.get("stats"),
-    "grader_pin": pin.get("pinName"),
-    "grader_pin_sha": sha(pin_path),
-    "holdout_sha": pin.get("holdoutSha256"),
+    "grader_pin": pin["name"],
+    "grader_pin_sha": pin["sha256"],
+    "grader_pin_file": pin["file"],
+    "holdout_sha": pin["holdoutSha256"],
     "git_rev": git_rev,
     "scored_at": datetime.datetime.now(datetime.timezone.utc).isoformat(),
 }

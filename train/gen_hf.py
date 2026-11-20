@@ -12,7 +12,15 @@ import argparse, hashlib, json, os, subprocess, sys, time
 
 
 def suite_prompts(root, ids):
-    suite = os.path.join(os.path.dirname(root), "modelduck", "benchmarks", "suite.mjs")
+    # The resolver lives beside this module, so locate it from __file__ rather
+    # than from `root`: a caller-supplied bad root must still fail with Why/Fix.
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "scripts"))
+    from duck_root import suite_path
+    suite = suite_path(root)
+    if not os.path.isfile(suite):
+        print(f"Why: the pinned grader suite is missing at {suite}.")
+        print("Fix: materialize the pinned tree (scripts/materialize_grader.mjs) or set CRUCIBLE_MODELDUCK.")
+        raise SystemExit(2)
     url = "file:///" + suite.replace("\\", "/")
     js = ("const IDS=" + json.dumps(ids) + ";import('" + url + "').then(m=>console.log(JSON.stringify("
           "{system:m.SYSTEM_PROMPT,rows:m.PROMPTS.filter(p=>IDS.includes(p.id)).map(p=>[p.id,p.prompt,p.maxTokens])})))")
@@ -20,12 +28,12 @@ def suite_prompts(root, ids):
         out = subprocess.run(["node", "-e", js], capture_output=True,
                              text=True, check=True, timeout=120)
     except (subprocess.CalledProcessError, subprocess.TimeoutExpired, OSError) as e:
-        print(f"Why: suite bridge failed ({e}). Fix: ensure node runs and projects/modelduck/benchmarks/suite.mjs exists.")
+        print(f"Why: suite bridge failed ({e}). Fix: ensure node runs and the pinned grader tree exists (scripts/materialize_grader.mjs).")
         raise SystemExit(2)
     try:
         return json.loads(out.stdout)
     except ValueError as e:
-        print(f"Why: suite bridge returned invalid JSON ({e}). Fix: ensure node runs and projects/modelduck/benchmarks/suite.mjs exists.")
+        print(f"Why: suite bridge returned invalid JSON ({e}). Fix: ensure node runs and the pinned grader tree exists (scripts/materialize_grader.mjs).")
         raise SystemExit(2)
 
 
@@ -52,10 +60,44 @@ def topdec_targets(deltas, k):
     return set(top[:k])
 
 
+SPLITS = {
+    # splitVersion: (train manifest, sealed holdout file)
+    "crucible-split-v2": ("train2.manifest.json", "holdout2.ids.json"),
+    # v1 is burned (ADR-044): reachable only when named explicitly, never by default.
+    "crucible-split-v1": ("train.manifest.json", "holdout.ids.json"),
+}
+
+
+def resolve_split(root, requested=None):
+    """Pick the split this generation belongs to.
+
+    The active split is v2 (train2/holdout2); v1's holdout was burned when run-4
+    was invalidated, so a default that reached it would spend a one-shot on an
+    invalid split. v1 stays reachable only by naming it explicitly.
+    """
+    if requested:
+        if requested not in SPLITS:
+            print(f"Why: unknown --split-version {requested} (have: {', '.join(sorted(SPLITS))}).")
+            raise SystemExit(2)
+        train_name, seal_name = SPLITS[requested]
+        if requested == "crucible-split-v1":
+            print("[gen] WARNING: crucible-split-v1 is burned (ADR-044); its holdout must not score a candidate")
+        return requested, os.path.join(root, "data", train_name), os.path.join(root, ".sealed", seal_name)
+    train_name, seal_name = SPLITS["crucible-split-v2"]
+    train_path = os.path.join(root, "data", train_name)
+    seal_path = os.path.join(root, ".sealed", seal_name)
+    if os.path.isfile(train_path) and os.path.isfile(seal_path):
+        return "crucible-split-v2", train_path, seal_path
+    train_name, seal_name = SPLITS["crucible-split-v1"]
+    return "crucible-split-v1", os.path.join(root, "data", train_name), os.path.join(root, ".sealed", seal_name)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--model", required=True)
     ap.add_argument("--split", default="train", choices=["train", "holdout"])
+    ap.add_argument("--split-version", default=None,
+                    help="Split identity to generate from (default: crucible-split-v2, the active split)")
     ap.add_argument("--task", default=None)
     ap.add_argument("--limit", type=int, default=6)
     ap.add_argument("--ids", default=None,
@@ -73,14 +115,19 @@ def main():
         print(f"Why: training stack missing ({e}).")
         raise SystemExit(2)
     root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-    with open(os.path.join(root, "data", "train.manifest.json"), encoding="utf-8") as _f:
+    split_version, train_path, seal_path = resolve_split(root, a.split_version)
+    with open(train_path, encoding="utf-8") as _f:
         man = json.load(_f)
     if a.split == "holdout":
         if os.environ.get("HOLDOUT_APPROVER") != "human":
             print("Why: holdout generation needs a human approver.")
             print("Fix: HOLDOUT_APPROVER=human eval/score_holdout.sh <tag> <model>")
             raise SystemExit(2)
-        with open(os.path.join(root, ".sealed", "holdout.ids.json"), encoding="utf-8") as _f:
+        if not os.path.isfile(seal_path):
+            print(f"Why: sealed holdout for {split_version} is missing ({os.path.relpath(seal_path, root)}).")
+            print("Fix: restore the seal from node scripts/freeze_split_v2.mjs (or freeze_split.mjs for v1).")
+            raise SystemExit(2)
+        with open(seal_path, encoding="utf-8") as _f:
             idmap = json.load(_f)["holdoutIds"]
     else:
         idmap = man["trainIds"]
@@ -97,7 +144,7 @@ def main():
         bad = [x for x in ids if x not in allowed]
         if bad:
             print(f"Why: --ids contains IDs outside the {a.split} split: {', '.join(bad)}.")
-            print("Fix: use only IDs from data/train.manifest.json for train, or the sealed split for holdout.")
+            print("Fix: use only IDs from the {0} {1} split (train: data/{2}; holdout: {3}).".format(split_version, a.split, os.path.basename(train_path), os.path.basename(seal_path)))
             raise SystemExit(2)
         if len(set(ids)) != len(ids):
             print("Why: --ids contains a duplicate. Fix: list each ID once.")
@@ -108,7 +155,7 @@ def main():
     rows = bridge["rows"]
     system_prompt = bridge["system"]
     by_id = {r[0]: (r[1], r[2]) for r in rows}
-    print(f"[gen] {a.model} split={a.split} items={len(ids)}", flush=True)
+    print(f"[gen] {a.model} split={a.split} ({split_version}) items={len(ids)}", flush=True)
     tok = AutoTokenizer.from_pretrained(a.model, trust_remote_code=True)
     if tok.pad_token is None:
         tok.pad_token = tok.eos_token
@@ -202,7 +249,9 @@ def main():
     }
     os.makedirs(os.path.join(root, "runs", "gens"), exist_ok=True)
     with open(os.path.join(root, "runs", "gens", f"{a.tag}.json"), "w", encoding="utf-8") as _f:
-        json.dump({"model": a.model, "split": a.split, "seed": a.seed,
+        json.dump({"model": a.model, "split": a.split, "splitVersion": split_version,
+                   "trainManifest": os.path.basename(train_path), "seal": os.path.basename(seal_path),
+                   "seed": a.seed,
                    "stats": stats, "gens": gens}, _f)
     print(f"[gen] wrote {len(gens)} generations in {elapsed:.1f}s "
           f"({stats['tok_s']} tok/s, {stats['model_gb']} GB)")

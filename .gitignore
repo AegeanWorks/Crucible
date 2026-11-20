@@ -3,6 +3,8 @@ models/
 datasets/
 checkpoints/
 .sealed/
+# materialized pinned grader tree (scripts/materialize_grader.mjs)
+.grader/
 *.gguf
 *.gguf.part
 *.safetensors

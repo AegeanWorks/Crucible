@@ -33,6 +33,8 @@
     "broad": 200
   },
   "combinedSha256": "0b90c5e5a83cc63abfb27d041d8b3d522bdcc301dceed6d829145522e96a5676",
+  "combinedCanonicalSha256": "5413d4660ec215181f963b76fc64eea6a44f7dfe91edf402cee2164431b20f8a",
   "combinedFile": "run10.combined.json",
-  "source": "run-8 code + retention rows plus 200 new broad synthetic rows"
+  "source": "run-8 code + retention rows plus 200 new broad synthetic rows",
+  "combinedFileSha256": "24610b88512a89c097b68fbc41c799ffcc4eaaeca5488e7f4c13d445d78ad03c"
 }

@@ -24,8 +24,9 @@ def main():
     prompts = frozen["ids"]
     by_vec = {pid: vec for pid, vec in zip(frozen["ids"], frozen["vectors"])}
     import subprocess
-    suite = os.path.join(os.path.dirname(root), "modelduck", "benchmarks", "suite.mjs")
-    url = "file:///" + suite.replace("\\", "/")
+    sys.path.insert(0, os.path.join(root, "scripts"))
+    from duck_root import suite_path as pinned_suite
+    url = "file:///" + pinned_suite(root).replace("\\", "/")
     js = ("const IDS=" + json.dumps(prompts) + ";import('" + url + "').then(m=>console.log(JSON.stringify("
           "m.PROMPTS.filter(p=>IDS.includes(p.id)).map(p=>[p.id,p.prompt]))))")
     rows = dict(json.loads(subprocess.run(["node", "-e", js], capture_output=True,

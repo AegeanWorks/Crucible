@@ -16,6 +16,8 @@ import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
+import { duckRoot } from "./duck-root.mjs";
+
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, "..");
 
@@ -64,7 +66,7 @@ if (mode === "write" && process.env.CRUCIBLE_ALLOW_BASELINE !== "human") {
 async function loadPrompts() {
   const override = flag("--prompts-json", null);
   if (override) return JSON.parse(await readFile(path.resolve(ROOT, override), "utf8"));
-  const suite = await import(pathToFileURL(path.resolve(ROOT, "..", "modelduck", "benchmarks", "suite.mjs")).href);
+  const suite = await import(pathToFileURL(path.join(duckRoot(), "benchmarks", "suite.mjs")).href);
   return Object.fromEntries(suite.PROMPTS.map((p) => [p.id, p.prompt]));
 }
 async function loadIds(kind) {

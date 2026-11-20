@@ -2,19 +2,24 @@
 // teacher manifest records which train IDs passed the suite's own checks and
 // with which seed/temperature; regenerate exactly those, then let
 // train/ref_corpus.mjs add the reference-solution backfills. Train IDs only.
+// The rebuild record goes to runs/corpus/ (gitignored); the tracked manifest is
+// never rewritten here, so a cold-start rebuild leaves the tree clean.
 // Usage: node train/rebuild_corpus.mjs [--teacher <catalogId>]
 import { readFile, writeFile, mkdir } from "node:fs/promises";
 import { createHash } from "node:crypto";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
+import { duckRoot } from "../scripts/duck-root.mjs";
+
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, "..");
-const DUCK = path.resolve(ROOT, "..", "modelduck");
+const DUCK = duckRoot();
 const duck = (f) => pathToFileURL(path.join(DUCK, f)).href;
 const CORPUS = path.join(ROOT, "runs", "corpus", "teacher.completions.json");
 const PARTIAL = path.join(ROOT, "runs", "corpus", "teacher.partial.json");
 const TEACHER = path.join(ROOT, "data", "teacher.manifest.json");
+const REBUILT = path.join(ROOT, "runs", "corpus", "teacher.rebuilt.manifest.json");
 const TRAIN = path.join(ROOT, "data", "train.manifest.json");
 const sha = (data) => createHash("sha256").update(data).digest("hex");
 
@@ -26,8 +31,14 @@ if (process.argv.includes("--help") || process.argv.includes("-h")) {
   process.exit(2);
 }
 const unknown = process.argv.slice(2).find((a) => a.startsWith("--") && a !== "--teacher");
-if (unknown || args.teacher === true) {
-  process.stderr.write(`Why: bad arguments. Fix: node train/rebuild_corpus.mjs [--teacher <catalogId>]\n`);
+if (unknown) {
+  process.stderr.write(`Why: unknown flag ${unknown}; this script rewrites run output and a typo must not pass silently.\n`);
+  process.stderr.write("Fix: node train/rebuild_corpus.mjs [--teacher <catalogId>]\n");
+  process.exit(2);
+}
+if (args.teacher === true) {
+  process.stderr.write("Why: --teacher needs a value.\n");
+  process.stderr.write("Fix: node train/rebuild_corpus.mjs [--teacher <catalogId>]\n");
   process.exit(2);
 }
 const teacherId = args.teacher ?? "qwen2.5-coder-1.5b-instruct-q4";
@@ -66,16 +77,23 @@ try {
 } catch {}
 const done = new Set(partial.kept.map((row) => row.id));
 const failed = new Set(partial.excluded);
-const engine = new LlamaEngine({ registry });
-await engine.load({ modelId: entry.id, contextSize: 4096, threads: 8, batchSize: 512 });
+const pending = wanted.filter((row) => !done.has(row.id) && !failed.has(row.id));
+// A completed partial means there is nothing to sample: skip the engine so a
+// cold-start rebuild does not need model memory at all.
+let engine = null;
+if (pending.length) {
+  engine = new LlamaEngine({ registry });
+  await engine.load({ modelId: entry.id, contextSize: 4096, threads: 8, batchSize: 512 });
+} else {
+  process.stdout.write("[rebuild] partial covers every recorded row; no sampling needed\n");
+}
 
 const save = async () => {
   await mkdir(path.dirname(PARTIAL), { recursive: true });
   await writeFile(PARTIAL, `${JSON.stringify(partial, null, 2)}\n`, "utf8");
 };
 
-for (const row of wanted) {
-  if (done.has(row.id) || failed.has(row.id)) continue;
+for (const row of pending) {
   const prompt = byId.get(row.id);
   const attempts = [[row.temp ?? 0, row.seed ?? 42]];
   for (const [temp, seed] of [[0, 42], [0, 7], [0, 1234], [0.4, 1], [0.4, 2], [0.7, 3], [0.7, 4]]) {
@@ -106,7 +124,7 @@ for (const row of wanted) {
   process.stdout.write(`[${partial.kept.length} kept, ${partial.excluded.length} excluded] ${row.id} `
     + `${admitted ? `seed ${admitted.seed} temp ${admitted.temp}` : "NO PASSING SEED"}\n`);
 }
-await engine.dispose().catch(() => {});
+if (engine) await engine.dispose().catch(() => {});
 
 await mkdir(path.dirname(CORPUS), { recursive: true });
 await writeFile(CORPUS, `${JSON.stringify(partial.kept, null, 2)}\n`, "utf8");
@@ -122,5 +140,5 @@ const manifest = {
   excluded: partial.excluded,
   sha256: corpusSha,
 };
-await writeFile(TEACHER, `${JSON.stringify(manifest, null, 2)}\n`, "utf8");
+await writeFile(REBUILT, `${JSON.stringify(manifest, null, 2)}\n`, "utf8");
 process.stdout.write(`[rebuild] kept ${partial.kept.length} excluded ${partial.excluded.length} sha ${corpusSha.slice(0, 16)}\n`);
