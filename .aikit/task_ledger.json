@@ -1,344 +1,338 @@
 {
   "version": 1,
   "active_task": {
-    "task_id": "crucible-run10",
-    "last_phase": "phase 4",
-    "active_phase": 5,
-    "status": "completed",
-    "updated_at": 1794206444.406101,
-    "owner": "unidentified",
-    "started_by": "unidentified",
-    "continuations": [],
-    "completed_at": 1794206455.4123836
+    "task_id": "crucible-run16",
+    "last_phase": "in_progress",
+    "active_phase": 2,
+    "status": "in_progress",
+    "updated_at": 1795203331.1885452,
+    "owner": "kilo:crucible-run16",
+    "lease_until": 1795210531.1885452,
+    "started_by": "kilo:crucible-run16",
+    "continuations": []
   },
   "checkpoints": [
     {
-      "task_id": "crucible-template-tooling",
-      "phase": "phase 2",
-      "phase_num": 2,
-      "description": "[1/2] Document the WSP7 regression mechanism and add a reproducible chat-template builder with tests",
+      "task_id": "crucible-run15",
+      "phase": "in_progress",
+      "phase_num": 5,
+      "description": "[12/12] Review 27: quantified check accounting - 18/60 v15 checks (30%) are free to a constant, four items have zero discriminating checks; the first dynamic probe took 360s so it was replaced by a static model that reproduces it exactly in 0.2s; 3 tests in 1.8s; 240/240 suite in 286s; 5/5 gates; ADR-099; checklists: passed",
       "files_affected": [],
       "status": "in_progress",
-      "timestamp": 1794158639.7510016,
-      "timestamp_str": "2026-11-08 20:23:59",
-      "agent": "unidentified",
-      "impact_assessment": {
-        "why": "The WSP6/WSP7 candidate GGUF had no in-repo creation method, and WSP7's negative needed a mechanism record",
-        "benefits": "A one-command, fail-closed template builder plus a documented reason the template lever was rejected",
-        "risks": "contract: no scoring or frozen test changes; dependency: gguf>=0.19 declared; concurrency: none; state: existing scored file and manifests unchanged",
-        "mitigation": "Template-only unit tests, dry-run against the base model, fail-closed marker/overwrite/usage checks, full project gates"
-      },
-      "plan_digest": "eabc7c9c9c34fbff2a7181291b7e8a7ac684380cf5864d333f0ea90ec0b796bb",
-      "handoff": {
-        "state": "script/docs/tests authored",
-        "next": "run gates and commit",
-        "evidence": "dry-run 2507->2569 chars"
-      }
+      "timestamp": 1795110431.9745846,
+      "timestamp_str": "2026-11-19 20:47:11",
+      "agent": "kilo:crucible-run15"
     },
     {
-      "task_id": "crucible-template-tooling",
-      "phase": "phase 3",
-      "phase_num": 3,
-      "description": "[2/2] WSP7 mechanism doc; scripts/make_template_gguf.py with fail-closed marker/overwrite/usage checks and template-only tests; gguf>=0.19 declared; codebase map refreshed; 137/137 tests; project check 4/4; checklists: passed",
+      "task_id": "crucible-run15",
+      "phase": "in_progress",
+      "phase_num": 5,
+      "description": "[13/13] Cleanup: removed 8 failed candidate/ablated GGUFs and 4 run-15 checkpoint dirs (28.08 GB); verified no ModelDuck or config dependency first and the serving sha unchanged (5EF260AA); cache 30.39 -> 13.95 GB; all evidence kept; 243/243; 5/5 gates; ADR-101",
       "files_affected": [],
       "status": "in_progress",
-      "timestamp": 1794158803.9211402,
-      "timestamp_str": "2026-11-08 20:26:43",
-      "agent": "unidentified",
-      "handoff": {
-        "state": "no scoring change, existing candidate sha remains the artifact",
-        "next": "complete task",
-        "evidence": "docs/wsp7-mechanism.md, ADR-058"
-      }
+      "timestamp": 1795114061.1898718,
+      "timestamp_str": "2026-11-19 21:47:41",
+      "agent": "kilo:crucible-run15"
     },
     {
-      "task_id": "crucible-template-tooling",
+      "task_id": "crucible-run15",
+      "phase": "in_progress",
+      "phase_num": 5,
+      "description": "[14/14] Release prep: staged a compliant HF bundle (card with validated YAML, Apache-2.0 text, manifest with sha256) and gated all 15 published figures against the saved run-15 scores via scripts/verify_release.mjs + a test; upload blocked - no HF credential on this host (LocalTokenNotFoundError); 244/244; ADRs 102-103",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1795117379.8586268,
+      "timestamp_str": "2026-11-19 22:42:59",
+      "agent": "kilo:crucible-run15"
+    },
+    {
+      "task_id": "crucible-run15",
+      "phase": "in_progress",
+      "phase_num": 4,
+      "description": "[15/15] Final Phase 4: 244/244 tests, aikit 5/5 gates, docs check clean; release bundle gated; run-16 plan recorded",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1795119746.182496,
+      "timestamp_str": "2026-11-19 23:22:26",
+      "agent": "kilo:crucible-run15",
+      "checklists": "passed"
+    },
+    {
+      "task_id": "crucible-run15",
       "phase": "completed",
       "phase_num": 5,
-      "description": "Task 'crucible-template-tooling' completed successfully.",
+      "description": "Task 'crucible-run15' completed successfully.",
       "status": "completed",
-      "timestamp": 1794158811.3471293,
-      "timestamp_str": "2026-11-08 20:26:51",
-      "agent": "unidentified"
+      "timestamp": 1795119931.0094783,
+      "timestamp_str": "2026-11-19 23:25:31",
+      "agent": "kilo:crucible-run15",
+      "head": "7835ffea352c6555b398cbdcdf0d50153c46aec8",
+      "delivery": {
+        "roots": [
+          "."
+        ],
+        "forced": true
+      }
     },
     {
-      "task_id": "crucible-builder-validation",
-      "phase": "phase 2",
+      "task_id": "crucible-run16",
+      "phase": "in_progress",
       "phase_num": 2,
-      "description": "[1/2] Build a template-edited GGUF with scripts/make_template_gguf.py, verify template text and tensor parity, then score before (base) and after (built) on the frozen WSP6 pair",
+      "description": "[1/3] Run-16 Stage 1: pre-registered a wall that can discriminate - no constants as expectations (no boolean items), mixed-direction cases, last-index discrimination, one constraint-enforcing item, ten new families, off-corpus selection at the measured 38/62 baseline, and the bar deferred until base arms are measured",
       "files_affected": [],
       "status": "in_progress",
-      "timestamp": 1794159661.104269,
-      "timestamp_str": "2026-11-08 20:41:01",
-      "agent": "unidentified",
+      "timestamp": 1795119951.9872203,
+      "timestamp_str": "2026-11-19 23:25:51",
+      "agent": "kilo:crucible-run16",
       "impact_assessment": {
-        "why": "The builder's GGUF mode was only exercised manually; the user requires a before/after model test",
-        "benefits": "Proof that the new script produces a functionally identical behavioral edit to the scored candidate",
-        "risks": "contract: WSP6 is spent, validation only, no new claim; dependency: pinned b50d3bc grader and base F16; concurrency: one scorer; state: built file is a temporary 994MB artifact",
-        "mitigation": "Verify chat-template equality and tensor hashes first, one deterministic pass, compare item-for-item to base and the original template, delete the built file after recording sha/scores"
+        "why": "Run-15 was largely an instrument failure: 4 of 20 items movable, 30% of checks free, the stated constraint unenforced, and selection drawn from training data",
+        "benefits": "The next cycle cannot repeat those four defects without failing audit:wall or audit_selection_split, and the bar is sized to the measured surface before any candidate is trained",
+        "risks": "contract: no exam, corpus or score changed; dependency: only the existing static audits; concurrency: none; state: one plan doc plus one ADR",
+        "mitigation": "nothing is written or frozen until the three audits pass, and a wall landing mostly at the floor is discarded before pre-registration"
       },
-      "plan_digest": "a13c29ea2bb0a0f2bd618558561b6f40d14f16943db52b7096651db192c6e7e5",
+      "plan_digest": "657d05f575764a2c084341d1e17a29706a72e9d954adf91a1ff8ca0ee1342446",
       "handoff": {
-        "state": "no scoring yet",
-        "next": "build and verify the GGUF, then score",
-        "evidence": "template-only tests already pass"
+        "state": "plan recorded, no items yet",
+        "next": "write the 20 v16 items and run audit:wall"
       }
     },
     {
-      "task_id": "crucible-builder-validation",
-      "phase": "phase 3",
-      "phase_num": 3,
-      "description": "[2/2] Built wsp6-template-built.gguf (sha 2728d5c8, 994,157,152 B); template == scored candidate, 41/41 metadata equal, 290/290 tensor hashes equal; before base 56/120, after built 62/120 (A 13->19, B 43->43); built matches original candidate 120/120 outcomes and texts; regrade 120/120; 137/137 tests; project check 4/4; checklists: passed",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1794161905.4373977,
-      "timestamp_str": "2026-11-08 21:18:25",
-      "agent": "unidentified",
-      "handoff": {
-        "state": "builder validated, built file is a rebuildable artifact in ~/.modelduck/models",
-        "next": "complete task",
-        "evidence": "docs/template-builder-validation.md, runs/wsp6-built.json"
-      }
-    },
-    {
-      "task_id": "crucible-builder-validation",
-      "phase": "completed",
-      "phase_num": 5,
-      "description": "Task 'crucible-builder-validation' completed successfully.",
-      "status": "completed",
-      "timestamp": 1794161905.7595918,
-      "timestamp_str": "2026-11-08 21:18:25",
-      "agent": "unidentified"
-    },
-    {
-      "task_id": "crucible-wsp8",
-      "phase": "phase 2",
+      "task_id": "crucible-run16",
+      "phase": "in_progress",
       "phase_num": 2,
-      "description": "[1/3] WSP8 72+72 precise-contract pair: 12 new families per test, frozen before scoring; pre-register +15 Test A (20.8pp), no Test B regression",
+      "description": "[5/6] Phase 4 gates: aikit check crucible 5/5 (hygiene, guidelines, secrets, dependencies, test 251/251); payload audit 0 violations; preflight READY (15.2GB free, tag run16b-f16 unused, v16 wall verifies); docs/run16-stage3-selection.md + ADR-109 recorded; wall pass remains unspent pending HOLDOUT_APPROVER=human",
       "files_affected": [],
       "status": "in_progress",
-      "timestamp": 1794166170.7826476,
-      "timestamp_str": "2026-11-08 22:29:30",
-      "agent": "unidentified",
-      "impact_assessment": {
-        "why": "WSP7 showed the vague empty-guard instruction does not transfer; a precise empty-value contract with a larger pair is the next retention-aware lever",
-        "benefits": "A 20% larger fresh pair over new families, testing a contract that names empty return values and forbids format changes",
-        "risks": "contract: WSP8 frozen before scoring; dependency: Qwen base ea3f2471 and pinned b50d3bc grader; concurrency: one scorer; state: WSP7 spent, contract GGUF built sha 7ee594f6",
-        "mitigation": "Dry-run all 144 refs and family/ID/prompt overlap first, freeze, one deterministic pass per arm, saved-text regrade, Stage 4"
-      },
-      "plan_digest": "235e4ed93027474e3532cc56be41526a85909ce73fbf2b8d9a2351bcfa2a3d6b",
+      "timestamp": 1795169972.9785125,
+      "timestamp_str": "2026-11-20 13:19:32",
+      "agent": "kilo:crucible-run16",
+      "checklists": "passed",
       "handoff": {
-        "state": "items and scripts authored, contract GGUF built",
-        "next": "freeze and score base/contract",
-        "evidence": "dry-run pending"
+        "state": "selection complete, conversion ready, no v16 tag spent",
+        "next": "human-gated v16 F16/Q8 passes + regrade",
+        "evidence": "docs/run16-stage3-selection.md, ADR-109"
       }
     },
     {
-      "task_id": "crucible-wsp8",
-      "phase": "phase 3",
-      "phase_num": 3,
-      "description": "[2/3] WSP8 72+72 frozen (refs pass, no family overlap); base A36/B64, contract A45/B65; +15 bar FAIL, A +9 (11 gains/2 losses, p=0.0225), B +1; regrade 144/144 both; 141/141 tests; pins 15/15; project check 4/4; checklists: passed",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1794168668.6587262,
-      "timestamp_str": "2026-11-08 23:11:08",
-      "agent": "unidentified",
-      "handoff": {
-        "state": "WSP8 spent and locked",
-        "next": "Stage 4 fresh-checkout reproduction at the milestone commit",
-        "evidence": "data/wsp8-contract.manifest.json, runs/wsp8-*.json"
-      }
-    },
-    {
-      "task_id": "crucible-wsp8",
-      "phase": "phase 4",
-      "phase_num": 4,
-      "description": "[3/3] Stage 4 at 69af371: 141/141 tests; WSP8 A72/B72 and WSP7 A60/B60 freeze hashes; pins 15/15; regrade base 100/144 and contract 110/144 (144/144 both); base/contract bytes and sha match; checklists: passed",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1794168833.1558452,
-      "timestamp_str": "2026-11-08 23:13:53",
-      "agent": "unidentified",
-      "handoff": {
-        "state": "WSP8 spent and locked, precise contract directional +9 A (p=0.0225) and B +1",
-        "next": "complete task",
-        "evidence": "docs/wsp8-stage4-check.md"
-      }
-    },
-    {
-      "task_id": "crucible-wsp8",
-      "phase": "completed",
-      "phase_num": 5,
-      "description": "Task 'crucible-wsp8' completed successfully.",
-      "status": "completed",
-      "timestamp": 1794168841.217525,
-      "timestamp_str": "2026-11-08 23:14:01",
-      "agent": "unidentified"
-    },
-    {
-      "task_id": "crucible-run9",
-      "phase": "phase 2",
+      "task_id": "crucible-run16",
+      "phase": "in_progress",
       "phase_num": 2,
-      "description": "[1/4] Stage 1 plan: reproduce the run-8 recipe on the frozen 396-row corpus and judge on a new 20-item out-of-family v9 holdout; base Qwen 0.5B F16; LoRA r16; bar +4/20, no check regression, q/GB not lower",
+      "description": "[6/6] Template parity widened to the run16b F16/Q8 files (both match the 2507-char HF template); aikit check 5/5 again; no wall tag spent; run-16 stops at the human-gated v16 pass by design",
       "files_affected": [],
       "status": "in_progress",
-      "timestamp": 1794169342.5184412,
-      "timestamp_str": "2026-11-08 23:22:22",
-      "agent": "unidentified",
-      "impact_assessment": {
-        "why": "Run-8 was a scoped win whose checkpoint was deleted in ADR-055; the cheapest decisive next test is to rebuild its recipe and test out-of-family transfer on a new holdout",
-        "benefits": "A fully reproducible, low-cost transfer test with no new corpus, a frozen v9 wall and a pinned additive grader",
-        "risks": "contract: v9 frozen before scoring, pin7/pin8 untouched; dependency: Qwen base ea3f2471 and grader b50d3bc; concurrency: one trainer/scorer; state: run-8 corpus present, candidates deleted",
-        "mitigation": "Stage 2 verified 141/141 tests, 15/15 pins, split/corpus/v7/v8 checks and payload 0; D-R1..D-R7 bind Stage 3; stop for approval"
-      },
-      "plan_digest": "09512876291cede8e0b7dcd43650da5491468e9880911358dc383646655b1dac",
+      "timestamp": 1795170608.4936318,
+      "timestamp_str": "2026-11-20 13:30:08",
+      "agent": "kilo:crucible-run16",
+      "checklists": "passed",
       "handoff": {
-        "state": "plan/verify docs written, no code",
-        "next": "Stage 3 after approval",
-        "open": "approval",
-        "evidence": "docs/run9-stage1-plan.md, docs/run9-stage2-verify.md, ADR-061"
+        "state": "everything up to the wall is complete and green",
+        "next": "human approves HOLDOUT_APPROVER=human score_v16 for run16b F16/Q8, regrade, apply the frozen bar",
+        "evidence": "docs/run16-stage3-selection.md, ADR-109, runs/score-run16*-select.json"
       }
     },
     {
-      "task_id": "crucible-run9",
-      "phase": "phase 4",
-      "phase_num": 4,
-      "description": "[2/4] Stage 2 verified with revisions: 141/141 tests; pins 15/15 at b50d3bc; split2/corpus/v7/v8 checks; payload 0 violations; revised to rebuild the run-8 recipe on the frozen 396-row corpus (sha 966b2a84, seeds 20261114/15) and judge a new 20-item out-of-family v9 holdout; D-R1..D-R7 binding; awaiting approval for Stage 3",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1794169353.2121346,
-      "timestamp_str": "2026-11-08 23:22:33",
-      "agent": "unidentified",
-      "handoff": {
-        "state": "no code written, plan/verify docs and ADR-061 on disk",
-        "next": "Stage 3 on approval",
-        "open": "operator approval",
-        "evidence": "docs/run9-stage1-plan.md, docs/run9-stage2-verify.md"
-      }
-    },
-    {
-      "task_id": "crucible-run9",
-      "phase": "phase 3",
-      "phase_num": 3,
-      "description": "[3/4] Run-9 reproduced run-8 bit-for-bit (a 7735a119, b 15477b7c, corpus 966b2a84, train2 43/44, zero-all 37/76); selected run9b v9 9/20 vs base 11/20, check 68.3 vs 75, q/GB 48.6 vs 59.4; +4 bar FAILS on all three; v9 spent; checklists: passed",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1794176743.621049,
-      "timestamp_str": "2026-11-09 01:25:43",
-      "agent": "unidentified",
-      "handoff": {
-        "state": "transfer negative, no re-score",
-        "next": "Stage 4 check",
-        "open": "broad-code corpus or new signal",
-        "evidence": "docs/run9-stage3-evidence.md, ADR-062"
-      }
-    },
-    {
-      "task_id": "crucible-run9",
-      "phase": "phase 4",
-      "phase_num": 4,
-      "description": "[4/4] Stage 4 at 6b1b028: 145/145 tests; freeze9 20 items; pins 15/15; regrade base 11/20 and run9b 9/20 (20/20 both); v9 audit exactly 2; npm test 576 pass/1 skip; tune:gate exit 0; payload 0; TRANSFER FAIL (+4 bar, observed -2, check -6.7pp, q/GB -18.2%); checklists: passed",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1794177389.5713005,
-      "timestamp_str": "2026-11-09 01:36:29",
-      "agent": "unidentified",
-      "handoff": {
-        "state": "v9 spent, run-8 recipe reproduced bit-for-bit",
-        "next": "new cycle with broad-code corpus or new signal",
-        "evidence": "docs/run9-stage4-check.md, ADR-062"
-      }
-    },
-    {
-      "task_id": "crucible-run9",
-      "phase": "completed",
-      "phase_num": 5,
-      "description": "Task 'crucible-run9' completed successfully.",
-      "status": "completed",
-      "timestamp": 1794177396.9256291,
-      "timestamp_str": "2026-11-09 01:36:36",
-      "agent": "unidentified"
-    },
-    {
-      "task_id": "crucible-run10",
-      "phase": "phase 2",
+      "task_id": "crucible-run16",
+      "phase": "in_progress",
       "phase_num": 2,
-      "description": "[1/4] Run-10 broad-code corpus: 200 new general rows + 76 code + 120 retention, v10 20-item out-of-family holdout, Qwen 0.5B LoRA, bar +4/20 with no check regression and q/GB not lower",
+      "description": "Addendum: built bar16 (5 criteria, 9 fixture tests) and audit:wall16; dry-ran the pending chain on saved base passes and found/fixed regrade_saved lacking a v16 branch (now 20/20 agreement, 38/61 and 37/61 reproduced); surface re-verifies 10 usable vs probe and 0 vs Q8; 261/261 tests; 5/5 gates; four candidate tags still unused",
       "files_affected": [],
       "status": "in_progress",
-      "timestamp": 1794205979.6781158,
-      "timestamp_str": "2026-11-09 09:32:59",
-      "agent": "unidentified",
-      "impact_assessment": {
-        "why": "Run-9's narrow run-8 curriculum did not transfer; a broad-code corpus is the next learning signal under test",
-        "benefits": "A verified 396-row broad corpus, a fresh out-of-family v10 wall, a fixed Qwen-base probe and a two-seed transfer test",
-        "risks": "contract: v10 frozen before scoring, pin10 additive; dependency: Qwen base ea3f2471 and grader b50d3bc; concurrency: one trainer/scorer; state: v9 spent, v10 fresh",
-        "mitigation": "Every row verified, v10 overlap 0, base floor gate, zero-all/diff/probe triple, Stage 4 fresh checkout"
-      },
-      "plan_digest": "8bea10a0de8d0905178c50edbcf15e9bcaf48d6b5dad1ca60fac2e26a7c38647",
+      "timestamp": 1795185075.7653556,
+      "timestamp_str": "2026-11-20 17:31:15",
+      "agent": "kilo:crucible-run16",
+      "checklists": "passed",
       "handoff": {
-        "state": "broad corpus and v10 frozen",
-        "next": "Stage 3 result",
-        "evidence": "docs/run10-stage1-plan.md"
+        "state": "post-wall chain proven without spending a tag",
+        "next": "human approves the four one-shot v16 passes, then regrade + npm run bar16",
+        "evidence": "docs/run16-stage3-selection.md, ADR-110, ADR-111"
       }
     },
     {
-      "task_id": "crucible-run10",
-      "phase": "phase 3",
-      "phase_num": 3,
-      "description": "[3/4] Broad corpus verified 200 rows, combined 396 sha 0b90c5e5; run10a 47/76 (check 72.8, q/GB 66.74), run10b 43/76 diverged; zero-all 37/76; Qwen probe 0.07207; v10 base 8/20 vs run10a 7/20 (0 gains, 1 loss), check 55->51.7, q/GB 43.2->37.8; +4 bar FAILS; v10 spent; checklists: passed",
+      "task_id": "crucible-run16",
+      "phase": "in_progress",
+      "phase_num": 2,
+      "description": "Bar hardening: speed now gated on the Q8 serving arm only (base F16 was force-loaded and is informational); repeats must share fileSha256 and F16/Q8 must be different files; adoption now requires four regrade reports (missing=PENDING, mismatch=INVALID, tag mismatch=exit 2); 14/14 bar tests, 266/266 suite, 5/5 gates; real base pair + dry-run regrades prints regrade ok then items REJECT; four candidate tags still unused",
       "files_affected": [],
       "status": "in_progress",
-      "timestamp": 1794205981.7358556,
-      "timestamp_str": "2026-11-09 09:33:01",
-      "agent": "unidentified",
+      "timestamp": 1795190951.5866933,
+      "timestamp_str": "2026-11-20 19:09:11",
+      "agent": "kilo:crucible-run16",
+      "checklists": "passed",
       "handoff": {
-        "state": "broad-corpus strategy closed for 0.5B, next is a stronger student or method",
-        "next": "Stage 4 check",
-        "evidence": "docs/run10-stage3-evidence.md, ADR-063"
+        "state": "the entire post-wall chain is tool-enforced and dry-run without spending a tag",
+        "next": "human HOLDOUT_APPROVER=human runs four v16 passes, regrades, npm run bar16",
+        "evidence": "docs/run16-stage3-selection.md, ADR-110..113"
       }
     },
     {
-      "task_id": "crucible-run10",
-      "phase": "phase 4",
-      "phase_num": 4,
-      "description": "[2/4] Stage 2 verified with revisions: 145/145 tests, pins 15/15, split/corpus/v9 checks, payload 0; found probe_delta hardcoded to SmolLM2 and fixed it with --base; Qwen probe 7a98f735; D-R10-1..D-R10-8 binding",
+      "task_id": "crucible-run16",
+      "phase": "in_progress",
+      "phase_num": 2,
+      "description": "Pre-wall invariance check: candidate F16 scored 40/62 on the off-corpus split (ties Q8) but differs from Q8 on 2 items (Q8 gains read-reverseDigits-2, loses recall-v10-pin-20-10), so the wall invariance criterion is measured not assumed; bar16 now pairs each regrade report to its own arm (wrong arm/duplicate tag exit 2); 14/14 bar tests, 266/266 suite, 5/5 gates; no v16 tag spent",
       "files_affected": [],
       "status": "in_progress",
-      "timestamp": 1794205983.1803923,
-      "timestamp_str": "2026-11-09 09:33:03",
-      "agent": "unidentified",
+      "timestamp": 1795193394.6828678,
+      "timestamp_str": "2026-11-20 19:49:54",
+      "agent": "kilo:crucible-run16",
+      "checklists": "passed",
       "handoff": {
-        "state": "probe base corrected",
-        "next": "Stage 3 result",
-        "evidence": "docs/run10-stage2-verify.md"
+        "state": "all safe pre-wall work is complete, four tags unused",
+        "next": "human sets HOLDOUT_APPROVER=human and runs the staged four passes + regrades + bar16",
+        "evidence": "docs/run16-stage3-selection.md, ADR-114"
       }
     },
     {
-      "task_id": "crucible-run10",
-      "phase": "phase 4",
-      "phase_num": 4,
-      "description": "[4/4] Stage 4 at b5a0ec4: 149/149 tests; freeze10 20 items; pins 15/15; broad corpus re-gen exact 200/396 combined 0b90c5e5; regrade base 8/20 and run10a 7/20 (20/20 both); v10 audit exactly 2; npm test 576/1; tune:gate exit 0; payload 0; TRANSFER FAIL (+4 bar, 0 gains/1 loss, check 55->51.7, q/GB 43.2->37.8); checklists: passed",
+      "task_id": "crucible-run16",
+      "phase": "in_progress",
+      "phase_num": 2,
+      "description": "Bar identity hardening: pinned both base file hashes (F16 2bdac53a, Q8 5ef260aa) so a candidate cannot be the baseline; every score/regrade must name pin16/split v16; regrade reports are paired to their own arm and duplicate tags refused; 17/17 bar tests, 269/269 suite, 5/5 gates; four v16 tags still unused",
       "files_affected": [],
       "status": "in_progress",
-      "timestamp": 1794206444.406101,
-      "timestamp_str": "2026-11-09 09:40:44",
-      "agent": "unidentified",
+      "timestamp": 1795194999.5333385,
+      "timestamp_str": "2026-11-20 20:16:39",
+      "agent": "kilo:crucible-run16",
+      "checklists": "passed",
       "handoff": {
-        "state": "0.5B corpus-breadth closed, v10 spent",
-        "next": "next cycle with a stronger student (editable Qwen 1.5B) or a new method",
-        "evidence": "docs/run10-stage4-check.md, ADR-063"
+        "state": "post-wall chain fully guarded and dry-run, no tag spent",
+        "next": "human approval of four one-shot passes then regrade + npm run bar16",
+        "evidence": "docs/run16-stage3-selection.md, ADR-110..115"
       }
     },
     {
-      "task_id": "crucible-run10",
-      "phase": "completed",
-      "phase_num": 5,
-      "description": "Task 'crucible-run10' completed successfully.",
-      "status": "completed",
-      "timestamp": 1794206455.4123845,
-      "timestamp_str": "2026-11-09 09:40:55",
-      "agent": "unidentified"
+      "task_id": "crucible-run16",
+      "phase": "in_progress",
+      "phase_num": 2,
+      "description": "Selection audit: all three candidate selection scores regrade 62/62 under pin16 (run16a 39, run16b 40, run16b-F16 40, 0 mismatches); pin2 fails verify because its suite hash is stale (a923c8a != 36c97eea), so the verification pin is the suite pin, not the split label; base clean-split-probe has no gens; 269/269 suite, 5/5 gates; no wall tag spent",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1795196207.9405563,
+      "timestamp_str": "2026-11-20 20:36:47",
+      "agent": "kilo:crucible-run16",
+      "checklists": "passed",
+      "handoff": {
+        "state": "selection evidence text-verified, all four v16 tags unused",
+        "next": "human approval of four one-shot passes then regrade + npm run bar16",
+        "evidence": "docs/run16-stage3-selection.md, ADR-116"
+      }
+    },
+    {
+      "task_id": "crucible-run16",
+      "phase": "in_progress",
+      "phase_num": 2,
+      "description": "Pre-wall arithmetic: only 4 of the 10 usable v16 items (count-smaller-dup, first-missing, first-missing-small, min-window-tight) are in corpus families; +4 therefore equals 100% of the corpus-addressable surface (ADR-117); frozen bar kept, next cycle must size against addressable surface; 269/269 suite, 5/5 gates; four v16 tags unused",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1795196996.9628057,
+      "timestamp_str": "2026-11-20 20:49:56",
+      "agent": "kilo:crucible-run16",
+      "checklists": "passed",
+      "handoff": {
+        "state": "bar is a full sweep of the addressed surface, no tag spent",
+        "next": "human approval of four one-shot passes then regrade + npm run bar16",
+        "evidence": "docs/run16-stage3-selection.md, ADR-117"
+      }
+    },
+    {
+      "task_id": "crucible-run16",
+      "phase": "in_progress",
+      "phase_num": 2,
+      "description": "Host-window guard: base Q8 re-scored 38/62 with 0 item diffs and regrades 62/62 (baseline now text-verifiable, ADR-118); same file measured 5.48 vs recorded 30.30 tok/s (0.181x), so added control16 requiring >=0.84x before any one-shot wall (5/5 tests; today LOADED, recorded window READY) (ADR-119); 274/274 suite, 5/5 gates, four wall tags unused",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1795199797.5495136,
+      "timestamp_str": "2026-11-20 21:36:37",
+      "agent": "kilo:crucible-run16",
+      "checklists": "passed",
+      "handoff": {
+        "state": "wall is host-gated and human-gated, no tag spent",
+        "next": "run control16 on a fresh base Q8 selection pass and stop if LOADED, else human approves four one-shot v16 passes then regrade + npm run bar16",
+        "evidence": "docs/run16-stage3-selection.md, ADR-118, ADR-119"
+      }
+    },
+    {
+      "task_id": "crucible-run16",
+      "phase": "in_progress",
+      "phase_num": 2,
+      "description": "Host window LOADED by ModelDuck tune-gate benchmark (PID 20748, started 16:18Z, task tune-system-prompt-optional), not a crucible process; wall must wait for it to finish, not kill it; no tag spent; 274/274 suite, 5/5 gates",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1795200172.54877,
+      "timestamp_str": "2026-11-20 21:42:52",
+      "agent": "kilo:crucible-run16",
+      "checklists": "passed",
+      "handoff": {
+        "state": "blocked externally by ModelDuck benchmark load plus human approval for four one-shot wall tags",
+        "next": "after PID 20748 exits run a fresh base Q8 selection pass + npm run control16, and only if READY with HOLDOUT_APPROVER=human run the four passes",
+        "evidence": "docs/run16-stage3-selection.md, ADR-119"
+      }
+    },
+    {
+      "task_id": "crucible-run16",
+      "phase": "in_progress",
+      "phase_num": 2,
+      "description": "Pre-wall hygiene: corrected the pending section to say only the non-wall control was run (LOADED) and the four wall passes are unspent; removed two temporary analysis files; check16 refs 8dfd21a3/items 4f03936c and corpus 0d830cab still frozen; payload audit 0 violations; no tag spent",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1795200727.8663003,
+      "timestamp_str": "2026-11-20 21:52:07",
+      "agent": "kilo:crucible-run16",
+      "checklists": "passed",
+      "handoff": {
+        "state": "wall waits on ModelDuck tune-gate PID 20748 to exit plus HOLDOUT_APPROVER=human",
+        "next": "re-run control16 on a fresh base Q8 selection pass and only if READY run the four staged v16 passes",
+        "evidence": "docs/run16-stage3-selection.md, ADR-119"
+      }
+    },
+    {
+      "task_id": "crucible-run16",
+      "phase": "in_progress",
+      "phase_num": 2,
+      "description": "Command-path preflight for the staged wall chain: score_v16 refuses spent tag/score/audit entries, writes runs/score-v16-<tag>.json and runs/gens/v16-<tag>.json matching the regrade paths, resolves GGUF by basename, and all recorded v16 arms used context 4096; no pass run, no tag spent; waiting on ModelDuck PID 20748 + human approval",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1795201186.4341085,
+      "timestamp_str": "2026-11-20 21:59:46",
+      "agent": "kilo:crucible-run16",
+      "checklists": "passed",
+      "handoff": {
+        "state": "staged commands verified, four tags unused, host LOADED",
+        "next": "when PID 20748 exits and HOLDOUT_APPROVER=human is set, run a fresh control pass + control16, then the four staged v16 passes and bar16",
+        "evidence": "docs/run16-stage3-selection.md, ADR-119"
+      }
+    },
+    {
+      "task_id": "crucible-run16",
+      "phase": "in_progress",
+      "phase_num": 2,
+      "description": "Runbook fix: staged wall commands were POSIX-only; this host is PowerShell 5.1, so the block now sets env:HOLDOUT_APPROVER, uses Get-Content for the 62 IDs and clears the var after; env propagation verified (seen=human, cleared=true) without invoking the scorer; ADR-120; 5/5 gates, four tags unused",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1795201935.6341867,
+      "timestamp_str": "2026-11-20 22:12:15",
+      "agent": "kilo:crucible-run16",
+      "checklists": "passed",
+      "handoff": {
+        "state": "staged chain is now executable on this host and still gated by approval plus control16",
+        "next": "after ModelDuck PID 20748 exits, run a fresh control pass and only if READY with approval run the four staged v16 passes",
+        "evidence": "docs/run16-stage3-selection.md, ADR-120"
+      }
+    },
+    {
+      "task_id": "crucible-run16",
+      "phase": "in_progress",
+      "phase_num": 2,
+      "description": "Bar exam-identity guard: outcomes must equal the 20 frozen ids from data/v16-code.manifest.json, with missing/unexpected ids printed; fixtures now use real v16 ids; 18/18 bar tests, 275/275 suite, 5/5 gates; real base dry run unchanged (items REJECT, regrade ok); no tag spent",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1795203331.1885452,
+      "timestamp_str": "2026-11-20 22:35:31",
+      "agent": "kilo:crucible-run16",
+      "checklists": "passed",
+      "handoff": {
+        "state": "pending wall chain fully guarded",
+        "next": "after ModelDuck PID 20748 exits and approval, run a fresh control pass + control16, then four staged v16 passes and bar16",
+        "evidence": "docs/run16-stage3-selection.md, ADR-121"
+      }
     }
   ]
 }

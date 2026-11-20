@@ -1,0 +1,115 @@
+{
+  "schema": 1,
+  "version": "crucible-code-v16",
+  "suiteVersion": 17,
+  "taskHash": "9e89fb9cc27ae435",
+  "testHash": "6f91233c4f2e0426",
+  "items": [
+    {
+      "id": "v16-zigzag",
+      "label": "Zigzag conversion",
+      "category": "code-v16"
+    },
+    {
+      "id": "v16-zigzag-short",
+      "label": "Zigzag, two rows",
+      "category": "code-v16"
+    },
+    {
+      "id": "v16-multiply",
+      "label": "String multiplication",
+      "category": "code-v16"
+    },
+    {
+      "id": "v16-multiply-wide",
+      "label": "Wide string product",
+      "category": "code-v16"
+    },
+    {
+      "id": "v16-column-title",
+      "label": "Excel column title",
+      "category": "code-v16"
+    },
+    {
+      "id": "v16-column-title-wide",
+      "label": "Column title, wider",
+      "category": "code-v16"
+    },
+    {
+      "id": "v16-summary-ranges",
+      "label": "Summary ranges",
+      "category": "code-v16"
+    },
+    {
+      "id": "v16-summary-ranges-two",
+      "label": "Summary ranges, negatives",
+      "category": "code-v16"
+    },
+    {
+      "id": "v16-count-smaller",
+      "label": "Count smaller to the right",
+      "category": "code-v16"
+    },
+    {
+      "id": "v16-count-smaller-dup",
+      "label": "Count smaller, with duplicates",
+      "category": "code-v16"
+    },
+    {
+      "id": "v16-diagonal-sort",
+      "label": "Diagonal sort",
+      "category": "code-v16"
+    },
+    {
+      "id": "v16-diagonal-sort-last",
+      "label": "Diagonal sort, last column",
+      "category": "code-v16"
+    },
+    {
+      "id": "v16-min-window",
+      "label": "Minimum window substring",
+      "category": "code-v16"
+    },
+    {
+      "id": "v16-min-window-tight",
+      "label": "Smallest window",
+      "category": "code-v16"
+    },
+    {
+      "id": "v16-transpose",
+      "label": "Transpose matrix",
+      "category": "code-v16"
+    },
+    {
+      "id": "v16-transpose-square",
+      "label": "Transpose square matrix",
+      "category": "code-v16"
+    },
+    {
+      "id": "v16-count-and-say",
+      "label": "Count and say",
+      "category": "code-v16"
+    },
+    {
+      "id": "v16-look-and-say",
+      "label": "Look and say",
+      "category": "code-v16"
+    },
+    {
+      "id": "v16-first-missing",
+      "label": "First missing positive",
+      "category": "code-v16"
+    },
+    {
+      "id": "v16-first-missing-small",
+      "label": "Smallest missing positive",
+      "category": "code-v16"
+    }
+  ],
+  "count": 20,
+  "category": "code-v16",
+  "itemsHash": "4f03936c93620eee61fa5d05ae0ca2df816910d877f724319d20096b13f55a2a",
+  "refsHash": "8dfd21a3c2f92b7b3f5c165b382b5d15af71f840a11dc5ae919b90ca2bea634e",
+  "v16TestHash": "4f03936c93620eee61fa5d05ae0ca2df816910d877f724319d20096b13f55a2a",
+  "reason": "Run-16 efficiency cycle holdout; fresh grid/backtracking/string items, no suite/train2/run13-corpus/v3-v14/WSP ID or prompt overlap"
+}

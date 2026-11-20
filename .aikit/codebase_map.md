@@ -1,16 +1,20 @@
 # Codebase Map & Symbol Catalog 🗺️
 
 > **AUTO-GENERATED & VERIFIED BY `scripts/update_knowledge_base.py`**
-> This document provides an automated, up-to-date registry of all modules, classes, and exported functions across this repository.
+> This document catalogues Python modules, classes, and exported functions. See Map Coverage for any stack it does not index.
 
 ---
 
 ## 📊 Codebase Metrics
-- **Total Python Modules**: `35`
+- **Total Python Modules**: `37`
 - **Total Classes**: `0`
-- **Total Top-Level Functions**: `101`
+- **Total Top-Level Functions**: `111`
 - **Total Class Methods**: `0`
-- **Total Source Lines**: `3525`
+- **Total Source Lines**: `3779`
+
+## 🧭 Map Coverage
+- **Indexed**: python (`37` module(s))
+- **Not indexed by this map**: none (no non-Python source files were found)
 
 ---
 
@@ -19,7 +23,7 @@
 ### [`analysts/ablate.py`](analysts/ablate.py)
 > *Zero-out-and-rescore on the train split only. Attributes gain to layer groups.*
 
-**Size**: `33` lines (`1419` bytes)
+**Size**: `33` lines
 
 **Functions:**
 - `def attribute(deltas, scores)`
@@ -29,7 +33,7 @@
 ### [`analysts/build_probe.py`](analysts/build_probe.py)
 > *Frozen probe embeddings for the probe job (train comprehension IDs only).*
 
-**Size**: `66` lines (`3570` bytes)
+**Size**: `67` lines
 
 **Functions:**
 - `def main()`
@@ -39,7 +43,7 @@
 ### [`analysts/diff.py`](analysts/diff.py)
 > *Per-layer deltas vs base. Movement alone is not learning: pair with probe+ablate.*
 
-**Size**: `36` lines (`1504` bytes)
+**Size**: `36` lines
 
 **Functions:**
 - `def layer_deltas(base, cand)`
@@ -49,7 +53,7 @@
 ### [`analysts/gauge.py`](analysts/gauge.py)
 > *Gauge-invariance rescale audit for analyst rankings (IDEA-1391 + IDEA-1364).*
 
-**Size**: `69` lines (`2784` bytes)
+**Size**: `69` lines
 
 **Functions:**
 - `def rank(values)`
@@ -62,7 +66,7 @@
 ### [`analysts/payload_audit.py`](analysts/payload_audit.py)
 > *Payload audit: external calls carry derivatives only (diffs, train transcripts,*
 
-**Size**: `42` lines (`1818` bytes)
+**Size**: `42` lines
 
 **Functions:**
 - `def main(since)`
@@ -72,7 +76,7 @@
 ### [`analysts/prefix_gate.py`](analysts/prefix_gate.py)
 > *Prefix-compilability gate for frozen-LoRA need (IDEA-1579).*
 
-**Size**: `65` lines (`2537` bytes)
+**Size**: `65` lines
 
 **Functions:**
 - `def prefix_compilable(text, window)`
@@ -84,7 +88,7 @@
 ### [`analysts/probe.py`](analysts/probe.py)
 > *Frozen linear-probe deltas on code-comprehension embeddings (precomputed once).*
 
-**Size**: `86` lines (`4260` bytes)
+**Size**: `86` lines
 
 **Functions:**
 - `def probe_delta(base_acc, cand_acc)`
@@ -98,7 +102,7 @@
 ### [`analysts/probe_delta.py`](analysts/probe_delta.py)
 > *Probe delta: 1 - cosine(base, candidate) over the frozen probe embeddings.*
 
-**Size**: `61` lines (`3078` bytes)
+**Size**: `62` lines
 
 **Functions:**
 - `def main()`
@@ -108,7 +112,7 @@
 ### [`analysts/reviewer_framing.py`](analysts/reviewer_framing.py)
 > *Reviewer-blindness framing-stability probe (IDEA-1348).*
 
-**Size**: `51` lines (`2196` bytes)
+**Size**: `51` lines
 
 **Functions:**
 - `def framing_stability(a, b)`
@@ -119,7 +123,7 @@
 ### [`analysts/tuning_gap.py`](analysts/tuning_gap.py)
 > *Joint LR-WD tuning-gap guard (IDEA-1417).*
 
-**Size**: `60` lines (`2592` bytes)
+**Size**: `60` lines
 
 **Functions:**
 - `def tuning_gap(baseline, candidates, margin)`
@@ -130,7 +134,7 @@
 ### [`analysts/wsp2_diff.py`](analysts/wsp2_diff.py)
 > *WSP mode-2 diffs: fail-vs-pass per-unit means from HF forward passes (no generation).*
 
-**Size**: `111` lines (`5948` bytes)
+**Size**: `111` lines
 
 **Functions:**
 - `def loop_of(text, max_tokens_hit)`
@@ -141,7 +145,7 @@
 ### [`analysts/wsp2_probe.py`](analysts/wsp2_probe.py)
 > *WSP mode-2 probe: univariate AUC per top-100 unit + shuffle control.*
 
-**Size**: `107` lines (`5276` bytes)
+**Size**: `107` lines
 
 **Functions:**
 - `def loop_of(text, max_tokens_hit)`
@@ -153,7 +157,7 @@
 ### [`analysts/wsp4_diff.py`](analysts/wsp4_diff.py)
 > *WSP mode-4 diffs: exact-fail-vs-pass per-unit means from HF forward passes (no generation).*
 
-**Size**: `133` lines (`6699` bytes)
+**Size**: `133` lines
 
 **Functions:**
 - `def loop_of(text, max_tokens_hit)`
@@ -166,7 +170,7 @@
 ### [`analysts/wsp4_probe.py`](analysts/wsp4_probe.py)
 > *WSP mode-4 probe: univariate two-sided AUC per top-100 unit + shuffle control.*
 
-**Size**: `141` lines (`6731` bytes)
+**Size**: `141` lines
 
 **Functions:**
 - `def loop_of(text, max_tokens_hit)`
@@ -180,7 +184,7 @@
 ### [`analysts/wsp_diff.py`](analysts/wsp_diff.py)
 > *WSP diffs: failing-minus-passing per-unit means from HF forward passes (no generation).*
 
-**Size**: `97` lines (`5288` bytes)
+**Size**: `97` lines
 
 **Functions:**
 - `def loop_of(text, max_tokens_hit)`
@@ -191,7 +195,7 @@
 ### [`analysts/wsp_patch.py`](analysts/wsp_patch.py)
 > *WSP patch: likelihood-proxy causal gate via true HF column cuts (no generation).*
 
-**Size**: `108` lines (`5603` bytes)
+**Size**: `108` lines
 
 **Functions:**
 - `def loop_of(text, max_tokens_hit)`
@@ -203,7 +207,7 @@
 ### [`analysts/wsp_probe.py`](analysts/wsp_probe.py)
 > *WSP probe: univariate AUC per top-100 unit + shuffle control (no multivariate overfit).*
 
-**Size**: `95` lines (`4787` bytes)
+**Size**: `95` lines
 
 **Functions:**
 - `def loop_of(text, max_tokens_hit)`
@@ -212,10 +216,25 @@
 
 ---
 
+### [`eval/grader_pin_select.py`](eval/grader_pin_select.py)
+> *Select the grader pin a report should record.*
+
+**Size**: `108` lines
+
+**Functions:**
+- `def candidates(root)` - *Every pin file, newest numbered pin first, then the legacy v1 pin.*
+- `def read(path)`
+- `def file_sha256(path)`
+- `def resolve(root, explicit, require_holdout)` - *Return the pin path to record, or exit with Why/Fix when none qualifies.*
+- `def describe(root, path)`
+- `def main(argv)`
+
+---
+
 ### [`eval/holdout_summary.py`](eval/holdout_summary.py)
 > *Write the human-gated holdout summary and audit line. Called only after*
 
-**Size**: `73` lines (`2894` bytes)
+**Size**: `91` lines
 
 **Functions:**
 - `def sha(path)`
@@ -225,7 +244,7 @@
 ### [`eval/wsp2_gen_hf.py`](eval/wsp2_gen_hf.py)
 > *WSP mode-2 HF-direct generation: one variant per run, wsp2 probe IDs only, never sealed.*
 
-**Size**: `67` lines (`3278` bytes)
+**Size**: `67` lines
 
 **Functions:**
 - `def main()`
@@ -235,7 +254,7 @@
 ### [`eval/wsp2_score.py`](eval/wsp2_score.py)
 > *WSP mode-2 scorer: loop detector + verbatim-exact (frozen thresholds).*
 
-**Size**: `76` lines (`4172` bytes)
+**Size**: `76` lines
 
 **Functions:**
 - `def loop_flags(text, max_tokens_hit)`
@@ -247,7 +266,7 @@
 ### [`eval/wsp2_score_holdout.py`](eval/wsp2_score_holdout.py)
 > *WSP mode-2 holdout scoring (sealed IDs only; human-gated wrapper enforces single run).*
 
-**Size**: `59` lines (`3246` bytes)
+**Size**: `59` lines
 
 **Functions:**
 - `def loop_flags(text, hit)`
@@ -258,7 +277,7 @@
 ### [`eval/wsp4_gen_hf.py`](eval/wsp4_gen_hf.py)
 > *WSP mode-4 HF-direct generation: one variant per run, wsp4 probe IDs only, never sealed.*
 
-**Size**: `67` lines (`3300` bytes)
+**Size**: `67` lines
 
 **Functions:**
 - `def main()`
@@ -268,7 +287,7 @@
 ### [`eval/wsp4_gen_holdout_hf.py`](eval/wsp4_gen_holdout_hf.py)
 > *WSP mode-4 holdout generation via HF directly (all variants, same precision, no converter on box).*
 
-**Size**: `43` lines (`2402` bytes)
+**Size**: `43` lines
 
 **Functions:**
 - `def main()`
@@ -278,7 +297,7 @@
 ### [`eval/wsp4_score_holdout.py`](eval/wsp4_score_holdout.py)
 > *WSP mode-4 holdout scoring (sealed IDs only; human-gated wrapper enforces single run).*
 
-**Size**: `69` lines (`3512` bytes)
+**Size**: `69` lines
 
 **Functions:**
 - `def loop_flags(text, hit)`
@@ -290,7 +309,7 @@
 ### [`eval/wsp_edit.py`](eval/wsp_edit.py)
 > *WSP direct edit: manual or analyst-backed column edits, no gradients, no training loop.*
 
-**Size**: `216` lines (`10816` bytes)
+**Size**: `216` lines
 
 **Functions:**
 - `def _num(s)`
@@ -303,7 +322,7 @@
 ### [`eval/wsp_frontier_score.py`](eval/wsp_frontier_score.py)
 > *WSP frontier scorer: exact-match capability battery (probe-only, never holdout).*
 
-**Size**: `63` lines (`2556` bytes)
+**Size**: `63` lines
 
 **Functions:**
 - `def last_number(text)`
@@ -315,7 +334,7 @@
 ### [`eval/wsp_gen_holdout_hf.py`](eval/wsp_gen_holdout_hf.py)
 > *WSP holdout generation via HF directly (all variants, same precision, no converter on box).*
 
-**Size**: `43` lines (`2376` bytes)
+**Size**: `43` lines
 
 **Functions:**
 - `def main()`
@@ -325,7 +344,7 @@
 ### [`eval/wsp_score.py`](eval/wsp_score.py)
 > *WSP loop detector + math exact-match (frozen thresholds from configs/wsp.yaml).*
 
-**Size**: `89` lines (`4699` bytes)
+**Size**: `89` lines
 
 **Functions:**
 - `def loop_flags(text, max_tokens_hit)`
@@ -338,7 +357,7 @@
 ### [`eval/wsp_score_holdout.py`](eval/wsp_score_holdout.py)
 > *WSP holdout scoring (sealed IDs only; human-gated wrapper enforces single run).*
 
-**Size**: `69` lines (`3479` bytes)
+**Size**: `69` lines
 
 **Functions:**
 - `def loop_flags(text, hit)`
@@ -347,10 +366,22 @@
 
 ---
 
+### [`scripts/duck_root.py`](scripts/duck_root.py)
+> *Resolve the ModelDuck grader tree for Python consumers.*
+
+**Size**: `64` lines
+
+**Functions:**
+- `def _pin_commits(data_dir)` - *Grader commits from every numbered pin, newest pin number first.*
+- `def duck_root(root)` - *Absolute path of the grader tree Python tools should read.*
+- `def suite_path(root)` - *Absolute path of the suite module inside the resolved tree.*
+
+---
+
 ### [`scripts/make_template_gguf.py`](scripts/make_template_gguf.py)
 > *Build a behavioral model-file edit by inserting an instruction into the chat*
 
-**Size**: `160` lines (`6511` bytes)
+**Size**: `160` lines
 
 **Functions:**
 - `def fail(message, fix, code)`
@@ -365,7 +396,7 @@
 ### [`scripts/prune_qwen_mlp.py`](scripts/prune_qwen_mlp.py)
 > *Manual structural MLP pruning for Qwen2.5-Coder-0.5B. Removes the*
 
-**Size**: `194` lines (`10063` bytes)
+**Size**: `194` lines
 
 **Functions:**
 - `def safetensors_sha(directory)`
@@ -378,12 +409,13 @@
 ### [`train/gen_hf.py`](train/gen_hf.py)
 > *Generate answers with an HF model (base id or merged checkpoint dir) for scoring*
 
-**Size**: `212` lines (`10421` bytes)
+**Size**: `261` lines
 
 **Functions:**
 - `def suite_prompts(root, ids)`
 - `def template_hash(tok)`
 - `def topdec_targets(deltas, k)`
+- `def resolve_split(root, requested)` - *Pick the split this generation belongs to.*
 - `def main()`
 
 ---
@@ -391,7 +423,7 @@
 ### [`train/merge_adapter.py`](train/merge_adapter.py)
 > *Merge a LoRA checkpoint into a standalone HF directory for GGUF conversion.*
 
-**Size**: `83` lines (`3695` bytes)
+**Size**: `83` lines
 
 **Functions:**
 - `def main()`
@@ -401,7 +433,7 @@
 ### [`train/sft.py`](train/sft.py)
 > *Real LoRA smoke/train runs (torch-gated).*
 
-**Size**: `543` lines (`25917` bytes)
+**Size**: `556` lines
 
 **Functions:**
 - `def need()`
@@ -425,7 +457,7 @@
 ### [`train/smoke.py`](train/smoke.py)
 > *Pipeline smoke without torch: proves loss moves and checkpoint save/load round-trips.*
 
-**Size**: `38` lines (`2010` bytes)
+**Size**: `38` lines
 
 **Functions:**
 - `def main(steps, seed)`
