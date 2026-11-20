@@ -5,9 +5,9 @@
     "last_phase": "in_progress",
     "active_phase": 2,
     "status": "in_progress",
-    "updated_at": 1795203331.1885452,
+    "updated_at": 1795215708.0187974,
     "owner": "kilo:crucible-run16",
-    "lease_until": 1795210531.1885452,
+    "lease_until": 1795222908.0187974,
     "started_by": "kilo:crucible-run16",
     "continuations": []
   },
@@ -94,23 +94,6 @@
       "handoff": {
         "state": "plan recorded, no items yet",
         "next": "write the 20 v16 items and run audit:wall"
-      }
-    },
-    {
-      "task_id": "crucible-run16",
-      "phase": "in_progress",
-      "phase_num": 2,
-      "description": "[5/6] Phase 4 gates: aikit check crucible 5/5 (hygiene, guidelines, secrets, dependencies, test 251/251); payload audit 0 violations; preflight READY (15.2GB free, tag run16b-f16 unused, v16 wall verifies); docs/run16-stage3-selection.md + ADR-109 recorded; wall pass remains unspent pending HOLDOUT_APPROVER=human",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1795169972.9785125,
-      "timestamp_str": "2026-11-20 13:19:32",
-      "agent": "kilo:crucible-run16",
-      "checklists": "passed",
-      "handoff": {
-        "state": "selection complete, conversion ready, no v16 tag spent",
-        "next": "human-gated v16 F16/Q8 passes + regrade",
-        "evidence": "docs/run16-stage3-selection.md, ADR-109"
       }
     },
     {
@@ -332,6 +315,22 @@
         "state": "pending wall chain fully guarded",
         "next": "after ModelDuck PID 20748 exits and approval, run a fresh control pass + control16, then four staged v16 passes and bar16",
         "evidence": "docs/run16-stage3-selection.md, ADR-121"
+      }
+    },
+    {
+      "task_id": "crucible-run16",
+      "phase": "in_progress",
+      "phase_num": 2,
+      "description": "Milestone commit: the run-15 and run-16 body is now versioned in three commits (5057bc6 resolver, 00e7b60 run-15, b9b2ce6 run-16); tree clean except one scratch codemod; freeze16/check16/corpus unchanged, audit:wall16 0/144 mutants and 0/61 free checks, payload 0 violations, 32 fast unit tests green; no wall tag spent",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1795215708.0187974,
+      "timestamp_str": "2026-11-21 02:01:48",
+      "agent": "kilo:crucible-run16",
+      "handoff": {
+        "state": "pre-wall body committed, wall host- and human-gated",
+        "next": "when the ModelDuck tune-run exits run a fresh non-wall control and only if READY with HOLDOUT_APPROVER=human run the four staged v16 passes",
+        "evidence": "5057bc6 00e7b60 b9b2ce6, docs/run16-stage3-selection.md, ADR-121"
       }
     }
   ]
