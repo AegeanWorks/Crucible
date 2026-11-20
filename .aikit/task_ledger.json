@@ -5,9 +5,9 @@
     "last_phase": "in_progress",
     "active_phase": 2,
     "status": "in_progress",
-    "updated_at": 1795215708.0187974,
+    "updated_at": 1795216158.8915854,
     "owner": "kilo:crucible-run16",
-    "lease_until": 1795222908.0187974,
+    "lease_until": 1795223358.8915854,
     "started_by": "kilo:crucible-run16",
     "continuations": []
   },
@@ -94,23 +94,6 @@
       "handoff": {
         "state": "plan recorded, no items yet",
         "next": "write the 20 v16 items and run audit:wall"
-      }
-    },
-    {
-      "task_id": "crucible-run16",
-      "phase": "in_progress",
-      "phase_num": 2,
-      "description": "[6/6] Template parity widened to the run16b F16/Q8 files (both match the 2507-char HF template); aikit check 5/5 again; no wall tag spent; run-16 stops at the human-gated v16 pass by design",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1795170608.4936318,
-      "timestamp_str": "2026-11-20 13:30:08",
-      "agent": "kilo:crucible-run16",
-      "checklists": "passed",
-      "handoff": {
-        "state": "everything up to the wall is complete and green",
-        "next": "human approves HOLDOUT_APPROVER=human score_v16 for run16b F16/Q8, regrade, apply the frozen bar",
-        "evidence": "docs/run16-stage3-selection.md, ADR-109, runs/score-run16*-select.json"
       }
     },
     {
@@ -331,6 +314,22 @@
         "state": "pre-wall body committed, wall host- and human-gated",
         "next": "when the ModelDuck tune-run exits run a fresh non-wall control and only if READY with HOLDOUT_APPROVER=human run the four staged v16 passes",
         "evidence": "5057bc6 00e7b60 b9b2ce6, docs/run16-stage3-selection.md, ADR-121"
+      }
+    },
+    {
+      "task_id": "crucible-run16",
+      "phase": "in_progress",
+      "phase_num": 2,
+      "description": "Host re-check at 23:03Z: PID 20748 exited but a new ModelDuck tune-run (Llama-3.2-3B, PID 30060) holds the host at 93% CPU, so no control or wall pass was run; the doc now names the live load source (8b07d9e) and the applied codemod scratch file is removed; tree clean, 23/23 bar+control tests, payload 0 violations, no wall tag spent",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1795216158.8915854,
+      "timestamp_str": "2026-11-21 02:09:18",
+      "agent": "kilo:crucible-run16",
+      "handoff": {
+        "state": "wall blocked by ModelDuck tune-run load, four tags unspent",
+        "next": "re-check the host on the next wakeup and run control16 only when no tune process holds the CPU, then wall only with HOLDOUT_APPROVER=human",
+        "evidence": "8b07d9e, docs/run16-stage3-selection.md, ADR-119"
       }
     }
   ]
