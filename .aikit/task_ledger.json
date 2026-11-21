@@ -5,9 +5,9 @@
     "last_phase": "in_progress",
     "active_phase": 2,
     "status": "in_progress",
-    "updated_at": 1795216158.8915854,
+    "updated_at": 1795219501.8327014,
     "owner": "kilo:crucible-run16",
-    "lease_until": 1795223358.8915854,
+    "lease_until": 1795226701.8327014,
     "started_by": "kilo:crucible-run16",
     "continuations": []
   },
@@ -94,23 +94,6 @@
       "handoff": {
         "state": "plan recorded, no items yet",
         "next": "write the 20 v16 items and run audit:wall"
-      }
-    },
-    {
-      "task_id": "crucible-run16",
-      "phase": "in_progress",
-      "phase_num": 2,
-      "description": "Addendum: built bar16 (5 criteria, 9 fixture tests) and audit:wall16; dry-ran the pending chain on saved base passes and found/fixed regrade_saved lacking a v16 branch (now 20/20 agreement, 38/61 and 37/61 reproduced); surface re-verifies 10 usable vs probe and 0 vs Q8; 261/261 tests; 5/5 gates; four candidate tags still unused",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1795185075.7653556,
-      "timestamp_str": "2026-11-20 17:31:15",
-      "agent": "kilo:crucible-run16",
-      "checklists": "passed",
-      "handoff": {
-        "state": "post-wall chain proven without spending a tag",
-        "next": "human approves the four one-shot v16 passes, then regrade + npm run bar16",
-        "evidence": "docs/run16-stage3-selection.md, ADR-110, ADR-111"
       }
     },
     {
@@ -330,6 +313,23 @@
         "state": "wall blocked by ModelDuck tune-run load, four tags unspent",
         "next": "re-check the host on the next wakeup and run control16 only when no tune process holds the CPU, then wall only with HOLDOUT_APPROVER=human",
         "evidence": "8b07d9e, docs/run16-stage3-selection.md, ADR-119"
+      }
+    },
+    {
+      "task_id": "crucible-run16",
+      "phase": "in_progress",
+      "phase_num": 2,
+      "description": "Owner stopped the ModelDuck tune-run trees; two control passes on a quiet-of-tune host still measure 15.50 and 15.46 tok/s (0.512x/0.510x, LOADED) even at the recorded 4096 context, so the host is ~half the recorded window and no wall tag was spent; staged control now names --context 4096 (ADR-122, 1939b79); README lists publish/ so the guidelines gate is green again; aikit 5/5 gates, 275-test suite within the gate, payload 0 violations",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1795219501.8327014,
+      "timestamp_str": "2026-11-21 03:05:01",
+      "agent": "kilo:crucible-run16",
+      "checklists": "passed",
+      "handoff": {
+        "state": "wall blocked by a persistently slow host window, four tags unspent",
+        "next": "retry control16 in a quieter window, and the wall still needs HOLDOUT_APPROVER=human",
+        "evidence": "1939b79, ADR-122, runs/score-run16-control-20261121c.json and -d.json"
       }
     }
   ]
