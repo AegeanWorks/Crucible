@@ -5,9 +5,9 @@
     "last_phase": "in_progress",
     "active_phase": 2,
     "status": "in_progress",
-    "updated_at": 1795250580.9835427,
+    "updated_at": 1795251638.7813075,
     "owner": "kilo:crucible-run16",
-    "lease_until": 1795257780.9835427,
+    "lease_until": 1795258838.7813075,
     "started_by": "kilo:crucible-run16",
     "continuations": []
   },
@@ -94,23 +94,6 @@
       "handoff": {
         "state": "plan recorded, no items yet",
         "next": "write the 20 v16 items and run audit:wall"
-      }
-    },
-    {
-      "task_id": "crucible-run16",
-      "phase": "in_progress",
-      "phase_num": 2,
-      "description": "Selection audit: all three candidate selection scores regrade 62/62 under pin16 (run16a 39, run16b 40, run16b-F16 40, 0 mismatches); pin2 fails verify because its suite hash is stale (a923c8a != 36c97eea), so the verification pin is the suite pin, not the split label; base clean-split-probe has no gens; 269/269 suite, 5/5 gates; no wall tag spent",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1795196207.9405563,
-      "timestamp_str": "2026-11-20 20:36:47",
-      "agent": "kilo:crucible-run16",
-      "checklists": "passed",
-      "handoff": {
-        "state": "selection evidence text-verified, all four v16 tags unused",
-        "next": "human approval of four one-shot passes then regrade + npm run bar16",
-        "evidence": "docs/run16-stage3-selection.md, ADR-116"
       }
     },
     {
@@ -330,6 +313,23 @@
         "state": "entire wall chain is tool-guarded end to end, host was READY at 0.869x",
         "next": "owner approval then npm run wall16 -- --date <YYYYMMDD>",
         "evidence": "bafc4d4, ADR-123..125, docs/run16-stage3-selection.md"
+      }
+    },
+    {
+      "task_id": "crucible-run16",
+      "phase": "in_progress",
+      "phase_num": 2,
+      "description": "control16 now requires the control's 62 outcome IDs to equal runs/clean-ids.txt and fails closed without that file, so a same-length pass over drifted items cannot produce a window verdict (ADR-126, 68d8794); real saved controls unchanged (-e READY 0.869x, -c LOADED 0.512x); 7/7 control tests, full suite, 5/5 gates, no wall tag spent",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1795251638.7813075,
+      "timestamp_str": "2026-11-21 12:00:38",
+      "agent": "kilo:crucible-run16",
+      "checklists": "passed",
+      "handoff": {
+        "state": "control, candidate identity and bar chain are all set-checked",
+        "next": "owner approval then npm run wall16 -- --date <YYYYMMDD>",
+        "evidence": "68d8794, ADR-123..126"
       }
     }
   ]
