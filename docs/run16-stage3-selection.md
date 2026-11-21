@@ -125,6 +125,17 @@ this is the same full-sweep defect as ADR-095 in a subtler form.
 | `node scripts/run16_speed_control.mjs --control runs/score-clean-split-probe.json` | **READY**: 30.30 vs 30.30 (1.000x), proving the threshold admits the recorded window |
 | `npm test` | **275/275** |
 
+Pre-wall re-verification on the committed tree (2026-11-21T09:2xZ, read-only,
+no decode): every claim above reproduces from saved artifacts - corpus audit
+**860/0** survivors, wall audit **144/0**, selection split 0/32 and 0/30 with
+62 IDs, `check16` `8dfd21a3/4f03936c`, corpus `0d830cab`, and the three
+selection passes regrade at **62/62 each** (run16a 39, run16b 40, run16b-F16
+40). `wall_structure` still reports **2 ceiling / 10 usable / 8 floor**, so the
+movable surface is 10 and the frozen +4 bar needs 4/10. Nothing changed; this
+confirms the committed tree is the tree that was audited. The suite has grown
+with the new gates to **287 tests (286 pass, 1 skipped, 0 fail)**; the 275/275
+row above is the stage-3 record, not today's count.
+
 Note: the bare `npm run audit:wall` still defaults to **v15**, the spent wall
 (and fails it, as expected); `npm run audit:wall16` is the frozen v16 gate. Both
 point at the same tool, and the default is left alone so the v15 verdict stays
