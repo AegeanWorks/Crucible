@@ -5,9 +5,9 @@
     "last_phase": "in_progress",
     "active_phase": 2,
     "status": "in_progress",
-    "updated_at": 1795251638.7813075,
+    "updated_at": 1795254681.12675,
     "owner": "kilo:crucible-run16",
-    "lease_until": 1795258838.7813075,
+    "lease_until": 1795261881.12675,
     "started_by": "kilo:crucible-run16",
     "continuations": []
   },
@@ -94,23 +94,6 @@
       "handoff": {
         "state": "plan recorded, no items yet",
         "next": "write the 20 v16 items and run audit:wall"
-      }
-    },
-    {
-      "task_id": "crucible-run16",
-      "phase": "in_progress",
-      "phase_num": 2,
-      "description": "Pre-wall arithmetic: only 4 of the 10 usable v16 items (count-smaller-dup, first-missing, first-missing-small, min-window-tight) are in corpus families; +4 therefore equals 100% of the corpus-addressable surface (ADR-117); frozen bar kept, next cycle must size against addressable surface; 269/269 suite, 5/5 gates; four v16 tags unused",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1795196996.9628057,
-      "timestamp_str": "2026-11-20 20:49:56",
-      "agent": "kilo:crucible-run16",
-      "checklists": "passed",
-      "handoff": {
-        "state": "bar is a full sweep of the addressed surface, no tag spent",
-        "next": "human approval of four one-shot passes then regrade + npm run bar16",
-        "evidence": "docs/run16-stage3-selection.md, ADR-117"
       }
     },
     {
@@ -330,6 +313,23 @@
         "state": "control, candidate identity and bar chain are all set-checked",
         "next": "owner approval then npm run wall16 -- --date <YYYYMMDD>",
         "evidence": "68d8794, ADR-123..126"
+      }
+    },
+    {
+      "task_id": "crucible-run16",
+      "phase": "in_progress",
+      "phase_num": 2,
+      "description": "Independent pre-wall re-verification on the committed tree (read-only, no decode): corpus audit 860 applied/0 survivors, wall audit 144/0, selection split 0/32 and 0/30 with 62 IDs, check16 8dfd21a3/4f03936c, corpus 0d830cab, three selection regrades 62/62 (run16a 39, run16b 40, run16b-F16 40), wall_structure 2 ceiling/10 usable/8 floor; suite now 287 tests (286 pass, 1 skipped); doc marks the 275 row as the stage-3 record (f699124); cheap gates hygiene/secrets/deps exit 0, guidelines check all OK; no wall tag spent",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1795254681.12675,
+      "timestamp_str": "2026-11-21 12:51:21",
+      "agent": "kilo:crucible-run16",
+      "checklists": "passed",
+      "handoff": {
+        "state": "committed tree equals the audited tree, wall still human-gated",
+        "next": "owner sets HOLDOUT_APPROVER=human and runs npm run wall16 -- --date <YYYYMMDD> in a quiet window",
+        "evidence": "f699124, ADR-123..126, docs/run16-stage3-selection.md"
       }
     }
   ]
