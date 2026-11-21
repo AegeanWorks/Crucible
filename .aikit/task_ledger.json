@@ -5,9 +5,9 @@
     "last_phase": "in_progress",
     "active_phase": 2,
     "status": "in_progress",
-    "updated_at": 1795219501.8327014,
+    "updated_at": 1795220950.4080613,
     "owner": "kilo:crucible-run16",
-    "lease_until": 1795226701.8327014,
+    "lease_until": 1795228150.4080613,
     "started_by": "kilo:crucible-run16",
     "continuations": []
   },
@@ -94,23 +94,6 @@
       "handoff": {
         "state": "plan recorded, no items yet",
         "next": "write the 20 v16 items and run audit:wall"
-      }
-    },
-    {
-      "task_id": "crucible-run16",
-      "phase": "in_progress",
-      "phase_num": 2,
-      "description": "Bar hardening: speed now gated on the Q8 serving arm only (base F16 was force-loaded and is informational); repeats must share fileSha256 and F16/Q8 must be different files; adoption now requires four regrade reports (missing=PENDING, mismatch=INVALID, tag mismatch=exit 2); 14/14 bar tests, 266/266 suite, 5/5 gates; real base pair + dry-run regrades prints regrade ok then items REJECT; four candidate tags still unused",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1795190951.5866933,
-      "timestamp_str": "2026-11-20 19:09:11",
-      "agent": "kilo:crucible-run16",
-      "checklists": "passed",
-      "handoff": {
-        "state": "the entire post-wall chain is tool-enforced and dry-run without spending a tag",
-        "next": "human HOLDOUT_APPROVER=human runs four v16 passes, regrades, npm run bar16",
-        "evidence": "docs/run16-stage3-selection.md, ADR-110..113"
       }
     },
     {
@@ -330,6 +313,23 @@
         "state": "wall blocked by a persistently slow host window, four tags unspent",
         "next": "retry control16 in a quieter window, and the wall still needs HOLDOUT_APPROVER=human",
         "evidence": "1939b79, ADR-122, runs/score-run16-control-20261121c.json and -d.json"
+      }
+    },
+    {
+      "task_id": "crucible-run16",
+      "phase": "in_progress",
+      "phase_num": 2,
+      "description": "Host window reached READY after the other suites finished: control16 26.32 tok/s, 0.869x (tag e), so the earlier 0.512x/0.510x were contention not a machine limit (ADR-123); ADR text escape corruption repaired; aikit 5/5 gates, payload 0 violations, no wall tag spent",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1795220950.4080613,
+      "timestamp_str": "2026-11-21 03:29:10",
+      "agent": "kilo:crucible-run16",
+      "checklists": "passed",
+      "handoff": {
+        "state": "host READY, four v16 tags unspent, wall blocked only by human approval",
+        "next": "a human sets HOLDOUT_APPROVER=human and runs the staged four passes, regrades and bar16 while the window is quiet",
+        "evidence": "77d0aa1, ADR-123, runs/score-run16-control-20261121e.json"
       }
     }
   ]
