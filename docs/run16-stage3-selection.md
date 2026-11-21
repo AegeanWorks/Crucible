@@ -188,9 +188,12 @@ context and **15.46 tok/s** with `--context 4096` (tags
 `run16-control-20261121c` and `-d`), i.e. **0.512x / 0.510x, both `LOADED`**.
 Two contexts agreeing within 0.3% show the context default was not the cause of
 the slow window; the staged control command now names `--context 4096`
-explicitly so it matches the recorded 30.30 pass (ADR-122). The host is
-consistently about half the recorded window even with no tune process alive, so
-the four one-shot tags stay unspent.
+explicitly so it matches the recorded 30.30 pass (ADR-122). A third control
+after the other sessions' suites finished measured **26.32 tok/s (0.869x)** and
+`control16` printed **READY** (tag `run16-control-20261121e`, ADR-123), so the
+host can reach the recorded window when it is idle: the two LOADED readings
+describe contention, not a machine limit. The window is not reserved, so step 1
+stays mandatory before any wall pass.
 
 Command-path preflight (verified in `eval/score_v16.mjs`, no pass run): every
 tag is refused if `runs/v16-<tag>.json`, `runs/score-v16-<tag>.json` or an
