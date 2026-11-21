@@ -5,9 +5,9 @@
     "last_phase": "in_progress",
     "active_phase": 2,
     "status": "in_progress",
-    "updated_at": 1795220950.4080613,
+    "updated_at": 1795249046.75943,
     "owner": "kilo:crucible-run16",
-    "lease_until": 1795228150.4080613,
+    "lease_until": 1795256246.75943,
     "started_by": "kilo:crucible-run16",
     "continuations": []
   },
@@ -94,23 +94,6 @@
       "handoff": {
         "state": "plan recorded, no items yet",
         "next": "write the 20 v16 items and run audit:wall"
-      }
-    },
-    {
-      "task_id": "crucible-run16",
-      "phase": "in_progress",
-      "phase_num": 2,
-      "description": "Pre-wall invariance check: candidate F16 scored 40/62 on the off-corpus split (ties Q8) but differs from Q8 on 2 items (Q8 gains read-reverseDigits-2, loses recall-v10-pin-20-10), so the wall invariance criterion is measured not assumed; bar16 now pairs each regrade report to its own arm (wrong arm/duplicate tag exit 2); 14/14 bar tests, 266/266 suite, 5/5 gates; no v16 tag spent",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1795193394.6828678,
-      "timestamp_str": "2026-11-20 19:49:54",
-      "agent": "kilo:crucible-run16",
-      "checklists": "passed",
-      "handoff": {
-        "state": "all safe pre-wall work is complete, four tags unused",
-        "next": "human sets HOLDOUT_APPROVER=human and runs the staged four passes + regrades + bar16",
-        "evidence": "docs/run16-stage3-selection.md, ADR-114"
       }
     },
     {
@@ -330,6 +313,23 @@
         "state": "host READY, four v16 tags unspent, wall blocked only by human approval",
         "next": "a human sets HOLDOUT_APPROVER=human and runs the staged four passes, regrades and bar16 while the window is quiet",
         "evidence": "77d0aa1, ADR-123, runs/score-run16-control-20261121e.json"
+      }
+    },
+    {
+      "task_id": "crucible-run16",
+      "phase": "in_progress",
+      "phase_num": 2,
+      "description": "Added npm run wall16: one command that refuses without HOLDOUT_APPROVER=human or a spent tag, runs the control pass and control16 before any wall, then the four one-shot passes, four regrades and bar16, stopping at the first failure; --dry-run prints the chain unapproved and spends nothing (ADR-124); 8/8 new tests, full suite, 5/5 gates, payload 0 violations, no wall tag spent",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1795249046.75943,
+      "timestamp_str": "2026-11-21 11:17:26",
+      "agent": "kilo:crucible-run16",
+      "checklists": "passed",
+      "handoff": {
+        "state": "the whole human-gated chain is now one gated command",
+        "next": "owner sets HOLDOUT_APPROVER=human and runs npm run wall16 -- --date <YYYYMMDD> in a quiet window",
+        "evidence": "ADR-124, docs/run16-stage3-selection.md"
       }
     }
   ]
