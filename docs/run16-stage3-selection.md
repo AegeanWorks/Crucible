@@ -159,6 +159,9 @@ Fastest legal path (ADR-124): set `$env:HOLDOUT_APPROVER = "human"`, run
 `npm run wall16 -- --date <YYYYMMDD>`, then remove the variable. That command
 runs the control and then the four passes, four regrades and `bar16` in the
 order shown below, stops at the first failure, and exits with the bar's verdict.
+Before any decode it also hashes the two candidate GGUFs and refuses unless they
+are the exact bytes the selection passes measured - F16 `3e02bd7f...` and Q8
+`fda199be...` (ADR-125) - so a wall tag cannot be spent on a different file.
 `npm run wall16 -- --dry-run` prints the chain without executing anything and
 needs no approval, so it is safe to inspect first. The explicit block is kept so
 every command remains reviewable on its own.

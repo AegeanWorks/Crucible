@@ -21,6 +21,13 @@ const USAGE = "Usage: node scripts/run16_wall.mjs [--date YYYYMMDD] [--dry-run] 
 const CANDIDATE_TAGS = ["run16b-f16-a", "run16b-f16-b", "run16b-q8-a", "run16b-q8-b"];
 const MINUTE = 60 * 1000;
 
+// The selection passes that chose run16b recorded these exact bytes; a wall pass
+// on different bytes would not be the selected candidate (ADR-125).
+export const CANDIDATE_FILES = {
+  "train-run16b-F16.gguf": "3e02bd7f0f3021608d7409b70733099adf1d762ac1e20bc447de40f54172580d",
+  "train-run16b-Q8_0.gguf": "fda199beb1834e1a8f31943b43755ea2a8a98ba07058c1a7a457df0d93749f08",
+};
+
 export function buildPlan({ date, ids }) {
   const controlTag = `run16-control-${date}`;
   const pass = (file, tag) => ({
@@ -80,6 +87,23 @@ export function preflight({ root = ROOT, tags = CANDIDATE_TAGS } = {}) {
   return spent;
 }
 
+// Resolve each candidate in the scorer's own models directory and compare its
+// bytes to the selection pass. Injected `shaFile`/`modelsDir` keep the unit
+// tests on small fixtures.
+export async function verifyCandidates({ modelsDir, shaFile, expected = CANDIDATE_FILES }) {
+  const problems = [];
+  for (const [file, want] of Object.entries(expected)) {
+    const abs = path.join(modelsDir, file);
+    if (!existsSync(abs)) {
+      problems.push(`${file}: not found in ${modelsDir}`);
+      continue;
+    }
+    const got = await shaFile(abs);
+    if (got !== want) problems.push(`${file}: ${got.slice(0, 12)} != selected ${want.slice(0, 12)}`);
+  }
+  return problems;
+}
+
 export function runPlan({ steps, run }) {
   for (const [index, step] of steps.entries()) {
     const code = run(step);
@@ -88,7 +112,7 @@ export function runPlan({ steps, run }) {
   return { ok: true, index: steps.length };
 }
 
-function main() {
+async function main() {
   const args = process.argv.slice(2);
   const value = (name) => {
     const i = args.indexOf(name);
@@ -145,6 +169,29 @@ function main() {
     process.exit(2);
   }
 
+  const { duckRoot } = await import("./duck-root.mjs");
+  const duck = (relative) => pathToFileURL(path.join(duckRoot(), relative)).href;
+  const { resolvePaths } = await import(duck("src/config.js"));
+  const { createHash } = await import("node:crypto");
+  const { createReadStream } = await import("node:fs");
+  const shaFile = (file) => new Promise((resolve, reject) => {
+    const hash = createHash("sha256");
+    createReadStream(file)
+      .on("data", (chunk) => hash.update(chunk))
+      .on("end", () => resolve(hash.digest("hex")))
+      .on("error", reject);
+  });
+  const modelsDir = resolvePaths({}).models;
+  process.stdout.write(`[wall] verifying the selected candidate bytes in ${modelsDir}\n`);
+  const problems = await verifyCandidates({ modelsDir, shaFile });
+  if (problems.length) {
+    for (const line of problems) process.stderr.write(`[wall] candidate mismatch: ${line}\n`);
+    process.stderr.write("Why: the wall would score bytes the selection pass never measured.\n");
+    process.stderr.write("Fix: restore the selected GGUFs, or re-select and record a new candidate first.\n");
+    process.exit(2);
+  }
+  process.stdout.write("[wall] both candidate files match their selection hashes\n");
+
   const run = (step) => {
     process.stdout.write(`\n[wall] ${step.label}\n`);
     const result = spawnSync(process.execPath, [path.join(ROOT, step.file), ...step.args], {
@@ -169,4 +216,10 @@ function main() {
 }
 
 const entry = process.argv[1] ? path.resolve(process.argv[1]) : "";
-if (entry === fileURLToPath(import.meta.url)) main();
+if (entry === fileURLToPath(import.meta.url)) {
+  main().catch((error) => {
+    process.stderr.write(`Why: the wall chain could not start (${error.message}).\n`);
+    process.stderr.write("Fix: run node scripts/run16_wall.mjs --dry-run to check the plan, then retry.\n");
+    process.exit(1);
+  });
+}

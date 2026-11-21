@@ -5,12 +5,12 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { copyFileSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
-import { buildPlan, preflight, runPlan } from "../scripts/run16_wall.mjs";
+import { buildPlan, preflight, runPlan, verifyCandidates } from "../scripts/run16_wall.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -132,4 +132,38 @@ test("misuse is refused with a Why and a Fix", (t) => {
   const badDate = run(dir, ["--date", "21-11-2026"], cleanEnv());
   assert.equal(badDate.status, 2);
   assert.match(badDate.stderr, /YYYYMMDD/);
+});
+
+test("candidate identity accepts the selected bytes and names a mismatch", async (t) => {
+  const models = mkdtempSync(path.join(os.tmpdir(), "crucible-models-"));
+  t.after(() => rmSync(models, { recursive: true, force: true }));
+  const { createHash } = await import("node:crypto");
+  const fakeSha = async (file) => createHash("sha256")
+    .update(readFileSync(file)).digest("hex");
+  writeFileSync(path.join(models, "a.gguf"), "selected-a", "utf8");
+  writeFileSync(path.join(models, "b.gguf"), "selected-b", "utf8");
+  const expected = {
+    "a.gguf": createHash("sha256").update("selected-a").digest("hex"),
+    "b.gguf": createHash("sha256").update("selected-b").digest("hex"),
+  };
+  assert.deepEqual(await verifyCandidates({ modelsDir: models, shaFile: fakeSha, expected }), []);
+  writeFileSync(path.join(models, "b.gguf"), "other bytes", "utf8");
+  const problems = await verifyCandidates({ modelsDir: models, shaFile: fakeSha, expected });
+  assert.equal(problems.length, 1);
+  assert.match(problems[0], /^b\.gguf: [0-9a-f]{12} != selected [0-9a-f]{12}$/);
+});
+
+test("candidate identity names a missing file instead of hashing it", async (t) => {
+  const models = mkdtempSync(path.join(os.tmpdir(), "crucible-models-"));
+  t.after(() => rmSync(models, { recursive: true, force: true }));
+  const never = async () => {
+    throw new Error("shaFile must not be called for a missing file");
+  };
+  const problems = await verifyCandidates({
+    modelsDir: models,
+    shaFile: never,
+    expected: { "absent.gguf": "0".repeat(64) },
+  });
+  assert.equal(problems.length, 1);
+  assert.match(problems[0], /absent\.gguf: not found/);
 });
