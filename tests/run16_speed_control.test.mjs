@@ -12,13 +12,14 @@ import { fileURLToPath } from "node:url";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const BASE_Q8_SHA = "5ef260aa72c9692d664982923dd66ee8d91e7ba325099967ff8cfa496976d1ce";
+const CONTROL_IDS = Array.from({ length: 62 }, (_, i) => `control-id-${i + 1}`);
 
-function controlScore({ tok = 30.3, split = "train2", total = 62, fileSha256 = BASE_Q8_SHA } = {}) {
+function controlScore({ tok = 30.3, split = "train2", total = 62, fileSha256 = BASE_Q8_SHA, ids = CONTROL_IDS } = {}) {
   return {
     schema: 1, tag: "control", split, splitVersion: "crucible-split-v2",
     file: "qwen2.5-coder-1.5b-instruct-Q8_0.gguf", fileSha256,
     passed: 38, total, checkPassed: 38, checkTotal: total, medianTokS: tok,
-    outcomes: {}, outcomeChecks: {},
+    outcomes: Object.fromEntries(ids.map((id) => [id, true])), outcomeChecks: {},
   };
 }
 
@@ -30,12 +31,13 @@ function fixture(t, files = {}) {
   writeFileSync(path.join(dir, "scripts", "run16_speed_control.mjs"),
     readFileSync(path.join(ROOT, "scripts", "run16_speed_control.mjs"), "utf8"), "utf8");
   const entries = {
+    "runs/clean-ids.txt": CONTROL_IDS.join(","),
     "runs/control.json": controlScore(),
     "runs/loaded.json": controlScore({ tok: 5.48 }),
     ...files,
   };
   for (const [rel, value] of Object.entries(entries)) {
-    writeFileSync(path.join(dir, rel), `${JSON.stringify(value, null, 2)}\n`, "utf8");
+    writeFileSync(path.join(dir, rel), typeof value === "string" ? value : `${JSON.stringify(value, null, 2)}\n`, "utf8");
   }
   return dir;
 }
@@ -98,4 +100,22 @@ test("a candidate or a short pass cannot be the control", (t) => {
   const short = run(["--control", "runs/short.json"], dir);
   assert.equal(short.status, 1);
   assert.match(short.stderr, /not a complete 62-item selection pass/);
+});
+
+test("a 62-item pass over a drifted ID set is refused", (t) => {
+  const drifted = CONTROL_IDS.map((id) => id.replace("control-", "other-"));
+  const dir = fixture(t, { "runs/drifted.json": controlScore({ ids: drifted }) });
+  const r = run(["--control", "runs/drifted.json"], dir);
+  assert.equal(r.status, 1);
+  assert.match(r.stderr, /did not measure the frozen control item set/);
+  assert.match(r.stderr, /62 missing/);
+  assert.match(r.stderr, /62 unexpected/);
+});
+
+test("a missing clean-ids.txt is a hard error, not a silent pass", (t) => {
+  const dir = fixture(t);
+  rmSync(path.join(dir, "runs", "clean-ids.txt"));
+  const r = run(["--control", "runs/control.json"], dir);
+  assert.equal(r.status, 1);
+  assert.match(r.stderr, /clean-ids\.txt is missing/);
 });

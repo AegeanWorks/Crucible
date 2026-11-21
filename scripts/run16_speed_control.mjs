@@ -69,6 +69,30 @@ if (!Number.isFinite(score.medianTokS) || score.medianTokS <= 0) {
   process.exit(1);
 }
 
+// A 62-item pass over the wrong 62 items is not the recorded window: the count
+// checks above cannot see a drifted ID list, so the set is compared to the
+// frozen control IDs (ADR-126).
+const IDS_FILE = path.join(ROOT, "runs", "clean-ids.txt");
+let expectedIds;
+try {
+  expectedIds = readFileSync(IDS_FILE, "utf8").trim().split(/[,;\s]+/).filter(Boolean);
+} catch {
+  process.stderr.write("Why: runs/clean-ids.txt is missing, so the control's item set cannot be verified.\n");
+  process.stderr.write("Fix: restore the 62 selection IDs with the corpus chain (README, corpus chain).\n");
+  process.exit(1);
+}
+const measured = Object.keys(score.outcomes ?? {});
+const missingIds = expectedIds.filter((id) => !measured.includes(id));
+const extraIds = measured.filter((id) => !expectedIds.includes(id));
+if (missingIds.length || extraIds.length) {
+  const show = (ids) => ids.slice(0, 3).join(", ") + (ids.length > 3 ? `, +${ids.length - 3} more` : "");
+  process.stderr.write(`Why: ${rel} did not measure the frozen control item set `
+    + `(${missingIds.length} missing${missingIds.length ? `: ${show(missingIds)}` : ""}; `
+    + `${extraIds.length} unexpected${extraIds.length ? `: ${show(extraIds)}` : ""}).\n`);
+  process.stderr.write("Fix: score the base Q8_0 on exactly the IDs in runs/clean-ids.txt.\n");
+  process.exit(1);
+}
+
 const tokS = Number(score.medianTokS);
 const ratio = tokS / RECORDED_TOK_S;
 const ready = ratio >= MIN_RATIO;

@@ -189,6 +189,8 @@ node eval/regrade_saved.mjs --tag run16b-q8-b --gens runs/gens/v16-run16b-q8-b.j
 npm run bar16 -- --f16 runs/score-v16-run16b-f16-a.json,runs/score-v16-run16b-f16-b.json --q8 runs/score-v16-run16b-q8-a.json,runs/score-v16-run16b-q8-b.json --regrade-f16 runs/regrade-run16b-f16-a.json,runs/regrade-run16b-f16-b.json --regrade-q8 runs/regrade-run16b-q8-a.json,runs/regrade-run16b-q8-b.json
 ```
 
+The control now also verifies its 62 outcome IDs are exactly `runs/clean-ids.txt`, so a same-length pass over different items cannot produce a window verdict (ADR-126).
+
 The control measured **5.48 tok/s (0.181x)** against the recorded 30.30 at
 2026-11-20T17:55Z, so the window is currently `LOADED` and no wall tag may be
 spent. A future control pass must be >= 0.84x before step 2 is legal.
