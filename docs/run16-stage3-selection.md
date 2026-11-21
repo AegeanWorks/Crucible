@@ -160,7 +160,7 @@ docs only):
 
 ```powershell
 # 1. Host window control (non-wall, repeatable). Stop if this exits 1.
-node eval/score_gguf_file.mjs --file qwen2.5-coder-1.5b-instruct-Q8_0.gguf --split train2 --ids (Get-Content runs/clean-ids.txt -Raw) --tag run16-control-<date>
+node eval/score_gguf_file.mjs --file qwen2.5-coder-1.5b-instruct-Q8_0.gguf --split train2 --ids (Get-Content runs/clean-ids.txt -Raw) --tag run16-control-<date> --context 4096
 npm run control16 -- --control runs/score-run16-control-<date>.json
 
 # 2. Four one-shot candidate passes, only after the control is READY.
@@ -180,6 +180,17 @@ npm run bar16 -- --f16 runs/score-v16-run16b-f16-a.json,runs/score-v16-run16b-f1
 The control measured **5.48 tok/s (0.181x)** against the recorded 30.30 at
 2026-11-20T17:55Z, so the window is currently `LOADED` and no wall tag may be
 spent. A future control pass must be >= 0.84x before step 2 is legal.
+
+Control re-measurement after the external load was stopped (2026-11-20T23:3xZ):
+with the ModelDuck tune-run trees terminated at the owner's instruction, the
+same base Q8_0 scored **38/62** with **15.50 tok/s** at the scorer's default
+context and **15.46 tok/s** with `--context 4096` (tags
+`run16-control-20261121c` and `-d`), i.e. **0.512x / 0.510x, both `LOADED`**.
+Two contexts agreeing within 0.3% show the context default was not the cause of
+the slow window; the staged control command now names `--context 4096`
+explicitly so it matches the recorded 30.30 pass (ADR-122). The host is
+consistently about half the recorded window even with no tune process alive, so
+the four one-shot tags stay unspent.
 
 Command-path preflight (verified in `eval/score_v16.mjs`, no pass run): every
 tag is refused if `runs/v16-<tag>.json`, `runs/score-v16-<tag>.json` or an
