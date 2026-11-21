@@ -151,8 +151,9 @@ wall speed verdict taken in a slow window describes the host, not the candidate
 across two repeats (ADR-091); the second tag is a speed repeat of the same exam,
 not a second exam - greedy decode is byte-reproducible, so the items must agree
 and a disagreement is reported as UNSTABLE. The four one-shot wall passes
-below have **not** been run; only the non-wall control in step 1 has been run,
-under tag `run16-base-select`, and it reported `LOADED`.
+below have **not** been run; only non-wall controls have been, most recently
+tag `run16-control-20261121e`, which reported **READY at 0.869x** (ADR-123;
+the earlier `run16-base-select`, `-c` and `-d` controls recorded `LOADED`).
 
 Fastest legal path (ADR-124): set `$env:HOLDOUT_APPROVER = "human"`, run
 `npm run wall16 -- --date <YYYYMMDD>`, then remove the variable. That command
