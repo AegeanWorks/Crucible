@@ -41,6 +41,7 @@
     "audit:wall16": "node scripts/wall_gate.mjs --wall v16",
     "bar16": "node scripts/run16_bar.mjs",
     "control16": "node scripts/run16_speed_control.mjs",
+    "wall16": "node scripts/run16_wall.mjs",
     "audit:mutants": "node scripts/audit_wall_mutants.mjs",
     "audit:constraints": "node scripts/audit_wall_constraints.mjs",
     "audit:discrimination": "node scripts/audit_check_discrimination.mjs",

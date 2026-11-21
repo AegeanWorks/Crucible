@@ -154,6 +154,14 @@ and a disagreement is reported as UNSTABLE. The four one-shot wall passes
 below have **not** been run; only the non-wall control in step 1 has been run,
 under tag `run16-base-select`, and it reported `LOADED`.
 
+Fastest legal path (ADR-124): set `$env:HOLDOUT_APPROVER = "human"`, run
+`npm run wall16 -- --date <YYYYMMDD>`, then remove the variable. That command
+runs the control and then the four passes, four regrades and `bar16` in the
+order shown below, stops at the first failure, and exits with the bar's verdict.
+`npm run wall16 -- --dry-run` prints the chain without executing anything and
+needs no approval, so it is safe to inspect first. The explicit block is kept so
+every command remains reviewable on its own.
+
 This host is Windows/PowerShell 5.1, where `VAR=value command` is not valid.
 Use the PowerShell form below (the POSIX form is kept for the record in earlier
 docs only):
