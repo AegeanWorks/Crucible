@@ -343,8 +343,14 @@ entry, prompt or code with the wall; the full audit applied 860 mutants with
 comprehension+recall split (62 IDs, base **38/62**) gives **run16a 39/62** and
 **run16b 40/62**, so run16b is merged and converted to F16/Q8_0. The one-shot
 v16 wall pass is human-gated and unspent; `npm run bar16` applies the frozen bar
-to saved passes (and requires their regrade reports) without decoding, and
-`npm run control16` refuses a loaded host window before a one-shot tag is spent.
+to saved passes (and requires their regrade reports) without decoding,
+`npm run control16` refuses a loaded host window before a one-shot tag is spent,
+and `npm run wall16` runs the whole gated chain in order (control, four passes,
+regrades, bar), refusing without `HOLDOUT_APPROVER=human`, when a candidate tag
+is already spent, or when either candidate GGUF is not the bytes the selection
+passes measured (ADR-124, ADR-125; `--dry-run` prints it and spends nothing).
+The control is also identity-checked: its 62 outcome IDs must equal
+`runs/clean-ids.txt` (ADR-126).
 See `docs/run16-stage3-selection.md` / ADR-109.
 
 ## WSP track (weight-space programming, no gradients)
