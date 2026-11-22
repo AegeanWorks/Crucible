@@ -3,32 +3,18 @@
   "active_task": {
     "task_id": "reforge-dropped-fixes",
     "last_phase": "verification",
-    "active_phase": 4,
-    "status": "in_progress",
+    "active_phase": 5,
+    "status": "completed",
     "updated_at": 1795357903.7818785,
     "owner": "opencode:hy4-flash-free",
     "lease_until": 1795365103.7818785,
     "started_by": "opencode:hy4-flash-free",
-    "continuations": []
+    "continuations": [],
+    "completed_at": 1795357943.9401298,
+    "completed_head": "de9d885849c6a44e44f86cab9bbfc06b7f6e3dd9",
+    "completed_tree": "d3f8f1923528d84df9bb9affb369c2963823b840"
   },
   "checkpoints": [
-    {
-      "task_id": "crucible-run16",
-      "phase": "in_progress",
-      "phase_num": 2,
-      "description": "Pre-wall hygiene: corrected the pending section to say only the non-wall control was run (LOADED) and the four wall passes are unspent; removed two temporary analysis files; check16 refs 8dfd21a3/items 4f03936c and corpus 0d830cab still frozen; payload audit 0 violations; no tag spent",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1795200727.8663003,
-      "timestamp_str": "2026-11-20 21:52:07",
-      "agent": "kilo:crucible-run16",
-      "checklists": "passed",
-      "handoff": {
-        "state": "wall waits on ModelDuck tune-gate PID 20748 to exit plus HOLDOUT_APPROVER=human",
-        "next": "re-run control16 on a fresh base Q8 selection pass and only if READY run the four staged v16 passes",
-        "evidence": "docs/run16-stage3-selection.md, ADR-119"
-      }
-    },
     {
       "task_id": "crucible-run16",
       "phase": "in_progress",
@@ -347,6 +333,23 @@
       "timestamp_str": "2026-11-22 17:31:43",
       "agent": "opencode:hy4-flash-free",
       "checklists": "passed"
+    },
+    {
+      "task_id": "reforge-dropped-fixes",
+      "phase": "completed",
+      "phase_num": 5,
+      "description": "Task 'reforge-dropped-fixes' completed successfully.",
+      "status": "completed",
+      "timestamp": 1795357944.045479,
+      "timestamp_str": "2026-11-22 17:32:24",
+      "agent": "opencode:hy4-flash-free",
+      "head": "de9d885849c6a44e44f86cab9bbfc06b7f6e3dd9",
+      "delivery": {
+        "roots": [
+          "."
+        ],
+        "forced": false
+      }
     }
   ]
 }
