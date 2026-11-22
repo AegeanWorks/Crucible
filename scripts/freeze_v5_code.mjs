@@ -17,7 +17,7 @@ const sha = (data) => createHash("sha256").update(data).digest("hex");
 const argv = process.argv.slice(2);
 if (argv.includes("--help") || argv.includes("-h")) {
   process.stdout.write("Usage: node scripts/freeze_v5_code.mjs [--dry-run|--check]\n");
-  process.exit(2);
+  process.exit(0);
 }
 const unknown = argv.find((a) => a !== "--dry-run" && a !== "--check");
 if (unknown) {

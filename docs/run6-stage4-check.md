@@ -73,7 +73,7 @@ HOLDOUT_APPROVER=human node eval/score_v5.mjs --file qwen2.5-coder-0.5b-F16.gguf
 HOLDOUT_APPROVER=human node eval/score_v5.mjs --file train-run6a-F16.gguf --tag run6a-v5 --context 4096
 
 # fresh checkout
-git -C projects/crucible worktree add --detach ../crucible-stage6 6266841
+git -C projects/crucible worktree add --detach ../crucible-stage6 6f2dda4
 # copy local seals/corpus/scores/gens, then:
 node scripts/freeze_v5_code.mjs --check
 node train/freeze_corpus.mjs --check
