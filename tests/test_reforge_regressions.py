@@ -23,3 +23,13 @@ class ReforgeRegressionTests(unittest.TestCase):
         source = (REPO / 'eval/wsp4_score_holdout.py').read_text(encoding="utf-8")
         bad = [n.lineno for n in ast.walk(ast.parse(source)) if isinstance(n, ast.ExceptHandler) and n.type is None]
         self.assertEqual(bad, [], "a bare except came back")
+
+    def test_bare_except_3b928710(self):
+        source = (REPO / 'eval/wsp_score.py').read_text(encoding="utf-8")
+        bad = [n.lineno for n in ast.walk(ast.parse(source)) if isinstance(n, ast.ExceptHandler) and n.type is None]
+        self.assertEqual(bad, [], "a bare except came back")
+
+    def test_bare_except_bc3c2711(self):
+        source = (REPO / 'eval/wsp_score_holdout.py').read_text(encoding="utf-8")
+        bad = [n.lineno for n in ast.walk(ast.parse(source)) if isinstance(n, ast.ExceptHandler) and n.type is None]
+        self.assertEqual(bad, [], "a bare except came back")
