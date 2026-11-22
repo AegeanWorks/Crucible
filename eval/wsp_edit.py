@@ -63,7 +63,7 @@ def check_edits(edits):
         width = ATTN_DIM if matrix == "self_attn.o_proj" else INTERMEDIATE
         if matrix not in MATRICES:
             return f"Why: unknown matrix {matrix}. Fix: one of {', '.join(MATRICES)}."
-        if not (0 <= layer < N_LAYERS and cols and all(0 <= c < width for c in cols)):
+        if not (isinstance(layer, int) and 0 <= layer < N_LAYERS and cols and all(0 <= c < width for c in cols)):
             return f"Why: invalid entry layer={layer} matrix={matrix} (need 0<=layer<={N_LAYERS - 1}, cols in [0,{width})). Fix: correct the spec."
         if parse_value(e.get("value", "zero")) is None:
             return f"Why: bad value {e.get('value')!r}. Fix: zero | mean | scaled_<f> | const=<float>."

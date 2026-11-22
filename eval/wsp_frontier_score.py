@@ -11,7 +11,7 @@ from wsp_score import loop_flags  # noqa: E402
 
 
 def last_number(text):
-    nums = re.findall(r"-?\d+(?:\.\d+)?", text)
+    nums = re.findall(r"-?\d+(?:\.\d+)?", text.replace(",", ""))
     return nums[-1] if nums else None
 
 
