@@ -322,8 +322,8 @@ the wall against a required 16/20, trading wins for losses (rain-water gained,
 longest-consecutive and consecutive-run lost; net zero). The adapter did change behaviour completely, just not capability: it moved
 from 20/20 fenced replies to 0/20 while item scores netted a wash, i.e. it
 learned the corpus output style and no new skill (ADR-096; measure with
-ode scripts/transfer_report.mjs\; the constraint itself is unmeasured by
-ode scripts/audit_wall_constraints.mjs\, which reports v15 as 0/20 format-sensitive). The +4 was
+node scripts/transfer_report.mjs; the constraint itself is unmeasured by
+node scripts/audit_wall_constraints.mjs, which reports v15 as 0/20 format-sensitive). The +4 was
 memorization: all 76 real corpus rows are train2 IDs, so selection must move to
 a held-out slice next cycle. Base Q8_0 remains the recommendation, and run-13's
 +10pp is a single result that has not reproduced. See ADR-088 and `docs/run15-stage3-evidence.md` (serving file: ADR-069).

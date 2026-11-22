@@ -115,7 +115,7 @@ check("tag-namespace", taken.length === 0, taken.length ? `already used: ${taken
   "choose another --tag; a v16 holdout tag can be spent only once");
 
 // 8. The wall itself must still verify, or a trained candidate could not be scored.
-const wall = spawnSync(process.execPath, ["scripts/freeze_v15_code.mjs", "--check"], {
+const wall = spawnSync(process.execPath, ["scripts/freeze_v16_code.mjs", "--check"], {
   cwd: ROOT, encoding: "utf8", timeout: 300000, windowsHide: true,
 });
 // 9. The selection split must not be the training data. Run-15 selected on

@@ -5,7 +5,7 @@
 // floor (ADR-091). A wall speed verdict taken in the loaded window would describe
 // the host, not the candidate.
 //
-// Read-only. Exit 0 = READY (control >= 0.85 of recorded); 1 = LOADED (do not
+// Read-only. Exit 0 = READY (control >= 0.84 of recorded); 1 = LOADED (do not
 // spend a wall tag); 2 = misuse.
 // Usage: node scripts/run16_speed_control.mjs --control runs/score-<tag>.json [--json]
 import { readFileSync } from "node:fs";
