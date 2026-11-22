@@ -36,5 +36,11 @@
   "ui_checked_at": "2026-11-04",
   "ui_source": "detected",
   "topics_source": "ai",
-  "topics_reviewed_at": "2026-11-04"
+  "topics_reviewed_at": "2026-11-04",
+  "archived": true,
+  "archived_at": "2026-11-22",
+  "archive_reason": "Retired after a completed host-reviewed Reforge run; its weight-editing ideas will seed a new fast Rust/C++ manual weight-editing project",
+  "archive_repo": "AegeanWorks/Crucible",
+  "archive_description": "[ARCHIVED] Weight-tuning with AI analysts in the loop. ModelDuck is the exam, crucible is the fire. Training happens here; the coding tests come from ModelDuck. This project never grades its own homework.",
+  "archive_origin": "projects/crucible"
 }

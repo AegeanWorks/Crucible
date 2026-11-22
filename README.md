@@ -9,6 +9,8 @@ Weight-tuning with AI analysts in the loop. **ModelDuck is the exam, crucible is
 Training happens here; the coding tests come from ModelDuck. This project never
 grades its own homework.
 
+> **Archived**: Retired after a completed host-reviewed Reforge run; its weight-editing ideas will seed a new fast Rust/C++ manual weight-editing project (archived 2026-11-22). This project is read-only; its GitHub repository is archived.
+
 ## Cold-Start Quick Reference (read this first)
 
 - **Runtime Prerequisites**: Node >= 20, Python >= 3.10; training needs torch + transformers + peft (see `requirements.txt`); scoring uses the ModelDuck GGUF cache at `~/.modelduck/models`
