@@ -21,7 +21,7 @@ if ((Test-Path $summary) -or (Test-Path $gens) -or (Test-Path $score)) {
   Write-Output "Why: holdout already scored for tag $Tag; repeats invalidate the run."
   exit 1
 }
-if ((Test-Path $audit) -and (Select-String -Path $audit -SimpleMatch "`"tag`":`"$Tag`"" -Quiet)) {
+if ((Test-Path $audit) -and (Select-String -Path $audit -Pattern ('"tag"\s*:\s*"' + $Tag + '"') -Quiet)) {
   Write-Output "Why: audit already records a holdout scoring for $Tag."
   exit 1
 }

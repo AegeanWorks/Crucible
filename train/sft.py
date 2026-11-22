@@ -418,6 +418,9 @@ def _run():
             raise SystemExit(2)
         opt.load_state_dict(state["opt"])
         start = state["step"] + 1
+        if start >= total_steps:
+            print("Why: resume step exceeds requested total_steps. Fix: raise --steps or --epochs.")
+            raise SystemExit(2)
         first = state.get("first")
         losses = list(state.get("losses", []))
         print(f"[sft] resumed {a.resume_from} at step {start}", flush=True)
