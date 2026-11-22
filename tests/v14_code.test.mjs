@@ -18,6 +18,8 @@ import { V8_CODE_ITEMS } from "../eval/v8-code-items.mjs";
 import { V9_CODE_ITEMS } from "../eval/v9-code-items.mjs";
 import { V10_CODE_ITEMS } from "../eval/v10-code-items.mjs";
 import { V11_CODE_ITEMS } from "../eval/v11-code-items.mjs";
+import { V12_CODE_ITEMS } from "../eval/v12-code-items.mjs";
+import { V13_CODE_ITEMS } from "../eval/v13-code-items.mjs";
 import { WSP5_A_ITEMS, WSP5_B_ITEMS } from "../eval/wsp5-items.mjs";
 import { WSP5B_A_ITEMS, WSP5B_B_ITEMS } from "../eval/wsp5b-items.mjs";
 import { WSP5C_A_ITEMS, WSP5C_B_ITEMS } from "../eval/wsp5c-items.mjs";
@@ -35,7 +37,7 @@ test("v14 has 20 fresh out-of-family items and every reference passes", async ()
   const suite = await import(pathToFileURL(path.join(DUCK, "benchmarks", "suite.mjs")).href);
   const prior = [
     ...V3_CODE_ITEMS, ...V4_CODE_ITEMS, ...V5_CODE_ITEMS, ...V6_CODE_ITEMS,
-    ...V7_CODE_ITEMS, ...V8_CODE_ITEMS, ...V9_CODE_ITEMS, ...V10_CODE_ITEMS, ...V11_CODE_ITEMS,
+    ...V7_CODE_ITEMS, ...V8_CODE_ITEMS, ...V9_CODE_ITEMS, ...V10_CODE_ITEMS, ...V11_CODE_ITEMS, ...V12_CODE_ITEMS, ...V13_CODE_ITEMS,
     ...WSP5_A_ITEMS, ...WSP5_B_ITEMS, ...WSP5B_A_ITEMS, ...WSP5B_B_ITEMS,
     ...WSP5C_A_ITEMS, ...WSP5C_B_ITEMS, ...WSP6_A_ITEMS, ...WSP6_B_ITEMS,
     ...WSP7_A_ITEMS, ...WSP7_B_ITEMS, ...WSP8_A_ITEMS, ...WSP8_B_ITEMS,

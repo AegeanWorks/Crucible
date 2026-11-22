@@ -16,6 +16,8 @@ import { V8_CODE_ITEMS } from "../eval/v8-code-items.mjs";
 import { V9_CODE_ITEMS } from "../eval/v9-code-items.mjs";
 import { V10_CODE_ITEMS } from "../eval/v10-code-items.mjs";
 import { V11_CODE_ITEMS } from "../eval/v11-code-items.mjs";
+import { V12_CODE_ITEMS } from "../eval/v12-code-items.mjs";
+import { V13_CODE_ITEMS } from "../eval/v13-code-items.mjs";
 import { WSP5_A_ITEMS, WSP5_B_ITEMS } from "../eval/wsp5-items.mjs";
 import { WSP5B_A_ITEMS, WSP5B_B_ITEMS } from "../eval/wsp5b-items.mjs";
 import { WSP5C_A_ITEMS, WSP5C_B_ITEMS } from "../eval/wsp5c-items.mjs";
@@ -61,6 +63,8 @@ const prior = [
   ["v9", V9_CODE_ITEMS],
   ["v10", V10_CODE_ITEMS],
   ["v11", V11_CODE_ITEMS],
+  ["v12", V12_CODE_ITEMS],
+  ["v13", V13_CODE_ITEMS],
   ["wsp5", [...WSP5_A_ITEMS, ...WSP5_B_ITEMS]],
   ["wsp5b", [...WSP5B_A_ITEMS, ...WSP5B_B_ITEMS]],
   ["wsp5c", [...WSP5C_A_ITEMS, ...WSP5C_B_ITEMS]],

@@ -56,6 +56,7 @@ test("a holdout report takes the newest pin that records its split hash", (t) =>
 test("a holdout report without a qualifying pin fails closed", (t) => {
   const dir = project(t);
   writePin(dir, "grader.pin15.json", { pinName: "crucible-grader-v15", holdoutSha256: null });
+  writePin(dir, "grader.pin.json", { pinName: "crucible-grader-v1", holdoutSha256: "b".repeat(64) });
   const r = resolve(dir, ["--require-holdout"]);
   assert.equal(r.status, 2, r.stdout + r.stderr);
   assert.match(r.stderr, /Why: no pin records a holdoutSha256/);

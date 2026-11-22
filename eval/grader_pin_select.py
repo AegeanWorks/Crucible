@@ -75,6 +75,8 @@ def resolve(root, explicit=None, require_holdout=False):
     for path in paths:
         if not require_holdout:
             return path
+        if path.endswith(LEGACY):
+            continue
         if read(path).get("holdoutSha256"):
             return path
     sys.stderr.write("Why: no pin records a holdoutSha256, so the scored split cannot be attributed.\n")
