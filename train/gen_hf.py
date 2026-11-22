@@ -218,7 +218,7 @@ def main():
                 [{"role": "system", "content": system_prompt},
                  {"role": "user", "content": inst}],
                 tokenize=False, add_generation_prompt=True)
-            b = tok(prompt_text, return_tensors="pt", truncation=True, max_length=1024)
+            b = tok(prompt_text, return_tensors="pt", truncation=True, add_special_tokens=False, max_length=1024)
             max_new = max(1, min(int(maxt), 1024))
             out = model.generate(**b, max_new_tokens=max_new, do_sample=False,
                                  pad_token_id=tok.eos_token_id)

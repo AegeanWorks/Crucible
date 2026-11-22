@@ -173,11 +173,12 @@ export const server = http.createServer(async (req, res) => {
     return send(res, 200, { queued: true, checkpointId, n: ids.length });
   }
   if (req.method === "GET" && url.pathname === "/proposals") {
-    await audit({ route: "proposals", kind: "metrics" });
     const rawLimit = url.searchParams.get("limit");
     if (rawLimit !== null && !/^\d+$/.test(rawLimit)) {
+      await audit({ route: "proposals", kind: "denied", reason: "bad-limit" });
       return send(res, 400, { error: "limit must be a non-negative integer" });
     }
+    await audit({ route: "proposals", kind: "metrics" });
     const list = rawLimit === null ? proposals.slice() : proposals.slice(0, Number(rawLimit));
     return send(res, 200, { proposals: list });
   }
@@ -191,7 +192,7 @@ export const server = http.createServer(async (req, res) => {
       await audit({ route: "proposals", kind: "denied", reason: "invalid-json" });
       return send(res, 400, { error: "invalid JSON" });
     }
-    if (p.type !== undefined && (typeof p.type !== "string" || p.type.length === 0)) {
+    if (p === null || typeof p !== "object" || Array.isArray(p) || (p.type !== undefined && (typeof p.type !== "string" || p.type.length === 0))) {
       await audit({ route: "proposals", kind: "denied", reason: "bad-proposal-type" });
       return send(res, 400, { error: "type must be a non-empty string" });
     }

@@ -286,7 +286,7 @@ def _run():
             tman = json.load(_f)
         split_path = os.path.join(root, "data", "train2.manifest.json")
         if not os.path.isfile(split_path):
-            split_path = os.path.join(root, "data", "train.manifest.json")
+            raise SystemExit("Why: data/train2.manifest.json missing; v2 split required (ADR-044).")
         with open(split_path, encoding="utf-8") as _f:
             split_meta = json.load(_f)
         train_ids = set(sum(split_meta["trainIds"].values(), []))
@@ -502,7 +502,7 @@ def _run():
 
     report_split_path = os.path.join(root, "data", "train2.manifest.json")
     if not os.path.isfile(report_split_path):
-        report_split_path = os.path.join(root, "data", "train.manifest.json")
+        raise SystemExit("Why: data/train2.manifest.json missing; v2 split required (ADR-044).")
     with open(report_split_path, encoding="utf-8") as f:
         split_meta = json.load(f)
     sys.path.insert(0, os.path.join(root, "eval"))

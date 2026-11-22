@@ -147,7 +147,7 @@ grader are pinned before any baseline. Run-4's v1 holdout is burned
 6. Analysts: weight diff, frozen probe, train ablation. Only the selected
    checkpoint gets one human-gated holdout2 scoring:
    ```sh
-   $env:HOLDOUT_APPROVER='human'; npm run score:gguf -- --file train-run5a-F16.gguf --split holdout2 --tag run5a-f16-v2 --context 8192
+   $env:HOLDOUT_APPROVER='human'; npm run score:gguf -- --file train-run5b-F16.gguf --split holdout2 --tag run5b-f16-v2 --context 8192
    ```
 7. Verify: `bash scripts/verify.sh` (or `scripts/verify.ps1`).
 
@@ -379,7 +379,7 @@ judges against random-patch control. See `docs/wsp-stage1-plan.md` (plan),
    WIN needs ≥10pp loop cut vs base AND ≥5pp vs best of 3 randoms, no exact-regression, sanity ≤2pp.
 6. Scoring last, once: `HOLDOUT_APPROVER=human eval/wsp_score_holdout.sh <tag>`
    for tags base/edited/rand-999/rand-1000/rand-1001. Single scoring only.
-7. Verify: `bash scripts/verify_wsp.sh`, `node scripts/run-tests.mjswsp.test.mjs`.
+7. Verify: `bash scripts/verify_wsp.sh`, `node scripts/run-tests.mjs`.
 
 Rules: holdout locked before first edit; analysts never see holdout; equal-size
 random control on every run; sanity drop ≤2pp or the win is damage.
@@ -404,7 +404,7 @@ See `docs/wsp-mode2-stage1-plan.md` (plan) and `docs/wsp-mode2-stage2-verify.md`
    Kill unless union fail ≥50%.
 3. Analyst/scorer/edit/holdout mirror mode 1 with `wsp2_*` files and `wsp2-`
    IDs; holdout scoring is `WSP2_APPROVER=human eval/wsp2_score_holdout.sh <tag>`.
-4. Verify: `bash scripts/verify_wsp2.sh`, `node scripts/run-tests.mjswsp2.test.mjs`.
+4. Verify: `bash scripts/verify_wsp2.sh`, `node scripts/run-tests.mjs`.
 
 ## WSP mode 4 (math exact-fail, pair-removal, third seal)
 
@@ -429,7 +429,7 @@ D4-1–D4-4 binding).
    pre-registered same-layer top-2 pair (zero, 1152 weights) vs 3 matched
    pair-zero randoms (seeds 9001–9003). Win: ≥10pp vs base AND ≥5pp vs best
    random, frontier 7/10 held, sanity ≤2pp.
-4. Verify: `npm run verify:wsp4` (`bash scripts/verify_wsp4.sh`), `node scripts/run-tests.mjswsp4.test.mjs`.
+4. Verify: `npm run verify:wsp4` (`bash scripts/verify_wsp4.sh`), `node scripts/run-tests.mjs`.
 
 ## What's Inside
 
