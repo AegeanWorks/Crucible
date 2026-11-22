@@ -1,54 +1,23 @@
 {
   "version": 1,
   "active_task": {
-    "task_id": "reforge-dropped-fixes",
-    "last_phase": "verification",
-    "active_phase": 5,
-    "status": "completed",
-    "updated_at": 1795357903.7818785,
+    "task_id": "reforge-final-fixes",
+    "last_phase": "planning",
+    "active_phase": 2,
+    "status": "in_progress",
+    "updated_at": 1795358963.965172,
     "owner": "opencode:hy4-flash-free",
-    "lease_until": 1795365103.7818785,
+    "lease_until": 1795366163.965172,
     "started_by": "opencode:hy4-flash-free",
     "continuations": [],
-    "completed_at": 1795357943.9401298,
-    "completed_head": "de9d885849c6a44e44f86cab9bbfc06b7f6e3dd9",
-    "completed_tree": "d3f8f1923528d84df9bb9affb369c2963823b840"
+    "impact_assessment": {
+      "why": "Five verified defects survived the completed Reforge run; the owner directed fix then push",
+      "benefits": "WSP4 seal gated, down_proj axis corrected, median unbiased, embedding ratchet enforced, runbook dependency corrected",
+      "risks": "contract: wsp_edit default stays col so old specs remain valid; dependency: stdlib and existing torch/node tooling; concurrency: crucible worktree clean apart from ignored review packets; state: ten named files plus ADR and ledger",
+      "mitigation": "four tests added before code, full suite and five gates green, explicit staging, authorized push only to crucible"
+    }
   },
   "checkpoints": [
-    {
-      "task_id": "crucible-run16",
-      "phase": "in_progress",
-      "phase_num": 2,
-      "description": "Command-path preflight for the staged wall chain: score_v16 refuses spent tag/score/audit entries, writes runs/score-v16-<tag>.json and runs/gens/v16-<tag>.json matching the regrade paths, resolves GGUF by basename, and all recorded v16 arms used context 4096; no pass run, no tag spent; waiting on ModelDuck PID 20748 + human approval",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1795201186.4341085,
-      "timestamp_str": "2026-11-20 21:59:46",
-      "agent": "kilo:crucible-run16",
-      "checklists": "passed",
-      "handoff": {
-        "state": "staged commands verified, four tags unused, host LOADED",
-        "next": "when PID 20748 exits and HOLDOUT_APPROVER=human is set, run a fresh control pass + control16, then the four staged v16 passes and bar16",
-        "evidence": "docs/run16-stage3-selection.md, ADR-119"
-      }
-    },
-    {
-      "task_id": "crucible-run16",
-      "phase": "in_progress",
-      "phase_num": 2,
-      "description": "Runbook fix: staged wall commands were POSIX-only; this host is PowerShell 5.1, so the block now sets env:HOLDOUT_APPROVER, uses Get-Content for the 62 IDs and clears the var after; env propagation verified (seen=human, cleared=true) without invoking the scorer; ADR-120; 5/5 gates, four tags unused",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1795201935.6341867,
-      "timestamp_str": "2026-11-20 22:12:15",
-      "agent": "kilo:crucible-run16",
-      "checklists": "passed",
-      "handoff": {
-        "state": "staged chain is now executable on this host and still gated by approval plus control16",
-        "next": "after ModelDuck PID 20748 exits, run a fresh control pass and only if READY with approval run the four staged v16 passes",
-        "evidence": "docs/run16-stage3-selection.md, ADR-120"
-      }
-    },
     {
       "task_id": "crucible-run16",
       "phase": "in_progress",
@@ -350,6 +319,36 @@
         ],
         "forced": false
       }
+    },
+    {
+      "task_id": "reforge-final-fixes",
+      "phase": "verification",
+      "phase_num": 4,
+      "description": "[4/4] Five remaining findings fixed with four failing-first tests; suite 290 tests 289 pass 0 fail 1 skipped; all gates clean; ADR-128; ready to push",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1795358949.6995153,
+      "timestamp_str": "2026-11-22 17:49:09",
+      "agent": "opencode:hy4-flash-free",
+      "checklists": "passed"
+    },
+    {
+      "task_id": "reforge-final-fixes",
+      "phase": "planning",
+      "phase_num": 2,
+      "description": "[1/4] Fix five remaining Reforge findings with failing-first tests, then push",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1795358963.965172,
+      "timestamp_str": "2026-11-22 17:49:23",
+      "agent": "opencode:hy4-flash-free",
+      "impact_assessment": {
+        "why": "Five verified defects survived the completed Reforge run; the owner directed fix then push",
+        "benefits": "WSP4 seal gated, down_proj axis corrected, median unbiased, embedding ratchet enforced, runbook dependency corrected",
+        "risks": "contract: wsp_edit default stays col so old specs remain valid; dependency: stdlib and existing torch/node tooling; concurrency: crucible worktree clean apart from ignored review packets; state: ten named files plus ADR and ledger",
+        "mitigation": "four tests added before code, full suite and five gates green, explicit staging, authorized push only to crucible"
+      },
+      "plan_digest": "f1891ccdcd39353128b80bbb75a10afeb2f757377c7bb7ad7115c788af2eddc3"
     }
   ]
 }

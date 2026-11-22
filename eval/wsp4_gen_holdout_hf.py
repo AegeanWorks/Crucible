@@ -4,7 +4,7 @@ never from analysts. Generates greedy per configs/wsp.yaml, writes gens with hit
 Usage: python eval/wsp4_gen_holdout_hf.py --model <hf-id-or-local-dir> --tag base --max-tokens 256
 Writes runs/wsp/wsp4-holdout-<tag>.json (gitignored). Slow on CPU; run in background.
 """
-import argparse, json, os, torch
+import argparse, json, os
 
 def main():
     ap = argparse.ArgumentParser()
@@ -12,6 +12,11 @@ def main():
     ap.add_argument("--tag", required=True)
     ap.add_argument("--max-tokens", type=int, default=256)
     a = ap.parse_args()
+    if os.environ.get("WSP4_APPROVER") != "human":
+        print("Why: mode-4 holdout generation needs a human approver; WSP4_APPROVER is not 'human'.")
+        print("Fix: the owner sets $env:WSP4_APPROVER = 'human' for this one generation run.")
+        raise SystemExit(2)
+    import torch
     from transformers import AutoTokenizer, AutoModelForCausalLM
     torch.set_num_threads(8)
     root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))

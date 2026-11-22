@@ -63,9 +63,14 @@ def main():
         print("Why: no candidate units (empty top100 or --k 0). Revise diffs before patching.");
         raise SystemExit(3)
     modal = Counter([t["layer"] for t in top]).most_common(1)[0][0]
-    cols = sorted(set([t["unit"] % 1536 for t in top]))
+    # wsp_diff units are residual-stream coordinates in the 576-wide hidden dim,
+    # i.e. ROWS of mlp.down_proj.weight[hidden, intermediate] - not columns.
+    rows = sorted(set(int(t["unit"]) for t in top))
+    if any(r < 0 or r >= 576 for r in rows):
+        print("Why: a probe unit is outside the 576-wide residual stream. Fix: re-run wsp_diff against the pinned model.")
+        raise SystemExit(2)
     random.seed(1001)
-    ctrl = sorted(random.sample(range(1536), len(cols)))
+    ctrl = sorted(random.sample(range(576), len(rows)))
     tok = AutoTokenizer.from_pretrained(a.model, trust_remote_code=True)
     if tok.pad_token is None: tok.pad_token = tok.eos_token
     model = AutoModelForCausalLM.from_pretrained(a.model, trust_remote_code=True, torch_dtype=torch.float32)
@@ -75,7 +80,7 @@ def main():
     def means(zc):
         if zc:
             W = base_W.clone()
-            W[:, zc] = 0.0
+            W[zc, :] = 0.0
             model.model.layers[modal].mlp.down_proj.weight.data.copy_(W)
         ff, fp, nf, np = 0.0, 0.0, 0, 0
         for _, t, lab in texts:
@@ -87,11 +92,11 @@ def main():
             model.model.layers[modal].mlp.down_proj.weight.data.copy_(base_W)
         return (ff/max(1, nf), fp/max(1, np), nf, np)
     bf, bp, nf, np = means([])
-    cf, cp, _, _ = means(cols)
+    cf, cp, _, _ = means(rows)
     xf, xp, _, _ = means(ctrl)
     gap = (cf-bf)-(cp-bp)
     gap_c = (xf-bf)-(xp-bp)
-    out = {"modal_layer": modal, "cols": cols, "ctrl_cols": ctrl,
+    out = {"modal_layer": modal, "rows": rows, "ctrl_rows": ctrl, "axis": "row",
            "n_fail": nf, "n_pass": np,
            "base_fail_nll": round(bf, 4), "base_pass_nll": round(bp, 4),
            "abl_fail_nll": round(cf, 4), "abl_pass_nll": round(cp, 4),
@@ -102,7 +107,7 @@ def main():
     os.makedirs(os.path.dirname(rp(a.out)), exist_ok=True)
     with open(rp(a.out), "w", encoding="utf-8") as _f:
         json.dump(out, _f, indent=2)
-    print(json.dumps({k: out[k] for k in ("modal_layer", "cols", "gap_nats", "ctrl_gap_nats", "pass")}))
+    print(json.dumps({k: out[k] for k in ("modal_layer", "rows", "gap_nats", "ctrl_gap_nats", "pass")}))
 
 if __name__ == "__main__":
     main()

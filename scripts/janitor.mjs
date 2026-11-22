@@ -167,7 +167,17 @@ for (const [id, n] of Object.entries(shared)) {
     regress.push({ id, shared: n, pinned });
   }
 }
-const embedRegress = Object.keys(embedHits).filter((id) => (baseline.embedHits?.[id] ?? -1) < embedHits[id]);
+const pinnedEmbeds = Object.keys(baseline.embedHits ?? {});
+if (pinnedEmbeds.length && !embPath) {
+  process.stderr.write(`Why: baseline pins ${pinnedEmbeds.length} embedding cosine(s) but this check supplied no --embeddings-json; the ratchet cannot be verified.\n`);
+  process.stderr.write("Fix: pass --embeddings-json <file> with the same vectors used at pin time.\n");
+  process.exit(1);
+}
+const embedIds = new Set([...pinnedEmbeds, ...Object.keys(embedHits)]);
+const embedRegress = [...embedIds].filter((id) => {
+  const now = embedHits[id];
+  return now !== undefined && (baseline.embedHits?.[id] ?? -1) < now;
+});
 if (!regress.length && !embedRegress.length) {
   process.stdout.write(`[janitor] ok ${Object.keys(shared).length} train IDs within baseline (holdout grams indexed: ${holdGrams.size})\n`);
   process.exit(0);

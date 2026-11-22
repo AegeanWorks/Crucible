@@ -10,7 +10,7 @@
 - **Total Classes**: `1`
 - **Total Top-Level Functions**: `111`
 - **Total Class Methods**: `5`
-- **Total Source Lines**: `3819`
+- **Total Source Lines**: `3844`
 
 ## 🧭 Map Coverage
 - **Indexed**: python (`38` module(s))
@@ -195,7 +195,7 @@
 ### [`analysts/wsp_patch.py`](analysts/wsp_patch.py)
 > *WSP patch: likelihood-proxy causal gate via true HF column cuts (no generation).*
 
-**Size**: `108` lines
+**Size**: `113` lines
 
 **Functions:**
 - `def loop_of(text, max_tokens_hit)`
@@ -287,7 +287,7 @@
 ### [`eval/wsp4_gen_holdout_hf.py`](eval/wsp4_gen_holdout_hf.py)
 > *WSP mode-4 holdout generation via HF directly (all variants, same precision, no converter on box).*
 
-**Size**: `43` lines
+**Size**: `48` lines
 
 **Functions:**
 - `def main()`
@@ -309,7 +309,7 @@
 ### [`eval/wsp_edit.py`](eval/wsp_edit.py)
 > *WSP direct edit: manual or analyst-backed column edits, no gradients, no training loop.*
 
-**Size**: `216` lines
+**Size**: `231` lines
 
 **Functions:**
 - `def _num(s)`
