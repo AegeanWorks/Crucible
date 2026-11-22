@@ -3,8 +3,8 @@
   "active_task": {
     "task_id": "reforge-final-fixes",
     "last_phase": "planning",
-    "active_phase": 2,
-    "status": "in_progress",
+    "active_phase": 5,
+    "status": "completed",
     "updated_at": 1795358963.965172,
     "owner": "opencode:hy4-flash-free",
     "lease_until": 1795366163.965172,
@@ -15,26 +15,12 @@
       "benefits": "WSP4 seal gated, down_proj axis corrected, median unbiased, embedding ratchet enforced, runbook dependency corrected",
       "risks": "contract: wsp_edit default stays col so old specs remain valid; dependency: stdlib and existing torch/node tooling; concurrency: crucible worktree clean apart from ignored review packets; state: ten named files plus ADR and ledger",
       "mitigation": "four tests added before code, full suite and five gates green, explicit staging, authorized push only to crucible"
-    }
+    },
+    "completed_at": 1795359111.4243915,
+    "completed_head": "62fa779c9b5443ad8eff29cc9eb8d5485ce6ea41",
+    "completed_tree": "de7bde89b61bfe68241855538832dd82f621ab49"
   },
   "checkpoints": [
-    {
-      "task_id": "crucible-run16",
-      "phase": "in_progress",
-      "phase_num": 2,
-      "description": "Bar exam-identity guard: outcomes must equal the 20 frozen ids from data/v16-code.manifest.json, with missing/unexpected ids printed; fixtures now use real v16 ids; 18/18 bar tests, 275/275 suite, 5/5 gates; real base dry run unchanged (items REJECT, regrade ok); no tag spent",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1795203331.1885452,
-      "timestamp_str": "2026-11-20 22:35:31",
-      "agent": "kilo:crucible-run16",
-      "checklists": "passed",
-      "handoff": {
-        "state": "pending wall chain fully guarded",
-        "next": "after ModelDuck PID 20748 exits and approval, run a fresh control pass + control16, then four staged v16 passes and bar16",
-        "evidence": "docs/run16-stage3-selection.md, ADR-121"
-      }
-    },
     {
       "task_id": "crucible-run16",
       "phase": "in_progress",
@@ -349,6 +335,23 @@
         "mitigation": "four tests added before code, full suite and five gates green, explicit staging, authorized push only to crucible"
       },
       "plan_digest": "f1891ccdcd39353128b80bbb75a10afeb2f757377c7bb7ad7115c788af2eddc3"
+    },
+    {
+      "task_id": "reforge-final-fixes",
+      "phase": "completed",
+      "phase_num": 5,
+      "description": "Task 'reforge-final-fixes' completed successfully.",
+      "status": "completed",
+      "timestamp": 1795359111.5284138,
+      "timestamp_str": "2026-11-22 17:51:51",
+      "agent": "opencode:hy4-flash-free",
+      "head": "62fa779c9b5443ad8eff29cc9eb8d5485ce6ea41",
+      "delivery": {
+        "roots": [
+          "."
+        ],
+        "forced": false
+      }
     }
   ]
 }
