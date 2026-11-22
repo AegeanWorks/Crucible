@@ -13,7 +13,7 @@ import argparse, json, sys
 def framing_stability(a, b):
     ids = sorted(set(a) | set(b))
     agree = sum(1 for i in ids if a.get(i) == b.get(i) and i in a and i in b)
-    sensitive = sorted([i for i in ids if a.get(i) != b.get(i)])
+    sensitive = sorted([i for i in ids if i in a and i in b and a.get(i) != b.get(i)])
     missing = sorted([i for i in ids if i not in a or i not in b])
     total = len(ids)
     return {"total": total, "agreement": round(agree / total, 3) if total else 1.0,
