@@ -1,0 +1,658 @@
+{
+  "schema": 2,
+  "next_run_id": 2,
+  "active_run": "run-1",
+  "last_run": "run-1",
+  "runs": [
+    {
+      "id": "run-1",
+      "start": 10,
+      "step": 10,
+      "stop": null,
+      "stage": 1,
+      "window": 10,
+      "audited_commits": [
+        "1a2b140fb78e1d52f0db1d351a54720bdf2df499",
+        "f6991240d1d309d9e2f9032e455c5269bfc3a0f8",
+        "e984e2ee5eb89946a57bc3dd16dbfa321856fd74",
+        "191e7ff5b5b6971f7e58e752f4137ff11c3fb36b",
+        "68d8794de315ac3041846c9ede1755596f9dd05c",
+        "6cbad69a5a8c51264b39e773b0b0b525091aaea6",
+        "bafc4d41cfdcdad64a022fdb8047000433492b8e",
+        "ed9a87b7f913fcb3e518fac552ab5d7c4b4c3828",
+        "c381df7cf56a0738e58dd3c77fe788effb9a00b3",
+        "b1fef4d9b6a5ba91f47992d76a97636b4a4944fa"
+      ],
+      "status": "active",
+      "created": "2026-11-22T14:12:10",
+      "updated": "2026-11-22T14:15:51",
+      "last_audit": {
+        "run": "run-1",
+        "stage": 1,
+        "window": 10,
+        "commits": [
+          "1a2b140fb78e1d52f0db1d351a54720bdf2df499",
+          "f6991240d1d309d9e2f9032e455c5269bfc3a0f8",
+          "e984e2ee5eb89946a57bc3dd16dbfa321856fd74",
+          "191e7ff5b5b6971f7e58e752f4137ff11c3fb36b",
+          "68d8794de315ac3041846c9ede1755596f9dd05c",
+          "6cbad69a5a8c51264b39e773b0b0b525091aaea6",
+          "bafc4d41cfdcdad64a022fdb8047000433492b8e",
+          "ed9a87b7f913fcb3e518fac552ab5d7c4b4c3828",
+          "c381df7cf56a0738e58dd3c77fe788effb9a00b3",
+          "b1fef4d9b6a5ba91f47992d76a97636b4a4944fa"
+        ],
+        "new_commits": [
+          "1a2b140fb78e1d52f0db1d351a54720bdf2df499",
+          "f6991240d1d309d9e2f9032e455c5269bfc3a0f8",
+          "e984e2ee5eb89946a57bc3dd16dbfa321856fd74",
+          "191e7ff5b5b6971f7e58e752f4137ff11c3fb36b",
+          "68d8794de315ac3041846c9ede1755596f9dd05c",
+          "6cbad69a5a8c51264b39e773b0b0b525091aaea6",
+          "bafc4d41cfdcdad64a022fdb8047000433492b8e",
+          "ed9a87b7f913fcb3e518fac552ab5d7c4b4c3828",
+          "c381df7cf56a0738e58dd3c77fe788effb9a00b3",
+          "b1fef4d9b6a5ba91f47992d76a97636b4a4944fa"
+        ],
+        "prior_commits": [],
+        "findings": [
+          {
+            "code": "review-missing-pathtofileurl-import",
+            "category": "review",
+            "severity": "high",
+            "path": "scripts/run16_wall.mjs",
+            "line": 173,
+            "message": "The candidate-byte guard calls pathToFileURL at line 173 but the file imports only fileURLToPath from node:url. A real wall run therefore throws ReferenceError before any decode, so the chain cannot spend a tag even with the correct GGUFs and human approval; the dry-run path never touches this code, which is why the tests missed it.",
+            "evidence": "const duck = (relative) => pathToFileURL(path.join(duckRoot(), relative)).href;",
+            "commit": "bafc4d41cfdcdad64a022fdb8047000433492b8e",
+            "hunk": "bafc4d41cfdc:scripts/run16_wall.mjs#4",
+            "symbol": "",
+            "introduced": true,
+            "reproducible": false,
+            "fixable": true,
+            "interaction": "",
+            "repaired": true,
+            "source": "review",
+            "patch_old": "import { fileURLToPath } from \"node:url\";",
+            "patch_new": "import { fileURLToPath, pathToFileURL } from \"node:url\";"
+          },
+          {
+            "code": "review-utc-date-in-control-tag",
+            "category": "improvement",
+            "severity": "low",
+            "path": "scripts/run16_wall.mjs",
+            "line": 137,
+            "message": "The default control tag comes from a UTC date while the runbook and score files are stamped in the host's local +0300 zone. A wall run just after local midnight writes a control tag whose date disagrees with its own evidence and with the staged commands' YYYYMMDD; derive the default from local date components or require --date.",
+            "evidence": "const date = rawDate ?? new Date().toISOString().slice(0, 10).replaceAll(\"-\", \"\");",
+            "commit": "b1fef4d9b6a5ba91f47992d76a97636b4a4944fa",
+            "hunk": "b1fef4d9b6a5:scripts/run16_wall.mjs#1",
+            "symbol": "",
+            "introduced": true,
+            "reproducible": false,
+            "fixable": false,
+            "interaction": "",
+            "repaired": false,
+            "source": "review",
+            "patch_old": "",
+            "patch_new": ""
+          }
+        ],
+        "repairs": [
+          {
+            "code": "review-missing-pathtofileurl-import",
+            "path": "scripts/run16_wall.mjs",
+            "line": 173,
+            "summary": "applied review suggestion: The candidate-byte guard calls pathToFileURL at line 173 but the file imports on",
+            "test_name": "",
+            "applied": true
+          }
+        ],
+        "counts": {
+          "review": 1,
+          "improvement": 1
+        },
+        "reviewed": 8,
+        "review": {
+          "status": "reviewed",
+          "rejected": [],
+          "files": [
+            ".aikit/decisions.md",
+            "README.md",
+            "docs/run16-stage3-selection.md",
+            "package.json",
+            "scripts/run16_speed_control.mjs",
+            "scripts/run16_wall.mjs",
+            "tests/run16_speed_control.test.mjs",
+            "tests/run16_wall.test.mjs"
+          ],
+          "packet": ".aikit/reforge.reviews/stage-run-1-1-1a2b140fb78e.md",
+          "redacted": 0,
+          "coverage": {
+            "reported": 25,
+            "total": 25,
+            "carried": [],
+            "missing": [],
+            "unknown": [],
+            "invalid": []
+          },
+          "findings": [
+            {
+              "code": "review-missing-pathtofileurl-import",
+              "category": "review",
+              "severity": "high",
+              "path": "scripts/run16_wall.mjs",
+              "line": 173,
+              "message": "The candidate-byte guard calls pathToFileURL at line 173 but the file imports only fileURLToPath from node:url. A real wall run therefore throws ReferenceError before any decode, so the chain cannot spend a tag even with the correct GGUFs and human approval; the dry-run path never touches this code, which is why the tests missed it.",
+              "evidence": "const duck = (relative) => pathToFileURL(path.join(duckRoot(), relative)).href;",
+              "commit": "bafc4d41cfdcdad64a022fdb8047000433492b8e",
+              "hunk": "bafc4d41cfdc:scripts/run16_wall.mjs#4",
+              "symbol": "",
+              "introduced": true,
+              "reproducible": false,
+              "fixable": true,
+              "interaction": "",
+              "repaired": false,
+              "source": "review",
+              "patch_old": "import { fileURLToPath } from \"node:url\";",
+              "patch_new": "import { fileURLToPath, pathToFileURL } from \"node:url\";"
+            },
+            {
+              "code": "review-utc-date-in-control-tag",
+              "category": "improvement",
+              "severity": "low",
+              "path": "scripts/run16_wall.mjs",
+              "line": 137,
+              "message": "The default control tag comes from a UTC date while the runbook and score files are stamped in the host's local +0300 zone. A wall run just after local midnight writes a control tag whose date disagrees with its own evidence and with the staged commands' YYYYMMDD; derive the default from local date components or require --date.",
+              "evidence": "const date = rawDate ?? new Date().toISOString().slice(0, 10).replaceAll(\"-\", \"\");",
+              "commit": "b1fef4d9b6a5ba91f47992d76a97636b4a4944fa",
+              "hunk": "b1fef4d9b6a5:scripts/run16_wall.mjs#1",
+              "symbol": "",
+              "introduced": true,
+              "reproducible": false,
+              "fixable": false,
+              "interaction": "",
+              "repaired": false,
+              "source": "review",
+              "patch_old": "",
+              "patch_new": ""
+            }
+          ],
+          "attestations": []
+        },
+        "skipped": [],
+        "tests": {
+          "command": "node scripts/run-tests.mjs",
+          "code": 0,
+          "passed": true,
+          "output": "\u2714 converted GGUFs carry the exact HF chat template used in training (22902.3751ms)\n\u2714 the audit rejects misuse (472.936ms)\n\u2714 v15 carries 18 free checks out of 60 and four fully-free items (734.8287ms)\n\u2714 the free checks explain the observed sudoku-ok floor (263.3412ms)\n\u2714 checkpoint report declares every reproducibility field (4.0231ms)\n\u2714 holdout scorer is human-gated, one-shot, and audited (9.3201ms)\n\u2714 sft corpus gate refuses unfrozen data and non-train IDs (0.5143ms)\n\u2714 gen_hf holdout path requires the human approver (0.3902ms)\n\u2714 the run-16 corpus shares no id, entry, prompt or code with wall v16 (293.0566ms)\n\u2714 the run-16 corpus passes the degenerate gate (707.7701ms)\n\u2714 the README documents the corpus chain in dependency order (3.751ms)\n\u2714 every script in the chain exists and rejects unknown flags (162.8279ms)\n\u2714 each chain step's recorded identity is named in the README (0.5352ms)\n\u2714 the v15 wall has no row with a single expectation value (352.2826ms)\n\u2714 the frozen run-13 corpus reports exactly its recorded degenerate rows (875.8221ms)\n\u2714 the corpus audit refuses a path outside runs/corpus (205.2085ms)\n\u2714 no combined corpus row carries a sealed holdout ID (858.6429ms)\n\u2714 the teacher manifest IDs are disjoint from both sealed holds (0.778ms)\n\u2714 the train-split scorer always saves its generations (42.0857ms)\n\u2714 two identical decodes of the same items produce byte-identical text (15.5113ms)\n\u2714 a pin-named tree wins over the legacy name and the sibling checkout (20.6717ms)\n\u2714 the legacy tree still resolves when the pin-named tree is absent (8.4912ms)\n\u2714 without any materialized tree the sibling checkout is the fallback (20.9077ms)\n\u2714 the newest pin's commit decides when two commits are materialized (12.392ms)\n\u2714 a malformed pin does not hide a valid one, and the override wins (11.5624ms)\n\u2714 the newest pin's tree wins and the legacy name is the fallback (1142.8841ms)\n\u2714 without a materialized tree the sibling checkout is the fallback, and the override wins (551.4996ms)\n\u2714 no Python tool reads the sibling suite path directly any more (2.4262ms)\n\u2714 shared prompts match across live and pinned; the live tree only adds new ones (433.3865ms)\n\u2714 no ESM module calls require() (2985.9737ms)\n\u2714 every freeze/corpus check script rejects an unknown flag with exit 2 (4685.3868ms)\n\u2714 every --check script documents its contract in a usage line (2.5672ms)\n\u2714 every freeze script under scripts/ has a strict or checked flag path (4.6774ms)\n\u2714 with both splits present the active v2 split is selected (1037.0613ms)\n\u2714 v1 is reachable only when named, and it warns (462.4557ms)\n\u2714 an unknown split version is refused, and v1 is the fallback when v2 is absent (996.0375ms)\n\u2714 gen_hf records the split it generated from (521.2247ms)\n\u2714 GGUF scorer is human-gated for holdout and records hashes (7.7366ms)\n\u2714 GGUF scorer --help exits 0 without touching runs (400.6597ms)\n\u2714 canonical pins verify LF and CRLF checkouts by normalizing line endings (22.3174ms)\n\u2714 a legacy pin without lineEndings still hashes exact bytes (5.0349ms)\n\u2714 grader pin fails closed when a pinned file changes (15.1659ms)\n\u2714 grader pin fails closed when a pinned file is missing (2.7576ms)\n\u2714 grader pin rejects an unknown line-ending convention (2.6822ms)\n\u2714 pin hash is stable and not empty (10.1534ms)\n\u2714 v2 pin carries the new split and records the burned v1 seal (9.915ms)\n\u2714 v2 holdout is disjoint from v2 train, the corpus, and the burned v1 seal (12.4217ms)\n\u2714 v7 and v8 pins share the canonical LF grader identity at one commit (1.8251ms)\n\u2714 the newest numbered pin is selected, never the legacy v1 pin (734.5167ms)\n\u2714 a holdout report takes the newest pin that records its split hash (485.0281ms)\n\u2714 a holdout report without a qualifying pin fails closed (809.2113ms)\n\u2714 an explicit pin wins, and a bad one is refused instead of ignored (1174.8527ms)\n\u2714 the legacy pin is the fallback only when no numbered pin exists (446.9104ms)\n\u2714 every report consumer records which pin file it named (1.1275ms)\n\u2714 freeze_split has no dead taskHoldout import (15.7452ms)\n\u2714 freeze_split overlap audit is global across source groups (IDEA-1563) (1.0412ms)\n\u2714 freeze_split CLI contract: help/unknown/dry-run/check fail closed without writes (907.443ms)\n\u2714 freeze_split_v2 CLI contract: help/unknown/dry-run/check fail closed without writes (1095.3335ms)\n\u2714 payload_audit accepts --since=N and rejects negative/missing (773.4842ms)\n\u2714 probe rejects non-numeric and out-of-range accuracies (673.7533ms)\n\u2714 janitor check passes on the pinned baseline (IDEA-1575) (381.6294ms)\n\u2714 janitor fails closed on unknown flags and missing baseline (451.1172ms)\n\u2714 janitor detects gram regression on fixtures (262.5906ms)\n\u2714 gauge rescale audit detects rank flips and validates inputs (IDEA-1391/1364) (1740.8503ms)\n\u2714 probe cloze and conditioning audits separate skill from memory (IDEA-1489/1465) (1571.9637ms)\n\u2714 probe swap audit separates memorized from learned attributes (IDEA-1413) (1372.4111ms)\n\u2714 reviewer framing probe gates reviewer admission (IDEA-1348) (807.6435ms)\n\u2714 eval_gens rubric and blind audit stay text-free (IDEA-1481) (259.976ms)\n\u2714 sft exposes tuning-chain flags with stable defaults (IDEA-1417/1593/1633/1634) (12428.4294ms)\n\u2714 tuning gap guard and prefix gate report verdicts on fixtures (IDEA-1417/1579) (964.714ms)\n\u2714 lora yaml declares the depth-fraction precision ladder (IDEA-1634) (8.623ms)\n\u2714 diff and ablate fail closed on --help and missing files (581.5995ms)\n\u2714 eval_gens missing tag exits 2 with Why (133.519ms)\n\u2714 grade_gates dual-rule audit, placeholder scan and collapse verdict (IDEA-1411/1409/1557) (1.9853ms)\n\u2714 score_train unknown model exits 2 with Why (19561.3177ms)\n\u2714 gen_hf unknown --zero is fail-closed exit 2 (1.7095ms)\n\u2714 sft smoke defines pair_texts from SYNTHETIC (0.6561ms)\n\u2714 wsp_edit validation rejects bad specs before torch (1470.621ms)\n\u2714 package description has no leading space (0.6044ms)\n\u2714 sft masked_labels masks pads with -100 (5761.846ms)\n\u2714 sft build_example masks the chat prompt and trains completion tokens only (4485.9365ms)\n\u2714 gen_hf topdec_targets balances lora_A and lora_B (130.8913ms)\n\u2714 sft --help works under a held lock (393.7185ms)\n\u2714 gen_hf missing ablation report is fail-closed exit 2 (0.6594ms)\n\u2714 suite bridges fail closed with Why on bad root (264.4109ms)\n\u2714 stats medianSorted is the true median, not median-of-medians (0.959ms)\n\u2714 payload_audit word-boundary: lightweights is not weights (105.1123ms)\n\u2714 gitignore dedupes .aikit bak rule but still ignores (112.9194ms)\n\u2714 runtime floors: node>=20, python>=3.10 (49.8623ms)\n\u2714 aikit scaffold json is well-formed with schema keys (14.4361ms)\n\u2714 sealed and transient paths stay git-ignored (210.4021ms)\n\u2714 README names every npm script (2.5575ms)\n\u2714 brand SVGs are well-formed XML (163.1648ms)\n\u2714 npm script file targets exist (11.6314ms)\n\u2714 base.yaml carries the machine-readable HF revision pin (9.3418ms)\n\u2714 LICENSE resolves the package.json pointer (0.5203ms)\n\u2714 quality per second is quality fraction times throughput, per GB is rate over size (1.7042ms)\n\u2714 faster throughput must raise quality per second, not lower it (0.4027ms)\n\u2714 missing or zero measurements give null, never Infinity or NaN (0.1888ms)\n\u2714 preflight hands the converter checkpoints/<out> for both quantizations (39.7715ms)\n\u2714 README names the merged path the converter actually needs (1.081ms)\n\u2714 merge_adapter documents its checkpoints/ output convention in code (0.9985ms)\n\u2714 preflight rejects unknown flags and reports Why/Fix (239.3697ms)\n\u2714 preflight covers every precondition the deferred arms depend on (63121.1094ms)\n\u2714 preflight refuses a tag whose holdout namespace is already spent (30294.0495ms)\n\u2714 a failing reference passes on the first attempt is returned as-is (1.7001ms)\n\u2714 a wrong answer is never retried even when it fails every case (0.364ms)\n\u2714 a harness timeout is retried until it passes (0.3569ms)\n\u2714 persistent timeouts stop after the attempt cap and keep the failure (0.2599ms)\n\u2714 timedOut ignores failures whose detail is a real verdict (0.1804ms)\n\u2714 saved-text regrader has a no-write help contract (156.8308ms)\n\u2714 saved-text regrader never loads a model or decodes (6.4533ms)\n\u2714 a truncated saved-text set is refused instead of reporting agreement (461.4378ms)\n\u2714 a duplicated saved-text file is refused instead of reporting agreement (221.9422ms)\n\u2714 the full saved-text set still regrades to exact agreement (8288.0628ms)\n\u2714 the regrader falls back to the pinned suite for non-wall IDs (53.2431ms)\n\u2714 a saved train-split score regrades to exact agreement (1532.2611ms)\n\u2714 every claim in the release card matches a saved artifact (493.118ms)\n\u2714 the bar tool rejects misuse and missing inputs (2044.0019ms)\n\u2714 a candidate that clears every criterion is adopted, and nothing is written (368.602ms)\n\u2714 a check regression is a tradeoff, not a win (197.7606ms)\n\u2714 an item shortfall is rejected (266.0698ms)\n\u2714 a Q8 outcome disagreement fails invariance even when the item bar is cleared (339.8287ms)\n\u2714 a repeated F16 pass that disagrees makes the result unstable (357.8253ms)\n\u2714 speed without two repeats is pending, never a silent adoption (205.4725ms)\n\u2714 adoption without regrade evidence is pending (375.4895ms)\n\u2714 a regrade disagreement invalidates the pass (530.8127ms)\n\u2714 a slower candidate is a tradeoff even when quality clears (726.1407ms)\n\u2714 a slow F16 arm is informational because its base was force-loaded (648.7346ms)\n\u2714 repeats that name different files are refused, not averaged (262.6059ms)\n\u2714 the same file cannot stand in for both containers (226.5922ms)\n\u2714 a non-v16 score is refused instead of measured against the wrong bar (311.4516ms)\n\u2714 a score whose outcomes are not the frozen v16 ids is refused (348.9426ms)\n\u2714 a base score from another pin is refused (704.9859ms)\n\u2714 a candidate cannot stand in for the baseline (670.6906ms)\n\u2714 a regrade from another pin is refused (413.4437ms)\n\u2714 the control tool rejects misuse and missing inputs (1100.6551ms)\n\u2714 a quiet window is READY and writes nothing (531.2125ms)\n\u2714 a loaded window is LOADED and refuses the spend (364.5927ms)\n\u2714 the 18% noise floor is allowed, 20% is not (418.6982ms)\n\u2714 a candidate or a short pass cannot be the control (378.7108ms)\n\u2714 a 62-item pass over a drifted ID set is refused (249.6406ms)\n\u2714 a missing clean-ids.txt is a hard error, not a silent pass (356.7795ms)\n\u2714 the plan runs a control first, then F16, Q8, their regrades, then the bar (2.1487ms)\n\u2714 every step carries a positive timeout (0.2687ms)\n\u2714 a failing step stops the chain before any later step runs (0.3641ms)\n\u2714 a fully green chain reports every step (0.1888ms)\n\u2714 preflight names a spent or partial candidate tag (5.0322ms)\n\u2714 a real run without human approval is refused before anything decodes (191.4899ms)\n\u2714 a dry run needs no approval, prints the chain and spends nothing (333.9244ms)\n\u2714 misuse is refused with a Why and a Fix (992.6901ms)\n\u2714 candidate identity accepts the selected bytes and names a mismatch (25.8201ms)\n\u2714 candidate identity names a missing file instead of hashing it (2.1271ms)\n\u2714 the audit rejects unknown flags and paths that escape the project (365.8199ms)\n\u2714 a task that is entirely corpus rows is reported as contaminated (152.2228ms)\n\u2714 the real run-13 corpus contaminates train2 code completely and nothing else (409.4098ms)\n\u2714 401 without token on every route (348.8757ms)\n\u2714 400 on invalid JSON with denied audit (8.2825ms)\n\u2714 400 on missing checkpointId (6.4634ms)\n\u2714 400 on non-string taskIds elements (3.5844ms)\n\u2714 400 on empty taskIds (3.4883ms)\n\u2714 duplicate taskIds are deduped in n (3.4623ms)\n\u2714 403 on holdout IDs (6.944ms)\n\u2714 approval fails closed when the environment value is unset (3.1022ms)\n\u2714 checkpoint metrics read train-only reports and reject traversal (15.9724ms)\n\u2714 read-only history excludes holdout files (5.2886ms)\n\u2714 malformed checkpoint path is 404 (6.8616ms)\n\u2714 unknown route is 404 (2.6222ms)\n\u2714 proposals: bad type rejected, default preserved, limit honored (16.6769ms)\n\u2714 429 after budget exhaustion with denied audit (436.3193ms)\n\u2714 train-only gate rejects unknown ids (1.0373ms)\n\u2714 train-only gate handles non-array input without throwing (0.855ms)\n\u2714 train manifest has zero overlap with sealed holdout and hashes match (6.1363ms)\n\u2714 freeze testHash is pinned to the canonical suite system prompt (37.5567ms)\n\u2714 the speculation benchmark rejects unknown flags and bad draft sizes (420.8419ms)\n\u2714 the benchmark decodes train-split prompts only and never a wall (3.0257ms)\n\u2714 template builder inserts the instruction exactly once (464.4307ms)\n\u2714 template builder fails closed on drift, overwrite, and usage (2745.286ms)\n\u2714 the report rejects misuse (735.5887ms)\n\u2714 it separates a style-only adapter from a capability gain (634.0533ms)\n\u2714 the recorded run-15 comparison shows 20 format flips and 4 changed items (240.0531ms)\n\u2714 v10 has 20 fresh out-of-family items and every reference passes (7570.8353ms)\n\u2714 v10 frozen items match the manifest and pin (30.0957ms)\n\u2714 v10 scorer is human-gated, one-shot, and pinned (0.8106ms)\n\u2714 regrade_saved knows the v10 split (0.6646ms)\n\u2714 v11 has 20 fresh out-of-family items and every reference passes (7816.1937ms)\n\u2714 v11 frozen items match the manifest and pin (14.1053ms)\n\u2714 v11 scorer is human-gated, one-shot, and pinned (0.8063ms)\n\u2714 regrade_saved knows the v11 split (0.6323ms)\n\u2714 v12 has 20 fresh out-of-family items and every reference passes (7875.9248ms)\n\u2714 v12 frozen items match the manifest and pin (16.8653ms)\n\u2714 v12 scorer is human-gated, one-shot, and pinned (0.7079ms)\n\u2714 regrade_saved knows the v12 split (0.5092ms)\n\u2714 v13 has 20 fresh out-of-family items and every reference passes (8191.8258ms)\n\u2714 v13 frozen items match the manifest and pin (13.3329ms)\n\u2714 v13 scorer is human-gated, one-shot, and pinned (0.8069ms)\n\u2714 regrade_saved knows the v13 split (1.1718ms)\n\u2714 v14 has 20 fresh out-of-family items and every reference passes (8175.4279ms)\n\u2714 v14 frozen items match the manifest and pin (11.8143ms)\n\u2714 v14 scorer is human-gated, one-shot, and pinned (0.7716ms)\n\u2714 regrade_saved knows the v14 split (1.2549ms)\n\u2714 v15 has 20 fresh out-of-family items and every reference passes (8254.2693ms)\n\u2714 v15 frozen items match the manifest and pin (11.3962ms)\n\u2714 v15 scorer is human-gated, one-shot, and pinned (0.8001ms)\n\u2714 regrade_saved knows the v15 split (0.6227ms)\n\u2714 v16 has 20 items over new families and no boolean expectations (11.5402ms)\n\u2714 v16 clears the static pre-freeze criteria (1087.033ms)\n\u2714 v16 freezes with zero overlap against every earlier wall and the corpus (8374.8097ms)\n\u2714 the v16 pin names its own split and the same grader commit as v15 (0.6787ms)\n\u2714 the v16 manifest records 20 items and the audited hashes (0.4483ms)\n\u2714 regrade_saved knows the v16 split (0.3162ms)\n\u2714 v3 code holdout has 20 unique, non-suite items (31.4635ms)\n\u2714 every v3 reference passes the suite's own evaluateResponse (8203.3342ms)\n\u2714 v3 pin3 pins the live item manifest and test hash (15.1454ms)\n\u2714 v4 has 20 unique, non-suite items and all references pass (7935.2832ms)\n\u2714 v4 pin4 pins the live manifest and item hash (11.6798ms)\n\u2714 v5 has 20 unique, non-suite items and all references pass (7742.6257ms)\n\u2714 v5 pin5 pins the live manifest and item hash (12.1932ms)\n\u2714 v6 has 20 unique, non-suite items and all references pass (8016.9445ms)\n\u2714 v6 pin6 pins the live manifest and item hash (22.1771ms)\n\u2714 v7 frozen items match the manifest and pin (15.9926ms)\n\u2714 v8 frozen items match the manifest and pin (11.4079ms)\n\u2714 v8 is retired and its scorer refuses to run (20.851ms)\n\u2714 v9 has 20 fresh out-of-family items and every reference passes (8138.8795ms)\n\u2714 v9 frozen items match the manifest and pin (13.7631ms)\n\u2714 v9 scorer is human-gated, one-shot, and pinned (0.7575ms)\n\u2714 regrade_saved knows the v9 split (0.5772ms)\n\u2714 the wall audit rejects an unknown flag before doing any work (281.4038ms)\n\u2714 v15 admits exactly the recorded mutant class (42849.6993ms)\n\u2714 every v15 reference passes under the pinned grader (39281.616ms)\n\u2714 the audit rejects misuse (857.9601ms)\n\u2714 v15 states a code-only constraint that no item enforces (447.5311ms)\n\u2714 the audit credits a wall that does enforce its constraint (351.298ms)\n\u2714 the gate rejects misuse before running any audit (2903.7717ms)\n\u2714 a wall that clears every criterion passes (5195.5833ms)\n\u2714 a wall with a free check and an unenforced constraint fails both (2565.6025ms)\n\u2714 the tool rejects misuse before reading anything (1189.0572ms)\n\u2714 ceiling/floor/usable are computed per item on a synthetic wall (814.1624ms)\n\u2714 the recorded v15 wall has 10 ceiling, 6 floor and 4 usable items (357.6122ms)\n\u2714 wsp freeze: probe manifest counted, holdout hash matches sealed, overlap 0 (44.2552ms)\n\u2714 wsp sanity: 9 items (3 code trace, 3 recall, 3 comprehension) with answers (1.9446ms)\n\u2714 wsp detector: textbook repeat flagged, clean math not flagged (0.7678ms)\n\u2714 wsp train-only: probe manifest has no sealed holdout IDs (1.8458ms)\n\u2714 wsp2 freeze: probe manifest counted, holdout hash matches sealed, overlap 0 (36.8689ms)\n\u2714 wsp2 sanity: shared 9-item battery with answers (1.7205ms)\n\u2714 wsp2 detector: degenerate copy repeat flagged, clean repeat not flagged (0.4838ms)\n\u2714 wsp2 sealed is disjoint from mode-1 ID space (1.685ms)\n\u2714 wsp4 freeze: probe manifest counted (30+0+9), holdout hash matches sealed, overlap 0 (37.1253ms)\n\u2714 wsp4 sanity: shared 9-item battery with answers (1.5652ms)\n\u2714 wsp4 detector: 8-gram math repeat flagged, clean math not flagged (0.4767ms)\n\u2714 wsp4 sealed is disjoint from mode-1 and mode-2 ID spaces (2.0987ms)\n\u2714 wsp4 random-control parity: seeds 9001,9002,9003, n=3, no cross-mode reuse (0.4454ms)\n\u2714 wsp4 win bars: vs-base 10pp, vs-best-random 5pp, sanity 2pp (9.9062ms)\n\u2714 wsp4 freeze CLI is fail-closed: --help exits 0 with usage and writes nothing; unknown flag exits 2 (448.4302ms)\n\u2714 WSP5 has two 10-item tests, unique against suite/v7/v8, and all references pass (6780.5743ms)\n\u2714 WSP5 manifests and pin match the live items (33.9889ms)\n\u2714 Q8 manifest records the exact quality and size result (8.9458ms)\n\u2714 WSP5 saved-text regrader never loads a model or decodes (1.0773ms)\n\u2714 WSP5b has two 10-item tests, unique against suite/v7/v8/WSP5, and all references pass (7310.5837ms)\n\u2714 WSP5b manifests and pin match the live items (32.8355ms)\n\u2714 WSP5b 3% manifest records the clean fresh-test win (10.2362ms)\n\u2714 WSP5b saved-text regrader never loads a model or decodes (1.0517ms)\n\u2714 WSP5c has two 30-item tests, unique against prior tests, and all references pass (18796.1419ms)\n\u2714 WSP5c manifests and pin match the live items (32.146ms)\n\u2714 WSP5c confirmation records the target failure (9.1644ms)\n\u2714 WSP5c saved-text regrader never loads a model or decodes (2.1967ms)\n\u2714 WSP6 has two 60-item tests, unique against prior tests, and all references pass (35165.9038ms)\n\u2714 WSP6 manifests and pin match the live items (36.9297ms)\n\u2714 WSP6 template confirmation records the pre-registered result (10.2591ms)\n\u2714 WSP6 saved-text regrader never loads a model or decodes (0.4773ms)\n\u2714 WSP7 has two 60-item tests over new families, and all references pass (35608.1796ms)\n\u2714 WSP7 manifests and pin match the live items (46.8981ms)\n\u2714 WSP7 transfer result records the pre-registered verdict (14.5004ms)\n\u2714 WSP7 saved-text regrader never loads a model or decodes (0.6508ms)\n\u2714 WSP8 has two 72-item tests over new families, and all references pass (37647.7395ms)\n\u2714 WSP8 manifests and pin match the live items (40.3905ms)\n\u2714 WSP8 precise-contract result records the pre-registered verdict (17.0375ms)\n\u2714 WSP8 saved-text regrader never loads a model or decodes (0.4293ms)\n\u2714 wsp verdict: thresholds match committed config (2.5526ms)\n\u2714 wsp verdict: recorded pilot is NOISE, not a win (0.7184ms)\n\u2714 wsp verdict: late revision is NOISE (clean direction, below bars) (0.6306ms)\n\u2714 wsp verdict: pair-507-100 replicates direction, still NOISE (0.4847ms)\n\u2714 wsp verdict: boost-507 vs two randoms is NOISE (second random 53.3%) (0.4175ms)\n\u2714 wsp verdict: real win passes (0.4274ms)\n\u2714 wsp verdict: matched-random gain without base cut is NOISE (0.3976ms)\n\u2714 wsp verdict: correctness regression is REJECT (0.4013ms)\n\u2714 wsp verdict: sanity break is DAMAGE even with loop cut (0.4223ms)\n\u2139 tests 287\n\u2139 suites 0\n\u2139 pass 287\n\u2139 fail 0\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 95162.1777",
+          "tail": [
+            "\u2714 WSP8 manifests and pin match the live items (40.3905ms)",
+            "\u2714 WSP8 precise-contract result records the pre-registered verdict (17.0375ms)",
+            "\u2714 WSP8 saved-text regrader never loads a model or decodes (0.4293ms)",
+            "\u2714 wsp verdict: thresholds match committed config (2.5526ms)",
+            "\u2714 wsp verdict: recorded pilot is NOISE, not a win (0.7184ms)",
+            "\u2714 wsp verdict: late revision is NOISE (clean direction, below bars) (0.6306ms)",
+            "\u2714 wsp verdict: pair-507-100 replicates direction, still NOISE (0.4847ms)",
+            "\u2714 wsp verdict: boost-507 vs two randoms is NOISE (second random 53.3%) (0.4175ms)",
+            "\u2714 wsp verdict: real win passes (0.4274ms)",
+            "\u2714 wsp verdict: matched-random gain without base cut is NOISE (0.3976ms)",
+            "\u2714 wsp verdict: correctness regression is REJECT (0.4013ms)",
+            "\u2714 wsp verdict: sanity break is DAMAGE even with loop cut (0.4223ms)",
+            "\u2139 tests 287",
+            "\u2139 suites 0",
+            "\u2139 pass 287",
+            "\u2139 fail 0",
+            "\u2139 cancelled 0",
+            "\u2139 skipped 0",
+            "\u2139 todo 0",
+            "\u2139 duration_ms 95162.1777"
+          ]
+        },
+        "gates": {
+          "passed": true,
+          "lines": [
+            "[PASS] hygiene",
+            "[PASS] guidelines",
+            "[PASS] secrets",
+            "[PASS] dependencies",
+            "[PASS] test"
+          ]
+        },
+        "delivery": {
+          "commit": "",
+          "short": "",
+          "pushed": false,
+          "push_error": null,
+          "empty": true,
+          "timestamp": "2026-11-22T14:15:51"
+        },
+        "timestamp": "2026-11-22T14:15:51",
+        "dirty_targets": []
+      },
+      "history": [
+        {
+          "run": "run-1",
+          "stage": 1,
+          "window": 10,
+          "commits": [
+            "1a2b140fb78e1d52f0db1d351a54720bdf2df499",
+            "f6991240d1d309d9e2f9032e455c5269bfc3a0f8",
+            "e984e2ee5eb89946a57bc3dd16dbfa321856fd74",
+            "191e7ff5b5b6971f7e58e752f4137ff11c3fb36b",
+            "68d8794de315ac3041846c9ede1755596f9dd05c",
+            "6cbad69a5a8c51264b39e773b0b0b525091aaea6",
+            "bafc4d41cfdcdad64a022fdb8047000433492b8e",
+            "ed9a87b7f913fcb3e518fac552ab5d7c4b4c3828",
+            "c381df7cf56a0738e58dd3c77fe788effb9a00b3",
+            "b1fef4d9b6a5ba91f47992d76a97636b4a4944fa"
+          ],
+          "new_commits": [
+            "1a2b140fb78e1d52f0db1d351a54720bdf2df499",
+            "f6991240d1d309d9e2f9032e455c5269bfc3a0f8",
+            "e984e2ee5eb89946a57bc3dd16dbfa321856fd74",
+            "191e7ff5b5b6971f7e58e752f4137ff11c3fb36b",
+            "68d8794de315ac3041846c9ede1755596f9dd05c",
+            "6cbad69a5a8c51264b39e773b0b0b525091aaea6",
+            "bafc4d41cfdcdad64a022fdb8047000433492b8e",
+            "ed9a87b7f913fcb3e518fac552ab5d7c4b4c3828",
+            "c381df7cf56a0738e58dd3c77fe788effb9a00b3",
+            "b1fef4d9b6a5ba91f47992d76a97636b4a4944fa"
+          ],
+          "prior_commits": [],
+          "findings": [
+            {
+              "code": "review-missing-pathtofileurl-import",
+              "category": "review",
+              "severity": "high",
+              "path": "scripts/run16_wall.mjs",
+              "line": 173,
+              "message": "The candidate-byte guard calls pathToFileURL at line 173 but the file imports only fileURLToPath from node:url. A real wall run therefore throws ReferenceError before any decode, so the chain cannot spend a tag even with the correct GGUFs and human approval; the dry-run path never touches this code, which is why the tests missed it.",
+              "evidence": "const duck = (relative) => pathToFileURL(path.join(duckRoot(), relative)).href;",
+              "commit": "bafc4d41cfdcdad64a022fdb8047000433492b8e",
+              "hunk": "bafc4d41cfdc:scripts/run16_wall.mjs#4",
+              "symbol": "",
+              "introduced": true,
+              "reproducible": false,
+              "fixable": true,
+              "interaction": "",
+              "repaired": true,
+              "source": "review",
+              "patch_old": "import { fileURLToPath } from \"node:url\";",
+              "patch_new": "import { fileURLToPath, pathToFileURL } from \"node:url\";"
+            },
+            {
+              "code": "review-utc-date-in-control-tag",
+              "category": "improvement",
+              "severity": "low",
+              "path": "scripts/run16_wall.mjs",
+              "line": 137,
+              "message": "The default control tag comes from a UTC date while the runbook and score files are stamped in the host's local +0300 zone. A wall run just after local midnight writes a control tag whose date disagrees with its own evidence and with the staged commands' YYYYMMDD; derive the default from local date components or require --date.",
+              "evidence": "const date = rawDate ?? new Date().toISOString().slice(0, 10).replaceAll(\"-\", \"\");",
+              "commit": "b1fef4d9b6a5ba91f47992d76a97636b4a4944fa",
+              "hunk": "b1fef4d9b6a5:scripts/run16_wall.mjs#1",
+              "symbol": "",
+              "introduced": true,
+              "reproducible": false,
+              "fixable": false,
+              "interaction": "",
+              "repaired": false,
+              "source": "review",
+              "patch_old": "",
+              "patch_new": ""
+            }
+          ],
+          "repairs": [
+            {
+              "code": "review-missing-pathtofileurl-import",
+              "path": "scripts/run16_wall.mjs",
+              "line": 173,
+              "summary": "applied review suggestion: The candidate-byte guard calls pathToFileURL at line 173 but the file imports on",
+              "test_name": "",
+              "applied": true
+            }
+          ],
+          "counts": {
+            "review": 1,
+            "improvement": 1
+          },
+          "reviewed": 8,
+          "review": {
+            "status": "reviewed",
+            "rejected": [],
+            "files": [
+              ".aikit/decisions.md",
+              "README.md",
+              "docs/run16-stage3-selection.md",
+              "package.json",
+              "scripts/run16_speed_control.mjs",
+              "scripts/run16_wall.mjs",
+              "tests/run16_speed_control.test.mjs",
+              "tests/run16_wall.test.mjs"
+            ],
+            "packet": ".aikit/reforge.reviews/stage-run-1-1-1a2b140fb78e.md",
+            "redacted": 0,
+            "coverage": {
+              "reported": 25,
+              "total": 25,
+              "carried": [],
+              "missing": [],
+              "unknown": [],
+              "invalid": []
+            },
+            "findings": [
+              {
+                "code": "review-missing-pathtofileurl-import",
+                "category": "review",
+                "severity": "high",
+                "path": "scripts/run16_wall.mjs",
+                "line": 173,
+                "message": "The candidate-byte guard calls pathToFileURL at line 173 but the file imports only fileURLToPath from node:url. A real wall run therefore throws ReferenceError before any decode, so the chain cannot spend a tag even with the correct GGUFs and human approval; the dry-run path never touches this code, which is why the tests missed it.",
+                "evidence": "const duck = (relative) => pathToFileURL(path.join(duckRoot(), relative)).href;",
+                "commit": "bafc4d41cfdcdad64a022fdb8047000433492b8e",
+                "hunk": "bafc4d41cfdc:scripts/run16_wall.mjs#4",
+                "symbol": "",
+                "introduced": true,
+                "reproducible": false,
+                "fixable": true,
+                "interaction": "",
+                "repaired": false,
+                "source": "review",
+                "patch_old": "import { fileURLToPath } from \"node:url\";",
+                "patch_new": "import { fileURLToPath, pathToFileURL } from \"node:url\";"
+              },
+              {
+                "code": "review-utc-date-in-control-tag",
+                "category": "improvement",
+                "severity": "low",
+                "path": "scripts/run16_wall.mjs",
+                "line": 137,
+                "message": "The default control tag comes from a UTC date while the runbook and score files are stamped in the host's local +0300 zone. A wall run just after local midnight writes a control tag whose date disagrees with its own evidence and with the staged commands' YYYYMMDD; derive the default from local date components or require --date.",
+                "evidence": "const date = rawDate ?? new Date().toISOString().slice(0, 10).replaceAll(\"-\", \"\");",
+                "commit": "b1fef4d9b6a5ba91f47992d76a97636b4a4944fa",
+                "hunk": "b1fef4d9b6a5:scripts/run16_wall.mjs#1",
+                "symbol": "",
+                "introduced": true,
+                "reproducible": false,
+                "fixable": false,
+                "interaction": "",
+                "repaired": false,
+                "source": "review",
+                "patch_old": "",
+                "patch_new": ""
+              }
+            ],
+            "attestations": []
+          },
+          "skipped": [],
+          "tests": {
+            "command": "node scripts/run-tests.mjs",
+            "code": 0,
+            "passed": true,
+            "output": "\u2714 converted GGUFs carry the exact HF chat template used in training (22902.3751ms)\n\u2714 the audit rejects misuse (472.936ms)\n\u2714 v15 carries 18 free checks out of 60 and four fully-free items (734.8287ms)\n\u2714 the free checks explain the observed sudoku-ok floor (263.3412ms)\n\u2714 checkpoint report declares every reproducibility field (4.0231ms)\n\u2714 holdout scorer is human-gated, one-shot, and audited (9.3201ms)\n\u2714 sft corpus gate refuses unfrozen data and non-train IDs (0.5143ms)\n\u2714 gen_hf holdout path requires the human approver (0.3902ms)\n\u2714 the run-16 corpus shares no id, entry, prompt or code with wall v16 (293.0566ms)\n\u2714 the run-16 corpus passes the degenerate gate (707.7701ms)\n\u2714 the README documents the corpus chain in dependency order (3.751ms)\n\u2714 every script in the chain exists and rejects unknown flags (162.8279ms)\n\u2714 each chain step's recorded identity is named in the README (0.5352ms)\n\u2714 the v15 wall has no row with a single expectation value (352.2826ms)\n\u2714 the frozen run-13 corpus reports exactly its recorded degenerate rows (875.8221ms)\n\u2714 the corpus audit refuses a path outside runs/corpus (205.2085ms)\n\u2714 no combined corpus row carries a sealed holdout ID (858.6429ms)\n\u2714 the teacher manifest IDs are disjoint from both sealed holds (0.778ms)\n\u2714 the train-split scorer always saves its generations (42.0857ms)\n\u2714 two identical decodes of the same items produce byte-identical text (15.5113ms)\n\u2714 a pin-named tree wins over the legacy name and the sibling checkout (20.6717ms)\n\u2714 the legacy tree still resolves when the pin-named tree is absent (8.4912ms)\n\u2714 without any materialized tree the sibling checkout is the fallback (20.9077ms)\n\u2714 the newest pin's commit decides when two commits are materialized (12.392ms)\n\u2714 a malformed pin does not hide a valid one, and the override wins (11.5624ms)\n\u2714 the newest pin's tree wins and the legacy name is the fallback (1142.8841ms)\n\u2714 without a materialized tree the sibling checkout is the fallback, and the override wins (551.4996ms)\n\u2714 no Python tool reads the sibling suite path directly any more (2.4262ms)\n\u2714 shared prompts match across live and pinned; the live tree only adds new ones (433.3865ms)\n\u2714 no ESM module calls require() (2985.9737ms)\n\u2714 every freeze/corpus check script rejects an unknown flag with exit 2 (4685.3868ms)\n\u2714 every --check script documents its contract in a usage line (2.5672ms)\n\u2714 every freeze script under scripts/ has a strict or checked flag path (4.6774ms)\n\u2714 with both splits present the active v2 split is selected (1037.0613ms)\n\u2714 v1 is reachable only when named, and it warns (462.4557ms)\n\u2714 an unknown split version is refused, and v1 is the fallback when v2 is absent (996.0375ms)\n\u2714 gen_hf records the split it generated from (521.2247ms)\n\u2714 GGUF scorer is human-gated for holdout and records hashes (7.7366ms)\n\u2714 GGUF scorer --help exits 0 without touching runs (400.6597ms)\n\u2714 canonical pins verify LF and CRLF checkouts by normalizing line endings (22.3174ms)\n\u2714 a legacy pin without lineEndings still hashes exact bytes (5.0349ms)\n\u2714 grader pin fails closed when a pinned file changes (15.1659ms)\n\u2714 grader pin fails closed when a pinned file is missing (2.7576ms)\n\u2714 grader pin rejects an unknown line-ending convention (2.6822ms)\n\u2714 pin hash is stable and not empty (10.1534ms)\n\u2714 v2 pin carries the new split and records the burned v1 seal (9.915ms)\n\u2714 v2 holdout is disjoint from v2 train, the corpus, and the burned v1 seal (12.4217ms)\n\u2714 v7 and v8 pins share the canonical LF grader identity at one commit (1.8251ms)\n\u2714 the newest numbered pin is selected, never the legacy v1 pin (734.5167ms)\n\u2714 a holdout report takes the newest pin that records its split hash (485.0281ms)\n\u2714 a holdout report without a qualifying pin fails closed (809.2113ms)\n\u2714 an explicit pin wins, and a bad one is refused instead of ignored (1174.8527ms)\n\u2714 the legacy pin is the fallback only when no numbered pin exists (446.9104ms)\n\u2714 every report consumer records which pin file it named (1.1275ms)\n\u2714 freeze_split has no dead taskHoldout import (15.7452ms)\n\u2714 freeze_split overlap audit is global across source groups (IDEA-1563) (1.0412ms)\n\u2714 freeze_split CLI contract: help/unknown/dry-run/check fail closed without writes (907.443ms)\n\u2714 freeze_split_v2 CLI contract: help/unknown/dry-run/check fail closed without writes (1095.3335ms)\n\u2714 payload_audit accepts --since=N and rejects negative/missing (773.4842ms)\n\u2714 probe rejects non-numeric and out-of-range accuracies (673.7533ms)\n\u2714 janitor check passes on the pinned baseline (IDEA-1575) (381.6294ms)\n\u2714 janitor fails closed on unknown flags and missing baseline (451.1172ms)\n\u2714 janitor detects gram regression on fixtures (262.5906ms)\n\u2714 gauge rescale audit detects rank flips and validates inputs (IDEA-1391/1364) (1740.8503ms)\n\u2714 probe cloze and conditioning audits separate skill from memory (IDEA-1489/1465) (1571.9637ms)\n\u2714 probe swap audit separates memorized from learned attributes (IDEA-1413) (1372.4111ms)\n\u2714 reviewer framing probe gates reviewer admission (IDEA-1348) (807.6435ms)\n\u2714 eval_gens rubric and blind audit stay text-free (IDEA-1481) (259.976ms)\n\u2714 sft exposes tuning-chain flags with stable defaults (IDEA-1417/1593/1633/1634) (12428.4294ms)\n\u2714 tuning gap guard and prefix gate report verdicts on fixtures (IDEA-1417/1579) (964.714ms)\n\u2714 lora yaml declares the depth-fraction precision ladder (IDEA-1634) (8.623ms)\n\u2714 diff and ablate fail closed on --help and missing files (581.5995ms)\n\u2714 eval_gens missing tag exits 2 with Why (133.519ms)\n\u2714 grade_gates dual-rule audit, placeholder scan and collapse verdict (IDEA-1411/1409/1557) (1.9853ms)\n\u2714 score_train unknown model exits 2 with Why (19561.3177ms)\n\u2714 gen_hf unknown --zero is fail-closed exit 2 (1.7095ms)\n\u2714 sft smoke defines pair_texts from SYNTHETIC (0.6561ms)\n\u2714 wsp_edit validation rejects bad specs before torch (1470.621ms)\n\u2714 package description has no leading space (0.6044ms)\n\u2714 sft masked_labels masks pads with -100 (5761.846ms)\n\u2714 sft build_example masks the chat prompt and trains completion tokens only (4485.9365ms)\n\u2714 gen_hf topdec_targets balances lora_A and lora_B (130.8913ms)\n\u2714 sft --help works under a held lock (393.7185ms)\n\u2714 gen_hf missing ablation report is fail-closed exit 2 (0.6594ms)\n\u2714 suite bridges fail closed with Why on bad root (264.4109ms)\n\u2714 stats medianSorted is the true median, not median-of-medians (0.959ms)\n\u2714 payload_audit word-boundary: lightweights is not weights (105.1123ms)\n\u2714 gitignore dedupes .aikit bak rule but still ignores (112.9194ms)\n\u2714 runtime floors: node>=20, python>=3.10 (49.8623ms)\n\u2714 aikit scaffold json is well-formed with schema keys (14.4361ms)\n\u2714 sealed and transient paths stay git-ignored (210.4021ms)\n\u2714 README names every npm script (2.5575ms)\n\u2714 brand SVGs are well-formed XML (163.1648ms)\n\u2714 npm script file targets exist (11.6314ms)\n\u2714 base.yaml carries the machine-readable HF revision pin (9.3418ms)\n\u2714 LICENSE resolves the package.json pointer (0.5203ms)\n\u2714 quality per second is quality fraction times throughput, per GB is rate over size (1.7042ms)\n\u2714 faster throughput must raise quality per second, not lower it (0.4027ms)\n\u2714 missing or zero measurements give null, never Infinity or NaN (0.1888ms)\n\u2714 preflight hands the converter checkpoints/<out> for both quantizations (39.7715ms)\n\u2714 README names the merged path the converter actually needs (1.081ms)\n\u2714 merge_adapter documents its checkpoints/ output convention in code (0.9985ms)\n\u2714 preflight rejects unknown flags and reports Why/Fix (239.3697ms)\n\u2714 preflight covers every precondition the deferred arms depend on (63121.1094ms)\n\u2714 preflight refuses a tag whose holdout namespace is already spent (30294.0495ms)\n\u2714 a failing reference passes on the first attempt is returned as-is (1.7001ms)\n\u2714 a wrong answer is never retried even when it fails every case (0.364ms)\n\u2714 a harness timeout is retried until it passes (0.3569ms)\n\u2714 persistent timeouts stop after the attempt cap and keep the failure (0.2599ms)\n\u2714 timedOut ignores failures whose detail is a real verdict (0.1804ms)\n\u2714 saved-text regrader has a no-write help contract (156.8308ms)\n\u2714 saved-text regrader never loads a model or decodes (6.4533ms)\n\u2714 a truncated saved-text set is refused instead of reporting agreement (461.4378ms)\n\u2714 a duplicated saved-text file is refused instead of reporting agreement (221.9422ms)\n\u2714 the full saved-text set still regrades to exact agreement (8288.0628ms)\n\u2714 the regrader falls back to the pinned suite for non-wall IDs (53.2431ms)\n\u2714 a saved train-split score regrades to exact agreement (1532.2611ms)\n\u2714 every claim in the release card matches a saved artifact (493.118ms)\n\u2714 the bar tool rejects misuse and missing inputs (2044.0019ms)\n\u2714 a candidate that clears every criterion is adopted, and nothing is written (368.602ms)\n\u2714 a check regression is a tradeoff, not a win (197.7606ms)\n\u2714 an item shortfall is rejected (266.0698ms)\n\u2714 a Q8 outcome disagreement fails invariance even when the item bar is cleared (339.8287ms)\n\u2714 a repeated F16 pass that disagrees makes the result unstable (357.8253ms)\n\u2714 speed without two repeats is pending, never a silent adoption (205.4725ms)\n\u2714 adoption without regrade evidence is pending (375.4895ms)\n\u2714 a regrade disagreement invalidates the pass (530.8127ms)\n\u2714 a slower candidate is a tradeoff even when quality clears (726.1407ms)\n\u2714 a slow F16 arm is informational because its base was force-loaded (648.7346ms)\n\u2714 repeats that name different files are refused, not averaged (262.6059ms)\n\u2714 the same file cannot stand in for both containers (226.5922ms)\n\u2714 a non-v16 score is refused instead of measured against the wrong bar (311.4516ms)\n\u2714 a score whose outcomes are not the frozen v16 ids is refused (348.9426ms)\n\u2714 a base score from another pin is refused (704.9859ms)\n\u2714 a candidate cannot stand in for the baseline (670.6906ms)\n\u2714 a regrade from another pin is refused (413.4437ms)\n\u2714 the control tool rejects misuse and missing inputs (1100.6551ms)\n\u2714 a quiet window is READY and writes nothing (531.2125ms)\n\u2714 a loaded window is LOADED and refuses the spend (364.5927ms)\n\u2714 the 18% noise floor is allowed, 20% is not (418.6982ms)\n\u2714 a candidate or a short pass cannot be the control (378.7108ms)\n\u2714 a 62-item pass over a drifted ID set is refused (249.6406ms)\n\u2714 a missing clean-ids.txt is a hard error, not a silent pass (356.7795ms)\n\u2714 the plan runs a control first, then F16, Q8, their regrades, then the bar (2.1487ms)\n\u2714 every step carries a positive timeout (0.2687ms)\n\u2714 a failing step stops the chain before any later step runs (0.3641ms)\n\u2714 a fully green chain reports every step (0.1888ms)\n\u2714 preflight names a spent or partial candidate tag (5.0322ms)\n\u2714 a real run without human approval is refused before anything decodes (191.4899ms)\n\u2714 a dry run needs no approval, prints the chain and spends nothing (333.9244ms)\n\u2714 misuse is refused with a Why and a Fix (992.6901ms)\n\u2714 candidate identity accepts the selected bytes and names a mismatch (25.8201ms)\n\u2714 candidate identity names a missing file instead of hashing it (2.1271ms)\n\u2714 the audit rejects unknown flags and paths that escape the project (365.8199ms)\n\u2714 a task that is entirely corpus rows is reported as contaminated (152.2228ms)\n\u2714 the real run-13 corpus contaminates train2 code completely and nothing else (409.4098ms)\n\u2714 401 without token on every route (348.8757ms)\n\u2714 400 on invalid JSON with denied audit (8.2825ms)\n\u2714 400 on missing checkpointId (6.4634ms)\n\u2714 400 on non-string taskIds elements (3.5844ms)\n\u2714 400 on empty taskIds (3.4883ms)\n\u2714 duplicate taskIds are deduped in n (3.4623ms)\n\u2714 403 on holdout IDs (6.944ms)\n\u2714 approval fails closed when the environment value is unset (3.1022ms)\n\u2714 checkpoint metrics read train-only reports and reject traversal (15.9724ms)\n\u2714 read-only history excludes holdout files (5.2886ms)\n\u2714 malformed checkpoint path is 404 (6.8616ms)\n\u2714 unknown route is 404 (2.6222ms)\n\u2714 proposals: bad type rejected, default preserved, limit honored (16.6769ms)\n\u2714 429 after budget exhaustion with denied audit (436.3193ms)\n\u2714 train-only gate rejects unknown ids (1.0373ms)\n\u2714 train-only gate handles non-array input without throwing (0.855ms)\n\u2714 train manifest has zero overlap with sealed holdout and hashes match (6.1363ms)\n\u2714 freeze testHash is pinned to the canonical suite system prompt (37.5567ms)\n\u2714 the speculation benchmark rejects unknown flags and bad draft sizes (420.8419ms)\n\u2714 the benchmark decodes train-split prompts only and never a wall (3.0257ms)\n\u2714 template builder inserts the instruction exactly once (464.4307ms)\n\u2714 template builder fails closed on drift, overwrite, and usage (2745.286ms)\n\u2714 the report rejects misuse (735.5887ms)\n\u2714 it separates a style-only adapter from a capability gain (634.0533ms)\n\u2714 the recorded run-15 comparison shows 20 format flips and 4 changed items (240.0531ms)\n\u2714 v10 has 20 fresh out-of-family items and every reference passes (7570.8353ms)\n\u2714 v10 frozen items match the manifest and pin (30.0957ms)\n\u2714 v10 scorer is human-gated, one-shot, and pinned (0.8106ms)\n\u2714 regrade_saved knows the v10 split (0.6646ms)\n\u2714 v11 has 20 fresh out-of-family items and every reference passes (7816.1937ms)\n\u2714 v11 frozen items match the manifest and pin (14.1053ms)\n\u2714 v11 scorer is human-gated, one-shot, and pinned (0.8063ms)\n\u2714 regrade_saved knows the v11 split (0.6323ms)\n\u2714 v12 has 20 fresh out-of-family items and every reference passes (7875.9248ms)\n\u2714 v12 frozen items match the manifest and pin (16.8653ms)\n\u2714 v12 scorer is human-gated, one-shot, and pinned (0.7079ms)\n\u2714 regrade_saved knows the v12 split (0.5092ms)\n\u2714 v13 has 20 fresh out-of-family items and every reference passes (8191.8258ms)\n\u2714 v13 frozen items match the manifest and pin (13.3329ms)\n\u2714 v13 scorer is human-gated, one-shot, and pinned (0.8069ms)\n\u2714 regrade_saved knows the v13 split (1.1718ms)\n\u2714 v14 has 20 fresh out-of-family items and every reference passes (8175.4279ms)\n\u2714 v14 frozen items match the manifest and pin (11.8143ms)\n\u2714 v14 scorer is human-gated, one-shot, and pinned (0.7716ms)\n\u2714 regrade_saved knows the v14 split (1.2549ms)\n\u2714 v15 has 20 fresh out-of-family items and every reference passes (8254.2693ms)\n\u2714 v15 frozen items match the manifest and pin (11.3962ms)\n\u2714 v15 scorer is human-gated, one-shot, and pinned (0.8001ms)\n\u2714 regrade_saved knows the v15 split (0.6227ms)\n\u2714 v16 has 20 items over new families and no boolean expectations (11.5402ms)\n\u2714 v16 clears the static pre-freeze criteria (1087.033ms)\n\u2714 v16 freezes with zero overlap against every earlier wall and the corpus (8374.8097ms)\n\u2714 the v16 pin names its own split and the same grader commit as v15 (0.6787ms)\n\u2714 the v16 manifest records 20 items and the audited hashes (0.4483ms)\n\u2714 regrade_saved knows the v16 split (0.3162ms)\n\u2714 v3 code holdout has 20 unique, non-suite items (31.4635ms)\n\u2714 every v3 reference passes the suite's own evaluateResponse (8203.3342ms)\n\u2714 v3 pin3 pins the live item manifest and test hash (15.1454ms)\n\u2714 v4 has 20 unique, non-suite items and all references pass (7935.2832ms)\n\u2714 v4 pin4 pins the live manifest and item hash (11.6798ms)\n\u2714 v5 has 20 unique, non-suite items and all references pass (7742.6257ms)\n\u2714 v5 pin5 pins the live manifest and item hash (12.1932ms)\n\u2714 v6 has 20 unique, non-suite items and all references pass (8016.9445ms)\n\u2714 v6 pin6 pins the live manifest and item hash (22.1771ms)\n\u2714 v7 frozen items match the manifest and pin (15.9926ms)\n\u2714 v8 frozen items match the manifest and pin (11.4079ms)\n\u2714 v8 is retired and its scorer refuses to run (20.851ms)\n\u2714 v9 has 20 fresh out-of-family items and every reference passes (8138.8795ms)\n\u2714 v9 frozen items match the manifest and pin (13.7631ms)\n\u2714 v9 scorer is human-gated, one-shot, and pinned (0.7575ms)\n\u2714 regrade_saved knows the v9 split (0.5772ms)\n\u2714 the wall audit rejects an unknown flag before doing any work (281.4038ms)\n\u2714 v15 admits exactly the recorded mutant class (42849.6993ms)\n\u2714 every v15 reference passes under the pinned grader (39281.616ms)\n\u2714 the audit rejects misuse (857.9601ms)\n\u2714 v15 states a code-only constraint that no item enforces (447.5311ms)\n\u2714 the audit credits a wall that does enforce its constraint (351.298ms)\n\u2714 the gate rejects misuse before running any audit (2903.7717ms)\n\u2714 a wall that clears every criterion passes (5195.5833ms)\n\u2714 a wall with a free check and an unenforced constraint fails both (2565.6025ms)\n\u2714 the tool rejects misuse before reading anything (1189.0572ms)\n\u2714 ceiling/floor/usable are computed per item on a synthetic wall (814.1624ms)\n\u2714 the recorded v15 wall has 10 ceiling, 6 floor and 4 usable items (357.6122ms)\n\u2714 wsp freeze: probe manifest counted, holdout hash matches sealed, overlap 0 (44.2552ms)\n\u2714 wsp sanity: 9 items (3 code trace, 3 recall, 3 comprehension) with answers (1.9446ms)\n\u2714 wsp detector: textbook repeat flagged, clean math not flagged (0.7678ms)\n\u2714 wsp train-only: probe manifest has no sealed holdout IDs (1.8458ms)\n\u2714 wsp2 freeze: probe manifest counted, holdout hash matches sealed, overlap 0 (36.8689ms)\n\u2714 wsp2 sanity: shared 9-item battery with answers (1.7205ms)\n\u2714 wsp2 detector: degenerate copy repeat flagged, clean repeat not flagged (0.4838ms)\n\u2714 wsp2 sealed is disjoint from mode-1 ID space (1.685ms)\n\u2714 wsp4 freeze: probe manifest counted (30+0+9), holdout hash matches sealed, overlap 0 (37.1253ms)\n\u2714 wsp4 sanity: shared 9-item battery with answers (1.5652ms)\n\u2714 wsp4 detector: 8-gram math repeat flagged, clean math not flagged (0.4767ms)\n\u2714 wsp4 sealed is disjoint from mode-1 and mode-2 ID spaces (2.0987ms)\n\u2714 wsp4 random-control parity: seeds 9001,9002,9003, n=3, no cross-mode reuse (0.4454ms)\n\u2714 wsp4 win bars: vs-base 10pp, vs-best-random 5pp, sanity 2pp (9.9062ms)\n\u2714 wsp4 freeze CLI is fail-closed: --help exits 0 with usage and writes nothing; unknown flag exits 2 (448.4302ms)\n\u2714 WSP5 has two 10-item tests, unique against suite/v7/v8, and all references pass (6780.5743ms)\n\u2714 WSP5 manifests and pin match the live items (33.9889ms)\n\u2714 Q8 manifest records the exact quality and size result (8.9458ms)\n\u2714 WSP5 saved-text regrader never loads a model or decodes (1.0773ms)\n\u2714 WSP5b has two 10-item tests, unique against suite/v7/v8/WSP5, and all references pass (7310.5837ms)\n\u2714 WSP5b manifests and pin match the live items (32.8355ms)\n\u2714 WSP5b 3% manifest records the clean fresh-test win (10.2362ms)\n\u2714 WSP5b saved-text regrader never loads a model or decodes (1.0517ms)\n\u2714 WSP5c has two 30-item tests, unique against prior tests, and all references pass (18796.1419ms)\n\u2714 WSP5c manifests and pin match the live items (32.146ms)\n\u2714 WSP5c confirmation records the target failure (9.1644ms)\n\u2714 WSP5c saved-text regrader never loads a model or decodes (2.1967ms)\n\u2714 WSP6 has two 60-item tests, unique against prior tests, and all references pass (35165.9038ms)\n\u2714 WSP6 manifests and pin match the live items (36.9297ms)\n\u2714 WSP6 template confirmation records the pre-registered result (10.2591ms)\n\u2714 WSP6 saved-text regrader never loads a model or decodes (0.4773ms)\n\u2714 WSP7 has two 60-item tests over new families, and all references pass (35608.1796ms)\n\u2714 WSP7 manifests and pin match the live items (46.8981ms)\n\u2714 WSP7 transfer result records the pre-registered verdict (14.5004ms)\n\u2714 WSP7 saved-text regrader never loads a model or decodes (0.6508ms)\n\u2714 WSP8 has two 72-item tests over new families, and all references pass (37647.7395ms)\n\u2714 WSP8 manifests and pin match the live items (40.3905ms)\n\u2714 WSP8 precise-contract result records the pre-registered verdict (17.0375ms)\n\u2714 WSP8 saved-text regrader never loads a model or decodes (0.4293ms)\n\u2714 wsp verdict: thresholds match committed config (2.5526ms)\n\u2714 wsp verdict: recorded pilot is NOISE, not a win (0.7184ms)\n\u2714 wsp verdict: late revision is NOISE (clean direction, below bars) (0.6306ms)\n\u2714 wsp verdict: pair-507-100 replicates direction, still NOISE (0.4847ms)\n\u2714 wsp verdict: boost-507 vs two randoms is NOISE (second random 53.3%) (0.4175ms)\n\u2714 wsp verdict: real win passes (0.4274ms)\n\u2714 wsp verdict: matched-random gain without base cut is NOISE (0.3976ms)\n\u2714 wsp verdict: correctness regression is REJECT (0.4013ms)\n\u2714 wsp verdict: sanity break is DAMAGE even with loop cut (0.4223ms)\n\u2139 tests 287\n\u2139 suites 0\n\u2139 pass 287\n\u2139 fail 0\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 95162.1777",
+            "tail": [
+              "\u2714 WSP8 manifests and pin match the live items (40.3905ms)",
+              "\u2714 WSP8 precise-contract result records the pre-registered verdict (17.0375ms)",
+              "\u2714 WSP8 saved-text regrader never loads a model or decodes (0.4293ms)",
+              "\u2714 wsp verdict: thresholds match committed config (2.5526ms)",
+              "\u2714 wsp verdict: recorded pilot is NOISE, not a win (0.7184ms)",
+              "\u2714 wsp verdict: late revision is NOISE (clean direction, below bars) (0.6306ms)",
+              "\u2714 wsp verdict: pair-507-100 replicates direction, still NOISE (0.4847ms)",
+              "\u2714 wsp verdict: boost-507 vs two randoms is NOISE (second random 53.3%) (0.4175ms)",
+              "\u2714 wsp verdict: real win passes (0.4274ms)",
+              "\u2714 wsp verdict: matched-random gain without base cut is NOISE (0.3976ms)",
+              "\u2714 wsp verdict: correctness regression is REJECT (0.4013ms)",
+              "\u2714 wsp verdict: sanity break is DAMAGE even with loop cut (0.4223ms)",
+              "\u2139 tests 287",
+              "\u2139 suites 0",
+              "\u2139 pass 287",
+              "\u2139 fail 0",
+              "\u2139 cancelled 0",
+              "\u2139 skipped 0",
+              "\u2139 todo 0",
+              "\u2139 duration_ms 95162.1777"
+            ]
+          },
+          "gates": {
+            "passed": true,
+            "lines": [
+              "[PASS] hygiene",
+              "[PASS] guidelines",
+              "[PASS] secrets",
+              "[PASS] dependencies",
+              "[PASS] test"
+            ]
+          },
+          "delivery": {
+            "commit": "",
+            "short": "",
+            "pushed": false,
+            "push_error": null,
+            "empty": true,
+            "timestamp": "2026-11-22T14:15:51"
+          },
+          "timestamp": "2026-11-22T14:15:51",
+          "dirty_targets": []
+        }
+      ],
+      "total_commits": 159
+    }
+  ],
+  "stage": 1,
+  "window": 10,
+  "audited_commits": [
+    "1a2b140fb78e1d52f0db1d351a54720bdf2df499",
+    "f6991240d1d309d9e2f9032e455c5269bfc3a0f8",
+    "e984e2ee5eb89946a57bc3dd16dbfa321856fd74",
+    "191e7ff5b5b6971f7e58e752f4137ff11c3fb36b",
+    "68d8794de315ac3041846c9ede1755596f9dd05c",
+    "6cbad69a5a8c51264b39e773b0b0b525091aaea6",
+    "bafc4d41cfdcdad64a022fdb8047000433492b8e",
+    "ed9a87b7f913fcb3e518fac552ab5d7c4b4c3828",
+    "c381df7cf56a0738e58dd3c77fe788effb9a00b3",
+    "b1fef4d9b6a5ba91f47992d76a97636b4a4944fa"
+  ],
+  "last_audit": {
+    "run": "run-1",
+    "stage": 1,
+    "window": 10,
+    "commits": [
+      "1a2b140fb78e1d52f0db1d351a54720bdf2df499",
+      "f6991240d1d309d9e2f9032e455c5269bfc3a0f8",
+      "e984e2ee5eb89946a57bc3dd16dbfa321856fd74",
+      "191e7ff5b5b6971f7e58e752f4137ff11c3fb36b",
+      "68d8794de315ac3041846c9ede1755596f9dd05c",
+      "6cbad69a5a8c51264b39e773b0b0b525091aaea6",
+      "bafc4d41cfdcdad64a022fdb8047000433492b8e",
+      "ed9a87b7f913fcb3e518fac552ab5d7c4b4c3828",
+      "c381df7cf56a0738e58dd3c77fe788effb9a00b3",
+      "b1fef4d9b6a5ba91f47992d76a97636b4a4944fa"
+    ],
+    "new_commits": [
+      "1a2b140fb78e1d52f0db1d351a54720bdf2df499",
+      "f6991240d1d309d9e2f9032e455c5269bfc3a0f8",
+      "e984e2ee5eb89946a57bc3dd16dbfa321856fd74",
+      "191e7ff5b5b6971f7e58e752f4137ff11c3fb36b",
+      "68d8794de315ac3041846c9ede1755596f9dd05c",
+      "6cbad69a5a8c51264b39e773b0b0b525091aaea6",
+      "bafc4d41cfdcdad64a022fdb8047000433492b8e",
+      "ed9a87b7f913fcb3e518fac552ab5d7c4b4c3828",
+      "c381df7cf56a0738e58dd3c77fe788effb9a00b3",
+      "b1fef4d9b6a5ba91f47992d76a97636b4a4944fa"
+    ],
+    "prior_commits": [],
+    "findings": [
+      {
+        "code": "review-missing-pathtofileurl-import",
+        "category": "review",
+        "severity": "high",
+        "path": "scripts/run16_wall.mjs",
+        "line": 173,
+        "message": "The candidate-byte guard calls pathToFileURL at line 173 but the file imports only fileURLToPath from node:url. A real wall run therefore throws ReferenceError before any decode, so the chain cannot spend a tag even with the correct GGUFs and human approval; the dry-run path never touches this code, which is why the tests missed it.",
+        "evidence": "const duck = (relative) => pathToFileURL(path.join(duckRoot(), relative)).href;",
+        "commit": "bafc4d41cfdcdad64a022fdb8047000433492b8e",
+        "hunk": "bafc4d41cfdc:scripts/run16_wall.mjs#4",
+        "symbol": "",
+        "introduced": true,
+        "reproducible": false,
+        "fixable": true,
+        "interaction": "",
+        "repaired": true,
+        "source": "review",
+        "patch_old": "import { fileURLToPath } from \"node:url\";",
+        "patch_new": "import { fileURLToPath, pathToFileURL } from \"node:url\";"
+      },
+      {
+        "code": "review-utc-date-in-control-tag",
+        "category": "improvement",
+        "severity": "low",
+        "path": "scripts/run16_wall.mjs",
+        "line": 137,
+        "message": "The default control tag comes from a UTC date while the runbook and score files are stamped in the host's local +0300 zone. A wall run just after local midnight writes a control tag whose date disagrees with its own evidence and with the staged commands' YYYYMMDD; derive the default from local date components or require --date.",
+        "evidence": "const date = rawDate ?? new Date().toISOString().slice(0, 10).replaceAll(\"-\", \"\");",
+        "commit": "b1fef4d9b6a5ba91f47992d76a97636b4a4944fa",
+        "hunk": "b1fef4d9b6a5:scripts/run16_wall.mjs#1",
+        "symbol": "",
+        "introduced": true,
+        "reproducible": false,
+        "fixable": false,
+        "interaction": "",
+        "repaired": false,
+        "source": "review",
+        "patch_old": "",
+        "patch_new": ""
+      }
+    ],
+    "repairs": [
+      {
+        "code": "review-missing-pathtofileurl-import",
+        "path": "scripts/run16_wall.mjs",
+        "line": 173,
+        "summary": "applied review suggestion: The candidate-byte guard calls pathToFileURL at line 173 but the file imports on",
+        "test_name": "",
+        "applied": true
+      }
+    ],
+    "counts": {
+      "review": 1,
+      "improvement": 1
+    },
+    "reviewed": 8,
+    "review": {
+      "status": "reviewed",
+      "rejected": [],
+      "files": [
+        ".aikit/decisions.md",
+        "README.md",
+        "docs/run16-stage3-selection.md",
+        "package.json",
+        "scripts/run16_speed_control.mjs",
+        "scripts/run16_wall.mjs",
+        "tests/run16_speed_control.test.mjs",
+        "tests/run16_wall.test.mjs"
+      ],
+      "packet": ".aikit/reforge.reviews/stage-run-1-1-1a2b140fb78e.md",
+      "redacted": 0,
+      "coverage": {
+        "reported": 25,
+        "total": 25,
+        "carried": [],
+        "missing": [],
+        "unknown": [],
+        "invalid": []
+      },
+      "findings": [
+        {
+          "code": "review-missing-pathtofileurl-import",
+          "category": "review",
+          "severity": "high",
+          "path": "scripts/run16_wall.mjs",
+          "line": 173,
+          "message": "The candidate-byte guard calls pathToFileURL at line 173 but the file imports only fileURLToPath from node:url. A real wall run therefore throws ReferenceError before any decode, so the chain cannot spend a tag even with the correct GGUFs and human approval; the dry-run path never touches this code, which is why the tests missed it.",
+          "evidence": "const duck = (relative) => pathToFileURL(path.join(duckRoot(), relative)).href;",
+          "commit": "bafc4d41cfdcdad64a022fdb8047000433492b8e",
+          "hunk": "bafc4d41cfdc:scripts/run16_wall.mjs#4",
+          "symbol": "",
+          "introduced": true,
+          "reproducible": false,
+          "fixable": true,
+          "interaction": "",
+          "repaired": false,
+          "source": "review",
+          "patch_old": "import { fileURLToPath } from \"node:url\";",
+          "patch_new": "import { fileURLToPath, pathToFileURL } from \"node:url\";"
+        },
+        {
+          "code": "review-utc-date-in-control-tag",
+          "category": "improvement",
+          "severity": "low",
+          "path": "scripts/run16_wall.mjs",
+          "line": 137,
+          "message": "The default control tag comes from a UTC date while the runbook and score files are stamped in the host's local +0300 zone. A wall run just after local midnight writes a control tag whose date disagrees with its own evidence and with the staged commands' YYYYMMDD; derive the default from local date components or require --date.",
+          "evidence": "const date = rawDate ?? new Date().toISOString().slice(0, 10).replaceAll(\"-\", \"\");",
+          "commit": "b1fef4d9b6a5ba91f47992d76a97636b4a4944fa",
+          "hunk": "b1fef4d9b6a5:scripts/run16_wall.mjs#1",
+          "symbol": "",
+          "introduced": true,
+          "reproducible": false,
+          "fixable": false,
+          "interaction": "",
+          "repaired": false,
+          "source": "review",
+          "patch_old": "",
+          "patch_new": ""
+        }
+      ],
+      "attestations": []
+    },
+    "skipped": [],
+    "tests": {
+      "command": "node scripts/run-tests.mjs",
+      "code": 0,
+      "passed": true,
+      "output": "\u2714 converted GGUFs carry the exact HF chat template used in training (22902.3751ms)\n\u2714 the audit rejects misuse (472.936ms)\n\u2714 v15 carries 18 free checks out of 60 and four fully-free items (734.8287ms)\n\u2714 the free checks explain the observed sudoku-ok floor (263.3412ms)\n\u2714 checkpoint report declares every reproducibility field (4.0231ms)\n\u2714 holdout scorer is human-gated, one-shot, and audited (9.3201ms)\n\u2714 sft corpus gate refuses unfrozen data and non-train IDs (0.5143ms)\n\u2714 gen_hf holdout path requires the human approver (0.3902ms)\n\u2714 the run-16 corpus shares no id, entry, prompt or code with wall v16 (293.0566ms)\n\u2714 the run-16 corpus passes the degenerate gate (707.7701ms)\n\u2714 the README documents the corpus chain in dependency order (3.751ms)\n\u2714 every script in the chain exists and rejects unknown flags (162.8279ms)\n\u2714 each chain step's recorded identity is named in the README (0.5352ms)\n\u2714 the v15 wall has no row with a single expectation value (352.2826ms)\n\u2714 the frozen run-13 corpus reports exactly its recorded degenerate rows (875.8221ms)\n\u2714 the corpus audit refuses a path outside runs/corpus (205.2085ms)\n\u2714 no combined corpus row carries a sealed holdout ID (858.6429ms)\n\u2714 the teacher manifest IDs are disjoint from both sealed holds (0.778ms)\n\u2714 the train-split scorer always saves its generations (42.0857ms)\n\u2714 two identical decodes of the same items produce byte-identical text (15.5113ms)\n\u2714 a pin-named tree wins over the legacy name and the sibling checkout (20.6717ms)\n\u2714 the legacy tree still resolves when the pin-named tree is absent (8.4912ms)\n\u2714 without any materialized tree the sibling checkout is the fallback (20.9077ms)\n\u2714 the newest pin's commit decides when two commits are materialized (12.392ms)\n\u2714 a malformed pin does not hide a valid one, and the override wins (11.5624ms)\n\u2714 the newest pin's tree wins and the legacy name is the fallback (1142.8841ms)\n\u2714 without a materialized tree the sibling checkout is the fallback, and the override wins (551.4996ms)\n\u2714 no Python tool reads the sibling suite path directly any more (2.4262ms)\n\u2714 shared prompts match across live and pinned; the live tree only adds new ones (433.3865ms)\n\u2714 no ESM module calls require() (2985.9737ms)\n\u2714 every freeze/corpus check script rejects an unknown flag with exit 2 (4685.3868ms)\n\u2714 every --check script documents its contract in a usage line (2.5672ms)\n\u2714 every freeze script under scripts/ has a strict or checked flag path (4.6774ms)\n\u2714 with both splits present the active v2 split is selected (1037.0613ms)\n\u2714 v1 is reachable only when named, and it warns (462.4557ms)\n\u2714 an unknown split version is refused, and v1 is the fallback when v2 is absent (996.0375ms)\n\u2714 gen_hf records the split it generated from (521.2247ms)\n\u2714 GGUF scorer is human-gated for holdout and records hashes (7.7366ms)\n\u2714 GGUF scorer --help exits 0 without touching runs (400.6597ms)\n\u2714 canonical pins verify LF and CRLF checkouts by normalizing line endings (22.3174ms)\n\u2714 a legacy pin without lineEndings still hashes exact bytes (5.0349ms)\n\u2714 grader pin fails closed when a pinned file changes (15.1659ms)\n\u2714 grader pin fails closed when a pinned file is missing (2.7576ms)\n\u2714 grader pin rejects an unknown line-ending convention (2.6822ms)\n\u2714 pin hash is stable and not empty (10.1534ms)\n\u2714 v2 pin carries the new split and records the burned v1 seal (9.915ms)\n\u2714 v2 holdout is disjoint from v2 train, the corpus, and the burned v1 seal (12.4217ms)\n\u2714 v7 and v8 pins share the canonical LF grader identity at one commit (1.8251ms)\n\u2714 the newest numbered pin is selected, never the legacy v1 pin (734.5167ms)\n\u2714 a holdout report takes the newest pin that records its split hash (485.0281ms)\n\u2714 a holdout report without a qualifying pin fails closed (809.2113ms)\n\u2714 an explicit pin wins, and a bad one is refused instead of ignored (1174.8527ms)\n\u2714 the legacy pin is the fallback only when no numbered pin exists (446.9104ms)\n\u2714 every report consumer records which pin file it named (1.1275ms)\n\u2714 freeze_split has no dead taskHoldout import (15.7452ms)\n\u2714 freeze_split overlap audit is global across source groups (IDEA-1563) (1.0412ms)\n\u2714 freeze_split CLI contract: help/unknown/dry-run/check fail closed without writes (907.443ms)\n\u2714 freeze_split_v2 CLI contract: help/unknown/dry-run/check fail closed without writes (1095.3335ms)\n\u2714 payload_audit accepts --since=N and rejects negative/missing (773.4842ms)\n\u2714 probe rejects non-numeric and out-of-range accuracies (673.7533ms)\n\u2714 janitor check passes on the pinned baseline (IDEA-1575) (381.6294ms)\n\u2714 janitor fails closed on unknown flags and missing baseline (451.1172ms)\n\u2714 janitor detects gram regression on fixtures (262.5906ms)\n\u2714 gauge rescale audit detects rank flips and validates inputs (IDEA-1391/1364) (1740.8503ms)\n\u2714 probe cloze and conditioning audits separate skill from memory (IDEA-1489/1465) (1571.9637ms)\n\u2714 probe swap audit separates memorized from learned attributes (IDEA-1413) (1372.4111ms)\n\u2714 reviewer framing probe gates reviewer admission (IDEA-1348) (807.6435ms)\n\u2714 eval_gens rubric and blind audit stay text-free (IDEA-1481) (259.976ms)\n\u2714 sft exposes tuning-chain flags with stable defaults (IDEA-1417/1593/1633/1634) (12428.4294ms)\n\u2714 tuning gap guard and prefix gate report verdicts on fixtures (IDEA-1417/1579) (964.714ms)\n\u2714 lora yaml declares the depth-fraction precision ladder (IDEA-1634) (8.623ms)\n\u2714 diff and ablate fail closed on --help and missing files (581.5995ms)\n\u2714 eval_gens missing tag exits 2 with Why (133.519ms)\n\u2714 grade_gates dual-rule audit, placeholder scan and collapse verdict (IDEA-1411/1409/1557) (1.9853ms)\n\u2714 score_train unknown model exits 2 with Why (19561.3177ms)\n\u2714 gen_hf unknown --zero is fail-closed exit 2 (1.7095ms)\n\u2714 sft smoke defines pair_texts from SYNTHETIC (0.6561ms)\n\u2714 wsp_edit validation rejects bad specs before torch (1470.621ms)\n\u2714 package description has no leading space (0.6044ms)\n\u2714 sft masked_labels masks pads with -100 (5761.846ms)\n\u2714 sft build_example masks the chat prompt and trains completion tokens only (4485.9365ms)\n\u2714 gen_hf topdec_targets balances lora_A and lora_B (130.8913ms)\n\u2714 sft --help works under a held lock (393.7185ms)\n\u2714 gen_hf missing ablation report is fail-closed exit 2 (0.6594ms)\n\u2714 suite bridges fail closed with Why on bad root (264.4109ms)\n\u2714 stats medianSorted is the true median, not median-of-medians (0.959ms)\n\u2714 payload_audit word-boundary: lightweights is not weights (105.1123ms)\n\u2714 gitignore dedupes .aikit bak rule but still ignores (112.9194ms)\n\u2714 runtime floors: node>=20, python>=3.10 (49.8623ms)\n\u2714 aikit scaffold json is well-formed with schema keys (14.4361ms)\n\u2714 sealed and transient paths stay git-ignored (210.4021ms)\n\u2714 README names every npm script (2.5575ms)\n\u2714 brand SVGs are well-formed XML (163.1648ms)\n\u2714 npm script file targets exist (11.6314ms)\n\u2714 base.yaml carries the machine-readable HF revision pin (9.3418ms)\n\u2714 LICENSE resolves the package.json pointer (0.5203ms)\n\u2714 quality per second is quality fraction times throughput, per GB is rate over size (1.7042ms)\n\u2714 faster throughput must raise quality per second, not lower it (0.4027ms)\n\u2714 missing or zero measurements give null, never Infinity or NaN (0.1888ms)\n\u2714 preflight hands the converter checkpoints/<out> for both quantizations (39.7715ms)\n\u2714 README names the merged path the converter actually needs (1.081ms)\n\u2714 merge_adapter documents its checkpoints/ output convention in code (0.9985ms)\n\u2714 preflight rejects unknown flags and reports Why/Fix (239.3697ms)\n\u2714 preflight covers every precondition the deferred arms depend on (63121.1094ms)\n\u2714 preflight refuses a tag whose holdout namespace is already spent (30294.0495ms)\n\u2714 a failing reference passes on the first attempt is returned as-is (1.7001ms)\n\u2714 a wrong answer is never retried even when it fails every case (0.364ms)\n\u2714 a harness timeout is retried until it passes (0.3569ms)\n\u2714 persistent timeouts stop after the attempt cap and keep the failure (0.2599ms)\n\u2714 timedOut ignores failures whose detail is a real verdict (0.1804ms)\n\u2714 saved-text regrader has a no-write help contract (156.8308ms)\n\u2714 saved-text regrader never loads a model or decodes (6.4533ms)\n\u2714 a truncated saved-text set is refused instead of reporting agreement (461.4378ms)\n\u2714 a duplicated saved-text file is refused instead of reporting agreement (221.9422ms)\n\u2714 the full saved-text set still regrades to exact agreement (8288.0628ms)\n\u2714 the regrader falls back to the pinned suite for non-wall IDs (53.2431ms)\n\u2714 a saved train-split score regrades to exact agreement (1532.2611ms)\n\u2714 every claim in the release card matches a saved artifact (493.118ms)\n\u2714 the bar tool rejects misuse and missing inputs (2044.0019ms)\n\u2714 a candidate that clears every criterion is adopted, and nothing is written (368.602ms)\n\u2714 a check regression is a tradeoff, not a win (197.7606ms)\n\u2714 an item shortfall is rejected (266.0698ms)\n\u2714 a Q8 outcome disagreement fails invariance even when the item bar is cleared (339.8287ms)\n\u2714 a repeated F16 pass that disagrees makes the result unstable (357.8253ms)\n\u2714 speed without two repeats is pending, never a silent adoption (205.4725ms)\n\u2714 adoption without regrade evidence is pending (375.4895ms)\n\u2714 a regrade disagreement invalidates the pass (530.8127ms)\n\u2714 a slower candidate is a tradeoff even when quality clears (726.1407ms)\n\u2714 a slow F16 arm is informational because its base was force-loaded (648.7346ms)\n\u2714 repeats that name different files are refused, not averaged (262.6059ms)\n\u2714 the same file cannot stand in for both containers (226.5922ms)\n\u2714 a non-v16 score is refused instead of measured against the wrong bar (311.4516ms)\n\u2714 a score whose outcomes are not the frozen v16 ids is refused (348.9426ms)\n\u2714 a base score from another pin is refused (704.9859ms)\n\u2714 a candidate cannot stand in for the baseline (670.6906ms)\n\u2714 a regrade from another pin is refused (413.4437ms)\n\u2714 the control tool rejects misuse and missing inputs (1100.6551ms)\n\u2714 a quiet window is READY and writes nothing (531.2125ms)\n\u2714 a loaded window is LOADED and refuses the spend (364.5927ms)\n\u2714 the 18% noise floor is allowed, 20% is not (418.6982ms)\n\u2714 a candidate or a short pass cannot be the control (378.7108ms)\n\u2714 a 62-item pass over a drifted ID set is refused (249.6406ms)\n\u2714 a missing clean-ids.txt is a hard error, not a silent pass (356.7795ms)\n\u2714 the plan runs a control first, then F16, Q8, their regrades, then the bar (2.1487ms)\n\u2714 every step carries a positive timeout (0.2687ms)\n\u2714 a failing step stops the chain before any later step runs (0.3641ms)\n\u2714 a fully green chain reports every step (0.1888ms)\n\u2714 preflight names a spent or partial candidate tag (5.0322ms)\n\u2714 a real run without human approval is refused before anything decodes (191.4899ms)\n\u2714 a dry run needs no approval, prints the chain and spends nothing (333.9244ms)\n\u2714 misuse is refused with a Why and a Fix (992.6901ms)\n\u2714 candidate identity accepts the selected bytes and names a mismatch (25.8201ms)\n\u2714 candidate identity names a missing file instead of hashing it (2.1271ms)\n\u2714 the audit rejects unknown flags and paths that escape the project (365.8199ms)\n\u2714 a task that is entirely corpus rows is reported as contaminated (152.2228ms)\n\u2714 the real run-13 corpus contaminates train2 code completely and nothing else (409.4098ms)\n\u2714 401 without token on every route (348.8757ms)\n\u2714 400 on invalid JSON with denied audit (8.2825ms)\n\u2714 400 on missing checkpointId (6.4634ms)\n\u2714 400 on non-string taskIds elements (3.5844ms)\n\u2714 400 on empty taskIds (3.4883ms)\n\u2714 duplicate taskIds are deduped in n (3.4623ms)\n\u2714 403 on holdout IDs (6.944ms)\n\u2714 approval fails closed when the environment value is unset (3.1022ms)\n\u2714 checkpoint metrics read train-only reports and reject traversal (15.9724ms)\n\u2714 read-only history excludes holdout files (5.2886ms)\n\u2714 malformed checkpoint path is 404 (6.8616ms)\n\u2714 unknown route is 404 (2.6222ms)\n\u2714 proposals: bad type rejected, default preserved, limit honored (16.6769ms)\n\u2714 429 after budget exhaustion with denied audit (436.3193ms)\n\u2714 train-only gate rejects unknown ids (1.0373ms)\n\u2714 train-only gate handles non-array input without throwing (0.855ms)\n\u2714 train manifest has zero overlap with sealed holdout and hashes match (6.1363ms)\n\u2714 freeze testHash is pinned to the canonical suite system prompt (37.5567ms)\n\u2714 the speculation benchmark rejects unknown flags and bad draft sizes (420.8419ms)\n\u2714 the benchmark decodes train-split prompts only and never a wall (3.0257ms)\n\u2714 template builder inserts the instruction exactly once (464.4307ms)\n\u2714 template builder fails closed on drift, overwrite, and usage (2745.286ms)\n\u2714 the report rejects misuse (735.5887ms)\n\u2714 it separates a style-only adapter from a capability gain (634.0533ms)\n\u2714 the recorded run-15 comparison shows 20 format flips and 4 changed items (240.0531ms)\n\u2714 v10 has 20 fresh out-of-family items and every reference passes (7570.8353ms)\n\u2714 v10 frozen items match the manifest and pin (30.0957ms)\n\u2714 v10 scorer is human-gated, one-shot, and pinned (0.8106ms)\n\u2714 regrade_saved knows the v10 split (0.6646ms)\n\u2714 v11 has 20 fresh out-of-family items and every reference passes (7816.1937ms)\n\u2714 v11 frozen items match the manifest and pin (14.1053ms)\n\u2714 v11 scorer is human-gated, one-shot, and pinned (0.8063ms)\n\u2714 regrade_saved knows the v11 split (0.6323ms)\n\u2714 v12 has 20 fresh out-of-family items and every reference passes (7875.9248ms)\n\u2714 v12 frozen items match the manifest and pin (16.8653ms)\n\u2714 v12 scorer is human-gated, one-shot, and pinned (0.7079ms)\n\u2714 regrade_saved knows the v12 split (0.5092ms)\n\u2714 v13 has 20 fresh out-of-family items and every reference passes (8191.8258ms)\n\u2714 v13 frozen items match the manifest and pin (13.3329ms)\n\u2714 v13 scorer is human-gated, one-shot, and pinned (0.8069ms)\n\u2714 regrade_saved knows the v13 split (1.1718ms)\n\u2714 v14 has 20 fresh out-of-family items and every reference passes (8175.4279ms)\n\u2714 v14 frozen items match the manifest and pin (11.8143ms)\n\u2714 v14 scorer is human-gated, one-shot, and pinned (0.7716ms)\n\u2714 regrade_saved knows the v14 split (1.2549ms)\n\u2714 v15 has 20 fresh out-of-family items and every reference passes (8254.2693ms)\n\u2714 v15 frozen items match the manifest and pin (11.3962ms)\n\u2714 v15 scorer is human-gated, one-shot, and pinned (0.8001ms)\n\u2714 regrade_saved knows the v15 split (0.6227ms)\n\u2714 v16 has 20 items over new families and no boolean expectations (11.5402ms)\n\u2714 v16 clears the static pre-freeze criteria (1087.033ms)\n\u2714 v16 freezes with zero overlap against every earlier wall and the corpus (8374.8097ms)\n\u2714 the v16 pin names its own split and the same grader commit as v15 (0.6787ms)\n\u2714 the v16 manifest records 20 items and the audited hashes (0.4483ms)\n\u2714 regrade_saved knows the v16 split (0.3162ms)\n\u2714 v3 code holdout has 20 unique, non-suite items (31.4635ms)\n\u2714 every v3 reference passes the suite's own evaluateResponse (8203.3342ms)\n\u2714 v3 pin3 pins the live item manifest and test hash (15.1454ms)\n\u2714 v4 has 20 unique, non-suite items and all references pass (7935.2832ms)\n\u2714 v4 pin4 pins the live manifest and item hash (11.6798ms)\n\u2714 v5 has 20 unique, non-suite items and all references pass (7742.6257ms)\n\u2714 v5 pin5 pins the live manifest and item hash (12.1932ms)\n\u2714 v6 has 20 unique, non-suite items and all references pass (8016.9445ms)\n\u2714 v6 pin6 pins the live manifest and item hash (22.1771ms)\n\u2714 v7 frozen items match the manifest and pin (15.9926ms)\n\u2714 v8 frozen items match the manifest and pin (11.4079ms)\n\u2714 v8 is retired and its scorer refuses to run (20.851ms)\n\u2714 v9 has 20 fresh out-of-family items and every reference passes (8138.8795ms)\n\u2714 v9 frozen items match the manifest and pin (13.7631ms)\n\u2714 v9 scorer is human-gated, one-shot, and pinned (0.7575ms)\n\u2714 regrade_saved knows the v9 split (0.5772ms)\n\u2714 the wall audit rejects an unknown flag before doing any work (281.4038ms)\n\u2714 v15 admits exactly the recorded mutant class (42849.6993ms)\n\u2714 every v15 reference passes under the pinned grader (39281.616ms)\n\u2714 the audit rejects misuse (857.9601ms)\n\u2714 v15 states a code-only constraint that no item enforces (447.5311ms)\n\u2714 the audit credits a wall that does enforce its constraint (351.298ms)\n\u2714 the gate rejects misuse before running any audit (2903.7717ms)\n\u2714 a wall that clears every criterion passes (5195.5833ms)\n\u2714 a wall with a free check and an unenforced constraint fails both (2565.6025ms)\n\u2714 the tool rejects misuse before reading anything (1189.0572ms)\n\u2714 ceiling/floor/usable are computed per item on a synthetic wall (814.1624ms)\n\u2714 the recorded v15 wall has 10 ceiling, 6 floor and 4 usable items (357.6122ms)\n\u2714 wsp freeze: probe manifest counted, holdout hash matches sealed, overlap 0 (44.2552ms)\n\u2714 wsp sanity: 9 items (3 code trace, 3 recall, 3 comprehension) with answers (1.9446ms)\n\u2714 wsp detector: textbook repeat flagged, clean math not flagged (0.7678ms)\n\u2714 wsp train-only: probe manifest has no sealed holdout IDs (1.8458ms)\n\u2714 wsp2 freeze: probe manifest counted, holdout hash matches sealed, overlap 0 (36.8689ms)\n\u2714 wsp2 sanity: shared 9-item battery with answers (1.7205ms)\n\u2714 wsp2 detector: degenerate copy repeat flagged, clean repeat not flagged (0.4838ms)\n\u2714 wsp2 sealed is disjoint from mode-1 ID space (1.685ms)\n\u2714 wsp4 freeze: probe manifest counted (30+0+9), holdout hash matches sealed, overlap 0 (37.1253ms)\n\u2714 wsp4 sanity: shared 9-item battery with answers (1.5652ms)\n\u2714 wsp4 detector: 8-gram math repeat flagged, clean math not flagged (0.4767ms)\n\u2714 wsp4 sealed is disjoint from mode-1 and mode-2 ID spaces (2.0987ms)\n\u2714 wsp4 random-control parity: seeds 9001,9002,9003, n=3, no cross-mode reuse (0.4454ms)\n\u2714 wsp4 win bars: vs-base 10pp, vs-best-random 5pp, sanity 2pp (9.9062ms)\n\u2714 wsp4 freeze CLI is fail-closed: --help exits 0 with usage and writes nothing; unknown flag exits 2 (448.4302ms)\n\u2714 WSP5 has two 10-item tests, unique against suite/v7/v8, and all references pass (6780.5743ms)\n\u2714 WSP5 manifests and pin match the live items (33.9889ms)\n\u2714 Q8 manifest records the exact quality and size result (8.9458ms)\n\u2714 WSP5 saved-text regrader never loads a model or decodes (1.0773ms)\n\u2714 WSP5b has two 10-item tests, unique against suite/v7/v8/WSP5, and all references pass (7310.5837ms)\n\u2714 WSP5b manifests and pin match the live items (32.8355ms)\n\u2714 WSP5b 3% manifest records the clean fresh-test win (10.2362ms)\n\u2714 WSP5b saved-text regrader never loads a model or decodes (1.0517ms)\n\u2714 WSP5c has two 30-item tests, unique against prior tests, and all references pass (18796.1419ms)\n\u2714 WSP5c manifests and pin match the live items (32.146ms)\n\u2714 WSP5c confirmation records the target failure (9.1644ms)\n\u2714 WSP5c saved-text regrader never loads a model or decodes (2.1967ms)\n\u2714 WSP6 has two 60-item tests, unique against prior tests, and all references pass (35165.9038ms)\n\u2714 WSP6 manifests and pin match the live items (36.9297ms)\n\u2714 WSP6 template confirmation records the pre-registered result (10.2591ms)\n\u2714 WSP6 saved-text regrader never loads a model or decodes (0.4773ms)\n\u2714 WSP7 has two 60-item tests over new families, and all references pass (35608.1796ms)\n\u2714 WSP7 manifests and pin match the live items (46.8981ms)\n\u2714 WSP7 transfer result records the pre-registered verdict (14.5004ms)\n\u2714 WSP7 saved-text regrader never loads a model or decodes (0.6508ms)\n\u2714 WSP8 has two 72-item tests over new families, and all references pass (37647.7395ms)\n\u2714 WSP8 manifests and pin match the live items (40.3905ms)\n\u2714 WSP8 precise-contract result records the pre-registered verdict (17.0375ms)\n\u2714 WSP8 saved-text regrader never loads a model or decodes (0.4293ms)\n\u2714 wsp verdict: thresholds match committed config (2.5526ms)\n\u2714 wsp verdict: recorded pilot is NOISE, not a win (0.7184ms)\n\u2714 wsp verdict: late revision is NOISE (clean direction, below bars) (0.6306ms)\n\u2714 wsp verdict: pair-507-100 replicates direction, still NOISE (0.4847ms)\n\u2714 wsp verdict: boost-507 vs two randoms is NOISE (second random 53.3%) (0.4175ms)\n\u2714 wsp verdict: real win passes (0.4274ms)\n\u2714 wsp verdict: matched-random gain without base cut is NOISE (0.3976ms)\n\u2714 wsp verdict: correctness regression is REJECT (0.4013ms)\n\u2714 wsp verdict: sanity break is DAMAGE even with loop cut (0.4223ms)\n\u2139 tests 287\n\u2139 suites 0\n\u2139 pass 287\n\u2139 fail 0\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 95162.1777",
+      "tail": [
+        "\u2714 WSP8 manifests and pin match the live items (40.3905ms)",
+        "\u2714 WSP8 precise-contract result records the pre-registered verdict (17.0375ms)",
+        "\u2714 WSP8 saved-text regrader never loads a model or decodes (0.4293ms)",
+        "\u2714 wsp verdict: thresholds match committed config (2.5526ms)",
+        "\u2714 wsp verdict: recorded pilot is NOISE, not a win (0.7184ms)",
+        "\u2714 wsp verdict: late revision is NOISE (clean direction, below bars) (0.6306ms)",
+        "\u2714 wsp verdict: pair-507-100 replicates direction, still NOISE (0.4847ms)",
+        "\u2714 wsp verdict: boost-507 vs two randoms is NOISE (second random 53.3%) (0.4175ms)",
+        "\u2714 wsp verdict: real win passes (0.4274ms)",
+        "\u2714 wsp verdict: matched-random gain without base cut is NOISE (0.3976ms)",
+        "\u2714 wsp verdict: correctness regression is REJECT (0.4013ms)",
+        "\u2714 wsp verdict: sanity break is DAMAGE even with loop cut (0.4223ms)",
+        "\u2139 tests 287",
+        "\u2139 suites 0",
+        "\u2139 pass 287",
+        "\u2139 fail 0",
+        "\u2139 cancelled 0",
+        "\u2139 skipped 0",
+        "\u2139 todo 0",
+        "\u2139 duration_ms 95162.1777"
+      ]
+    },
+    "gates": {
+      "passed": true,
+      "lines": [
+        "[PASS] hygiene",
+        "[PASS] guidelines",
+        "[PASS] secrets",
+        "[PASS] dependencies",
+        "[PASS] test"
+      ]
+    },
+    "delivery": {
+      "commit": "",
+      "short": "",
+      "pushed": false,
+      "push_error": null,
+      "empty": true,
+      "timestamp": "2026-11-22T14:15:51"
+    },
+    "timestamp": "2026-11-22T14:15:51",
+    "dirty_targets": []
+  },
+  "history": []
+}
