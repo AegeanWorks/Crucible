@@ -66,7 +66,7 @@ try {
   manifest = JSON.parse(await readFile(path.join(ROOT, "data", "train2.manifest.json"), "utf8"));
 } catch {
   try {
-    manifest = JSON.parse(await readFile(path.join(ROOT, "data", "train.manifest.json"), "utf8"));
+    manifest = { trainIds: {} }; // v1 allowlist retired; fail closed (ADR-044)
   } catch {
     manifest = { trainIds: {} };
   }
