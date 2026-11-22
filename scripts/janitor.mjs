@@ -172,7 +172,7 @@ if (!regress.length && !embedRegress.length) {
   process.stdout.write(`[janitor] ok ${Object.keys(shared).length} train IDs within baseline (holdout grams indexed: ${holdGrams.size})\n`);
   process.exit(0);
 }
-for (const r of regress.slice(0, 20)) process.stderr.write(`[janitor] REGRESS train ${r.id} shared-13g ${r.pinned ?? "new"} -> ${r.shared} (gram e.g. ${sha12(r.id)})\n`);
+for (const r of regress.slice(0, 20)) process.stderr.write(`[janitor] REGRESS train ${r.id} shared-13g ${r.pinned ?? "new"} -> ${r.shared} (id sha ${sha12(r.id)})\n`);
 for (const id of embedRegress.slice(0, 20)) process.stderr.write(`[janitor] REGRESS train ${id} embedding cosine ${embedHits[id]}\n`);
 process.stderr.write(`Why: train/holdout n-gram overlap grew past the pinned baseline (${regress.length} gram, ${embedRegress.length} embedding). Fix: remove the overlapping train rows, or re-pin once with CRUCIBLE_ALLOW_BASELINE=human.\n`);
 process.exit(1);
