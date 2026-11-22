@@ -113,7 +113,7 @@ export const server = http.createServer(async (req, res) => {
   }
   const ckMatch = /^\/checkpoints\/([^/]+)\/metrics$/.exec(url.pathname);
   if (req.method === "GET" && ckMatch) {
-    let id; try { id = decodeURIComponent(ckMatch[1]); } catch { return send(res, 404, { error: "malformed checkpoint path" }); }
+    let id; try { id = decodeURIComponent(ckMatch[1]); } catch { await audit({ route: "checkpoint-metrics", kind: "denied", reason: "malformed-encoding" }); return send(res, 404, { error: "malformed checkpoint path" }); }
     if (!safeCheckpointId(id) || /holdout/i.test(id)) {
       await audit({ route: "checkpoint-metrics", kind: "denied", reason: "malformed-id" });
       return send(res, 404, { error: "malformed checkpoint path" });

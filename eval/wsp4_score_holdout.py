@@ -21,7 +21,7 @@ def norm_num(s):
     if "/" in s and re.fullmatch(r"-?\d+(\.\d+)?/-?\d+(\.\d+)?", s.replace(" ", "")):
         a, b = s.replace(" ", "").split("/")
         try: return float(a)/float(b)
-        except: return None
+        except Exception: return None
     m = re.search(r"-?\d+(\.\d+)?", s)
     return float(m.group(0)) if m else None
 
@@ -51,7 +51,7 @@ def main():
         nums = re.findall(r"-?\d+(?:\.\d+)?", text.replace(",", ""))
         if nums and exp is not None:
             try: got = float(nums[-1])
-            except: got = None
+            except Exception: got = None
         em = (abs(got-exp) < max(1e-6, abs(exp)*1e-6)) if (got is not None and exp is not None) else False
         if em and not f["loop"]: exacts += 1
         loops += 1 if f["loop"] else 0
