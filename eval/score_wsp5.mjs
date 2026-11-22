@@ -18,7 +18,7 @@ const duck = (file) => pathToFileURL(path.join(DUCK, file)).href;
 const sha = (data) => createHash("sha256").update(data).digest("hex");
 
 const args = Object.fromEntries(
-  process.argv.slice(2).map((a, i, l) => (a.startsWith("--") ? [a.slice(2), l[i + 1]?.startsWith("--") ? true : l[i + 1]] : [])).filter((x) => x.length),
+  process.argv.slice(2).map((a, i, l) => (a.startsWith("--") ? [a.slice(2), (l[i + 1] === undefined || l[i + 1].startsWith("--")) ? true : l[i + 1]] : [])).filter((x) => x.length),
 );
 if (process.argv.includes("--help") || process.argv.includes("-h")) {
   process.stdout.write("Usage: node eval/score_wsp5.mjs --file <name.gguf> --tag <tag> [--context 4096] [--force]\n");

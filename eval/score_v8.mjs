@@ -65,12 +65,12 @@ const pin = JSON.parse(await readFile(path.join(ROOT, "data", "grader.pin8.json"
 await verifyPin(pin, DUCK);
 const manifestText = await readFile(path.join(ROOT, "data", "v8-code.manifest.json"), "utf8");
 if (sha(manifestText) !== pin.v8CodeManifestSha256) {
-  console.error("Why: v8 manifest drifted from pin4. Fix: do not score; re-freeze only with a recorded reason.");
+  console.error("Why: v8 manifest drifted from pin8. Fix: do not score; re-freeze only with a recorded reason.");
   process.exit(1);
 }
 const normalized = V8_CODE_ITEMS.map(({ ref, ...rest }) => rest);
 if (sha(JSON.stringify(normalized)) !== pin.itemsHash) {
-  console.error("Why: live v8 items drifted from pin4. Fix: do not score; do not edit the exam.");
+  console.error("Why: live v8 items drifted from pin8. Fix: do not score; do not edit the exam.");
   process.exit(1);
 }
 if (sha(JSON.stringify(normalized)) !== pin.v8TestHash) {
