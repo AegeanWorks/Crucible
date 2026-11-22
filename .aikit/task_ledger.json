@@ -13,68 +13,6 @@
   },
   "checkpoints": [
     {
-      "task_id": "crucible-run15",
-      "phase": "in_progress",
-      "phase_num": 5,
-      "description": "[12/12] Review 27: quantified check accounting - 18/60 v15 checks (30%) are free to a constant, four items have zero discriminating checks; the first dynamic probe took 360s so it was replaced by a static model that reproduces it exactly in 0.2s; 3 tests in 1.8s; 240/240 suite in 286s; 5/5 gates; ADR-099; checklists: passed",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1795110431.9745846,
-      "timestamp_str": "2026-11-19 20:47:11",
-      "agent": "kilo:crucible-run15"
-    },
-    {
-      "task_id": "crucible-run15",
-      "phase": "in_progress",
-      "phase_num": 5,
-      "description": "[13/13] Cleanup: removed 8 failed candidate/ablated GGUFs and 4 run-15 checkpoint dirs (28.08 GB); verified no ModelDuck or config dependency first and the serving sha unchanged (5EF260AA); cache 30.39 -> 13.95 GB; all evidence kept; 243/243; 5/5 gates; ADR-101",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1795114061.1898718,
-      "timestamp_str": "2026-11-19 21:47:41",
-      "agent": "kilo:crucible-run15"
-    },
-    {
-      "task_id": "crucible-run15",
-      "phase": "in_progress",
-      "phase_num": 5,
-      "description": "[14/14] Release prep: staged a compliant HF bundle (card with validated YAML, Apache-2.0 text, manifest with sha256) and gated all 15 published figures against the saved run-15 scores via scripts/verify_release.mjs + a test; upload blocked - no HF credential on this host (LocalTokenNotFoundError); 244/244; ADRs 102-103",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1795117379.8586268,
-      "timestamp_str": "2026-11-19 22:42:59",
-      "agent": "kilo:crucible-run15"
-    },
-    {
-      "task_id": "crucible-run15",
-      "phase": "in_progress",
-      "phase_num": 4,
-      "description": "[15/15] Final Phase 4: 244/244 tests, aikit 5/5 gates, docs check clean; release bundle gated; run-16 plan recorded",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1795119746.182496,
-      "timestamp_str": "2026-11-19 23:22:26",
-      "agent": "kilo:crucible-run15",
-      "checklists": "passed"
-    },
-    {
-      "task_id": "crucible-run15",
-      "phase": "completed",
-      "phase_num": 5,
-      "description": "Task 'crucible-run15' completed successfully.",
-      "status": "completed",
-      "timestamp": 1795119931.0094783,
-      "timestamp_str": "2026-11-19 23:25:31",
-      "agent": "kilo:crucible-run15",
-      "head": "7835ffea352c6555b398cbdcdf0d50153c46aec8",
-      "delivery": {
-        "roots": [
-          "."
-        ],
-        "forced": true
-      }
-    },
-    {
       "task_id": "crucible-run16",
       "phase": "in_progress",
       "phase_num": 2,
@@ -331,6 +269,94 @@
         "next": "owner sets HOLDOUT_APPROVER=human and runs npm run wall16 -- --date <YYYYMMDD> in a quiet window",
         "evidence": "f699124, ADR-123..126, docs/run16-stage3-selection.md"
       }
+    },
+    {
+      "task_id": "reforge:run-1",
+      "phase": "reforge stage 17",
+      "phase_num": 3,
+      "description": "Reforge stage 17: window 170, 10 commit(s), 27 file(s) reviewed (unreviewed), 26 finding(s), 0 repaired, empty \u2014 nothing to commit (regression=23, reliability=3)",
+      "files_affected": [
+        "train/gen_hf.py",
+        "analysts/wsp_diff.py",
+        "analysts/wsp_patch.py",
+        "analysts/wsp_probe.py",
+        "eval/wsp_edit.py",
+        "eval/wsp_gen_holdout_hf.py",
+        "eval/wsp_score.py",
+        "eval/wsp_score_holdout.py",
+        "train/sft.py"
+      ],
+      "status": "in_progress",
+      "timestamp": 1795356861.3458767,
+      "timestamp_str": "2026-11-22 17:14:21",
+      "agent": "opencode",
+      "operator_task": "crucible-run16"
+    },
+    {
+      "task_id": "reforge:run-1",
+      "phase": "reforge stage 17",
+      "phase_num": 3,
+      "description": "Reforge stage 17: stage 17 host review reviewed; run active; coverage 37/37",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1795357450.6711452,
+      "timestamp_str": "2026-11-22 17:24:10",
+      "agent": "opencode",
+      "operator_task": "crucible-run16"
+    },
+    {
+      "task_id": "reforge:run-1",
+      "phase": "reforge stage 17",
+      "phase_num": 3,
+      "description": "Reforge stage 17: window 170, 10 commit(s), 27 file(s) reviewed (reviewed), 28 finding(s), 4 repaired, commit 49a3006 verified-but-unpushed (improvement=1, regression=23, reliability=3, review=1)",
+      "files_affected": [
+        "train/gen_hf.py",
+        "analysts/wsp_diff.py",
+        "analysts/wsp_patch.py",
+        "analysts/wsp_probe.py",
+        "eval/wsp_edit.py",
+        "eval/wsp_gen_holdout_hf.py",
+        "eval/wsp_score.py",
+        "eval/wsp_score_holdout.py",
+        "train/sft.py"
+      ],
+      "status": "in_progress",
+      "timestamp": 1795357450.6980345,
+      "timestamp_str": "2026-11-22 17:24:10",
+      "agent": "opencode",
+      "operator_task": "crucible-run16"
+    },
+    {
+      "task_id": "reforge:run-1",
+      "phase": "reforge stage 18",
+      "phase_num": 3,
+      "description": "Reforge stage 18: window 176, 6 commit(s), 33 file(s) reviewed (unreviewed), 26 finding(s), 0 repaired, empty \u2014 nothing to commit (regression=22, reliability=4)",
+      "files_affected": [
+        "analysts/ablate.py",
+        "analysts/diff.py",
+        "train/smoke.py",
+        "train/sft.py",
+        "analysts/build_probe.py",
+        "analysts/probe_delta.py",
+        "train/gen_hf.py"
+      ],
+      "status": "in_progress",
+      "timestamp": 1795357583.8028846,
+      "timestamp_str": "2026-11-22 17:26:23",
+      "agent": "opencode",
+      "operator_task": "crucible-run16"
+    },
+    {
+      "task_id": "reforge:run-1",
+      "phase": "reforge stage 18",
+      "phase_num": 3,
+      "description": "Reforge stage 18: stage 18 host review reviewed; run completed; coverage 5/5",
+      "files_affected": [],
+      "status": "completed",
+      "timestamp": 1795357672.8723536,
+      "timestamp_str": "2026-11-22 17:27:52",
+      "agent": "opencode",
+      "operator_task": "crucible-run16"
     }
   ]
 }
