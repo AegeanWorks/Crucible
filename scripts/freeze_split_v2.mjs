@@ -7,9 +7,11 @@ import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
+import { duckRoot } from "./duck-root.mjs";
+
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, "..");
-const DUCK = path.resolve(ROOT, "..", "modelduck", "benchmarks");
+const DUCK = path.join(duckRoot(), "benchmarks");
 const duck = (f) => pathToFileURL(path.join(DUCK, f)).href;
 const sha = (data) => createHash("sha256").update(data).digest("hex");
 const norm = (s) => (s ?? "").toLowerCase().replace(/\s+/g, " ").trim();

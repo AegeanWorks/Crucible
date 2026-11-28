@@ -7,13 +7,15 @@ import { appendFile, mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import os from "node:os";
 import { fileURLToPath, pathToFileURL } from "node:url";
+
+import { duckRoot } from "../scripts/duck-root.mjs";
 import { verifyPin, pinHash } from "./grader_pin.mjs";
 import { V3_CODE_ITEMS } from "./v3-code-items.mjs";
 import { medianSorted } from "./stats.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, "..");
-const DUCK = path.resolve(ROOT, "..", "modelduck");
+const DUCK = duckRoot();
 const duck = (f) => pathToFileURL(path.join(DUCK, f)).href;
 const sha = (data) => createHash("sha256").update(data).digest("hex");
 
@@ -128,7 +130,7 @@ const out = {
   outcomes, outcomeChecks,
   checkPassed, checkTotal, checkRate: Number(((checkPassed / checkTotal) * 100).toFixed(1)),
   memGB, medianTokS, contextSize, elapsedS: Number(elapsed.toFixed(1)), ms: Date.now() - t0,
-  qualityPerSec: medianTokS ? Number((rate / medianTokS).toFixed(3)) : null,
+  qualityPerSec: medianTokS ? Number(((rate / 100) * medianTokS).toFixed(3)) : null,
   qualityPerGB: memGB ? Number((rate / memGB).toFixed(2)) : null,
   suiteVersion: pin.suiteVersion, taskHash: pin.taskHash, testHash: pin.testHash,
   graderPin: pin.pinName, pinHash: pinHash(pin), v3TestHash: pin.v3TestHash,

@@ -73,7 +73,7 @@ if __name__ == "__main__":
             print("Why: --condition needs unconditioned and conditioned accuracies. Fix: python analysts/probe.py 0.8 0.62 --condition")
             raise SystemExit(2)
         u, c = _num(args[0], "unconditioned accuracy"), _num(args[1], "conditioned accuracy")
-        tol = float(args[2]) if len(args) == 3 else CONDITION_TOLERANCE
+        tol = _num(args[2], "tolerance") if len(args) == 3 else CONDITION_TOLERANCE
         if not (math.isfinite(tol) and 0.0 <= tol <= 1.0):
             print("Why: tolerance must be in [0, 1]. Fix: omit it (default 0.1).")
             raise SystemExit(2)

@@ -15,6 +15,7 @@ Other commands:
   python eval/wsp_edit.py --show pair-x15                             (inspect a previous edit)
 
 Matrices: mlp.down_proj (default), mlp.gate_proj, mlp.up_proj, self_attn.o_proj.
+Axis: --axis row maps residual-stream probe units to down_proj output rows; default col keeps historical specs.
 Values: zero | mean | scaled_<f> (e.g. scaled_0.1, scaled_2.0) | const=<float>.
 scaled_<f> multiplies the column direction-preserving; const=<f> overwrites it.
 Caps (plan binding): <=16 columns total across all entries, 1-2 layers preferred.
@@ -47,7 +48,7 @@ def parse_value(v):
 MATRICES = ("mlp.down_proj", "mlp.gate_proj", "mlp.up_proj", "self_attn.o_proj")
 VALUES = ("zero", "mean")
 N_LAYERS, INTERMEDIATE = 30, 1536
-ATTN_DIM = 576
+ATTN_DIM, HIDDEN = 576, 576
 MAX_COLS = 16
 
 
@@ -60,10 +61,15 @@ def check_edits(edits):
             layer, matrix, cols = e["layer"], e["matrix"], sorted(set(int(c) for c in e["cols"]))
         except (KeyError, TypeError, ValueError):
             return "Why: each edit needs integer layer, matrix name and integer cols. Fix: see --help spec format."
-        width = ATTN_DIM if matrix == "self_attn.o_proj" else INTERMEDIATE
+        axis = e.get("axis", "col")
+        if axis not in ("col", "row"):
+            return f"Why: unknown axis {axis!r}. Fix: use 'col' or 'row'."
+        if axis == "row" and matrix != "mlp.down_proj":
+            return "Why: row edits are only supported for mlp.down_proj. Fix: use --axis col for other matrices."
         if matrix not in MATRICES:
             return f"Why: unknown matrix {matrix}. Fix: one of {', '.join(MATRICES)}."
-        if not (0 <= layer < N_LAYERS and cols and all(0 <= c < width for c in cols)):
+        width = HIDDEN if axis == "row" else (ATTN_DIM if matrix == "self_attn.o_proj" else INTERMEDIATE)
+        if not (isinstance(layer, int) and 0 <= layer < N_LAYERS and cols and all(0 <= c < width for c in cols)):
             return f"Why: invalid entry layer={layer} matrix={matrix} (need 0<=layer<={N_LAYERS - 1}, cols in [0,{width})). Fix: correct the spec."
         if parse_value(e.get("value", "zero")) is None:
             return f"Why: bad value {e.get('value')!r}. Fix: zero | mean | scaled_<f> | const=<float>."
@@ -78,6 +84,8 @@ def main():
     ap.add_argument("--cols", default=None)
     ap.add_argument("--layer", type=int, default=None)
     ap.add_argument("--matrix", default="mlp.down_proj", choices=list(MATRICES))
+    ap.add_argument("--axis", default="col", choices=["col", "row"],
+                    help="'row' targets down_proj output rows (residual-stream units), default 'col' keeps historical specs")
     ap.add_argument("--value", default="zero")
     ap.add_argument("--spec", default=None)
     ap.add_argument("--tag", default=None)
@@ -134,7 +142,8 @@ def main():
         except ValueError:
             print("Why: --cols must be comma-separated integers. Fix: --cols 201,77 --layer 16 --tag <t>")
             raise SystemExit(2)
-        edits = [{"layer": a.layer, "matrix": a.matrix, "cols": cols, "value": a.value}]
+        edits = [{"layer": a.layer, "matrix": a.matrix, "cols": cols,
+                  "axis": a.axis, "value": a.value}]
     else:
         print("Why: need --cols + --layer or --spec <file>. Fix: --cols 201,77 --layer 16 --matrix mlp.down_proj --tag <t>")
         raise SystemExit(2)
@@ -183,18 +192,24 @@ def main():
              "mlp.gate_proj": mod.mlp.gate_proj.weight,
              "mlp.up_proj": mod.mlp.up_proj.weight,
              "self_attn.o_proj": mod.self_attn.o_proj.weight}[matrix].data
-        old = {str(c): round(W[:, c].norm().item(), 6) for c in cols}
+        axis = e.get("axis", "col")
+        row = axis == "row"
+        sel = (slice(cols), slice(None)) if row else (slice(None), cols)
+        old = {str(c): round(W[c, :].norm().item() if row else W[:, c].norm().item(), 6) for c in cols}
         if val == "zero":
-            W[:, cols] = 0.0
+            W[sel] = 0.0
         elif isinstance(val, tuple) and val[0] == "scaled":
-            W[:, cols] *= val[1]
+            W[sel] *= val[1]
         elif val == "mean":
-            m = W.mean(dim=1, keepdim=True)
+            m = W.mean(dim=0 if row else 1, keepdim=True)
             for c in cols:
-                W[:, c] = m[:, 0]
+                W[c, :] = m[0, :] if row else m[:, 0]
         else:
-            W[:, cols] = val[1]
-        applied.append({"layer": layer, "matrix": matrix, "cols": cols, "value": e.get("value", "zero"), "old_col_norms": old})
+            W[sel] = val[1]
+        record = {"layer": layer, "matrix": matrix, "cols": cols, "axis": axis,
+                  "value": e.get("value", "zero")}
+        record["old_row_norms" if row else "old_col_norms"] = old
+        applied.append(record)
     model.save_pretrained(outdir)
     tok.save_pretrained(outdir)
     import glob

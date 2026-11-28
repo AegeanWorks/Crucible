@@ -29,8 +29,9 @@ def main():
     embeddings_out = a.embeddings_out or os.path.join(root, "runs", "probe", "base-embeddings.json")
     with open(os.path.join(root, "data", "train.manifest.json"), encoding="utf-8") as _f:
         train_ids = json.load(_f)["trainIds"]["comprehension"]
-    suite_path = os.path.join(os.path.dirname(root), "modelduck", "benchmarks", "suite.mjs")
-    suite_url = "file:///" + suite_path.replace("\\", "/")
+    sys.path.insert(0, os.path.join(root, "scripts"))
+    from duck_root import suite_path as pinned_suite
+    suite_url = "file:///" + pinned_suite(root).replace("\\", "/")
     import subprocess
     js = ("import('" + suite_url + "').then(m=>console.log(JSON.stringify("
           "m.PROMPTS.filter(p=>IDS.includes(p.id)).map(p=>[p.id,p.prompt]))))")

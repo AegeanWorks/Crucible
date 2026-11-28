@@ -25,7 +25,7 @@ def norm_num(s):
     if "/" in s and re.fullmatch(r"-?\d+(\.\d+)?/-?\d+(\.\d+)?", s.replace(" ", "")):
         a, b = s.replace(" ", "").split("/")
         try: return float(a)/float(b)
-        except: return None
+        except Exception: return None
     m = re.search(r"-?\d+(\.\d+)?", s)
     return float(m.group(0)) if m else None
 
@@ -37,7 +37,7 @@ def exact_match(expected, text):
     nums = re.findall(r"-?\d+(?:\.\d+)?", text.replace(",", ""))
     if not nums: return False
     try: got = float(nums[-1])
-    except: return False
+    except Exception: return False
     # fraction expected: compare float with tolerance
     return abs(got - exp) < max(1e-6, abs(exp)*1e-6)
 

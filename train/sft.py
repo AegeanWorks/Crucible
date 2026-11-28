@@ -99,7 +99,15 @@ DEFAULT_SYSTEM = ("You are a precise assistant. Follow the requested output form
 
 
 def suite_prompts(root):
-    suite = os.path.join(os.path.dirname(root), "modelduck", "benchmarks", "suite.mjs")
+    # The resolver lives beside this module, so locate it from __file__ rather
+    # than from `root`: a caller-supplied bad root must still fail with Why/Fix.
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "scripts"))
+    from duck_root import suite_path
+    suite = suite_path(root)
+    if not os.path.isfile(suite):
+        print(f"Why: the pinned grader suite is missing at {suite}.")
+        print("Fix: materialize the pinned tree (scripts/materialize_grader.mjs) or set CRUCIBLE_MODELDUCK.")
+        raise SystemExit(2)
     url = "file:///" + suite.replace("\\", "/")
     js = ("import('" + url + "').then(m=>console.log(JSON.stringify("
           "{system:m.SYSTEM_PROMPT,prompts:m.PROMPTS.map(p=>[p.id,p.prompt])})))")
@@ -107,13 +115,13 @@ def suite_prompts(root):
         out = subprocess.run(["node", "-e", js], capture_output=True,
                              text=True, check=True, timeout=120)
     except (subprocess.CalledProcessError, subprocess.TimeoutExpired, OSError) as e:
-        print(f"Why: suite bridge failed ({e}). Fix: ensure node runs and projects/modelduck/benchmarks/suite.mjs exists.")
+        print(f"Why: suite bridge failed ({e}). Fix: ensure node runs and the pinned grader tree exists (scripts/materialize_grader.mjs).")
         raise SystemExit(2)
     try:
         bridge = json.loads(out.stdout)
         return {"system": bridge["system"], "prompts": dict(bridge["prompts"])}
     except (ValueError, KeyError, TypeError) as e:
-        print(f"Why: suite bridge returned invalid JSON ({e}). Fix: ensure node runs and projects/modelduck/benchmarks/suite.mjs exists.")
+        print(f"Why: suite bridge returned invalid JSON ({e}). Fix: ensure node runs and the pinned grader tree exists (scripts/materialize_grader.mjs).")
         raise SystemExit(2)
 
 
@@ -207,6 +215,8 @@ def build_parser():
     ap.add_argument("--lr-mult", default="", help="Per-module LR multipliers, e.g. q_proj:1.0,k_proj:0.5 (IDEA-1593)")
     ap.add_argument("--init", default="default", choices=("default", "nora"), help="LoRA init: default peft or NoRA column-norm plus frozen B (IDEA-1633)")
     ap.add_argument("--dtype", default="float32", choices=("float32", "fp16"), help="Compute dtype; ladder top-K runs fp16 (IDEA-1634)")
+    ap.add_argument("--grader-pin", default=None,
+                    help="Grader pin file recorded in the report (default: newest data/grader.pinN.json, not the legacy v1 pin)")
     return ap
 
 
@@ -276,7 +286,7 @@ def _run():
             tman = json.load(_f)
         split_path = os.path.join(root, "data", "train2.manifest.json")
         if not os.path.isfile(split_path):
-            split_path = os.path.join(root, "data", "train.manifest.json")
+            raise SystemExit("Why: data/train2.manifest.json missing; v2 split required (ADR-044).")
         with open(split_path, encoding="utf-8") as _f:
             split_meta = json.load(_f)
         train_ids = set(sum(split_meta["trainIds"].values(), []))
@@ -408,6 +418,9 @@ def _run():
             raise SystemExit(2)
         opt.load_state_dict(state["opt"])
         start = state["step"] + 1
+        if start >= total_steps:
+            print("Why: resume step exceeds requested total_steps. Fix: raise --steps or --epochs.")
+            raise SystemExit(2)
         first = state.get("first")
         losses = list(state.get("losses", []))
         print(f"[sft] resumed {a.resume_from} at step {start}", flush=True)
@@ -489,11 +502,13 @@ def _run():
 
     report_split_path = os.path.join(root, "data", "train2.manifest.json")
     if not os.path.isfile(report_split_path):
-        report_split_path = os.path.join(root, "data", "train.manifest.json")
+        raise SystemExit("Why: data/train2.manifest.json missing; v2 split required (ADR-044).")
     with open(report_split_path, encoding="utf-8") as f:
         split_meta = json.load(f)
-    with open(os.path.join(root, "data", "grader.pin.json"), encoding="utf-8") as f:
-        grader_pin = json.load(f)
+    sys.path.insert(0, os.path.join(root, "eval"))
+    from grader_pin_select import describe as describe_pin, resolve as resolve_pin
+    grader_pin_path = resolve_pin(root, a.grader_pin)
+    grader_pin = describe_pin(root, grader_pin_path)
     report = {"run": tag, "steps": total_steps, "epochs": a.epochs,
               "batches_per_epoch": batches_per_epoch, "micro": micro, "maxlen": a.maxlen,
               "seed": a.seed, "model": a.model,
@@ -520,8 +535,9 @@ def _run():
               "adapter_sha": adapter_sha, "roundtrip": roundtrip,
               "chat_template_sha": chat_template_sha,
               "system_prompt_sha": hashlib.sha256(system_prompt.encode("utf-8")).hexdigest(),
-              "grader_pin_sha": file_sha256(os.path.join(root, "data", "grader.pin.json")),
-              "grader_pin_name": grader_pin.get("pinName"),
+              "grader_pin_sha": grader_pin["sha256"],
+              "grader_pin_name": grader_pin["name"],
+              "grader_pin_file": grader_pin["file"],
               "config_sha": config_sha(),
               "cli": sys.argv[1:],
               **extra}

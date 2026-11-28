@@ -27,7 +27,7 @@ if [ -e "$SUMMARY" ] || [ -e "$GENS" ] || [ -e "$SCORE" ]; then
   echo "Fix: use a new tag only for a genuinely new checkpoint."
   exit 1
 fi
-if [ -f "$AUDIT" ] && grep -F "\"tag\":\"${TAG}\"" "$AUDIT" >/dev/null 2>&1; then
+if [ -f "$AUDIT" ] && grep -E "\"tag\":[[:space:]]*\"${TAG}\"" "$AUDIT" >/dev/null 2>&1; then
   echo "Why: audit already records a holdout scoring for ${TAG}."
   echo "Fix: repeated holdout access invalidates the run; stop and report."
   exit 1

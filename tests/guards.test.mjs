@@ -114,6 +114,45 @@ test("janitor detects gram regression on fixtures", async () => {
   }
 });
 
+test("janitor refuses a pinned embedding baseline without embeddings input", async () => {
+  const fs = await import("node:fs/promises");
+  const os = await import("node:os");
+  const dir = await fs.mkdtemp(path.join(os.tmpdir(), "crucible-embed-ratchet-"));
+  try {
+    await fs.writeFile(path.join(dir, "prompts.json"), JSON.stringify({ t1: "alpha train row", h1: "beta holdout row" }), "utf8");
+    await fs.writeFile(path.join(dir, "train.json"), JSON.stringify({ trainIds: { g: ["t1"] } }), "utf8");
+    await fs.writeFile(path.join(dir, "hold.json"), JSON.stringify({ holdoutIds: { g: ["h1"] } }), "utf8");
+    const base = path.join(dir, "baseline.json");
+    await fs.writeFile(base, JSON.stringify({ schema: 1, n: 13, shared: {}, embedHits: { t1: 0.5 } }), "utf8");
+    const r = node(["scripts/janitor.mjs", "--check", "--baseline", base,
+      "--prompts-json", path.join(dir, "prompts.json"),
+      "--train-ids-json", path.join(dir, "train.json"),
+      "--holdout-ids-json", path.join(dir, "hold.json")]);
+    assert.equal(r.status, 1, r.stdout + r.stderr);
+    assert.match(r.stderr + r.stdout, /--embeddings-json/);
+  } finally {
+    await fs.rm(dir, { recursive: true, force: true });
+  }
+});
+
+test("wsp4 holdout generator refuses without WSP4_APPROVER", () => {
+  const env = { ...process.env };
+  delete env.WSP4_APPROVER;
+  const r = py(["eval/wsp4_gen_holdout_hf.py", "--model", "none", "--tag", "t"], { env, timeout: 120000 });
+  assert.equal(r.status, 2, r.stdout + r.stderr);
+  assert.match(r.stderr + r.stdout, /WSP4_APPROVER/);
+});
+
+test("wsp units gate down_proj rows and the editor can apply rows", async () => {
+  const patch = await readFile(path.join(ROOT, "analysts", "wsp_patch.py"), "utf8");
+  assert.ok(patch.includes("W[zc, :] = 0.0"), "causal gate must ablate down_proj rows (residual units)");
+  assert.ok(!patch.includes('t["unit"] % 1536'), "residual unit must not be reused as a down_proj column");
+  assert.ok(patch.includes('"axis": "row"'), "patch report must name the row axis");
+  const edit = await readFile(path.join(ROOT, "eval", "wsp_edit.py"), "utf8");
+  assert.ok(edit.includes('"--axis"'), "editor must expose an explicit axis");
+  assert.ok(edit.includes("slice(cols), slice(None)"), "editor must support row edits");
+});
+
 test("gauge rescale audit detects rank flips and validates inputs (IDEA-1391/1364)", () => {
   const flip = py(["-c", "import sys; sys.path.insert(0, 'analysts'); from gauge import rescale_audit; import json; print(json.dumps(rescale_audit({'a': 1.0, 'b': 0.9}, 'b', 2.0)))"]);
   assert.equal(flip.status, 0, flip.stdout + flip.stderr);
@@ -366,7 +405,7 @@ test("suite bridges fail closed with Why on bad root", () => {
 
 test("stats medianSorted is the true median, not median-of-medians", async () => {
   const { medianSorted } = await import(pathToFileURL(path.join(ROOT, "eval", "stats.mjs")).href);
-  assert.equal(medianSorted([1, 2, 3, 100]), 3);
+  assert.equal(medianSorted([1, 2, 3, 100]), 2.5);
   assert.equal(medianSorted([2]), 2);
   assert.equal(medianSorted([]), 0);
 });

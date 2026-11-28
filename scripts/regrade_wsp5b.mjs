@@ -37,7 +37,10 @@ await verifyPin(pin7, DUCK);
 const testPin = JSON.parse(await readFile(path.join(ROOT, "data", "wsp5b.pin.json"), "utf8"));
 const aText = await readFile(path.join(ROOT, "data", "wsp5b-a.manifest.json"), "utf8");
 const bText = await readFile(path.join(ROOT, "data", "wsp5b-b.manifest.json"), "utf8");
-if (sha(aText) !== testPin.aManifestSha256 || sha(bText) !== testPin.bManifestSha256) {
+const stripRef = (items) => items.map(({ ref, ...rest }) => rest);
+if (sha(aText) !== testPin.aManifestSha256 || sha(bText) !== testPin.bManifestSha256
+  || sha(JSON.stringify(stripRef(WSP5B_A_ITEMS))) !== testPin.aItemsHash
+  || sha(JSON.stringify(stripRef(WSP5B_B_ITEMS))) !== testPin.bItemsHash) {
   console.error("Why: WSP5B manifest drifted from its pin.");
   process.exit(2);
 }
@@ -52,8 +55,10 @@ const saved = [
   ...(gens.a ?? []).map((row) => ({ ...row, test: "a" })),
   ...(gens.b ?? []).map((row) => ({ ...row, test: "b" })),
 ];
-if (!saved.length) {
-  console.error("Why: gens file has no a/b arrays.");
+const expected = [...WSP5B_A_ITEMS.map((i) => `a:${i.id}`), ...WSP5B_B_ITEMS.map((i) => `b:${i.id}`)].sort();
+const actual = saved.map((row) => `${row.test}:${row.id}`).sort();
+if (JSON.stringify(actual) !== JSON.stringify(expected)) {
+  console.error("Why: saved texts do not cover exactly the 20 scored items once each; a subset cannot verify agreement.");
   process.exit(2);
 }
 const mismatches = [];

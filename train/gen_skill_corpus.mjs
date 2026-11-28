@@ -3,15 +3,29 @@
 // case, distinct prime factors. The examples are new instances (syn-*), not
 // v6 items. Every reference must pass the suite's own evaluateResponse.
 import { createHash } from "node:crypto";
+import { readFileSync } from "node:fs";
 import { writeFile, mkdir } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
+import { duckRoot } from "../scripts/duck-root.mjs";
+
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, "..");
-const DUCK = path.resolve(ROOT, "..", "modelduck");
+const DUCK = duckRoot();
 const duck = (f) => pathToFileURL(path.join(DUCK, f)).href;
 const sha = (data) => createHash("sha256").update(data).digest("hex");
+const ARGS = process.argv.slice(2);
+if (ARGS.includes("--help") || ARGS.includes("-h")) {
+  process.stdout.write("Usage: node train/gen_skill_corpus.mjs\n");
+  process.exit(0);
+}
+const unknown = ARGS.find((arg) => arg !== "--check");
+if (unknown) {
+  process.stderr.write(`Why: unknown flag ${unknown}; a silent fall-through would rewrite a tracked corpus manifest.\n`);
+  process.stderr.write("Fix: node train/gen_skill_corpus.mjs\n");
+  process.exit(2);
+}
 
 let seed = 20261112;
 const rnd = () => {
@@ -192,13 +206,30 @@ for (const row of rows) {
   }
 }
 const out = rows.map(({ id, family, prompt, text }) => ({ id, family, prompt, text }));
-await mkdir(path.join(ROOT, "runs", "corpus"), { recursive: true });
-await writeFile(path.join(ROOT, "runs", "corpus", "skill-corpus.json"), `${JSON.stringify(out, null, 2)}\n`, "utf8");
 const corpusSha = sha(JSON.stringify(out.map((r) => [r.id, r.text])));
 const counts = Object.fromEntries(Object.entries(out.reduce((a, r) => ({ ...a, [r.family]: (a[r.family] || 0) + 1 }), {})).sort());
-await writeFile(path.join(ROOT, "data", "skill-corpus.manifest.json"), `${JSON.stringify({
+const corpusText = `${JSON.stringify(out, null, 2)}\n`;
+const manifestPath = path.join(ROOT, "data", "skill-corpus.manifest.json");
+const manifestText = `${JSON.stringify({
   schema: 1, version: "crucible-skill-v1", rows: out.length, families: counts,
   sha256: corpusSha, seed: 20261112,
   note: "Synthetic targeted skill corpus; not v6 items, not holdout",
-}, null, 2)}\n`, "utf8");
+}, null, 2)}\n`;
+if (ARGS.includes("--check")) {
+  // Read-only: regenerate in memory and compare, so a verification command
+  // can never rewrite the tracked manifest (the WSP1 lesson, ADR-075).
+  const problems = [];
+  const readOrNull = (p) => { try { return readFileSync(p, "utf8"); } catch { return null; } };
+  if (readOrNull(path.join(ROOT, "runs", "corpus", "skill-corpus.json")) !== corpusText) problems.push("runs/corpus/skill-corpus.json");
+  if (readOrNull(manifestPath) !== manifestText) problems.push("data/skill-corpus.manifest.json");
+  if (problems.length) {
+    for (const problem of problems) process.stderr.write(`[skill:check] DRIFT: ${problem}\n`);
+    process.exit(1);
+  }
+  process.stdout.write(`[skill:check] ok ${out.length} rows sha ${corpusSha.slice(0, 16)}\n`);
+  process.exit(0);
+}
+await mkdir(path.join(ROOT, "runs", "corpus"), { recursive: true });
+await writeFile(path.join(ROOT, "runs", "corpus", "skill-corpus.json"), corpusText, "utf8");
+await writeFile(manifestPath, manifestText, "utf8");
 process.stdout.write(`[skill] ${out.length} verified rows ${JSON.stringify(counts)} sha ${corpusSha.slice(0, 16)}\n`);

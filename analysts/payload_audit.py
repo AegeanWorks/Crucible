@@ -5,7 +5,7 @@ from pathlib import Path
 
 ALLOW = {"metrics", "proposal", "diffs", "transcripts-train-only", "probe-deltas", "denied"}
 FORBID = ("weights", "gradient", "training-row", "holdout")
-FORBID_RE = re.compile(r"\b(?:weights|gradient|training-row|holdout)\b")
+FORBID_RE = re.compile(r"(?<!light)(?:weights|gradients?|training-rows?|holdout)")
 
 def main(since=0):
     log = Path(__file__).resolve().parent.parent / "payload_log.jsonl"

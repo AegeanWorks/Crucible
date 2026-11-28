@@ -5,14 +5,15 @@
 <p align="center"><a href="LICENSE"><img src="https://img.shields.io/badge/license-AL--1.1-2f9e44" alt="License"></a> <a href="https://github.com/AegeanWorks/AIKit"><img src="https://img.shields.io/badge/AIKit-integrated-6f42c1" alt="AIKit Integrated"></a></p>
 <!-- aegean:media:end -->
 
-
 Weight-tuning with AI analysts in the loop. **ModelDuck is the exam, crucible is the fire.**
 Training happens here; the coding tests come from ModelDuck. This project never
 grades its own homework.
 
+> **Archived**: Retired after a completed host-reviewed Reforge run; its weight-editing ideas will seed a new fast Rust/C++ manual weight-editing project (archived 2026-11-22). This project is read-only; its GitHub repository is archived.
+
 ## Cold-Start Quick Reference (read this first)
 
-- **Runtime Prerequisites**: Node >= 20, Python >= 3.10; training needs torch + transformers + peft + trl (see `requirements.txt`); scoring uses the ModelDuck GGUF cache at `~/.modelduck/models`
+- **Runtime Prerequisites**: Node >= 20, Python >= 3.10; training needs torch + transformers + peft (see `requirements.txt`); scoring uses the ModelDuck GGUF cache at `~/.modelduck/models`
 - **Windows note**: run `bash scripts/verify*.sh` in Git Bash (no bash on stock PowerShell); PowerShell-native alternative: `powershell -ExecutionPolicy Bypass -File scripts/verify.ps1`. In PowerShell set approvers via `$env:HOLDOUT_APPROVER='human'` instead of the `VAR=val` prefix; the holdout CLI mirror is `powershell -File eval/score_holdout.ps1 -Tag <tag> -Model <model>`.
 - **Canonical Regression Shield Gate**:
   ```sh
@@ -27,6 +28,78 @@ grades its own homework.
    holdout scoring is `eval/score_holdout.sh` (human CLI, once per checkpoint).
 3. Verify: `node scripts/run-tests.mjs` then `python analysts/payload_audit.py --since 0`.
 4. Full pipeline order: freeze → analyst API → baseline → smoke → full → holdout once.
+
+**Speed metric:** `qualityPerSec = (pass rate) × (median tok/s)`, so a faster model
+scores higher. Scorers before ADR-068 divided by tok/s, which inverted speed;
+historical q/s values in `docs/` are read that way — the recorded `medianTokS`
+is the authoritative speed figure.
+
+**Thread count:** scorers default to `threads: 8` and accept `--threads N`
+(`eval/score_gguf_file.mjs`), which the score JSON records. On this host
+(i5-14400F: 6 P-cores + 4 E-cores) 12 threads costs ~39% and 16 threads
+effectively hangs, while 6 threads is unstable across repeats; every completed
+arm matched on all items and checks, so threads move speed only. Keep threads
+at or below the physical P-core count and confirm a change with two repeats
+(`docs/run15-thread-study.md`, ADR-080).
+
+**Speculative decoding:** measured and rejected on this host. A same-tokenizer
+0.5B draft is lossless (6/6 texts byte-identical) but 25-28% slower at 8 threads
+on CPU, so the serving path stays Q8_0 without a draft. Re-test with
+`node scripts/bench_speculation.mjs` on a host with a GPU or more cores; the
+pinned engine has no draft support, so adopting it needs a new grader pin.
+See `docs/run15-speculation-study.md` / ADR-083.
+
+**Pinned grader tree (cold start, gitignored):** freeze, janitor, scorer,
+reference-test and wall imports resolve `.grader/modelduck-<graderCommit8>`,
+named by the newest `data/grader.pinN.json` (`graderCommit`, currently
+`b50d3bc`). `.grader/modelduck-v17` still resolves as the legacy name, and
+`CRUCIBLE_MODELDUCK` overrides both. Python tools (`train/sft.py`,
+`train/gen_hf.py`, `analysts/build_probe.py`, `analysts/probe_delta.py`) resolve
+the same tree through `scripts/duck_root.py`, so training prompts cannot drift
+from the exam that scores them. Materialize once per clone:
+
+```sh
+node scripts/materialize_grader.mjs --commit b50d3bc --out .grader/modelduck-b50d3bc --pin data/grader.pin7.json
+```
+
+`--pin` prints `0 hash(es) updated` when the tree matches the pin identity.
+
+**Report pin provenance:** training reports (`train/sft.py`), holdout summaries
+(`eval/holdout_summary.py`) and the frozen corpus manifest record which grader
+pin governed the run, resolved by `eval/grader_pin_select.py`: an explicit
+`--grader-pin`/`--pin` wins, otherwise the newest `data/grader.pinN.json` is
+used, and a holdout summary requires a pin that carries `holdoutSha256` (never
+the legacy `data/grader.pin.json`, whose grader files and holdout predate the
+current suite). `data/corpus.manifest.json` keeps the pin it was first frozen
+under while its corpus identity is unchanged.
+
+Then link the sibling dependencies the pinned tree imports (`engine.js` resolves
+`node-llama-cpp` through this link; models still live in `~/.modelduck`):
+
+```sh
+# POSIX
+ln -s ../../../modelduck/node_modules .grader/modelduck-b50d3bc/node_modules
+# Windows (PowerShell; junctions need no admin rights)
+New-Item -ItemType Junction -Path .grader\modelduck-b50d3bc\node_modules -Target "$PWD\..\modelduck\node_modules"
+```
+
+**Corpus chain (gitignored `runs/corpus/`):** the `--check` modes need the
+intermediate corpora, which rebuild deterministically in this order from the
+committed manifests:
+
+```sh
+node train/rebuild_corpus.mjs        # teacher completions (66 sampled rows)
+node train/restore_refs.mjs          # + 10 reference rows -> c794136f
+node train/gen_skill_corpus.mjs      # 200 synthetic skill rows -> 890e77f6
+node train/gen_retention_corpus.mjs  # 120 synthetic retention rows -> 09b27ee9
+node train/assemble_run8.mjs         # run-8 combined -> 966b2a84
+node train/gen_run10_broad.mjs       # + 200 broad rows -> canonical 5413d466
+node train/gen_run13_dp.mjs          # + 80 DP rows -> bb3d383a
+node train/gen_run14_dp2.mjs         # + 80 residual rows -> 4e3e357b
+```
+
+Each step accepts `--check` (read-only: it regenerates in memory and
+compares, never rewriting a tracked manifest).
 
 ## LoRA run-5 (v2 split, current track)
 
@@ -58,18 +131,25 @@ grader are pinned before any baseline. Run-4's v1 holdout is burned
    ```sh
    python train/sft.py --train --steps 6 --seed 20261108 --run sft-real-smoke
    ```
-5. Full run, two seeds, then train-split evaluation (no holdout):
+5. Before a memory-gated training window, verify every precondition and print
+   the exact command order (read-only; exit 1 names what is missing):
+   ```sh
+   node scripts/preflight_arms.mjs --tag run15a
+   node scripts/audit_selection_split.mjs   # selection split must be off-corpus
+   ```
+6. Full run, two seeds, then train-split evaluation (no holdout):
    ```sh
    python train/sft.py --train --epochs 3 --seed 20261108 --run train-run5a
    python train/sft.py --train --epochs 3 --seed 20261109 --run train-run5b
    python train/merge_adapter.py --checkpoint train-run5a --out train-run5a-merged
-   # convert the merged directory with convert_hf_to_gguf.py --outtype f16
+   # merge writes checkpoints/<out>/, which is what the converter needs:
+   #   python ~/.llama-bench/convert_hf_to_gguf.py checkpoints/train-run5a-merged --outfile <name>-F16.gguf --outtype f16
    npm run score:gguf -- --file train-run5a-F16.gguf --split train2 --corpus --tag run5a-f16-train
    ```
 6. Analysts: weight diff, frozen probe, train ablation. Only the selected
    checkpoint gets one human-gated holdout2 scoring:
    ```sh
-   $env:HOLDOUT_APPROVER='human'; npm run score:gguf -- --file train-run5a-F16.gguf --split holdout2 --tag run5a-f16-v2 --context 8192
+   $env:HOLDOUT_APPROVER='human'; npm run score:gguf -- --file train-run5b-F16.gguf --split holdout2 --tag run5b-f16-v2 --context 8192
    ```
 7. Verify: `bash scripts/verify.sh` (or `scripts/verify.ps1`).
 
@@ -229,6 +309,52 @@ The extended corpus overfit near-neighbour skills and regressed them; the
 run-13 476-row corpus remains the best configuration. Clean negative. See
 `docs/run14-stage3-evidence.md` / ADR-067.
 
+**Run-15 efficiency cycle (v15):** with the corrected speed metric (ADR-068),
+the run-13 candidate reads **12.661 q/s vs base 8.554** (18.09 vs 13.16 tok/s,
++37.5%) and WSP5's 0.5B Q8_0 file **18.237 vs 15.069** (+21%). A fresh v15 wall
+(20 items, ten new families, pin15) confirms the quantized serving file: base
+F16 **12/20, 47/60 checks, 12.60 tok/s, 2.881 GB**; base Q8_0 **12/20, 49/60
+checks, 23.28 tok/s, 1.533 GB**. Zero of 20 outcomes differ, the single check
+movement is an improvement (set-matrix-zeroes 0/3 -> 2/3), decode is **1.85x**
+faster, wall time for the same items is **38.2%** shorter and q/GB is **1.88x**.
+Q8_0 is the serving file; Q4_K_M was rejected (one code item lost).
+The trained-candidate arms ran once memory opened and **failed the bar**: both
+seeds scored 62/76 on train2 selection (+4) but 12/20 (F16) and 13/20 (Q8) on
+the wall against a required 16/20, trading wins for losses (rain-water gained,
+longest-consecutive and consecutive-run lost; net zero). The adapter did change behaviour completely, just not capability: it moved
+from 20/20 fenced replies to 0/20 while item scores netted a wash, i.e. it
+learned the corpus output style and no new skill (ADR-096; measure with
+node scripts/transfer_report.mjs; the constraint itself is unmeasured by
+node scripts/audit_wall_constraints.mjs, which reports v15 as 0/20 format-sensitive). The +4 was
+memorization: all 76 real corpus rows are train2 IDs, so selection must move to
+a held-out slice next cycle. Base Q8_0 remains the recommendation, and run-13's
++10pp is a single result that has not reproduced. See ADR-088 and `docs/run15-stage3-evidence.md` (serving file: ADR-069).
+
+**Run-16 discrimination cycle (v16):** v16 was pre-registered around the four
+defects that made run-15 uninformative (ADR-104): 20 non-boolean items over ten
+new families, mixed-direction cases, a last-index case per grid, an enforced
+code-only constraint and no free checks (0/61; 0/144 mutants survive). Base F16
+scores **9/20, 38/61 checks** and base Q8_0 **9/20, 37/61**; a distinct 0.5B
+probe measures the movable surface at **10 of 20 items (50%)** versus v15's 20%,
+so the bar is frozen at **>= 13/20 and >= 38/61** with Q8 outcome-identity and
+Q8 speed across two repeats (ADR-107, `docs/run16-stage2-bar.md`; the force-loaded
+base F16 tok/s is informational only, ADR-112). The corpus is
+120 deterministic rows targeting the six failed families and shares no id,
+entry, prompt or code with the wall; the full audit applied 860 mutants with
+**0 survivors**. Two seeds were trained; off-corpus selection on the
+comprehension+recall split (62 IDs, base **38/62**) gives **run16a 39/62** and
+**run16b 40/62**, so run16b is merged and converted to F16/Q8_0. The one-shot
+v16 wall pass is human-gated and unspent; `npm run bar16` applies the frozen bar
+to saved passes (and requires their regrade reports) without decoding,
+`npm run control16` refuses a loaded host window before a one-shot tag is spent,
+and `npm run wall16` runs the whole gated chain in order (control, four passes,
+regrades, bar), refusing without `HOLDOUT_APPROVER=human`, when a candidate tag
+is already spent, or when either candidate GGUF is not the bytes the selection
+passes measured (ADR-124, ADR-125; `--dry-run` prints it and spends nothing).
+The control is also identity-checked: its 62 outcome IDs must equal
+`runs/clean-ids.txt` (ADR-126).
+See `docs/run16-stage3-selection.md` / ADR-109.
+
 ## WSP track (weight-space programming, no gradients)
 
 Goal: AI analyst finds repetition-loop units, direct column edit, locked holdout
@@ -255,7 +381,7 @@ judges against random-patch control. See `docs/wsp-stage1-plan.md` (plan),
    WIN needs ≥10pp loop cut vs base AND ≥5pp vs best of 3 randoms, no exact-regression, sanity ≤2pp.
 6. Scoring last, once: `HOLDOUT_APPROVER=human eval/wsp_score_holdout.sh <tag>`
    for tags base/edited/rand-999/rand-1000/rand-1001. Single scoring only.
-7. Verify: `bash scripts/verify_wsp.sh`, `node scripts/run-tests.mjswsp.test.mjs`.
+7. Verify: `bash scripts/verify_wsp.sh`, `node scripts/run-tests.mjs`.
 
 Rules: holdout locked before first edit; analysts never see holdout; equal-size
 random control on every run; sanity drop ≤2pp or the win is damage.
@@ -280,7 +406,7 @@ See `docs/wsp-mode2-stage1-plan.md` (plan) and `docs/wsp-mode2-stage2-verify.md`
    Kill unless union fail ≥50%.
 3. Analyst/scorer/edit/holdout mirror mode 1 with `wsp2_*` files and `wsp2-`
    IDs; holdout scoring is `WSP2_APPROVER=human eval/wsp2_score_holdout.sh <tag>`.
-4. Verify: `bash scripts/verify_wsp2.sh`, `node scripts/run-tests.mjswsp2.test.mjs`.
+4. Verify: `bash scripts/verify_wsp2.sh`, `node scripts/run-tests.mjs`.
 
 ## WSP mode 4 (math exact-fail, pair-removal, third seal)
 
@@ -305,7 +431,7 @@ D4-1–D4-4 binding).
    pre-registered same-layer top-2 pair (zero, 1152 weights) vs 3 matched
    pair-zero randoms (seeds 9001–9003). Win: ≥10pp vs base AND ≥5pp vs best
    random, frontier 7/10 held, sanity ≤2pp.
-4. Verify: `npm run verify:wsp4` (`bash scripts/verify_wsp4.sh`), `node scripts/run-tests.mjswsp4.test.mjs`.
+4. Verify: `npm run verify:wsp4` (`bash scripts/verify_wsp4.sh`), `node scripts/run-tests.mjs`.
 
 ## What's Inside
 
@@ -320,12 +446,12 @@ crucible/
 ├── README.md
 ├── analysts/
 ├── assets/
-├── checkpoints/
 ├── configs/
 ├── data/
 ├── docs/
 ├── eval/
 ├── package.json
+├── publish/
 ├── requirements.txt
 ├── runs/
 ├── scripts/
@@ -333,7 +459,7 @@ crucible/
 └── train/
 ```
 
-npm: `freeze`/`freeze2`/`freeze3`/`freeze4`/`freeze5`/`freeze6`/`freeze7`/`freeze8`/`freeze9`/`freeze10`/`freeze11`/`freeze12`/`freeze13`/`freeze14`/`freeze:wsp`/`freeze:wsp2`/`freeze:wsp5`/`freeze:wsp5b`/`freeze:wsp5c`/`freeze:wsp6`/`freeze:wsp7`/`freeze:wsp8`, `check:split2`/`check3`/`check4`/`check5`/`check6`/`check7`/`check8`/`check9`/`check10`/`check11`/`check12`/`check13`/`check14`/`check:wsp5`/`check:wsp5b`/`check:wsp5c`/`check:wsp6`/`check:wsp7`/`check:wsp8`, `corpus:freeze`/`corpus:check`, `pin:check`/`pin:verify`, `materialize:grader`, `janitor`, `test`, `verify`/`verify:wsp`/`verify:wsp2`, `smoke`, `audit:payload`, `baseline:train`, `score:gguf`/`score:v3`/`score:v4`/`score:v5`/`score:v6`/`score:v7`/`score:v8`/`score:v9`/`score:v10`/`score:v11`/`score:v12`/`score:v13`/`score:v14`/`score:wsp5`/`score:wsp5b`/`score:wsp5c`/`score:wsp6`/`score:wsp7`/`score:wsp8`, `regrade:wsp5`/`regrade:wsp5b`/`regrade:wsp5c`/`regrade:wsp6`/`regrade:wsp7`/`regrade:wsp8`, `prune:wsp5`, `score:holdout`
+npm: `freeze`/`freeze2`/`freeze3`/`freeze4`/`freeze5`/`freeze6`/`freeze7`/`freeze8`/`freeze9`/`freeze10`/`freeze11`/`freeze12`/`freeze13`/`freeze14`/`freeze15`/`freeze16`/`freeze:wsp`/`freeze:wsp2`/`freeze:wsp5`/`freeze:wsp5b`/`freeze:wsp5c`/`freeze:wsp6`/`freeze:wsp7`/`freeze:wsp8`, `check:split2`/`check3`/`check4`/`check5`/`check6`/`check7`/`check8`/`check9`/`check10`/`check11`/`check12`/`check13`/`check14`/`check15`/`check16`/`check:wsp`/`check:wsp5`/`check:wsp5b`/`check:wsp5c`/`check:wsp6`/`check:wsp7`/`check:wsp8`, `corpus:freeze`/`corpus:check`, `pin:check`/`pin:verify`, `materialize:grader`, `janitor`, `test`, `verify`/`verify:wsp`/`verify:wsp2`, `smoke`, `audit:payload`, `baseline:train`, `score:gguf`/`score:v3`/`score:v4`/`score:v5`/`score:v6`/`score:v7`/`score:v8`/`score:v9`/`score:v10`/`score:v11`/`score:v12`/`score:v13`/`score:v14`/`score:v15`/`score:v16`/`score:wsp5`/`score:wsp5b`/`score:wsp5c`/`score:wsp6`/`score:wsp7`/`score:wsp8`, `regrade:wsp5`/`regrade:wsp5b`/`regrade:wsp5c`/`regrade:wsp6`/`regrade:wsp7`/`regrade:wsp8`, `prune:wsp5`, `score:holdout`, `audit:wall`/`audit:wall16`/`audit:mutants`/`audit:constraints`/`audit:discrimination` (one pre-freeze gate: mutants, constraints, free checks, bar size), `bar16` (apply the frozen run-16 bar to saved passes), `control16` (refuse a loaded host speed window before a one-shot wall), `wall16` (run the human-gated wall chain: control, four passes, regrades, bar, refusing unless both candidate hashes match the selection passes)
 
 ## Rules
 

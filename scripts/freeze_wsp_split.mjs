@@ -3,19 +3,33 @@
 // scored separately). Holdout: 40 fresh math (20 arithmetic + 20 word). Writes the
 // probe manifest (committed), the sealed holdout IDs (gitignored) and the holdout
 // hash (committed). Overlap 0 or exit 1. Refuses re-freeze without human flag.
-// Usage: node scripts/freeze_wsp_split.mjs [--dry-run]
+// Usage: node scripts/freeze_wsp_split.mjs [--dry-run|--check]
 // Re-freeze: WSP_ALLOW_REFREEZE=human node scripts/freeze_wsp_split.mjs
 import { createHash } from "node:crypto";
 import { mkdir, readFile, writeFile, access } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
+import { duckRoot } from "./duck-root.mjs";
+
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, "..");
-const DUCK = path.resolve(ROOT, "..", "modelduck", "benchmarks");
+const DUCK = path.join(duckRoot(), "benchmarks");
 const duckUrl = (f) => pathToFileURL(path.resolve(DUCK, f)).href;
 const sha = (t) => createHash("sha256").update(t).digest("hex");
-const DRY = process.argv.includes("--dry-run");
+const ARGS = process.argv.slice(2);
+if (ARGS.includes("--help") || ARGS.includes("-h")) {
+  process.stdout.write("Usage: node scripts/freeze_wsp_split.mjs [--dry-run|--check]\n");
+  process.exit(0);
+}
+const unknown = ARGS.find((a) => a !== "--dry-run" && a !== "--check");
+if (unknown) {
+  process.stderr.write(`Why: unknown flag ${unknown}; a silent fall-through would take the write path.\n`);
+  process.stderr.write("Fix: node scripts/freeze_wsp_split.mjs [--dry-run|--check]\n");
+  process.exit(2);
+}
+const DRY = ARGS.includes("--dry-run");
+const CHECK = ARGS.includes("--check");
 
 const { tuneRungs } = await import(duckUrl("tasks.mjs"));
 const rungs = tuneRungs();
@@ -177,6 +191,32 @@ const probeManifest = {
 const probeText = `${JSON.stringify(probeManifest, null, 2)}\n`;
 const holdoutObj = { schema: 1, ids: HOLDOUT.map(([id, prompt]) => ({ id, prompt, answer: HOLD_ANS[id] ?? null })) };
 const holdoutText = `${JSON.stringify(holdoutObj, null, 2)}\n`;
+const holdoutHashLine = `${sha(holdoutText)}  wsp-holdout.ids.json\n`;
+
+if (CHECK) {
+  // Read-only: verify the committed identity and, when a local seal exists, its
+  // bytes. A missing seal is normal on a fresh clone and is not a failure.
+  const problems = [];
+  const readOrNull = async (p) => {
+    try { return await readFile(p, "utf8"); } catch { return null; }
+  };
+  if ((await readOrNull(path.join(ROOT, "data", "wsp-probe.manifest.json"))) !== probeText) {
+    problems.push("data/wsp-probe.manifest.json");
+  }
+  if ((await readOrNull(path.join(ROOT, "data", "wsp-holdout.sha256"))) !== holdoutHashLine) {
+    problems.push("data/wsp-holdout.sha256");
+  }
+  const sealText = await readOrNull(path.join(ROOT, ".sealed", "wsp-holdout.ids.json"));
+  if (sealText !== null && sha(sealText) !== sha(holdoutText)) {
+    problems.push(".sealed/wsp-holdout.ids.json");
+  }
+  if (problems.length) {
+    for (const problem of problems) process.stderr.write(`[freeze:wsp:check] DRIFT: ${problem}\n`);
+    process.exit(1);
+  }
+  process.stdout.write(`[freeze:wsp:check] ok probe=${PROBE_MATH.length}+${PROBE_CAL.length}cal+${PROBE_SANITY.length}san holdout=${HOLDOUT.length} overlap=0 hash=${sha(holdoutText).slice(0, 8)} seal=${sealText === null ? "absent" : "ok"}\n`);
+  process.exit(0);
+}
 
 if (DRY) {
   process.stdout.write(`[freeze:wsp] dry-run probe=${PROBE_MATH.length}+${PROBE_CAL.length}cal+${PROBE_SANITY.length}san holdout=${HOLDOUT.length} overlap=0\n`);
@@ -202,7 +242,7 @@ await mkdir(path.join(ROOT, "data"), { recursive: true });
 await mkdir(path.join(ROOT, ".sealed"), { recursive: true });
 await writeFile(path.join(ROOT, "data", "wsp-probe.manifest.json"), probeText, "utf8");
 await writeFile(sealedPath, holdoutText, "utf8");
-await writeFile(path.join(ROOT, "data", "wsp-holdout.sha256"), `${sha(holdoutText)}  wsp-holdout.ids.json\n`, "utf8");
+await writeFile(path.join(ROOT, "data", "wsp-holdout.sha256"), holdoutHashLine, "utf8");
 let ok = false;
 try {
   const back = await readFile(sealedPath, "utf8");

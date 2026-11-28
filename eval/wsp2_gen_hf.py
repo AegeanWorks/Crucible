@@ -1,6 +1,6 @@
 """WSP mode-2 HF-direct generation: one variant per run, wsp2 probe IDs only, never sealed.
 Usage: python eval/wsp2_gen_hf.py --tag base --manifest data/wsp2-probe.manifest.json [--threads 7] [--limit 5]
-Variants: base = HF repo id; anything else = runs/wsp/wsp2-edited/<tag>/ dir.
+Variants: base = HF repo id; anything else = runs/wsp/edited/<tag>/ dir.
 Writes runs/wsp/wsp2-hf-full-<tag>.json (gitignored). Skips if exists. Greedy max 256.
 """
 import argparse, json, os, torch

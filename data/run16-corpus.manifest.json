@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "version": "crucible-run16-corpus-v1",
+  "rows": 120,
+  "families": {
+    "zigzag": 20,
+    "summary-ranges": 20,
+    "count-smaller-right": 20,
+    "diagonal-sort": 20,
+    "min-window": 20,
+    "first-missing": 20
+  },
+  "sha256": "0d830cabef78c199a0862361d1593235ad35a8c8c213a312b42a651d3c9b2291",
+  "combinedFile": "run16.combined.json",
+  "source": "synthetic capability rows for the six wall-v16 families the base model fails",
+  "note": "prompts and ids differ from every wall item; no sampling, no model"
+}

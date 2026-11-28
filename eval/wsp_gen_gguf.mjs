@@ -7,9 +7,11 @@ import { readFile, writeFile, mkdir } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
+import { duckRoot } from "../scripts/duck-root.mjs";
+
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, "..");
-const DUCK = path.resolve(ROOT, "..", "modelduck");
+const DUCK = duckRoot();
 const duck = (f) => pathToFileURL(path.join(DUCK, f)).href;
 
 const args = Object.fromEntries(
@@ -17,7 +19,11 @@ const args = Object.fromEntries(
 );
 const manifestPath = args.manifest ?? "data/wsp-probe.manifest.json";
 const outPath = args.out ?? "runs/wsp/probe-base.json";
-const limit = args.limit !== undefined && args.limit !== true ? Number(args.limit) : null;
+if (process.argv.includes("--limit") && (args.limit === undefined || args.limit === true)) {
+  console.error("Why: --limit needs a value. Fix: node eval/wsp_gen_gguf.mjs --limit 5");
+  process.exit(2);
+}
+const limit = args.limit !== undefined ? Number(args.limit) : null;
 if (limit !== null && (!Number.isFinite(limit) || limit < 0)) {
   console.error("Why: --limit must be a non-negative integer. Fix: node eval/wsp_gen_gguf.mjs --manifest <m> --out <o> --limit 5");
   process.exit(2);

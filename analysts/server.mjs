@@ -66,7 +66,7 @@ try {
   manifest = JSON.parse(await readFile(path.join(ROOT, "data", "train2.manifest.json"), "utf8"));
 } catch {
   try {
-    manifest = JSON.parse(await readFile(path.join(ROOT, "data", "train.manifest.json"), "utf8"));
+    manifest = { trainIds: {} }; // v1 allowlist retired; fail closed (ADR-044)
   } catch {
     manifest = { trainIds: {} };
   }
@@ -113,8 +113,8 @@ export const server = http.createServer(async (req, res) => {
   }
   const ckMatch = /^\/checkpoints\/([^/]+)\/metrics$/.exec(url.pathname);
   if (req.method === "GET" && ckMatch) {
-    const id = decodeURIComponent(ckMatch[1]);
-    if (!safeCheckpointId(id)) {
+    let id; try { id = decodeURIComponent(ckMatch[1]); } catch { await audit({ route: "checkpoint-metrics", kind: "denied", reason: "malformed-encoding" }); return send(res, 404, { error: "malformed checkpoint path" }); }
+    if (!safeCheckpointId(id) || /holdout/i.test(id)) {
       await audit({ route: "checkpoint-metrics", kind: "denied", reason: "malformed-id" });
       return send(res, 404, { error: "malformed checkpoint path" });
     }
@@ -173,11 +173,12 @@ export const server = http.createServer(async (req, res) => {
     return send(res, 200, { queued: true, checkpointId, n: ids.length });
   }
   if (req.method === "GET" && url.pathname === "/proposals") {
-    await audit({ route: "proposals", kind: "metrics" });
     const rawLimit = url.searchParams.get("limit");
     if (rawLimit !== null && !/^\d+$/.test(rawLimit)) {
+      await audit({ route: "proposals", kind: "denied", reason: "bad-limit" });
       return send(res, 400, { error: "limit must be a non-negative integer" });
     }
+    await audit({ route: "proposals", kind: "metrics" });
     const list = rawLimit === null ? proposals.slice() : proposals.slice(0, Number(rawLimit));
     return send(res, 200, { proposals: list });
   }
@@ -191,7 +192,7 @@ export const server = http.createServer(async (req, res) => {
       await audit({ route: "proposals", kind: "denied", reason: "invalid-json" });
       return send(res, 400, { error: "invalid JSON" });
     }
-    if (p.type !== undefined && (typeof p.type !== "string" || p.type.length === 0)) {
+    if (p === null || typeof p !== "object" || Array.isArray(p) || (p.type !== undefined && (typeof p.type !== "string" || p.type.length === 0))) {
       await audit({ route: "proposals", kind: "denied", reason: "bad-proposal-type" });
       return send(res, 400, { error: "type must be a non-empty string" });
     }

@@ -5,6 +5,9 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
+import { duckRoot } from "../scripts/duck-root.mjs";
+import { evaluateReference } from "./support/reference.mjs";
+
 import { WSP5C_A_ITEMS, WSP5C_B_ITEMS } from "../eval/wsp5c-items.mjs";
 import { WSP5_A_ITEMS, WSP5_B_ITEMS } from "../eval/wsp5-items.mjs";
 import { WSP5B_A_ITEMS, WSP5B_B_ITEMS } from "../eval/wsp5b-items.mjs";
@@ -12,7 +15,7 @@ import { V7_CODE_ITEMS } from "../eval/v7-code-items.mjs";
 import { V8_CODE_ITEMS } from "../eval/v8-code-items.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const DUCK = path.resolve(ROOT, "..", "modelduck");
+const DUCK = duckRoot();
 const sha = (data) => createHash("sha256").update(data).digest("hex");
 const norm = (text) => (text || "").toLowerCase().replace(/\s+/g, " ").trim();
 const readJson = async (p) => JSON.parse(await readFile(path.join(ROOT, p), "utf8"));
@@ -41,7 +44,7 @@ test("WSP5c has two 30-item tests, unique against prior tests, and all reference
       assert.ok(item.id.startsWith(`w5c-${label.toLowerCase()}-`));
       assert.ok(!forbiddenIds.has(item.id), item.id);
       assert.ok(!forbiddenPrompts.has(norm(item.prompt)), item.id);
-      const ev = await suite.evaluateResponse(item, item.ref);
+      const ev = await evaluateReference(suite, item, item.ref);
       assert.equal(ev.passed, ev.total, `${item.id}: ${ev.passed}/${ev.total}`);
     }
   }

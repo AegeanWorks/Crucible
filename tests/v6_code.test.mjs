@@ -4,10 +4,13 @@ import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
+
+import { duckRoot } from "../scripts/duck-root.mjs";
+import { evaluateReference } from "./support/reference.mjs";
 import { V6_CODE_ITEMS } from "../eval/v6-code-items.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const DUCK = path.resolve(ROOT, "..", "modelduck");
+const DUCK = duckRoot();
 
 test("v6 has 20 unique, non-suite items and all references pass", async () => {
   const suite = await import(pathToFileURL(path.join(DUCK, "benchmarks", "suite.mjs")).href);
@@ -16,7 +19,7 @@ test("v6 has 20 unique, non-suite items and all references pass", async () => {
   assert.equal(new Set(V6_CODE_ITEMS.map((i) => i.id)).size, 20);
   for (const item of V6_CODE_ITEMS) {
     assert.ok(!suiteIds.has(item.id));
-    const ev = await suite.evaluateResponse(item, item.ref);
+    const ev = await evaluateReference(suite, item, item.ref);
     assert.equal(ev.passed, ev.total, `${item.id}: ${ev.passed}/${ev.total}`);
   }
 });

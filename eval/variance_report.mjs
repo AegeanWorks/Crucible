@@ -48,7 +48,7 @@ for (let b = 0; b < 2000; b += 1) {
   const tt = idx.map((i) => toks[i]).sort((a, b) => a - b);
   const med = tt[Math.floor(tt.length / 2)] || score.medianTokS;
   rate.push(correct * 100);
-  qs.push(med ? (correct * 100) / med : 0);
+  qs.push(med ? correct * med : 0);
   qg.push(score.memGB ? (correct * 100) / score.memGB : 0);
 }
 const out = {

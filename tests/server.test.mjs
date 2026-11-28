@@ -6,6 +6,8 @@ import { createHash } from "node:crypto";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
+import { duckRoot } from "../scripts/duck-root.mjs";
+
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 
 test("train-only gate rejects unknown ids", () => {
@@ -37,7 +39,7 @@ test("train manifest has zero overlap with sealed holdout and hashes match", asy
 
 test("freeze testHash is pinned to the canonical suite system prompt", async () => {
   const root = path.resolve(HERE, "..");
-  const duck = (f) => pathToFileURL(path.join(root, "..", "modelduck", "benchmarks", f)).href;
+  const duck = (f) => pathToFileURL(path.join(duckRoot(), "benchmarks", f)).href;
   const { PROMPTS, SUITE_VERSION, SYSTEM_PROMPT } = await import(duck("suite.mjs"));
   const { benchmarkTestHash } = await import(duck("test-hash.mjs"));
   const canonical = benchmarkTestHash({ suiteVersion: SUITE_VERSION, phase: "model", prompts: PROMPTS, matrix: [], systemPrompt: SYSTEM_PROMPT });

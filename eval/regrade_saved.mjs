@@ -5,13 +5,13 @@
 import { readFile, writeFile, mkdir } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
+
+import { duckRoot } from "../scripts/duck-root.mjs";
 import { verifyPin, pinHash } from "./grader_pin.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, "..");
-const DUCK = process.env.CRUCIBLE_MODELDUCK
-  ? path.resolve(process.env.CRUCIBLE_MODELDUCK)
-  : path.resolve(ROOT, "..", "modelduck");
+const DUCK = duckRoot();
 const duck = (f) => pathToFileURL(path.join(DUCK, f)).href;
 
 const args = Object.fromEntries(
@@ -42,12 +42,34 @@ if (!score.outcomes || typeof score.outcomes !== "object") {
   console.error("Why: score file has no per-item outcomes; cannot verify agreement.");
   process.exit(2);
 }
+// Coverage is part of the verdict: regrading a truncated or duplicated gens
+// file must never read as agreement. The saved texts must cover exactly the
+// scored items, once each, and reproduce the recorded check total.
+const scoredIds = Object.keys(score.outcomes).sort();
+const genIds = gens.gens.map((g) => g.id).sort();
+const coverage = scoredIds.length === genIds.length
+  && scoredIds.every((id, i) => id === genIds[i]);
+if (!coverage) {
+  const missing = scoredIds.filter((id) => !genIds.includes(id));
+  const extra = genIds.filter((id) => !scoredIds.includes(id));
+  console.error(`Why: saved texts do not cover the scored items (scored ${scoredIds.length}, saved ${genIds.length}`
+    + `${missing.length ? `, missing ${missing.slice(0, 5).join(",")}` : ""}`
+    + `${extra.length ? `, unexpected ${extra.slice(0, 5).join(",")}` : ""}); a subset cannot verify agreement.`);
+  console.error("Fix: re-save the full generation set for this tag, or regrade against the score it belongs to.");
+  process.exit(1);
+}
 
 const suite = await import(duck("benchmarks/suite.mjs"));
 let byId;
-if (pin.splitVersion === "crucible-code-v8") {
+if (pin.splitVersion === "crucible-code-v16") {
+  const { V16_CODE_ITEMS } = await import("./v16-code-items.mjs");
+  byId = new Map(V16_CODE_ITEMS.map((p) => [p.id, p]));
+} else if (pin.splitVersion === "crucible-code-v8") {
   const { V8_CODE_ITEMS } = await import("./v8-code-items.mjs");
   byId = new Map(V8_CODE_ITEMS.map((p) => [p.id, p]));
+} else if (pin.splitVersion === "crucible-code-v15") {
+  const { V15_CODE_ITEMS } = await import("./v15-code-items.mjs");
+  byId = new Map(V15_CODE_ITEMS.map((p) => [p.id, p]));
 } else if (pin.splitVersion === "crucible-code-v14") {
   const { V14_CODE_ITEMS } = await import("./v14-code-items.mjs");
   byId = new Map(V14_CODE_ITEMS.map((p) => [p.id, p]));
@@ -86,8 +108,12 @@ if (pin.splitVersion === "crucible-code-v8") {
 }
 const mismatches = [];
 let checkPassed = 0, checkTotal = 0, passed = 0;
+// A wall pin's splitVersion lists only the wall's own items, but train-split and
+// selection scores use suite task IDs. Resolving from the pinned suite keeps a
+// regrade honest for both without inventing items (ADR-092).
+const suiteById = new Map(suite.PROMPTS.map((p) => [p.id, p]));
 for (const g of gens.gens) {
-  const prompt = byId.get(g.id);
+  const prompt = byId.get(g.id) ?? suiteById.get(g.id);
   if (!prompt) {
     console.error(`Why: saved text has unknown prompt ${g.id}.`);
     process.exit(2);
@@ -117,8 +143,10 @@ const out = {
   pinHash: pinHash(pin),
   testHash: pin.testHash,
   splitVersion: pin.splitVersion,
+  promptSource: [...byId.keys()].length,
+  suitePrompts: suiteById.size,
 };
 await mkdir(path.join(ROOT, "runs"), { recursive: true });
 await writeFile(path.join(ROOT, "runs", `regrade-${tag}.json`), `${JSON.stringify(out, null, 2)}\n`, "utf8");
 process.stdout.write(`${JSON.stringify(out)}\n`);
-if (mismatches.length || passed !== score.passed) process.exit(1);
+if (mismatches.length || passed !== score.passed || checkTotal !== score.checkTotal) process.exit(1);

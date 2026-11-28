@@ -16,6 +16,8 @@ import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
+import { duckRoot } from "./duck-root.mjs";
+
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, "..");
 
@@ -64,7 +66,7 @@ if (mode === "write" && process.env.CRUCIBLE_ALLOW_BASELINE !== "human") {
 async function loadPrompts() {
   const override = flag("--prompts-json", null);
   if (override) return JSON.parse(await readFile(path.resolve(ROOT, override), "utf8"));
-  const suite = await import(pathToFileURL(path.resolve(ROOT, "..", "modelduck", "benchmarks", "suite.mjs")).href);
+  const suite = await import(pathToFileURL(path.join(duckRoot(), "benchmarks", "suite.mjs")).href);
   return Object.fromEntries(suite.PROMPTS.map((p) => [p.id, p.prompt]));
 }
 async function loadIds(kind) {
@@ -165,12 +167,22 @@ for (const [id, n] of Object.entries(shared)) {
     regress.push({ id, shared: n, pinned });
   }
 }
-const embedRegress = Object.keys(embedHits).filter((id) => (baseline.embedHits?.[id] ?? -1) < embedHits[id]);
+const pinnedEmbeds = Object.keys(baseline.embedHits ?? {});
+if (pinnedEmbeds.length && !embPath) {
+  process.stderr.write(`Why: baseline pins ${pinnedEmbeds.length} embedding cosine(s) but this check supplied no --embeddings-json; the ratchet cannot be verified.\n`);
+  process.stderr.write("Fix: pass --embeddings-json <file> with the same vectors used at pin time.\n");
+  process.exit(1);
+}
+const embedIds = new Set([...pinnedEmbeds, ...Object.keys(embedHits)]);
+const embedRegress = [...embedIds].filter((id) => {
+  const now = embedHits[id];
+  return now !== undefined && (baseline.embedHits?.[id] ?? -1) < now;
+});
 if (!regress.length && !embedRegress.length) {
   process.stdout.write(`[janitor] ok ${Object.keys(shared).length} train IDs within baseline (holdout grams indexed: ${holdGrams.size})\n`);
   process.exit(0);
 }
-for (const r of regress.slice(0, 20)) process.stderr.write(`[janitor] REGRESS train ${r.id} shared-13g ${r.pinned ?? "new"} -> ${r.shared} (gram e.g. ${sha12(r.id)})\n`);
+for (const r of regress.slice(0, 20)) process.stderr.write(`[janitor] REGRESS train ${r.id} shared-13g ${r.pinned ?? "new"} -> ${r.shared} (id sha ${sha12(r.id)})\n`);
 for (const id of embedRegress.slice(0, 20)) process.stderr.write(`[janitor] REGRESS train ${id} embedding cosine ${embedHits[id]}\n`);
 process.stderr.write(`Why: train/holdout n-gram overlap grew past the pinned baseline (${regress.length} gram, ${embedRegress.length} embedding). Fix: remove the overlapping train rows, or re-pin once with CRUCIBLE_ALLOW_BASELINE=human.\n`);
 process.exit(1);

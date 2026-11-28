@@ -7,13 +7,15 @@ import { appendFile, mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import os from "node:os";
 import { fileURLToPath, pathToFileURL } from "node:url";
+
+import { duckRoot } from "../scripts/duck-root.mjs";
 import { verifyPin, pinHash } from "./grader_pin.mjs";
 import { V5_CODE_ITEMS } from "./v5-code-items.mjs";
 import { medianSorted } from "./stats.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, "..");
-const DUCK = path.resolve(ROOT, "..", "modelduck");
+const DUCK = duckRoot();
 const duck = (f) => pathToFileURL(path.join(DUCK, f)).href;
 const sha = (data) => createHash("sha256").update(data).digest("hex");
 
@@ -56,12 +58,12 @@ const pin = JSON.parse(await readFile(path.join(ROOT, "data", "grader.pin5.json"
 await verifyPin(pin, DUCK);
 const manifestText = await readFile(path.join(ROOT, "data", "v5-code.manifest.json"), "utf8");
 if (sha(manifestText) !== pin.v5CodeManifestSha256) {
-  console.error("Why: v5 manifest drifted from pin4. Fix: do not score; re-freeze only with a recorded reason.");
+  console.error("Why: v5 manifest drifted from pin5. Fix: do not score; re-freeze only with a recorded reason.");
   process.exit(1);
 }
 const normalized = V5_CODE_ITEMS.map(({ ref, ...rest }) => rest);
 if (sha(JSON.stringify(normalized)) !== pin.itemsHash) {
-  console.error("Why: live v5 items drifted from pin4. Fix: do not score; do not edit the exam.");
+  console.error("Why: live v5 items drifted from pin5. Fix: do not score; do not edit the exam.");
   process.exit(1);
 }
 if (sha(JSON.stringify(normalized)) !== pin.v5TestHash) {
@@ -128,7 +130,7 @@ const out = {
   outcomes, outcomeChecks,
   checkPassed, checkTotal, checkRate: Number(((checkPassed / checkTotal) * 100).toFixed(1)),
   memGB, medianTokS, contextSize, elapsedS: Number(elapsed.toFixed(1)), ms: Date.now() - t0,
-  qualityPerSec: medianTokS ? Number((rate / medianTokS).toFixed(3)) : null,
+  qualityPerSec: medianTokS ? Number(((rate / 100) * medianTokS).toFixed(3)) : null,
   qualityPerGB: memGB ? Number((rate / memGB).toFixed(2)) : null,
   suiteVersion: pin.suiteVersion, taskHash: pin.taskHash, testHash: pin.testHash,
   graderPin: pin.pinName, pinHash: pinHash(pin), v5TestHash: pin.v5TestHash,

@@ -11,9 +11,11 @@ import { readFile, writeFile, mkdir, appendFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
+import { duckRoot } from "../scripts/duck-root.mjs";
+
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, "..");
-const DUCK = path.resolve(ROOT, "..", "modelduck");
+const DUCK = duckRoot();
 const duck = (f) => pathToFileURL(path.join(DUCK, f)).href;
 
 const args = Object.fromEntries(
@@ -120,7 +122,7 @@ const overall = { passed: Object.values(perTask).reduce((s, t) => s + t.passed, 
 overall.rate = overall.total ? Number(((overall.passed / overall.total) * 100).toFixed(1)) : 0;
 allTok.sort((a, b) => a - b);
 const medTok = medianSorted(allTok);
-const out = { schema: 1, model: catalogId, split, size: entry.size ?? null, memGB, perTask, overall, medianTokS: medTok, qualityPerSec: medTok ? Number((overall.rate / medTok).toFixed(3)) : null, qualityPerGB: memGB ? Number((overall.rate / memGB).toFixed(2)) : null, ms: Date.now() - t0, trainOnly: split === "train", suiteVersion: manifest.suiteVersion, taskHash: manifest.taskHash };
+const out = { schema: 1, model: catalogId, split, size: entry.size ?? null, memGB, perTask, overall, medianTokS: medTok, qualityPerSec: medTok ? Number(((overall.rate / 100) * medTok).toFixed(3)) : null, qualityPerGB: memGB ? Number((overall.rate / memGB).toFixed(2)) : null, ms: Date.now() - t0, trainOnly: split === "train", suiteVersion: manifest.suiteVersion, taskHash: manifest.taskHash };
 // Dual-rule audit roll-up (IDEA-1411/1409/1557): schema-additive, strict rate untouched.
 {
   let fb = 0, ag = 0, tot = 0, unr = 0;

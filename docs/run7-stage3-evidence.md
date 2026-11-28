@@ -38,10 +38,10 @@ train2.
 
 - **Code item gain: +5** (10 → 15); check +16.7pp.
 - **q/sec +112.5%**; **q/GB +50.0%** — all three required improvements.
-- Per-item flips: 9 targeted gains (`shared-ending`, `ending-length`,
-  `encode-runs`, `decode-runs`, `count-initial`, `initial-words`,
-  `sentence-case`, `capitalize-clauses`, `distinct-factor-sum`/`factor-count`
-  collectively) and 4 general losses (`digital-root`, `caesar-shift`,
+- Per-item flips: 9 targeted gains (`shared-ending`, `encode-runs`,
+  `decode-runs`, `count-initial`, `initial-words`, `sentence-case`,
+  `capitalize-clauses`, `distinct-factor-sum`, `factor-count`)
+  and 4 general losses (`digital-root`, `caesar-shift`,
   `nth-prime`, `array-mode`).
 - This is a **targeted curriculum effect**, not a uniform code-capability gain.
   The four general regressions are a real forgetting trade-off.

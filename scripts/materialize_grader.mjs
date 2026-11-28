@@ -23,6 +23,27 @@ if (argv.includes("--help") || argv.includes("-h")) {
   process.stdout.write("Usage: node scripts/materialize_grader.mjs --commit <sha> --out <dir> [--pin <file> ...] [--write]\n");
   process.exit(0);
 }
+// Strict flags: a typo in --pin would otherwise skip the pin verification that
+// the documented cold-start command relies on, while still printing a success.
+const ALLOWED = new Set(["--commit", "--out", "--pin", "--write", "--force"]);
+const TAKES_VALUE = new Set(["--commit", "--out", "--pin"]);
+for (let i = 0; i < argv.length; i += 1) {
+  const arg = argv[i];
+  if (!arg.startsWith("--")) continue;
+  if (!ALLOWED.has(arg)) {
+    process.stderr.write(`Why: unknown flag ${arg}; a typo would silently skip verification and still materialize.\n`);
+    process.stderr.write("Fix: node scripts/materialize_grader.mjs --commit <sha> --out <dir> [--pin <file> ...] [--write]\n");
+    process.exit(2);
+  }
+  if (TAKES_VALUE.has(arg)) {
+    const next = argv[i + 1];
+    if (!next || next.startsWith("--")) {
+      process.stderr.write(`Why: ${arg} needs a value. Fix: pass ${arg} <value>.\n`);
+      process.exit(2);
+    }
+    i += 1;
+  }
+}
 const value = (flag) => {
   const i = argv.indexOf(flag);
   return i >= 0 && argv[i + 1] && !argv[i + 1].startsWith("--") ? argv[i + 1] : null;

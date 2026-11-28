@@ -80,7 +80,7 @@ def main(argv=None):
 
     if args.instruction_file:
         if args.instruction:
-            fail("use --instruction or --instruction-file, not both", "pick one")
+            fail("use --instruction or --instruction-file, not both", "pick one", 2)
         instruction = Path(args.instruction_file).read_text(encoding="utf-8").strip()
     else:
         instruction = (args.instruction or "").strip()
